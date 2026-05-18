@@ -94,4 +94,4 @@ SFILE
 make s-compile-runtime
 s "$TMP_S" "$TMP_IR"
 
-echo "Ran robotics workflow with obs=${OBS_DIM}, latent=${LATENT_DIM}, act=${ACT_DIM}, steps=${MAX_STEPS}, samples=${SAMPLE_COUNT}, eval_every=${EVAL_EVERY}, save_every=${SAVE_EVERY}, lr=${LEARNING_RATE}, task=${TASK_NAME}"
+echo "Compiled robotics workflow entrypoint with obs=${OBS_DIM}, latent=${LATENT_DIM}, act=${ACT_DIM}, steps=${MAX_STEPS}, samples=${SAMPLE_COUNT}, eval_every=${EVAL_EVERY}, save_every=${SAVE_EVERY}, lr=${LEARNING_RATE}, task=${TASK_NAME}"
