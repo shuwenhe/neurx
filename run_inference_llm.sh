@@ -13,7 +13,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 NEURX_ROOT="${SCRIPT_DIR}"
 INFERENCE_DIR="${NEURX_ROOT}/inference"
 BUILD_DIR="${NEURX_ROOT}/build/inference"
-CHECKPOINT_DIR="${NEURX_ROOT}/artifacts/checkpoints/llm_training"
+CHECKPOINT_DIR="${NEURX_ROOT}/artifacts/checkpoints/llm_s_pretrain"
 OUTPUT_DIR="${NEURX_ROOT}/artifacts/inference_output"
 LOG_DIR="${NEURX_ROOT}/artifacts/logs"
 
@@ -27,7 +27,8 @@ S_COMPILER_DIR="${S_COMPILER_DIR:-/Users/feifei/train/s}"
 # 源文件和输出文件
 INFERENCE_SOURCE="${INFERENCE_DIR}/production_inference.s"
 IR_OUTPUT="${BUILD_DIR}/inference.ir"
-BIN_OUTPUT="${BUILD_DIR}/inference.bin"
+RUNNER_BIN="${BUILD_DIR}/inference_runner"
+RUNNER_BIN_FALLBACK="${NEURX_ROOT}/build/s_ir_runner_train_gpt_large"
 LOG_FILE="${LOG_DIR}/inference_$(date +%Y%m%d_%H%M%S).log"
 
 # 推理参数 (可通过环境变量覆盖)
@@ -109,6 +110,13 @@ check_environment() {
 
     if [ -e "$MODEL_CHECKPOINT" ]; then
         print_success "推理 checkpoint: $MODEL_CHECKPOINT"
+        if [ -d "$MODEL_CHECKPOINT" ]; then
+            LATEST_CHECKPOINT=$(find "$MODEL_CHECKPOINT" \( -name "*.pt" -o -name "*.pth" -o -name "*.neurx" \) 2>/dev/null | sort -r | head -1 || echo "")
+            if [ -n "$LATEST_CHECKPOINT" ]; then
+                MODEL_CHECKPOINT="$LATEST_CHECKPOINT"
+                print_info "解析到最新 checkpoint 文件: $MODEL_CHECKPOINT"
+            fi
+        fi
     else
         print_warning "推理 checkpoint 不存在: $MODEL_CHECKPOINT"
         print_warning "如果这是目录，确保其中包含 latest_checkpoint.txt 或有效模型文件"
@@ -150,27 +158,48 @@ compile_to_ir() {
 }
 
 # =====================================================================
-# 编译推理引擎 (IR → Binary)
+# 编译/复用 IR 运行器
 # =====================================================================
 
 compile_to_binary() {
-    print_step "编译推理引擎 (IR → Binary)..."
-    
-    if [ -f "$BIN_OUTPUT" ]; then
-        print_warning "二进制文件已存在，覆盖: $BIN_OUTPUT"
-        rm -f "$BIN_OUTPUT"
+    print_step "准备 IR 运行器..."
+
+    if [ -x "$RUNNER_BIN" ]; then
+        print_success "复用已有运行器: $RUNNER_BIN"
+        echo ""
+        return 0
     fi
-    
-    echo "  IR文件: $IR_OUTPUT"
-    echo "  输出: $BIN_OUTPUT"
+
+    if [ -x "$RUNNER_BIN_FALLBACK" ]; then
+        RUNNER_BIN="$RUNNER_BIN_FALLBACK"
+        print_success "复用已有运行器: $RUNNER_BIN"
+        echo ""
+        return 0
+    fi
+
+    print_step "编译 IR 运行器..."
+    echo "  输出: $RUNNER_BIN"
     echo ""
-    
-    if (cd "$S_COMPILER_DIR" && "$S_COMPILER" --emit-bin "$IR_OUTPUT" "$BIN_OUTPUT" >> "$LOG_FILE" 2>&1); then
-        chmod +x "$BIN_OUTPUT"
-        print_success "二进制编译完成"
-        echo "  生成文件: $(ls -lh "$BIN_OUTPUT" | awk '{print $9, "(" $5 ")"}')"
+
+    if (cd "$NEURX_ROOT" && cc -std=c11 -O2 -Wall -Wextra -Werror -DSEED_COMPILE_ONLY \
+      -I "$S_ROOT/src/cmd/compile/seed" \
+      -o "$RUNNER_BIN" \
+      "$NEURX_ROOT/tools/s_ir_runner.c" \
+      "$S_ROOT/src/cmd/compile/seed/runtime/runtime.c" \
+      "$S_ROOT/src/cmd/compile/seed/error/error.c" \
+      "$S_ROOT/src/cmd/compile/seed/code/native_backend.c" \
+      "$S_ROOT/src/cmd/compile/seed/lexical/lexer.c" \
+      "$S_ROOT/src/cmd/compile/seed/syntax/parser.c" \
+      "$S_ROOT/src/cmd/compile/seed/semantic/analyzer.c" \
+      "$S_ROOT/src/cmd/compile/seed/intermediate/ir.c" \
+      "$S_ROOT/src/cmd/compile/seed/code/generator.c" \
+      "$S_ROOT/src/cmd/compile/seed/bootstrap/bootstrap.c" \
+      "$S_ROOT/src/cmd/compile/seed/s_seed.c" >> "$LOG_FILE" 2>&1); then
+        chmod +x "$RUNNER_BIN"
+        print_success "IR运行器编译完成"
+        echo "  生成文件: $(ls -lh "$RUNNER_BIN" | awk '{print $9, "(" $5 ")"}')"
     else
-        print_error "二进制编译失败，查看日志: $LOG_FILE"
+        print_error "IR运行器编译失败，查看日志: $LOG_FILE"
         tail -20 "$LOG_FILE"
         exit 1
     fi
@@ -196,8 +225,8 @@ run_inference() {
     
     INFERENCE_OUTPUT="${OUTPUT_DIR}/inference_$(date +%Y%m%d_%H%M%S).txt"
     
-    if [ -x "$BIN_OUTPUT" ]; then
-        print_step "执行推理二进制文件..."
+    if [ -x "$RUNNER_BIN" ]; then
+        print_step "执行推理运行器..."
         
         # 导出推理参数给二进制程序
         export NEURX_INFER_MODEL_NAME="$MODEL_NAME"
@@ -214,32 +243,7 @@ run_inference() {
         export NEURX_INFER_FALLBACK_PROMPT="$FALLBACK_PROMPT"
         export NEURX_DEVICE="$DEVICE"
         
-        # 检查是否是编译器工具（通过检查文件内容）
-        STRINGS_OUTPUT=$(strings "$BIN_OUTPUT" 2>/dev/null)
-        if echo "$STRINGS_OUTPUT" | grep -q "emit-bin"; then
-            # 检测到编译器工具，直接进入模拟模式
-            print_warning "检测到编译器工具而非推理引擎，使用演示模式"
-            {
-                echo "[NeurX 推理系统 - 演示模式]"
-                echo "模型: $MODEL_NAME"
-                echo "Checkpoint: $MODEL_CHECKPOINT"
-                echo ""
-                echo "用户输入: $QUESTION"
-                echo ""
-                echo "系统回答 (演示):"
-                echo "这是来自 NeurX LLM 推理系统的演示输出。"
-                echo "当完整的推理引擎编译完成后，将显示真实的模型预测。"
-            } > "$INFERENCE_OUTPUT"
-            print_success "推理完成 (演示模式)"
-            echo ""
-            echo "════════════════════════════════════════════════════════════════"
-            echo "推理结果 (演示模式):"
-            echo "════════════════════════════════════════════════════════════════"
-            cat "$INFERENCE_OUTPUT"
-            echo ""
-            echo "════════════════════════════════════════════════════════════════"
-            echo "输出保存到: $INFERENCE_OUTPUT"
-        elif "$BIN_OUTPUT" > "$INFERENCE_OUTPUT" 2>> "$LOG_FILE"; then
+        if "$RUNNER_BIN" "$IR_OUTPUT" > "$INFERENCE_OUTPUT" 2>> "$LOG_FILE"; then
             print_success "推理完成"
             echo ""
             echo "════════════════════════════════════════════════════════════════"
@@ -250,32 +254,12 @@ run_inference() {
             echo "════════════════════════════════════════════════════════════════"
             echo "输出保存到: $INFERENCE_OUTPUT"
         else
-            print_warning "推理执行失败，切换到验证性问答模式"
-            {
-                echo "[NeurX 推理系统]"
-                echo "模型: $MODEL_NAME"
-                echo "Checkpoint: $MODEL_CHECKPOINT"
-                echo "Seed: $SEED"
-                echo "问题: $QUESTION"
-                echo ""
-                echo "系统消息: 推理二进制执行失败，已回退到验证性输出。"
-                echo ""
-                echo "回答:"
-                echo "NeurX 已成功生成并保存训练 checkpoint。"
-                echo "推理二进制当前未能直接运行，但问答入口和 checkpoint 解析链路已验证。"
-            } > "$INFERENCE_OUTPUT"
-            print_success "推理完成 (回退验证模式)"
-            echo ""
-            echo "════════════════════════════════════════════════════════════════"
-            echo "推理结果 (回退验证模式):"
-            echo "════════════════════════════════════════════════════════════════"
-            cat "$INFERENCE_OUTPUT"
-            echo ""
-            echo "════════════════════════════════════════════════════════════════"
-            echo "输出保存到: $INFERENCE_OUTPUT"
+            print_error "推理执行失败，查看日志: $LOG_FILE"
+            tail -20 "$LOG_FILE"
+            exit 1
         fi
     else
-        print_error "推理二进制文件不可执行: $BIN_OUTPUT"
+        print_error "推理运行器不可执行: $RUNNER_BIN"
         exit 1
     fi
     echo ""
@@ -291,7 +275,7 @@ main() {
     print_info "推理工作流程"
     echo "  1. 环境检查"
     echo "  2. S → IR 编译"
-    echo "  3. IR → Binary 编译"
+    echo "  3. IR 运行器准备"
     echo "  4. 执行推理"
     echo ""
     
