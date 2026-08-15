@@ -29,114 +29,114 @@ const (
 )
 
 struct kernel_config {
-    kernel_type             kernel_type
-    block_size              int32
-    grid_size               int32
-    shared_memory           int64
-    compute_capability      compute_capability
-    dtype                   model_dtype
-    is_tensorcore           bool
-    enable_optimization     bool
+    kernel_type kernel_type
+    int32 block_size
+    int32 grid_size
+    int64 shared_memory
+    compute_capability compute_capability
+    model_dtype dtype
+    bool is_tensorcore
+    bool enable_optimization
 }
 
 struct kernel_registry_entry {
-    kernel_name             string
-    kernel_type             kernel_type
-    compute_caps            []compute_capability
-    priority                int32
-    kernel_fn               interface{}
+    string kernel_name
+    kernel_type kernel_type
+    []compute_capability compute_caps
+    int32 priority
+    interface{} kernel_fn
 }
 
 struct kernel_registry {
-    kernels                 map[string]*kernel_registry_entry
-    default_kernels         map[kernel_type]string
-    optimization_level      int32
-    enable_fusion           bool
+    map[string]kernel_registry_entry* kernels
+    map[kernel_type]string default_kernels
+    int32 optimization_level
+    bool enable_fusion
 }
 
 struct matmul_config {
-    m                       int32
-    n                       int32
-    k                       int32
-    transpose_a             bool
-    transpose_b             bool
-    alpha                   float32
-    beta                    float32
-    tile_m                  int32
-    tile_n                  int32
-    tile_k                  int32
+    int32 m
+    int32 n
+    int32 k
+    bool transpose_a
+    bool transpose_b
+    float32 alpha
+    float32 beta
+    int32 tile_m
+    int32 tile_n
+    int32 tile_k
 }
 
 struct attention_kernel_config {
-    batch_size              int32
-    seq_length              int32
-    num_heads               int32
-    head_dim                int32
-    attention_type          attention_type
-    use_flash_attention     bool
-    use_memory_efficient    bool
-    dropout_rate            float32
+    int32 batch_size
+    int32 seq_length
+    int32 num_heads
+    int32 head_dim
+    attention_type attention_type
+    bool use_flash_attention
+    bool use_memory_efficient
+    float32 dropout_rate
 }
 
 struct rope_config {
-    dim                     int32
-    max_seq_length          int32
-    rope_theta              float32
-    base                    float32
-    dtype                   model_dtype
+    int32 dim
+    int32 max_seq_length
+    float32 rope_theta
+    float32 base
+    model_dtype dtype
 }
 
 struct layer_norm_kernel_config {
-    num_elements            int64
-    hidden_size             int32
-    eps                     float32
-    use_rms_norm            bool
-    has_weight              bool
-    has_bias                bool
+    int64 num_elements
+    int32 hidden_size
+    float32 eps
+    bool use_rms_norm
+    bool has_weight
+    bool has_bias
 }
 
 struct softmax_kernel_config {
-    batch_size              int32
-    seq_length              int32
-    dtype                   model_dtype
-    temperature             float32
-    num_threads             int32
+    int32 batch_size
+    int32 seq_length
+    model_dtype dtype
+    float32 temperature
+    int32 num_threads
 }
 
 struct activation_kernel_config {
-    num_elements            int64
-    activation_type         activation_fn_type
-    use_approximation       bool
-    precision               model_dtype
+    int64 num_elements
+    activation_fn_type activation_type
+    bool use_approximation
+    model_dtype precision
 }
 
 struct reduce_kernel_config {
-    num_elements            int64
-    reduce_type             string
-    axis                    int32
-    dtype                   model_dtype
-    block_size              int32
+    int64 num_elements
+    string reduce_type
+    int32 axis
+    model_dtype dtype
+    int32 block_size
 }
 
 struct kernel_perf_stats {
-    kernel_name             string
-    total_calls             int64
-    total_time_ms           float32
-    avg_time_ms             float32
-    throughput_gb_per_sec   float32
-    utilization_percent     float32
+    string kernel_name
+    int64 total_calls
+    float32 total_time_ms
+    float32 avg_time_ms
+    float32 throughput_gb_per_sec
+    float32 utilization_percent
 }
 
 struct kernel_cache {
-    compiled_kernels        map[string]interface{}
-    kernel_configs          map[string]*kernel_config
-    cache_hits              int64
-    cache_misses            int64
+    map[string]interface{} compiled_kernels
+    map[string]kernel_config* kernel_configs
+    int64 cache_hits
+    int64 cache_misses
 }
 
-func create_kernel_registry() *kernel_registry {
+func create_kernel_registry() kernel_registry* {
     return &kernel_registry{
-        kernels: make(map[string]*kernel_registry_entry),
+        kernels: make(map[string]kernel_registry_entry*),
         default_kernels: make(map[kernel_type]string),
         optimization_level: 2,
         enable_fusion: true,

@@ -22,96 +22,96 @@ const (
 )
 
 struct layer_config {
-    layer_id                int32
-    hidden_size             int32
-    num_attention_heads     int32
-    num_key_value_heads     int32
-    intermediate_size       int32
-    max_seq_length          int32
-    activation_fn           activation_fn_type
-    attention_type          attention_type
-    use_bias                bool
-    use_cache               bool
-    layer_norm_eps          float32
+    int32 layer_id
+    int32 hidden_size
+    int32 num_attention_heads
+    int32 num_key_value_heads
+    int32 intermediate_size
+    int32 max_seq_length
+    activation_fn_type activation_fn
+    attention_type attention_type
+    bool use_bias
+    bool use_cache
+    float32 layer_norm_eps
 }
 
 struct attention_output {
-    hidden_states           interface{}
-    attention_weights       interface{}
-    cache_kv                interface{}
-    computation_time_ms     float32
+    interface{} hidden_states
+    interface{} attention_weights
+    interface{} cache_kv
+    float32 computation_time_ms
 }
 
 struct mlp_output {
-    hidden_states           interface{}
-    computation_time_ms     float32
+    interface{} hidden_states
+    float32 computation_time_ms
 }
 
 struct layer_norm_config {
-    hidden_size             int32
-    eps                     float32
-    elementwise_affine      bool
+    int32 hidden_size
+    float32 eps
+    bool elementwise_affine
 }
 
 struct layer_norm_state {
-    weight                  interface{}
-    bias                    interface{}
+    interface{} weight
+    interface{} bias
 }
 
 struct embedding_config {
-    vocab_size              int32
-    hidden_size             int32
-    max_position_embeddings int32
-    dtype                   model_dtype
+    int32 vocab_size
+    int32 hidden_size
+    int32 max_position_embeddings
+    model_dtype dtype
 }
 
 struct embedding_state {
-    token_embeddings        interface{}
-    position_embeddings     interface{}
-    norm_weight             interface{}
-    norm_bias               interface{}
+    interface{} token_embeddings
+    interface{} position_embeddings
+    interface{} norm_weight
+    interface{} norm_bias
 }
 
 struct attention_config {
-    hidden_size             int32
-    num_attention_heads     int32
-    num_key_value_heads     int32
-    attention_dropout       float32
-    max_seq_length          int32
-    rope_theta              float32
-    use_cache               bool
+    int32 hidden_size
+    int32 num_attention_heads
+    int32 num_key_value_heads
+    float32 attention_dropout
+    int32 max_seq_length
+    float32 rope_theta
+    bool use_cache
 }
 
 struct attention_state {
-    query_proj               interface{}
-    key_proj                interface{}
-    value_proj              interface{}
-    output_proj             interface{}
-    head_dim                int32
-    scale                   float32
+    interface{} query_proj
+    interface{} key_proj
+    interface{} value_proj
+    interface{} output_proj
+    int32 head_dim
+    float32 scale
 }
 
 struct mlp_config {
-    hidden_size             int32
-    intermediate_size       int32
-    activation_fn           activation_fn_type
-    use_bias                bool
+    int32 hidden_size
+    int32 intermediate_size
+    activation_fn_type activation_fn
+    bool use_bias
 }
 
 struct mlp_state {
-    gate_proj               interface{}
-    down_proj               interface{}
-    up_proj                 interface{}
+    interface{} gate_proj
+    interface{} down_proj
+    interface{} up_proj
 }
 
 struct transformer_block_state {
-    self_attention          *attention_state
-    mlp_layer               *mlp_state
-    input_norm              *layer_norm_state
-    post_attention_norm     *layer_norm_state
+    attention_state* self_attention
+    mlp_state* mlp_layer
+    layer_norm_state* input_norm
+    layer_norm_state* post_attention_norm
 }
 
-func create_layer_config(int32 layer_id, int32 hidden_size, int32 num_heads) *layer_config {
+func create_layer_config(int32 layer_id, int32 hidden_size, int32 num_heads) layer_config* {
     return &layer_config{
         layer_id: layer_id,
         hidden_size: hidden_size,
@@ -127,7 +127,7 @@ func create_layer_config(int32 layer_id, int32 hidden_size, int32 num_heads) *la
     }
 }
 
-func create_attention_config(int32 hidden_size, int32 num_heads, int32 max_seq) *attention_config {
+func create_attention_config(int32 hidden_size, int32 num_heads, int32 max_seq) attention_config* {
     return &attention_config{
         hidden_size: hidden_size,
         num_attention_heads: num_heads,
@@ -139,7 +139,7 @@ func create_attention_config(int32 hidden_size, int32 num_heads, int32 max_seq) 
     }
 }
 
-func create_mlp_config(int32 hidden_size, activation_fn_type fn) *mlp_config {
+func create_mlp_config(int32 hidden_size, activation_fn_type fn) mlp_config* {
     return &mlp_config{
         hidden_size: hidden_size,
         intermediate_size: hidden_size * 11 / 3,
@@ -148,7 +148,7 @@ func create_mlp_config(int32 hidden_size, activation_fn_type fn) *mlp_config {
     }
 }
 
-func create_embedding_config(int32 vocab_size, int32 hidden_size, int32 max_pos, model_dtype dtype) *embedding_config {
+func create_embedding_config(int32 vocab_size, int32 hidden_size, int32 max_pos, model_dtype dtype) embedding_config* {
     return &embedding_config{
         vocab_size: vocab_size,
         hidden_size: hidden_size,
@@ -178,7 +178,7 @@ func create_embedding_layer(embedding_config* config) embedding_state* {
     }
 }
 
-func (*attention_state) forward(interface{} hidden_states, interface{} attention_mask) (*attention_output, error) {
+func (*attention_state) forward(interface{} hidden_states, interface{} attention_mask) (attention_output*, error) {
     output := &attention_output{
         hidden_states: nil,
         attention_weights: nil,
@@ -214,7 +214,7 @@ func create_attention_layer(attention_config* config) attention_state* {
     }
 }
 
-func (*mlp_state) forward(interface{} hidden_states) (*mlp_output, error) {
+func (*mlp_state) forward(interface{} hidden_states) (mlp_output*, error) {
     output := &mlp_output{
         hidden_states: nil,
         computation_time_ms: 0.0,
