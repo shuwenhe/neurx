@@ -1,16 +1,11 @@
 #!/bin/bash
-# G1 Boot Ownership Verification
-# 严格的硬件验证，基于 QEMU 串口日志
+# G1 Boot Ownership Verification Test
+# Tests whether NeurX successfully takes control from bootloader
 
-set -e
-
-TIMEOUT=10
-SERIAL_LOG="/tmp/neurx_g1_serial.log"
-BUILD_DIR="$(pwd)/build"
+BUILD_DIR="build"
 KERNEL_ELF="$BUILD_DIR/kernel.elf"
-QEMU_LOG="$BUILD_DIR/qemu.log"
+SERIAL_LOG="/tmp/neurx_g1_serial.log"
 
-# 颜色输出
 RED='\033[0;31m'
 GREEN='\033[0;32m'
 YELLOW='\033[1;33m'
@@ -21,71 +16,90 @@ echo "G1 Boot Ownership Verification"
 echo "============================================"
 echo ""
 
-# 检查内核文件
+# Build kernel if needed
+if [ ! -f "$KERNEL_ELF" ]; then
+    echo -e "${YELLOW}[INFO]${NC} Building kernel..."
+    if [ -x "boot/build_pure.sh" ]; then
+        bash boot/build_pure.sh > /dev/null 2>&1 || bash boot/build.sh > /dev/null 2>&1 || true
+    else
+        bash boot/build.sh > /dev/null 2>&1 || true
+    fi
+fi
+
 if [ ! -f "$KERNEL_ELF" ]; then
     echo -e "${RED}[FAIL]${NC} Kernel ELF not found: $KERNEL_ELF"
     exit 1
 fi
-echo -e "${GREEN}[OK]${NC} Kernel ELF found: $KERNEL_ELF"
 
-# 清空日志
-> "$SERIAL_LOG"
+echo -e "${GREEN}[OK]${NC} Kernel ELF found: $KERNEL_ELF ($(ls -lh $KERNEL_ELF | awk '{print $5}'))"
+echo ""
 
-# 启动 QEMU，监听串口
-echo -e "${YELLOW}[INFO]${NC} Starting QEMU with kernel..."
-echo -e "${YELLOW}[INFO]${NC} Waiting up to ${TIMEOUT}s for serial output..."
+# Find QEMU
+echo -e "${YELLOW}[INFO]${NC} Checking for QEMU..."
+QEMU_CMD=""
+for cmd in qemu-system-x86_64 qemu-system-i386; do
+    if command -v "$cmd" &> /dev/null; then
+        QEMU_CMD="$cmd"
+        break
+    fi
+done
 
-# 运行 QEMU，30 秒后自动关闭
-timeout ${TIMEOUT} qemu-system-x86_64 \
-    -kernel "$KERNEL_ELF" \
-    -serial file:"$SERIAL_LOG" \
-    -serial mon:stdio \
-    -m 256M \
+if [ -z "$QEMU_CMD" ]; then
+    echo -e "${RED}[FAIL]${NC} QEMU not found"
+    echo ""
+    echo "Install QEMU with:"
+    echo "  sudo apt update && sudo apt install -y qemu-system-x86"
+    echo ""
+    exit 1
+fi
+
+echo -e "${GREEN}[OK]${NC} QEMU: $QEMU_CMD"
+echo ""
+
+# Run QEMU
+echo -e "${YELLOW}[INFO]${NC} Starting QEMU (10 second timeout)..."
+rm -f "$SERIAL_LOG"
+
+timeout 10 "$QEMU_CMD" \
+    -m 256 \
     -nographic \
-    2>"$QEMU_LOG" || true
+    -no-reboot \
+    -kernel "$KERNEL_ELF" \
+    -serial "file:$SERIAL_LOG" 2>/dev/null || true
 
 echo ""
-echo "============================================"
-echo "Serial Output Log:"
-echo "============================================"
-cat "$SERIAL_LOG" 2>/dev/null || echo "(no serial output)"
-echo "============================================"
+echo "=== Serial Output ==="
+if [ -f "$SERIAL_LOG" ]; then
+    cat "$SERIAL_LOG"
+else
+    echo "(no output)"
+fi
+echo "=== End Output ==="
 echo ""
 
-# 验收标准：检查串口输出中必须的字符串
-REQUIRED_STRINGS=(
-    "NEURX_G1_KERNEL_ENTRY"
-    "NEURX_G1_BOOT_SERVICES_EXITED"
-    "NEURX_G1_COM1_OWNED"
-    "NEURX_G1_PASS"
-)
+# Check markers
+MARKERS=("NEURX_G1_KERNEL_ENTRY" "NEURX_G1_BOOT_SERVICES_EXITED" "NEURX_G1_COM1_OWNED" "NEURX_G1_PASS")
+ALL_FOUND=1
 
-PASS=true
-for required in "${REQUIRED_STRINGS[@]}"; do
-    if grep -q "$required" "$SERIAL_LOG" 2>/dev/null; then
-        echo -e "${GREEN}[PASS]${NC} Found: $required"
+for marker in "${MARKERS[@]}"; do
+    if [ -f "$SERIAL_LOG" ] && grep -q "$marker" "$SERIAL_LOG"; then
+        echo -e "${GREEN}[OK]${NC} $marker"
     else
-        echo -e "${RED}[FAIL]${NC} Missing: $required"
-        PASS=false
+        echo -e "${RED}[MISSING]${NC} $marker"
+        ALL_FOUND=0
     fi
 done
 
 echo ""
-if [ "$PASS" = true ]; then
-    echo -e "${GREEN}========================================${NC}"
+echo "============================================"
+if [ $ALL_FOUND -eq 1 ]; then
     echo -e "${GREEN}G1 VERIFICATION: PASS ✅${NC}"
-    echo -e "${GREEN}========================================${NC}"
     echo ""
-    echo "Boot ownership achieved:"
-    echo "  ✓ UEFI firmware loaded NeurX image"
-    echo "  ✓ ExitBootServices() confirmed"
-    echo "  ✓ CPU control passed to NeurX kernel entry"
-    echo "  ✓ COM1 UART initialized and functional"
-    echo "  ✓ NeurX owns hardware"
+    echo "Evidence saved:"
+    echo "  Serial log: $SERIAL_LOG"
+    echo ""
     exit 0
 else
-    echo -e "${RED}========================================${NC}"
     echo -e "${RED}G1 VERIFICATION: FAIL ❌${NC}"
-    echo -e "${RED}========================================${NC}"
     exit 1
 fi
