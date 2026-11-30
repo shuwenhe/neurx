@@ -99,7 +99,7 @@ class Stage4MoE(unittest.TestCase):
         payload['experts_down']=[(rng.standard_normal((hidden,inter),dtype=np.float32)*0.2).reshape(-1).tolist() for _ in range(experts)]
         return payload
 
-    def check_payload(self,payload,model_mode=False,layer=0):
+    def check_payload(self,payload,model_mode=False,layer=0,case='unknown'):
         native=run_probe(self.probe,payload,model_mode=model_mode,layer=layer)
         ref=moe_reference(payload)
         self.assertEqual(native['storage'],'BF16')
@@ -113,7 +113,7 @@ class Stage4MoE(unittest.TestCase):
                     'routed_output','shared_output','output']:
             n=np.asarray(native[key],dtype=np.float32);r=np.asarray(ref[key],dtype=np.float32)
             self.assertEqual(n.shape,r.shape,key)
-            m=metrics(n,r);m['tensor']=key;self.records.append(m)
+            m=metrics(n,r);m['tensor']=key;m['case']=case;m['layer']=layer;self.records.append(m)
             self.assertEqual(m['nan'],0,key);self.assertEqual(m['inf'],0,key)
             np.testing.assert_allclose(n,r,rtol=REL_TOL,atol=ABS_TOL[key],err_msg=key)
 
@@ -127,7 +127,7 @@ class Stage4MoE(unittest.TestCase):
     def test_synthetic_single_and_multi_token_multi_seed(self):
         for seed,tokens in [(781,1),(2191,3),(7419,2),(913,4)]:
             with self.subTest(seed=seed,tokens=tokens):
-                self.check_payload(self.synthetic_payload(seed=seed,tokens=tokens))
+                self.check_payload(self.synthetic_payload(seed=seed,tokens=tokens),case=f'synthetic_seed{seed}_tokens{tokens}')
 
     def test_synthetic_router_logits_top8_weights(self):
         payload=self.synthetic_payload(seed=404,tokens=2,hidden=24,experts=32,top_k=8,inter=12,shared=10)
@@ -141,7 +141,7 @@ class Stage4MoE(unittest.TestCase):
         self.assertTrue(MODEL.is_dir(),'real model missing')
         x=np.asarray([0.125 if i%2==0 else -0.125 for i in range(2048)],dtype=np.float32).reshape(1,2048)
         payload=model_payload(MODEL,0,x)
-        self.check_payload(payload,model_mode=True,layer=0)
+        self.check_payload(payload,model_mode=True,layer=0,case='real_layer0_model_mode')
 
     def test_real_checkpoint_multiple_layers(self):
         cache=make_cache(MODEL)
@@ -150,7 +150,7 @@ class Stage4MoE(unittest.TestCase):
                 rng=np.random.default_rng(1000+layer)
                 x=(rng.standard_normal((2,2048),dtype=np.float32)*0.1).astype(np.float32)
                 payload=model_payload(MODEL,layer,x,cache=cache)
-                self.check_payload(payload,model_mode=True,layer=layer)
+                self.check_payload(payload,model_mode=True,layer=layer,case='real_multilayer_model_mode')
 
     def test_real_checkpoint_all_layers_single_token(self):
         cache=make_cache(MODEL)
@@ -162,6 +162,62 @@ class Stage4MoE(unittest.TestCase):
                 ref=moe_reference(payload)
                 np.testing.assert_array_equal(np.asarray(native['top_indices'],dtype=np.int32),np.asarray(ref['top_indices'],dtype=np.int32))
                 np.testing.assert_allclose(native['output'],ref['output'],rtol=REL_TOL,atol=ABS_TOL['output'])
+                self.records.append(dict(case='real_all_layers_payload_mode',layer=layer,tensor='output',
+                                         **metrics(native['output'],ref['output'])))
+
+    def test_boundary_batch_and_token_counts(self):
+        for tokens in [1,2,16,64]:
+            with self.subTest(tokens=tokens):
+                payload=self.synthetic_payload(seed=4000+tokens,tokens=tokens,hidden=32,experts=32,top_k=8,inter=16,shared=8)
+                self.check_payload(payload,case=f'boundary_tokens_{tokens}')
+
+    def test_boundary_hotspot_and_topk(self):
+        payload=self.synthetic_payload(seed=5101,tokens=16,hidden=32,experts=32,top_k=8,inter=16,shared=8)
+        router=np.asarray(payload['router'],dtype=np.float32).reshape(32,32)
+        router.fill(-20.0)
+        router[3].fill(20.0)
+        payload['router']=router.reshape(-1).tolist()
+        self.check_payload(payload,case='boundary_hotspot_expert3')
+
+        payload=self.synthetic_payload(seed=5102,tokens=4,hidden=24,experts=8,top_k=1,inter=12,shared=6)
+        self.check_payload(payload,case='boundary_topk_1')
+
+        payload=self.synthetic_payload(seed=5103,tokens=4,hidden=24,experts=8,top_k=8,inter=12,shared=6)
+        self.check_payload(payload,case='boundary_topk_all')
+
+    def test_boundary_shared_and_alignment(self):
+        payload=self.synthetic_payload(seed=5201,tokens=8,hidden=31,experts=16,top_k=8,inter=11,shared=1)
+        self.check_payload(payload,case='boundary_shared_intermediate_1')
+        payload=self.synthetic_payload(seed=5202,tokens=8,hidden=33,experts=16,top_k=8,inter=13,shared=17)
+        self.check_payload(payload,case='boundary_unaligned_hidden')
+
+    def test_boundary_non_contiguous_and_repeatability(self):
+        rng=np.random.default_rng(5301)
+        x=rng.standard_normal((64,64),dtype=np.float32)*0.05
+        x_noncontig=x[:,::2]  # non-contiguous source
+        self.assertFalse(x_noncontig.flags['C_CONTIGUOUS'])
+        payload=self.synthetic_payload(seed=5301,tokens=64,hidden=32,experts=32,top_k=8,inter=16,shared=8)
+        payload['x']=x_noncontig.astype(np.float32).reshape(-1).tolist()
+        self.check_payload(payload,case='boundary_non_contiguous_input')
+        a=run_probe(self.probe,payload)
+        b=run_probe(self.probe,payload)
+        np.testing.assert_array_equal(np.asarray(a['top_indices'],dtype=np.int32),np.asarray(b['top_indices'],dtype=np.int32))
+        np.testing.assert_allclose(a['output'],b['output'],rtol=0,atol=0)
+
+    def test_boundary_zero_tiny_and_extreme_logits(self):
+        payload=self.synthetic_payload(seed=5401,tokens=4,hidden=32,experts=16,top_k=8,inter=16,shared=8)
+        payload['x']=(np.zeros((4,32),dtype=np.float32)).reshape(-1).tolist()
+        self.check_payload(payload,case='boundary_zero_input')
+
+        payload=self.synthetic_payload(seed=5402,tokens=4,hidden=32,experts=16,top_k=8,inter=16,shared=8)
+        payload['x']=(np.full((4,32),1e-30,dtype=np.float32)).reshape(-1).tolist()
+        self.check_payload(payload,case='boundary_tiny_input')
+
+        payload=self.synthetic_payload(seed=5403,tokens=4,hidden=32,experts=16,top_k=8,inter=16,shared=8)
+        router=np.asarray(payload['router'],dtype=np.float32).reshape(16,32)
+        router[0].fill(120.0);router[1:].fill(-120.0)
+        payload['router']=router.reshape(-1).tolist()
+        self.check_payload(payload,case='boundary_extreme_router_logits')
 
     @classmethod
     def tearDownClass(cls):
