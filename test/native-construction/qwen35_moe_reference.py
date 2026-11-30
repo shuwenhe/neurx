@@ -69,8 +69,9 @@ def moe_reference(payload:dict):
         eg=[_bf16(np.asarray(v,dtype=np.float32).reshape(2*inter,h)) for v in payload['experts_gate_up']]
         ed=[_bf16(np.asarray(v,dtype=np.float32).reshape(h,inter)) for v in payload['experts_down']]
 
-    logits=_bf16(x@router.T).astype(np.float32)
-    probs=np.exp(logits-logits.max(axis=-1,keepdims=True))
+    logits_fp32=(x@router.T).astype(np.float32)
+    logits=_bf16(logits_fp32).astype(np.float32)
+    probs=np.exp(logits_fp32-logits_fp32.max(axis=-1,keepdims=True))
     probs/=probs.sum(axis=-1,keepdims=True)
     top_idx=np.argsort(-probs,axis=-1,kind='stable')[:,:top_k]
     top_p=np.take_along_axis(probs,top_idx,axis=-1)
@@ -139,7 +140,7 @@ def model_payload(model_dir:Path,layer:int,x:np.ndarray,cache=None):
         shared_down_proj=cache.tensor(p+'shared_expert.down_proj.weight').reshape(-1).tolist(),
     )
     router=np.asarray(payload['router'],dtype=np.float32).reshape(payload['experts'],payload['hidden'])
-    logits=_bf16(np.asarray(payload['x'],dtype=np.float32).reshape(-1,payload['hidden'])@router.T).astype(np.float32)
+    logits=(np.asarray(payload['x'],dtype=np.float32).reshape(-1,payload['hidden'])@router.T).astype(np.float32)
     probs=np.exp(logits-logits.max(axis=-1,keepdims=True));probs/=probs.sum(axis=-1,keepdims=True)
     top_idx=np.argsort(-probs,axis=-1,kind='stable')[:,:payload['top_k']]
     needed=sorted({int(e) for e in top_idx.reshape(-1)})
