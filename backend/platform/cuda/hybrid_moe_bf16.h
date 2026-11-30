@@ -1,0 +1,54 @@
+#pragma once
+#include <cstdint>
+#include <functional>
+#include <memory>
+#include <vector>
+
+namespace neurx::cuda::hybrid {
+struct MoEConfig {
+  int hidden=0;
+  int experts=0;
+  int top_k=0;
+  int intermediate=0;
+  int shared_intermediate=0;
+};
+struct MoEWeights {
+  std::vector<float> router;
+  std::vector<float> shared_gate;
+  std::vector<float> shared_gate_proj;
+  std::vector<float> shared_up_proj;
+  std::vector<float> shared_down_proj;
+};
+struct ExpertWeights {
+  std::vector<float> gate_up;
+  std::vector<float> down;
+};
+struct MoETrace {
+  std::vector<float> router_logits;
+  std::vector<int32_t> top_indices;
+  std::vector<float> top_weights;
+  std::vector<float> first_expert_gate;
+  std::vector<float> first_expert_up;
+  std::vector<float> first_expert_silu;
+  std::vector<float> first_expert_down;
+  std::vector<float> first_shared_gate;
+  std::vector<float> first_shared_pre_gate;
+  std::vector<float> first_shared_up;
+  std::vector<float> first_shared_down;
+  std::vector<float> routed_output;
+  std::vector<float> shared_output;
+  std::vector<float> output;
+};
+class MoESession {
+ public:
+  MoESession(const MoEConfig& config,const MoEWeights& weights,uint64_t budget,uint64_t headroom);
+  ~MoESession();
+  MoETrace forward(const std::vector<float>& input,
+                   const std::function<ExpertWeights(int32_t)>& expert_loader);
+  uint64_t allocated_bytes() const;
+ private:
+  struct Impl;
+  std::unique_ptr<Impl> impl_;
+};
+}
+

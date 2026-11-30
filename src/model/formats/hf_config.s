@@ -231,22 +231,79 @@ func hf_json_bool(string text, string key, bool fallback) bool {
     fallback
 }
 
+func hf_json_string(string text, string key, string fallback) string {
+    int position = hf_json_number_start(text, key)
+    if position < 0 || position >= len(text) || __host_slice(text, position, position + 1) != "\"" { return fallback }
+    int start = position + 1
+    string value = ""
+    bool escaped = false
+    for start < len(text) {
+        string ch = __host_slice(text, start, start + 1)
+        if escaped {
+            value = value + ch
+            escaped = false
+        } else if ch == "\\" {
+            escaped = true
+        } else if ch == "\"" {
+            return value
+        } else {
+            value = value + ch
+        }
+        start = start + 1
+    }
+    fallback
+}
+
+func hf_json_object(string text, string key) string {
+    int position = hf_json_number_start(text, key)
+    if position < 0 || position >= len(text) || __host_slice(text, position, position + 1) != "{" { return "" }
+    int depth = 0
+    bool in_string = false
+    bool escaped = false
+    int start = position
+    for position < len(text) {
+        string ch = __host_slice(text, position, position + 1)
+        if in_string {
+            if escaped { escaped = false }
+            else if ch == "\\" { escaped = true }
+            else if ch == "\"" { in_string = false }
+        } else {
+            if ch == "\"" { in_string = true }
+            else if ch == "{" { depth = depth + 1 }
+            else if ch == "}" {
+                depth = depth - 1
+                if depth == 0 { return __host_slice(text, start, position + 1) }
+            }
+        }
+        position = position + 1
+    }
+    ""
+}
+
 func invalid_hf_config(string code) hf_model_config {
     hf_model_config { valid: false, hidden_size: 0, intermediate_size: 0, attention_heads: 0, kv_heads: 0, head_dim: 0, layers: 0, vocabulary_size: 0, max_position_embeddings: 0, rms_epsilon: 0.00001, rope_theta: 10000.0, rms_epsilon_text: "0.00001", rope_theta_text: "10000.0", attention_bias: false, mlp_bias: false, tie_word_embeddings: false, error_code: code }
 }
 
 func parse_hf_config(string text) hf_model_config {
-    int hidden = hf_json_int(text, "hidden_size", 0)
-    int intermediate = hf_json_int(text, "intermediate_size", 0)
-    int heads = hf_json_int(text, "num_attention_heads", 0)
-    int kv_heads = hf_json_int(text, "num_key_value_heads", heads)
-    int layers = hf_json_int(text, "num_hidden_layers", 0)
-    int vocabulary = hf_json_int(text, "vocab_size", 0)
-    int context = hf_json_int(text, "max_position_embeddings", 0)
-    int model_type_start = hf_json_number_start(text, "model_type")
+    string source = text
+    string model_type = hf_json_string(text, "model_type", "")
+    if model_type == "qwen3_5_moe" {
+        string text_config = hf_json_object(text, "text_config")
+        if text_config == "" { return invalid_hf_config("missing_text_config") }
+        source = text_config
+    }
+    int hidden = hf_json_int(source, "hidden_size", 0)
+    int intermediate = hf_json_int(source, "intermediate_size", 0)
+    if intermediate <= 0 { intermediate = hf_json_int(source, "moe_intermediate_size", 0) }
+    int heads = hf_json_int(source, "num_attention_heads", 0)
+    int kv_heads = hf_json_int(source, "num_key_value_heads", heads)
+    int layers = hf_json_int(source, "num_hidden_layers", 0)
+    int vocabulary = hf_json_int(source, "vocab_size", 0)
+    int context = hf_json_int(source, "max_position_embeddings", 0)
+    int model_type_start = hf_json_number_start(source, "model_type")
     bool qwen_attention_bias = false
-    if model_type_start >= 0 && model_type_start + 7 <= len(text) {
-        qwen_attention_bias = __host_slice(text, model_type_start, model_type_start + 7) == "\"qwen2\""
+    if model_type_start >= 0 && model_type_start + 7 <= len(source) {
+        qwen_attention_bias = __host_slice(source, model_type_start, model_type_start + 7) == "\"qwen2\""
     }
     if hidden <= 0 || intermediate <= 0 || heads <= 0 || kv_heads <= 0 || layers <= 0 || vocabulary <= 0 || context <= 0 { return invalid_hf_config("invalid_hf_config") }
     if hidden % heads != 0 || heads % kv_heads != 0 { return invalid_hf_config("unsupported_head_layout") }
@@ -260,13 +317,13 @@ func parse_hf_config(string text) hf_model_config {
         layers: layers,
         vocabulary_size: vocabulary,
         max_position_embeddings: context,
-        rms_epsilon: hf_json_float(text, "rms_norm_eps", 0.00001),
-        rope_theta: hf_json_float(text, "rope_theta", 10000.0),
-        rms_epsilon_text: hf_json_number_text(text, "rms_norm_eps", "0.00001"),
-        rope_theta_text: hf_json_number_text(text, "rope_theta", "10000.0"),
-        attention_bias: hf_json_bool(text, "attention_bias", qwen_attention_bias),
-        mlp_bias: hf_json_bool(text, "mlp_bias", false),
-        tie_word_embeddings: hf_json_bool(text, "tie_word_embeddings", false),
+        rms_epsilon: hf_json_float(source, "rms_norm_eps", 0.00001),
+        rope_theta: hf_json_float(source, "rope_theta", 10000.0),
+        rms_epsilon_text: hf_json_number_text(source, "rms_norm_eps", "0.00001"),
+        rope_theta_text: hf_json_number_text(source, "rope_theta", "10000.0"),
+        attention_bias: hf_json_bool(source, "attention_bias", qwen_attention_bias),
+        mlp_bias: hf_json_bool(source, "mlp_bias", false),
+        tie_word_embeddings: hf_json_bool(source, "tie_word_embeddings", hf_json_bool(text, "tie_word_embeddings", false)),
         error_code: "",
     }
 }
