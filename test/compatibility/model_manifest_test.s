@@ -3,7 +3,7 @@ import (
     "neurx.inference.runtime.model_manifest"
 )
 
-func main() {
+func main() int {
     hf_model_manifest manifest = neurx.inference.runtime.model_manifest.load_hf_model_manifest("/home/shuwen/shuwen/model/Qwen2.5-0.5B-Instruct")
     if !manifest.valid {
         println("FAIL model manifest: " + manifest.error_message)
