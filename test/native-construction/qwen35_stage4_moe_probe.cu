@@ -85,15 +85,29 @@ int main(int argc,char** argv){
     std::function<ExpertWeights(int32_t)> loader;
     if(model_experts) loader=[&](int32_t e){return model_experts->load(e);};
     else{
-      auto experts_gate_up=std::make_shared<std::vector<std::vector<float>>>(j.at("experts_gate_up").get<std::vector<std::vector<float>>>());
-      auto experts_down=std::make_shared<std::vector<std::vector<float>>>(j.at("experts_down").get<std::vector<std::vector<float>>>());
-      loader=[experts_gate_up,experts_down](int32_t e){
-        if(e<0 || e>=int32_t(experts_gate_up->size()) || e>=int32_t(experts_down->size()))throw std::runtime_error("expert id out of range");
-        return ExpertWeights{(*experts_gate_up)[e],(*experts_down)[e]};
-      };
+      if(j.contains("experts_gate_up_map") && j.contains("experts_down_map")){
+        auto experts_gate_up=std::make_shared<std::unordered_map<int32_t,std::vector<float>>>();
+        auto experts_down=std::make_shared<std::unordered_map<int32_t,std::vector<float>>>();
+        for(const auto& item:j.at("experts_gate_up_map").items())(*experts_gate_up)[std::stoi(item.key())]=item.value().get<std::vector<float>>();
+        for(const auto& item:j.at("experts_down_map").items())(*experts_down)[std::stoi(item.key())]=item.value().get<std::vector<float>>();
+        loader=[experts_gate_up,experts_down](int32_t e){
+          auto gu=experts_gate_up->find(e),dn=experts_down->find(e);
+          if(gu==experts_gate_up->end() || dn==experts_down->end())throw std::runtime_error("missing sparse expert weights");
+          return ExpertWeights{gu->second,dn->second};
+        };
+      }else{
+        auto experts_gate_up=std::make_shared<std::vector<std::vector<float>>>(j.at("experts_gate_up").get<std::vector<std::vector<float>>>());
+        auto experts_down=std::make_shared<std::vector<std::vector<float>>>(j.at("experts_down").get<std::vector<std::vector<float>>>());
+        loader=[experts_gate_up,experts_down](int32_t e){
+          if(e<0 || e>=int32_t(experts_gate_up->size()) || e>=int32_t(experts_down->size()))throw std::runtime_error("expert id out of range");
+          return ExpertWeights{(*experts_gate_up)[e],(*experts_down)[e]};
+        };
+      }
     }
+    size_t free_before=0,free_after=0,total=0;
+    cudaMemGetInfo(&free_before,&total);
     auto out=session.forward(input,loader);
-    size_t free_before=0,free_after=0,total=0;cudaMemGetInfo(&free_before,&total);
+    cudaMemGetInfo(&free_after,&total);
     json result{
       {"layer",selected_layer},
       {"storage","BF16"},
@@ -113,7 +127,8 @@ int main(int argc,char** argv){
       {"shared_output",out.shared_output},
       {"output",out.output},
       {"allocated",session.allocated_bytes()},
-      {"free_after",free_before}
+      {"free_before",free_before},
+      {"free_after",free_after}
     };
     std::cout<<result.dump()<<'\n';
     return 0;
