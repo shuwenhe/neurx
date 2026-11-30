@@ -158,7 +158,7 @@ class Stage4MoE(unittest.TestCase):
             with self.subTest(layer=layer):
                 x=np.asarray([((i+layer)%17-8)/32.0 for i in range(2048)],dtype=np.float32).reshape(1,2048)
                 payload=model_payload(MODEL,layer,x,cache=cache)
-                native=run_probe(self.probe,payload,model_mode=True,layer=layer)
+                native=run_probe(self.probe,payload,model_mode=False,layer=layer)
                 ref=moe_reference(payload)
                 np.testing.assert_array_equal(np.asarray(native['top_indices'],dtype=np.int32),np.asarray(ref['top_indices'],dtype=np.int32))
                 np.testing.assert_allclose(native['output'],ref['output'],rtol=REL_TOL,atol=ABS_TOL['output'])
