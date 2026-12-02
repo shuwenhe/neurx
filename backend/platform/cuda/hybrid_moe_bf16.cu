@@ -95,6 +95,13 @@ __global__ void bf16_round_inplace(float* v,int n){
 }
 }
 
+void launch_router_bf16(const void* input,const void* weight,float* output,
+                        int tokens,int hidden,int experts,cudaStream_t stream) {
+  linear_router<<<blocks(tokens*experts),256,0,stream>>>(static_cast<const B*>(input),
+      static_cast<const B*>(weight),output,tokens,hidden,experts);
+  ck(cudaGetLastError());
+}
+
 struct MoESession::Impl {
   MoEConfig c;
   uint64_t budget=0,headroom=0,used=0;

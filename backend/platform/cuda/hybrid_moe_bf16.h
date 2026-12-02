@@ -1,10 +1,14 @@
 #pragma once
 #include <cstdint>
+#include <cuda_runtime_api.h>
 #include <functional>
 #include <memory>
 #include <vector>
 
 namespace neurx::cuda::hybrid {
+// Low-level launcher; caller validates dimensions and owns device lifetimes.
+void launch_router_bf16(const void* input, const void* weights, float* output,
+                        int tokens, int hidden, int experts, cudaStream_t stream);
 struct MoEConfig {
   int hidden=0;
   int experts=0;
