@@ -111,6 +111,7 @@ class PhaseDStack(unittest.TestCase):
                    str(cuda / 'hybrid_decoder_layer.cu'),
                    str(cuda / 'hybrid_attention_cuda.cu'),
                    str(cuda / 'hybrid_deltanet_cuda.cu'),
+                   str(cuda / 'hybrid_deltanet_bf16.cu'),
                    str(cuda / 'hybrid_moe_bf16.cu'),
                    '-o', str(cls.probe)]
         result = subprocess.run(command, capture_output=True, text=True, timeout=300)
@@ -245,7 +246,10 @@ class PhaseDStack(unittest.TestCase):
             allocs.append(result['allocated'])
         for shallow, deep in zip(allocs, allocs[1:]):
             self.assertGreater(deep, shallow)
-        self.assertEqual(allocs[-1], allocs[0] * 8)
+        # Compare repeated layer compositions now that the mixer allocations
+        # are counted alongside the shared wrapper and MoE workspace.
+        self.assertEqual(allocs[1], 2 * allocs[0])
+        self.assertEqual(allocs[3], 2 * allocs[2])
 
     @classmethod
     def tearDownClass(cls):

@@ -1,4 +1,5 @@
 #include "hybrid_decoder_layer.h"
+#include <cuda_bf16.h>
 
 #include <cuda_runtime.h>
 
@@ -31,6 +32,7 @@ struct HybridDecoderLayer::Impl {
   int hidden;
   int max_rows;
   float epsilon;
+  bool bf16;
   int device = 0;
   uint64_t used = 0;
   std::mutex mutex;
@@ -40,12 +42,12 @@ struct HybridDecoderLayer::Impl {
   float* out = nullptr;
 
   Impl(MixerState mixer_state, const std::vector<float>& layernorm, int hidden_size,
-       int rows, double eps, uint64_t owner_id)
+       int rows, double eps, uint64_t owner_id, bool round_bf16 = false)
       : mixer(std::move(mixer_state)),
         owner(owner_id),
         hidden(hidden_size),
         max_rows(rows),
-        epsilon(float(eps)) {
+        epsilon(float(eps)), bf16(round_bf16) {
     if (hidden <= 0 || max_rows <= 0) throw std::invalid_argument("invalid layer dimensions");
     if (!owner) throw std::invalid_argument("layer owner must be nonzero");
     if (!std::isfinite(epsilon) || epsilon <= 0.0F)
@@ -54,11 +56,16 @@ struct HybridDecoderLayer::Impl {
       throw std::invalid_argument("input_layernorm shape mismatch");
     finite(layernorm);
     check(cudaGetDevice(&device));
-    weight = allocate(hidden);
-    x = allocate(uint64_t(max_rows) * hidden);
-    normed = allocate(uint64_t(max_rows) * hidden);
-    out = allocate(uint64_t(max_rows) * hidden);
-    check(cudaMemcpy(weight, layernorm.data(), hidden * sizeof(float), cudaMemcpyHostToDevice));
+    try {
+      weight = allocate(hidden);
+      x = allocate(uint64_t(max_rows) * hidden);
+      normed = allocate(uint64_t(max_rows) * hidden);
+      out = allocate(uint64_t(max_rows) * hidden);
+      check(cudaMemcpy(weight, layernorm.data(), hidden * sizeof(float), cudaMemcpyHostToDevice));
+    } catch (...) {
+      for (float* pointer : {weight, x, normed, out}) cudaFree(pointer);
+      throw;
+    }
   }
   ~Impl() {
     int previous = 0;
@@ -82,15 +89,21 @@ struct HybridDecoderLayer::Impl {
 
 HybridDecoderLayer::HybridDecoderLayer(std::unique_ptr<FullAttentionSession> mixer,
                                        const std::vector<float>& input_layernorm, int hidden,
-                                       int max_rows, double epsilon, uint64_t owner)
+                                       int max_rows, double epsilon, uint64_t owner, bool bf16)
     : impl_(std::make_unique<Impl>(MixerState(std::move(mixer), owner), input_layernorm, hidden,
-                                   max_rows, epsilon, owner)) {}
+                                   max_rows, epsilon, owner, bf16)) {}
 
 HybridDecoderLayer::HybridDecoderLayer(std::unique_ptr<DeltaNetSession> mixer,
                                        const std::vector<float>& input_layernorm, int hidden,
                                        int max_rows, double epsilon, uint64_t owner)
     : impl_(std::make_unique<Impl>(MixerState(std::move(mixer), owner), input_layernorm, hidden,
                                    max_rows, epsilon, owner)) {}
+
+HybridDecoderLayer::HybridDecoderLayer(std::unique_ptr<DeltaNetBF16Session> mixer,
+                                       const std::vector<float>& input_layernorm, int hidden,
+                                       int max_rows, double epsilon, uint64_t owner)
+    : impl_(std::make_unique<Impl>(MixerState(std::move(mixer), owner), input_layernorm, hidden,
+                                   max_rows, epsilon, owner, true)) {}
 
 HybridDecoderLayer::~HybridDecoderLayer() = default;
 
@@ -105,7 +118,9 @@ void HybridDecoderLayer::reset() {
   std::lock_guard<std::mutex> lock(impl_->mutex);
   impl_->mixer.reset(impl_->owner);
 }
-uint64_t HybridDecoderLayer::allocated_bytes() const { return impl_->used; }
+uint64_t HybridDecoderLayer::allocated_bytes() const {
+  return impl_->used + impl_->mixer.allocated_bytes(impl_->owner);
+}
 
 DecoderLayerTrace HybridDecoderLayer::forward(const std::vector<float>& input, int position,
                                               bool trace) {
@@ -126,6 +141,7 @@ DecoderLayerTrace HybridDecoderLayer::forward(const std::vector<float>& input, i
 
   std::vector<float> normed(input.size());
   check(cudaMemcpy(normed.data(), s.normed, input.size() * sizeof(float), cudaMemcpyDeviceToHost));
+  if (s.bf16) for (float& v : normed) v = __bfloat162float(__float2bfloat16_rn(v));
   finite(normed);
 
   // Unified dispatch: the same call drives DeltaNet or Full Attention.
@@ -143,6 +159,7 @@ DecoderLayerTrace HybridDecoderLayer::forward(const std::vector<float>& input, i
   result.output.resize(input.size());
   check(cudaMemcpy(result.output.data(), s.out, input.size() * sizeof(float),
                    cudaMemcpyDeviceToHost));
+  if (s.bf16) for (float& v : result.output) v = __bfloat162float(__float2bfloat16_rn(v));
   finite(result.output);
   if (trace) {
     result.normed = std::move(normed);

@@ -372,8 +372,7 @@ std::vector<int32_t> bpe_tokenizer::encode(const std::string& text, bool allow_s
 std::string bpe_tokenizer::decode(const std::vector<int32_t>& ids, bool skip_special) const {
   std::string output;
   for (const int32_t id : ids) {
-    if (id < 0 || static_cast<std::size_t>(id) >= id_to_token_.size() ||
-        id_to_token_[static_cast<std::size_t>(id)].empty()) {
+    if (!has_token_id(id)) {
       throw std::runtime_error("BPE token id is outside the vocabulary");
     }
     const std::string& token = id_to_token_[static_cast<std::size_t>(id)];
@@ -393,6 +392,10 @@ std::string bpe_tokenizer::decode(const std::vector<int32_t>& ids, bool skip_spe
     }
   }
   return output;
+}
+
+bool bpe_tokenizer::has_token_id(int32_t id) const {
+  return id >= 0 && static_cast<std::size_t>(id) < id_to_token_.size() && !id_to_token_[id].empty();
 }
 
 int32_t bpe_tokenizer::token_id(const std::string& token) const {

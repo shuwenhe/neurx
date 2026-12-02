@@ -24,7 +24,7 @@ struct MoELayerTrace {
 class MoEDecoderLayer {
  public:
   MoEDecoderLayer(std::unique_ptr<MoESession> moe, const std::vector<float>& post_attention_ln,
-                  int hidden, int max_rows, double epsilon);
+                  int hidden, int max_rows, double epsilon, bool bf16 = false);
   ~MoEDecoderLayer();
   MoEDecoderLayer(const MoEDecoderLayer&) = delete;
   MoEDecoderLayer& operator=(const MoEDecoderLayer&) = delete;
@@ -34,6 +34,7 @@ class MoEDecoderLayer {
                         const std::function<ExpertWeights(int32_t)>& expert_loader,
                         bool trace = false);
   uint64_t allocated_bytes() const;
+  bool try_enable_decode_cache(int entries);
 
  private:
   struct Impl;

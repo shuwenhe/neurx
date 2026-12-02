@@ -15,6 +15,12 @@ struct MoEConfig {
   int top_k=0;
   int intermediate=0;
   int shared_intermediate=0;
+  bool round_intermediates=false;
+  int max_tokens=0;
+  // Both prefill and decode reuse require the loader to supply immutable
+  // weights for each expert ID throughout the session.
+  bool immutable_experts=false;
+  int decode_cache_entries=0;
 };
 struct MoEWeights {
   std::vector<float> router;
@@ -26,6 +32,8 @@ struct MoEWeights {
 struct ExpertWeights {
   std::vector<float> gate_up;
   std::vector<float> down;
+  std::vector<uint16_t> gate_up_bits;
+  std::vector<uint16_t> down_bits;
 };
 struct MoETrace {
   std::vector<float> router_logits;
@@ -48,8 +56,9 @@ class MoESession {
   MoESession(const MoEConfig& config,const MoEWeights& weights,uint64_t budget,uint64_t headroom);
   ~MoESession();
   MoETrace forward(const std::vector<float>& input,
-                   const std::function<ExpertWeights(int32_t)>& expert_loader);
+                   const std::function<ExpertWeights(int32_t)>& expert_loader, bool trace = true);
   uint64_t allocated_bytes() const;
+  bool try_enable_decode_cache(int entries);
  private:
   struct Impl;
   std::unique_ptr<Impl> impl_;

@@ -11,8 +11,8 @@ namespace neurx::cuda::hybrid {
 // One complete Qwen3.5-MoE decoder layer = mixer half (Phase A) then MoE half:
 //   r1 = x;  h = inputLN(x);           h = mixer(h);  attn = r1 + h
 //   r2 = attn; h = postAttnLN(attn);   h = MoE(h);    out  = r2 + h
-// Pure composition of HybridDecoderLayer (FP32 mixer) and MoEDecoderLayer
-// (BF16 MoE / FP32 accumulation). No runtime registration, no checkpoint load.
+// Composition of HybridDecoderLayer and MoEDecoderLayer. The caller owns
+// checkpoint binding and selects the precision policy for each half.
 struct CompleteLayerTrace {
   std::vector<float> mixer_normed;  // input_layernorm output
   std::vector<float> mixer;         // mixer block output, before the first residual
@@ -37,6 +37,7 @@ class CompleteDecoderLayer {
                              const std::function<ExpertWeights(int32_t)>& expert_loader,
                              bool trace = false);
   uint64_t allocated_bytes() const;
+  bool try_enable_decode_cache(int entries);
 
  private:
   std::unique_ptr<HybridDecoderLayer> mixer_;

@@ -17,6 +17,10 @@ CompleteDecoderLayer::~CompleteDecoderLayer() = default;
 neurx::runtime::model::MixerKind CompleteDecoderLayer::kind() const { return mixer_->kind(); }
 int CompleteDecoderLayer::length() const { return mixer_->length(); }
 void CompleteDecoderLayer::reset() { mixer_->reset(); }  // the MoE half is stateless
+bool CompleteDecoderLayer::try_enable_decode_cache(int entries) {
+  return moe_->try_enable_decode_cache(entries);
+}
+
 uint64_t CompleteDecoderLayer::allocated_bytes() const {
   return mixer_->allocated_bytes() + moe_->allocated_bytes();
 }
