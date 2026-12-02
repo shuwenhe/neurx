@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Check local inference assets and known unsupported architectures before build."""
-import argparse,json,pathlib,re,struct,sys
+import argparse,json,pathlib,re,struct,subprocess,sys
 
 def check_weight_file(path):
  try:
@@ -16,7 +16,7 @@ def check_weight_file(path):
  except (OSError,ValueError,KeyError,TypeError) as error:return f'invalid checkpoint {path.name}: {error}'
  return None
 
-def check_model(directory):
+def check_model(directory,qwen35_runtime=None,assets_only=False):
  path=pathlib.Path(directory).expanduser().resolve();errors=[];config={}
  try:
   config=json.loads((path/'config.json').read_text())
@@ -49,16 +49,31 @@ def check_model(directory):
   problem=check_weight_file(file)
   if problem:errors.append(problem)
  model_type=config.get('model_type','')
- if model_type=='qwen3_5_moe':
-  errors.append('NeurX native qwen3_5_moe decoder is not implemented: requires Gated DeltaNet, gated full attention, partial RoPE, and Qwen MoE; changing the model path cannot enable it')
+ if model_type=='qwen3_5_moe' and not assets_only:
+  if qwen35_runtime is None:
+   errors.append('NeurX qwen3_5_moe preflight requires the native runtime to validate Gated DeltaNet, gated full attention, partial RoPE, and Qwen MoE checkpoint bindings')
+  elif not errors:
+   try:
+    result=subprocess.run([str(pathlib.Path(qwen35_runtime).resolve()),str(path),'--check'],capture_output=True,text=True,timeout=60)
+    if result.returncode:
+     errors.append(result.stderr.strip() or f'Qwen native preflight exited {result.returncode}')
+   except (OSError,subprocess.TimeoutExpired) as error:
+    errors.append(f'Qwen native preflight could not run: {error}')
  return dict(directory=str(path),model_type=model_type,architectures=config.get('architectures',[]),weight_files_present=len(files),errors=errors)
 
 def main():
- parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('directory');parser.add_argument('--json',action='store_true');args=parser.parse_args();report=check_model(args.directory)
+ parser=argparse.ArgumentParser(description=__doc__)
+ parser.add_argument('directory')
+ parser.add_argument('--json',action='store_true')
+ parser.add_argument('--asset-model-type',action='store_true')
+ parser.add_argument('--qwen35-runtime')
+ args=parser.parse_args()
+ report=check_model(args.directory,args.qwen35_runtime,args.asset_model_type)
  if args.json:print(json.dumps(report,ensure_ascii=False,indent=2))
  elif report['errors']:
   print(f'Model preflight failed: {report["directory"]}',file=sys.stderr)
   for error in report['errors']:print('  - '+error,file=sys.stderr)
+ elif args.asset_model_type: print(report['model_type'])
  else:print(f'Model asset preflight passed: {report["directory"]}')
  return 1 if report['errors'] else 0
 if __name__=='__main__':sys.exit(main())

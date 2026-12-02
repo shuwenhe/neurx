@@ -12,6 +12,7 @@ class bpe_tokenizer {
   std::vector<int32_t> encode(const std::string& text, bool allow_special = true) const;
   std::string decode(const std::vector<int32_t>& ids, bool skip_special = false) const;
   std::size_t vocab_size() const { return id_to_token_.size(); }
+  bool has_token_id(int32_t id) const;
   int32_t token_id(const std::string& token) const;
  private:
   std::vector<std::string> bpe(const std::string& piece) const;

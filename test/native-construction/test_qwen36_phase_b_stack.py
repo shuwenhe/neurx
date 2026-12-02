@@ -110,6 +110,7 @@ class PhaseBStack(unittest.TestCase):
                    str(cuda / 'hybrid_decoder_layer.cu'),
                    str(cuda / 'hybrid_attention_cuda.cu'),
                    str(cuda / 'hybrid_deltanet_cuda.cu'),
+                   str(cuda / 'hybrid_deltanet_bf16.cu'),
                    '-o', str(cls.probe)]
         result = subprocess.run(command, capture_output=True, text=True, timeout=240)
         (BUILD / 'build.log').write_text(' '.join(command) + '\n' + result.stdout + result.stderr)
@@ -309,7 +310,11 @@ class PhaseBStack(unittest.TestCase):
             self.assertGreaterEqual(deep, shallow)
         for shallow, deep in zip(allocs, allocs[1:]):
             self.assertGreater(deep, shallow)
-        self.assertEqual(allocs[-1], allocs[0] * 8)         # 8 layers allocate exactly 8x layer-1
+        # The two-layer stack repeats one DeltaNet layer twice. The eight-layer
+        # stack repeats the four-layer mixed pattern twice. Mixer weights and
+        # state are included, so the two mixer kinds can report different bytes.
+        self.assertEqual(allocs[1], 2 * allocs[0])
+        self.assertEqual(allocs[3], 2 * allocs[2])
 
     @classmethod
     def tearDownClass(cls):

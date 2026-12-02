@@ -16,6 +16,11 @@ float silu(float x){return x/(1.f+std::exp(-x));}
 int blocks(int n){return (n+255)/256;}
 __device__ float f(B x){return __bfloat162float(x);}
 __device__ B b(float x){return __float2bfloat16_rn(x);}
+__device__ float round_bf16(float x, bool enabled){return enabled ? f(b(x)) : x;}
+__device__ float gated_product(float gate,float up,bool rounded){
+  const float silu=gate/(1.f+expf(-gate));
+  return round_bf16(round_bf16(silu,rounded)*up,rounded);
+}
 inline B hb(float x){return __float2bfloat16_rn(x);}
 void finite(const std::vector<float>& values,const char* what){
   for(float v:values)if(!std::isfinite(v))throw std::invalid_argument(std::string("nonfinite ")+what);
@@ -40,7 +45,7 @@ __global__ void clear_bf16(B* out,int n){
   int i=blockIdx.x*blockDim.x+threadIdx.x;
   if(i<n)out[i]=b(0.f);
 }
-__global__ void shared_gate_up(const B* x,const B* gate_w,const B* up_w,float* gate,float* up,int hidden,int inter){
+__global__ void shared_gate_up(const B* x,const B* gate_w,const B* up_w,float* gate,float* up,int hidden,int inter,bool rounded){
   int i=blockIdx.x*blockDim.x+threadIdx.x;
   if(i>=inter)return;
   float g=0,u=0;
@@ -49,25 +54,25 @@ __global__ void shared_gate_up(const B* x,const B* gate_w,const B* up_w,float* g
     g+=xv*f(gate_w[i*hidden+h]);
     u+=xv*f(up_w[i*hidden+h]);
   }
-  gate[i]=g;up[i]=u;
+  gate[i]=round_bf16(g,rounded);up[i]=round_bf16(u,rounded);
 }
-__global__ void shared_down(const float* gate,const float* up,const B* down,float* out,int hidden,int inter){
+__global__ void shared_down(const float* gate,const float* up,const B* down,float* out,int hidden,int inter,bool rounded){
   int h=blockIdx.x*blockDim.x+threadIdx.x;
   if(h>=hidden)return;
   float sum=0;
-  for(int i=0;i<inter;++i)sum+=f(down[h*inter+i])*(gate[i]/(1.f+expf(-gate[i]))*up[i]);
-  out[h]=sum;
+  for(int i=0;i<inter;++i)sum+=f(down[h*inter+i])*gated_product(gate[i],up[i],rounded);
+  out[h]=round_bf16(sum,rounded);
 }
-__global__ void shared_gate_scalar(const B* x,const B* w,float* out,int hidden){
+__global__ void shared_gate_scalar(const B* x,const B* w,float* out,int hidden,bool rounded){
   float s=0;
   for(int h=0;h<hidden;++h)s+=f(x[h])*f(w[h]);
-  out[0]=1.f/(1.f+expf(-s));
+  out[0]=round_bf16(1.f/(1.f+expf(-round_bf16(s,rounded))),rounded);
 }
-__global__ void scale_vec(float* out,const float* scale,int n){
+__global__ void scale_vec(float* out,const float* scale,int n,bool rounded){
   int i=blockIdx.x*blockDim.x+threadIdx.x;
-  if(i<n)out[i]*=scale[0];
+  if(i<n)out[i]=round_bf16(out[i]*scale[0],rounded);
 }
-__global__ void expert_gate_up(const B* x,const B* gate_up,float* gate,float* up,int hidden,int inter){
+__global__ void expert_gate_up(const B* x,const B* gate_up,float* gate,float* up,int hidden,int inter,bool rounded){
   int i=blockIdx.x*blockDim.x+threadIdx.x;
   if(i>=inter)return;
   float g=0,u=0;
@@ -76,14 +81,14 @@ __global__ void expert_gate_up(const B* x,const B* gate_up,float* gate,float* up
     g+=xv*f(gate_up[i*hidden+h]);
     u+=xv*f(gate_up[(inter+i)*hidden+h]);
   }
-  gate[i]=g;up[i]=u;
+  gate[i]=round_bf16(g,rounded);up[i]=round_bf16(u,rounded);
 }
-__global__ void expert_down_accum(const float* gate,const float* up,const B* down,float weight,float* out,int hidden,int inter){
+__global__ void expert_down_accum(const float* gate,const float* up,const B* down,float weight,float* out,int hidden,int inter,bool rounded){
   int h=blockIdx.x*blockDim.x+threadIdx.x;
   if(h>=hidden)return;
   float sum=0;
-  for(int i=0;i<inter;++i)sum+=f(down[h*inter+i])*(gate[i]/(1.f+expf(-gate[i]))*up[i]);
-  out[h]+=weight*sum;
+  for(int i=0;i<inter;++i)sum+=f(down[h*inter+i])*gated_product(gate[i],up[i],rounded);
+  out[h]=round_bf16(out[h]+round_bf16(weight*round_bf16(sum,rounded),rounded),rounded);
 }
 __global__ void add(float* a,const float* b,int n){
   int i=blockIdx.x*blockDim.x+threadIdx.x;
@@ -112,6 +117,15 @@ struct MoESession::Impl {
   B *x_bf16=nullptr,*expert_gate_up_bf16=nullptr,*expert_down_bf16=nullptr;
   float *router_logits=nullptr,*routed_output=nullptr,*shared_output=nullptr,*final_output=nullptr;
   float *tmp_gate=nullptr,*tmp_up=nullptr,*tmp_scale=nullptr;
+  struct CachedExpert {
+    int32_t id = -1;
+    uint64_t last_use = 0;
+  };
+  std::vector<CachedExpert> decode_cache;
+  B *cached_gate_up=nullptr,*cached_down=nullptr;
+  uint64_t cache_clock=0;
+  int32_t* top_indices=nullptr;
+  float *top_weights=nullptr,*first_down=nullptr;
 
   Impl(const MoEConfig& config,uint64_t b,uint64_t h):c(config),budget(b),headroom(h){ck(cudaGetDevice(&device));}
   ~Impl(){
@@ -123,12 +137,23 @@ struct MoESession::Impl {
     int d=0;ck(cudaGetDevice(&d));
     if(d!=device)throw std::runtime_error("session device mismatch");
   }
-  template<class T>T* alloc(uint64_t count){
+  template<class T>T* alloc(uint64_t count, bool optional=false){
     if(!count || count>std::numeric_limits<uint64_t>::max()/sizeof(T))throw std::invalid_argument("allocation overflow");
     uint64_t bytes=count*sizeof(T);
     size_t free=0,total=0;ck(cudaMemGetInfo(&free,&total));
-    if(used>budget || bytes>budget-used || headroom>free || bytes>free-headroom)throw std::runtime_error("GPU memory admission rejected");
-    T* p=nullptr;ck(cudaMalloc(&p,bytes));allocations.push_back(p);used+=bytes;return p;
+    if (used>budget || bytes>budget-used || headroom>free || bytes>free-headroom) {
+      if (optional) return nullptr;
+      throw std::runtime_error("GPU memory admission rejected");
+    }
+    T* p=nullptr;
+    const auto status = cudaMalloc(&p,bytes);
+    if (optional && status == cudaErrorMemoryAllocation) {
+      cudaGetLastError();
+      return nullptr;
+    }
+    ck(status);
+    try { allocations.push_back(p); } catch (...) { cudaFree(p); throw; }
+    used+=bytes;return p;
   }
   B* upload_bf16(const std::vector<float>& values,uint64_t expected,const char* what){
     if(values.size()!=expected)throw std::invalid_argument(std::string("shape mismatch: ")+what);
@@ -146,6 +171,19 @@ struct MoESession::Impl {
     for(uint64_t i=0;i<expected;++i)host[i]=hb(values[i]);
     ck(cudaMemcpy(target,host.data(),expected*sizeof(B),cudaMemcpyHostToDevice));
   }
+  void upload_expert(B* gate_up, B* down, const ExpertWeights& weights,
+                     size_t gate_count, size_t down_count) {
+    if (!weights.gate_up_bits.empty() || !weights.down_bits.empty()) {
+      if (!weights.gate_up.empty() || !weights.down.empty() ||
+          weights.gate_up_bits.size()!=gate_count || weights.down_bits.size()!=down_count)
+        throw std::invalid_argument("raw expert weight shape mismatch");
+      ck(cudaMemcpy(gate_up,weights.gate_up_bits.data(),gate_count*sizeof(B),cudaMemcpyHostToDevice));
+      ck(cudaMemcpy(down,weights.down_bits.data(),down_count*sizeof(B),cudaMemcpyHostToDevice));
+    } else {
+      upload_into(gate_up,weights.gate_up,gate_count,"expert gate_up");
+      upload_into(down,weights.down,down_count,"expert down");
+    }
+  }
   void read(const float* ptr,std::vector<float>& out,int n){
     out.resize(size_t(n));ck(cudaMemcpy(out.data(),ptr,size_t(n)*sizeof(float),cudaMemcpyDeviceToHost));
     finite(out,"result");
@@ -156,10 +194,14 @@ struct MoESession::Impl {
 };
 
 MoESession::MoESession(const MoEConfig& config,const MoEWeights& weights,uint64_t budget,uint64_t headroom){
-  if(config.hidden<=0 || config.experts<=0 || config.top_k<=0 || config.top_k>config.experts || config.intermediate<=0 || config.shared_intermediate<=0)
+  if(config.hidden<=0 || config.experts<=0 || config.top_k<=0 || config.top_k>config.experts || config.intermediate<=0 || config.shared_intermediate<=0 || config.max_tokens<0 ||
+     config.decode_cache_entries<0 || config.decode_cache_entries>config.experts)
     throw std::invalid_argument("invalid MoE config");
   if(config.hidden>65536 || config.experts>4096 || config.intermediate>65536 || config.shared_intermediate>65536)
     throw std::invalid_argument("MoE dimension limit");
+  if (uint64_t(config.max_tokens) * std::max(config.hidden,config.experts) >
+      std::numeric_limits<int>::max() - 255)
+    throw std::invalid_argument("MoE token workspace exceeds kernel index range");
   impl_=std::make_unique<Impl>(config,budget,headroom);
   auto& s=*impl_;
   s.router=s.upload_bf16(weights.router,uint64_t(config.experts)*config.hidden,"router");
@@ -172,37 +214,85 @@ MoESession::MoESession(const MoEConfig& config,const MoEWeights& weights,uint64_
   s.tmp_gate=s.alloc<float>(std::max(config.intermediate,config.shared_intermediate));
   s.tmp_up=s.alloc<float>(std::max(config.intermediate,config.shared_intermediate));
   s.tmp_scale=s.alloc<float>(1);
+  if (config.max_tokens) {
+    const uint64_t hidden_values = uint64_t(config.max_tokens) * config.hidden;
+    const uint64_t route_count = uint64_t(config.max_tokens) * config.top_k;
+    s.x_bf16=s.alloc<B>(hidden_values);
+    s.router_logits=s.alloc<float>(uint64_t(config.max_tokens) * config.experts);
+    s.top_indices=s.alloc<int32_t>(route_count);
+    s.top_weights=s.alloc<float>(route_count);
+    s.first_down=s.alloc<float>(config.hidden);
+    s.routed_output=s.alloc<float>(hidden_values);
+    s.shared_output=s.alloc<float>(hidden_values);
+    s.final_output=s.alloc<float>(hidden_values);
+  }
+  if (config.decode_cache_entries && !try_enable_decode_cache(config.decode_cache_entries))
+    throw std::runtime_error("decode expert cache failed GPU memory admission");
 }
 MoESession::~MoESession()=default;
-uint64_t MoESession::allocated_bytes() const { return impl_->used; }
+uint64_t MoESession::allocated_bytes() const {
+  std::lock_guard<std::mutex> lock(impl_->mutex);
+  return impl_->used;
+}
 
-MoETrace MoESession::forward(const std::vector<float>& input,const std::function<ExpertWeights(int32_t)>& expert_loader){
+bool MoESession::try_enable_decode_cache(int entries) {
+  auto& s = *impl_;
+  std::lock_guard<std::mutex> lock(s.mutex);
+  s.same();
+  if (!s.c.immutable_experts || entries < 1 || entries > s.c.experts)
+    throw std::invalid_argument("invalid immutable expert cache configuration");
+  if (!s.decode_cache.empty()) throw std::logic_error("decode expert cache already enabled");
+  std::vector<Impl::CachedExpert> slots(entries);
+  const uint64_t elements = uint64_t(entries) * s.c.intermediate * s.c.hidden;
+  // One allocation makes admission atomic for this layer.
+  B* storage = s.alloc<B>(3*elements, true);
+  if (!storage) return false;
+  s.cached_gate_up = storage;
+  s.cached_down = storage + 2*elements;
+  s.decode_cache = std::move(slots);
+  return true;
+}
+
+MoETrace MoESession::forward(const std::vector<float>& input,const std::function<ExpertWeights(int32_t)>& expert_loader,bool collect_trace){
   auto& s=*impl_;std::lock_guard<std::mutex> lock(s.mutex);s.same();
   const auto& c=s.c;
   if(input.empty() || input.size()%size_t(c.hidden))throw std::invalid_argument("input shape mismatch");
-  int tokens=int(input.size()/size_t(c.hidden));
+  const size_t rows=input.size()/size_t(c.hidden);
+  if ((c.max_tokens && rows>size_t(c.max_tokens)) ||
+      rows>size_t(std::numeric_limits<int>::max()-255)/std::max(c.hidden,c.experts))
+    throw std::invalid_argument("MoE token count exceeds workspace limit");
+  int tokens=static_cast<int>(rows);
   finite(input,"input");
   std::vector<void*> tmp;
   auto dalloc=[&](size_t bytes){
-    void* p=nullptr;ck(cudaMalloc(&p,bytes));tmp.push_back(p);return p;
+    void* p=nullptr;ck(cudaMalloc(&p,bytes));
+    try { tmp.push_back(p); } catch (...) { cudaFree(p); throw; }
+    return p;
   };
   auto cleanup=[&](){for(void* p:tmp)cudaFree(p);tmp.clear();};
   try{
-  s.x_bf16=static_cast<B*>(dalloc(input.size()*sizeof(B)));
+  auto* top_indices=s.top_indices;
+  auto* top_weights=s.top_weights;
+  auto* first_down=collect_trace ? s.first_down : nullptr;
+  if (!c.max_tokens) {
+    s.x_bf16=static_cast<B*>(dalloc(input.size()*sizeof(B)));
+    s.router_logits=static_cast<float*>(dalloc(size_t(tokens)*c.experts*sizeof(float)));
+    top_indices=static_cast<int32_t*>(dalloc(size_t(tokens)*c.top_k*sizeof(int32_t)));
+    top_weights=static_cast<float*>(dalloc(size_t(tokens)*c.top_k*sizeof(float)));
+    first_down=collect_trace ? static_cast<float*>(dalloc(size_t(c.hidden)*sizeof(float))) : nullptr;
+    s.routed_output=static_cast<float*>(dalloc(size_t(tokens)*c.hidden*sizeof(float)));
+    s.shared_output=static_cast<float*>(dalloc(size_t(tokens)*c.hidden*sizeof(float)));
+    s.final_output=static_cast<float*>(dalloc(size_t(tokens)*c.hidden*sizeof(float)));
+  }
   std::vector<B> xh(input.size());
   for(size_t i=0;i<input.size();++i)xh[i]=hb(input[i]);
   ck(cudaMemcpy(s.x_bf16,xh.data(),xh.size()*sizeof(B),cudaMemcpyHostToDevice));
-  s.router_logits=static_cast<float*>(dalloc(size_t(tokens)*c.experts*sizeof(float)));
-  auto* top_indices=static_cast<int32_t*>(dalloc(size_t(tokens)*c.top_k*sizeof(int32_t)));
-  auto* top_weights=static_cast<float*>(dalloc(size_t(tokens)*c.top_k*sizeof(float)));
-  auto* first_down=static_cast<float*>(dalloc(size_t(c.hidden)*sizeof(float)));
-  s.routed_output=static_cast<float*>(dalloc(size_t(tokens)*c.hidden*sizeof(float)));
-  s.shared_output=static_cast<float*>(dalloc(size_t(tokens)*c.hidden*sizeof(float)));
-  s.final_output=static_cast<float*>(dalloc(size_t(tokens)*c.hidden*sizeof(float)));
   clear<<<blocks(tokens*c.hidden),256>>>(s.routed_output,tokens*c.hidden);
   clear<<<blocks(tokens*c.hidden),256>>>(s.shared_output,tokens*c.hidden);
   clear<<<blocks(tokens*c.hidden),256>>>(s.final_output,tokens*c.hidden);
   linear_router<<<blocks(tokens*c.experts),256>>>(s.x_bf16,s.router,s.router_logits,tokens,c.hidden,c.experts);
+  if(c.round_intermediates)
+    bf16_round_inplace<<<blocks(tokens*c.experts),256>>>(s.router_logits,tokens*c.experts);
   ck(cudaGetLastError());
 
   std::vector<float> host_logits(size_t(tokens)*c.experts);
@@ -229,60 +319,115 @@ MoETrace MoESession::forward(const std::vector<float>& input,const std::function
     if(!(sum>0) || !std::isfinite(sum))throw std::runtime_error("router topk normalization failed");
     for(int k=0;k<c.top_k;++k){
       host_indices[size_t(t)*c.top_k+k]=ord[k];
-      host_weights[size_t(t)*c.top_k+k]=probs[ord[k]]/sum;
+      const float weight=probs[ord[k]]/sum;
+      host_weights[size_t(t)*c.top_k+k]=c.round_intermediates ? __bfloat162float(hb(weight)) : weight;
     }
   }
   ck(cudaMemcpy(top_indices,host_indices.data(),host_indices.size()*sizeof(int32_t),cudaMemcpyHostToDevice));
   ck(cudaMemcpy(top_weights,host_weights.data(),host_weights.size()*sizeof(float),cudaMemcpyHostToDevice));
+  struct Route {
+    int token;
+    int rank;
+    int32_t expert;
+    float weight;
+  };
+  std::vector<Route> routes;
+  routes.reserve(host_indices.size());
   MoETrace trace;
   for(int t=0;t<tokens;++t){
     const B* x_token=s.x_bf16+size_t(t)*c.hidden;
-    float* routed=s.routed_output+size_t(t)*c.hidden;
     float* shared=s.shared_output+size_t(t)*c.hidden;
-    shared_gate_up<<<blocks(c.shared_intermediate),256>>>(x_token,s.shared_gate_proj,s.shared_up_proj,s.tmp_gate,s.tmp_up,c.hidden,c.shared_intermediate);
-    shared_down<<<blocks(c.hidden),256>>>(s.tmp_gate,s.tmp_up,s.shared_down_proj,shared,c.hidden,c.shared_intermediate);
-    shared_gate_scalar<<<1,1>>>(x_token,s.shared_gate_w,s.tmp_scale,c.hidden);
-    if(t==0){
+    shared_gate_up<<<blocks(c.shared_intermediate),256>>>(x_token,s.shared_gate_proj,s.shared_up_proj,s.tmp_gate,s.tmp_up,c.hidden,c.shared_intermediate,c.round_intermediates);
+    shared_down<<<blocks(c.hidden),256>>>(s.tmp_gate,s.tmp_up,s.shared_down_proj,shared,c.hidden,c.shared_intermediate,c.round_intermediates);
+    shared_gate_scalar<<<1,1>>>(x_token,s.shared_gate_w,s.tmp_scale,c.hidden,c.round_intermediates);
+    if(collect_trace && t==0){
       s.read(s.tmp_gate,trace.first_shared_pre_gate,c.shared_intermediate);
       s.read(s.tmp_up,trace.first_shared_up,c.shared_intermediate);
       s.read(s.tmp_scale,trace.first_shared_gate,1);
       s.read(shared,trace.first_shared_down,c.hidden);
     }
-    scale_vec<<<blocks(c.hidden),256>>>(shared,s.tmp_scale,c.hidden);
-    for(int k=0;k<c.top_k;++k){
-      int32_t expert_id=host_indices[size_t(t)*c.top_k+k];
-      float route_w=host_weights[size_t(t)*c.top_k+k];
-      ExpertWeights ew=expert_loader(expert_id);
-      if(ew.gate_up.size()!=size_t(2*c.intermediate)*c.hidden || ew.down.size()!=size_t(c.hidden)*c.intermediate)
-        throw std::invalid_argument("expert weight shape mismatch");
-      s.upload_into(s.expert_gate_up_bf16,ew.gate_up,ew.gate_up.size(),"expert gate_up");
-      s.upload_into(s.expert_down_bf16,ew.down,ew.down.size(),"expert down");
-      expert_gate_up<<<blocks(c.intermediate),256>>>(x_token,s.expert_gate_up_bf16,s.tmp_gate,s.tmp_up,c.hidden,c.intermediate);
-      if(t==0 && k==0){
-        clear<<<blocks(c.hidden),256>>>(first_down,c.hidden);
-        expert_down_accum<<<blocks(c.hidden),256>>>(s.tmp_gate,s.tmp_up,s.expert_down_bf16,1.f,first_down,c.hidden,c.intermediate);
-        s.read(s.tmp_gate,trace.first_expert_gate,c.intermediate);
-        s.read(s.tmp_up,trace.first_expert_up,c.intermediate);
-        trace.first_expert_silu.resize(size_t(c.intermediate));
-        for(size_t i=0;i<trace.first_expert_silu.size();++i)trace.first_expert_silu[i]=silu(trace.first_expert_gate[i]);
-        s.read(first_down,trace.first_expert_down,c.hidden);
-      }
-      expert_down_accum<<<blocks(c.hidden),256>>>(s.tmp_gate,s.tmp_up,s.expert_down_bf16,route_w,routed,c.hidden,c.intermediate);
+    scale_vec<<<blocks(c.hidden),256>>>(shared,s.tmp_scale,c.hidden,c.round_intermediates);
+    std::vector<int> slots(c.top_k);
+    for(int k=0;k<c.top_k;++k)slots[k]=k;
+    if(c.round_intermediates)
+      std::sort(slots.begin(),slots.end(),[&](int a,int b){
+        return host_indices[size_t(t)*c.top_k+a]<host_indices[size_t(t)*c.top_k+b];
+      });
+    for (const int k : slots) {
+      const size_t route = size_t(t)*c.top_k+k;
+      routes.push_back({t, k, host_indices[route], host_weights[route]});
     }
+  }
+  const bool group_prefill = !collect_trace && c.immutable_experts && c.round_intermediates && tokens > 1;
+  if (group_prefill) {
+    // Each token still accumulates its expert contributions by ascending ID.
+    std::stable_sort(routes.begin(), routes.end(), [](const Route& a, const Route& b) {
+      return a.expert < b.expert;
+    });
+  }
+  const size_t gate_count = size_t(2*c.intermediate)*c.hidden;
+  const size_t down_count = size_t(c.hidden)*c.intermediate;
+  int32_t loaded_expert = -1;
+  for (const auto& route : routes) {
+    const B* x_token = s.x_bf16 + size_t(route.token)*c.hidden;
+    float* routed = s.routed_output + size_t(route.token)*c.hidden;
+    B* gate_up = s.expert_gate_up_bf16;
+    B* down = s.expert_down_bf16;
+    if (!collect_trace && tokens == 1 && !s.decode_cache.empty()) {
+      auto slot = std::find_if(s.decode_cache.begin(), s.decode_cache.end(), [&](const auto& entry) {
+        return entry.id == route.expert;
+      });
+      const bool hit = slot != s.decode_cache.end();
+      if (!hit) {
+        slot = std::min_element(s.decode_cache.begin(), s.decode_cache.end(), [](const auto& a, const auto& b) {
+          return a.last_use < b.last_use;
+        });
+      }
+      const size_t index = slot - s.decode_cache.begin();
+      gate_up = s.cached_gate_up + index * gate_count;
+      down = s.cached_down + index * down_count;
+      if (!hit) {
+        slot->id = -1;
+        slot->last_use = 0;
+        s.upload_expert(gate_up, down, expert_loader(route.expert), gate_count, down_count);
+        slot->id = route.expert;
+      }
+      slot->last_use = ++s.cache_clock;
+    } else if (!group_prefill || route.expert != loaded_expert) {
+      s.upload_expert(gate_up, down, expert_loader(route.expert), gate_count, down_count);
+      loaded_expert = route.expert;
+    }
+    expert_gate_up<<<blocks(c.intermediate),256>>>(x_token,gate_up,s.tmp_gate,s.tmp_up,c.hidden,c.intermediate,c.round_intermediates);
+    if(collect_trace && route.token==0 && route.rank==0){
+      clear<<<blocks(c.hidden),256>>>(first_down,c.hidden);
+      expert_down_accum<<<blocks(c.hidden),256>>>(s.tmp_gate,s.tmp_up,down,1.f,first_down,c.hidden,c.intermediate,c.round_intermediates);
+      s.read(s.tmp_gate,trace.first_expert_gate,c.intermediate);
+      s.read(s.tmp_up,trace.first_expert_up,c.intermediate);
+      trace.first_expert_silu.resize(size_t(c.intermediate));
+      for(size_t i=0;i<trace.first_expert_silu.size();++i)trace.first_expert_silu[i]=silu(trace.first_expert_gate[i]);
+      s.read(first_down,trace.first_expert_down,c.hidden);
+    }
+    expert_down_accum<<<blocks(c.hidden),256>>>(s.tmp_gate,s.tmp_up,down,route.weight,routed,c.hidden,c.intermediate,c.round_intermediates);
+  }
+  for (int t = 0; t < tokens; ++t) {
+    float* routed = s.routed_output + size_t(t)*c.hidden;
+    float* shared = s.shared_output + size_t(t)*c.hidden;
     add<<<blocks(c.hidden),256>>>(s.final_output+size_t(t)*c.hidden,routed,c.hidden);
     add<<<blocks(c.hidden),256>>>(s.final_output+size_t(t)*c.hidden,shared,c.hidden);
-    bf16_round_inplace<<<blocks(c.hidden),256>>>(s.router_logits+size_t(t)*c.experts,c.experts);
+    bf16_round_inplace<<<blocks(c.experts),256>>>(s.router_logits+size_t(t)*c.experts,c.experts);
     bf16_round_inplace<<<blocks(c.top_k),256>>>(top_weights+size_t(t)*c.top_k,c.top_k);
     bf16_round_inplace<<<blocks(c.hidden),256>>>(routed,c.hidden);
     bf16_round_inplace<<<blocks(c.hidden),256>>>(shared,c.hidden);
     bf16_round_inplace<<<blocks(c.hidden),256>>>(s.final_output+size_t(t)*c.hidden,c.hidden);
   }
   ck(cudaDeviceSynchronize());
-  s.read(s.router_logits,trace.router_logits,tokens*c.experts);
-  s.read(top_indices,trace.top_indices,tokens*c.top_k);
-  s.read(top_weights,trace.top_weights,tokens*c.top_k);
-  s.read(s.routed_output,trace.routed_output,tokens*c.hidden);
-  s.read(s.shared_output,trace.shared_output,tokens*c.hidden);
+  if (collect_trace) {
+    s.read(s.router_logits,trace.router_logits,tokens*c.experts);
+    s.read(top_indices,trace.top_indices,tokens*c.top_k);
+    s.read(top_weights,trace.top_weights,tokens*c.top_k);
+    s.read(s.routed_output,trace.routed_output,tokens*c.hidden);
+    s.read(s.shared_output,trace.shared_output,tokens*c.hidden);
+  }
   s.read(s.final_output,trace.output,tokens*c.hidden);
   cleanup();
   return trace;

@@ -62,7 +62,7 @@ def load_official(source=SOURCE):
     return ns
 
 
-def configure_runtime():
+def configure_runtime(memory_fraction=.1):
     import os,torch
     if not torch.__version__.startswith('2.6.0+cu124'):raise RuntimeError(f'unpinned Torch runtime: {torch.__version__}')
     if not torch.cuda.is_available():raise RuntimeError('official GPU oracle requires CUDA access')
@@ -73,10 +73,10 @@ def configure_runtime():
     torch.backends.cuda.matmul.allow_bf16_reduced_precision_reduction=False
     torch.backends.cudnn.allow_tf32=False;torch.backends.cudnn.benchmark=False
     torch.backends.cudnn.deterministic=True;torch.use_deterministic_algorithms(True)
-    torch.cuda.set_per_process_memory_fraction(.1)
+    torch.cuda.set_per_process_memory_fraction(memory_fraction)
     return dict(torch=torch.__version__,cuda=torch.version.cuda,cudnn=torch.backends.cudnn.version(),
                 device=torch.cuda.get_device_name(),matmul='highest',tf32=False,bf16_reduced_precision_reduction=False,
-                deterministic=True,allocator_fraction=.1,autocast=False,compile=False)
+                deterministic=True,allocator_fraction=memory_fraction,autocast=False,compile=False)
 
 
 def _bf16(values):

@@ -161,6 +161,7 @@ POSTTRAIN_MERGED_MODEL_DIR ?= $(POSTTRAIN_OUTPUT_DIR)
 POSTTRAIN_LORA_ALPHA ?= 16.0
 POSTTRAIN_LORA_RANK ?= 8
 CHAT_MODEL_PATH ?= $(CURDIR_UNIX)/../model/Qwen3.6-35B-A3B
+QWEN35_CHAT_MAX_NEW_TOKENS := $(or $(CHAT_MAX_NEW_TOKENS),32)
 CHAT_MAX_NEW_TOKENS ?= $(if $(or $(findstring DeepSeek-V2-Lite,$(CHAT_MODEL_PATH)),$(findstring Qwen2.5-VL-7B,$(CHAT_MODEL_PATH)),$(findstring Qwen3.6-35B-A3B,$(CHAT_MODEL_PATH))),32,1024)
 POSTTRAIN_GOLDEN_DIR ?= /home/shuwen/shuwen/posttrain/golden
 POSTTRAIN_GOLDEN_SOURCE ?= $(CURDIR_UNIX)/script/posttrain_golden.s
@@ -1564,10 +1565,43 @@ build-start-inference: build-s-ir-runner
 start-inference:
 	@bash '$(CURDIR_UNIX)/scripts/start_inference.sh'
 
+QWEN35_CUDA_DIR := backend/platform/cuda
+QWEN35_MODEL_DIR := src/runtime/model
+QWEN35_NATIVE_SRCS := $(addprefix $(QWEN35_CUDA_DIR)/,qwen35_model_session.cu qwen35_real_layer.cu \
+ hybrid_complete_stack.cu hybrid_complete_layer.cu hybrid_moe_layer.cu hybrid_decoder_layer.cu \
+ hybrid_attention_cuda.cu hybrid_deltanet_cuda.cu hybrid_deltanet_bf16.cu hybrid_moe_bf16.cu) \
+ $(addprefix $(QWEN35_MODEL_DIR)/,hybrid_config.cpp mapped_weight_store.cpp architecture_registry.cpp \
+ qwen35_checkpoint_binding.cpp qwen35_weight_reader.cpp)
+QWEN35_NATIVE_HEADERS := $(wildcard $(QWEN35_CUDA_DIR)/hybrid*.h $(QWEN35_CUDA_DIR)/hybrid*.cuh \
+ $(QWEN35_CUDA_DIR)/gated*.cuh $(QWEN35_CUDA_DIR)/qwen35*.h $(QWEN35_MODEL_DIR)/*.h)
+QWEN35_NATIVE_DIR := artifact/build/qwen35_native
+QWEN35_CUDA_ARCH ?= sm_80
+QWEN35_NATIVE_FLAGS := -std=c++17 -O2 -lineinfo -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0 --fmad=false -arch=$(QWEN35_CUDA_ARCH)
+QWEN35_CHAT_BIN := $(QWEN35_NATIVE_DIR)/qwen35_chat
+
+$(QWEN35_CHAT_BIN): $(QWEN35_CUDA_DIR)/qwen35_chat.cpp $(addprefix $(QWEN35_MODEL_DIR)/,bpe_tokenizer.cpp json.cpp) $(QWEN35_NATIVE_SRCS) $(QWEN35_NATIVE_HEADERS)
+	@mkdir -p '$(@D)'
+	$(CUDA_NVCC) $(QWEN35_NATIVE_FLAGS) $(filter %.cpp %.cu,$^) -lcrypto -licui18n -licuuc -o '$@'
+
+$(QWEN35_NATIVE_DIR)/real_layer_probe: test/native-construction/qwen36_real_layer_probe.cu $(QWEN35_NATIVE_SRCS) $(QWEN35_NATIVE_HEADERS)
+	@mkdir -p '$(@D)'
+	$(CUDA_NVCC) $(QWEN35_NATIVE_FLAGS) $(filter %.cpp %.cu,$^) -lcrypto -o '$@'
+
+$(QWEN35_NATIVE_DIR)/real_model_probe: test/native-construction/qwen36_real_model_probe.cu $(QWEN35_NATIVE_SRCS) $(QWEN35_NATIVE_HEADERS)
+	@mkdir -p '$(@D)'
+	$(CUDA_NVCC) $(QWEN35_NATIVE_FLAGS) $(filter %.cpp %.cu,$^) -lcrypto -o '$@'
+
 inference:
-	@python3 scripts/check_inference_model.py "$${NEURX_CHAT_MODEL_PATH:-$(CHAT_MODEL_PATH)}"
-	@echo "🚀 Running local inference (GPU) with model: $${NEURX_CHAT_MODEL_PATH:-$(CHAT_MODEL_PATH)}"
-	@$(MAKE) --no-print-directory chat-gpu CHAT_MODEL_PATH="$${NEURX_CHAT_MODEL_PATH:-$(CHAT_MODEL_PATH)}"
+	@model="$${NEURX_CHAT_MODEL_PATH:-$(CHAT_MODEL_PATH)}"; \
+	model_type="$$(python3 scripts/check_inference_model.py "$$model" --asset-model-type)" || exit $$?; \
+	if [ "$$model_type" = qwen3_5_moe ]; then \
+		$(MAKE) --no-print-directory '$(QWEN35_CHAT_BIN)' && \
+		python3 scripts/check_inference_model.py "$$model" --qwen35-runtime '$(QWEN35_CHAT_BIN)' && \
+		'$(QWEN35_CHAT_BIN)' "$$model" '$(QWEN35_CHAT_MAX_NEW_TOKENS)'; \
+	else \
+		echo "Model asset preflight passed: $$model"; \
+		$(MAKE) --no-print-directory chat-gpu CHAT_MODEL_PATH="$$model"; \
+	fi
 
 inference-remote:
 	@bash '$(CURDIR_UNIX)/scripts/deploy_two_node_inference.sh'

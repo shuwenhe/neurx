@@ -12,8 +12,7 @@ namespace neurx::cuda::hybrid {
 // half). Hidden states flow through the layers in order; every layer keeps its
 // own mixer session (KV cache / DeltaNet state) and its own MoE session, so no
 // mutable state is shared across layers or across stacks. Each layer carries its
-// own expert loader (its experts). FP32 mixer / BF16 MoE correctness baseline;
-// no runtime registration, no real checkpoint, no end-to-end token claim.
+// own expert loader (its experts). The caller binds layer weights and owns the outer token/logits session.
 struct CompleteStackTrace {
   std::vector<std::vector<float>> layer_outputs;  // per complete-layer output (trace only)
   std::vector<float> output;                      // final stack hidden state

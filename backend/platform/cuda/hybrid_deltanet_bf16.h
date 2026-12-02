@@ -12,9 +12,10 @@ class DeltaNetBF16Session {
   ~DeltaNetBF16Session();
   DeltaNetBF16Session(const DeltaNetBF16Session&)=delete;
   DeltaNetBF16Session& operator=(const DeltaNetBF16Session&)=delete;
-  Trace forward(const std::vector<float>&,int position);
+  Trace forward(const std::vector<float>&,int position, bool trace = true);
   void reset(const std::vector<float>& state={},const std::vector<float>& history={});
   int length() const;
+  uint64_t allocated_bytes() const;
  private:
   struct Impl;
   std::unique_ptr<Impl> impl_;

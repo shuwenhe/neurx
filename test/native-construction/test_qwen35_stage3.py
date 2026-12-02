@@ -83,7 +83,7 @@ class Stage3(unittest.TestCase):
         BUILD.mkdir(parents=True,exist_ok=True);cls.probe=BUILD/'probe';cls.metrics=[];cls.memory=[];cls.weight_hashes={};cls.curves=[]
         if os.environ.get('QWEN35_STAGE3_PROBE'):cls.probe=Path(os.environ['QWEN35_STAGE3_PROBE'])
         else:
-            cmd=['nvcc','-std=c++17','-O2','-U_FORTIFY_SOURCE','-D_FORTIFY_SOURCE=0','--fmad=false','-arch=sm_89',str(ROOT/'test/native-construction/qwen35_stage3_probe.cu'),str(ROOT/'backend/platform/cuda/hybrid_deltanet_cuda.cu'),str(ROOT/'backend/platform/cuda/hybrid_attention_cuda.cu'),*[str(ROOT/'src/runtime/model'/f) for f in ['hybrid_config.cpp','mapped_weight_store.cpp','architecture_registry.cpp']],'-lcrypto','-o',str(cls.probe)]
+            cmd=['nvcc','-std=c++17','-O2','-U_FORTIFY_SOURCE','-D_FORTIFY_SOURCE=0','--fmad=false','-arch=sm_89',str(ROOT/'test/native-construction/qwen35_stage3_probe.cu'),str(ROOT/'backend/platform/cuda/hybrid_deltanet_cuda.cu'),str(ROOT/'backend/platform/cuda/hybrid_deltanet_bf16.cu'),str(ROOT/'backend/platform/cuda/hybrid_attention_cuda.cu'),*[str(ROOT/'src/runtime/model'/f) for f in ['hybrid_config.cpp','mapped_weight_store.cpp','architecture_registry.cpp']],'-lcrypto','-o',str(cls.probe)]
             p=subprocess.run(cmd,capture_output=True,text=True,timeout=120)
             if p.returncode:raise AssertionError(p.stdout+p.stderr)
     def run_probe(self,j,success=True):

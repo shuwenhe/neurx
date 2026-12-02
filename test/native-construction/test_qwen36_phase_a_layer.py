@@ -134,6 +134,7 @@ class PhaseALayer(unittest.TestCase):
                    str(cuda / 'hybrid_decoder_layer.cu'),
                    str(cuda / 'hybrid_attention_cuda.cu'),
                    str(cuda / 'hybrid_deltanet_cuda.cu'),
+                   str(cuda / 'hybrid_deltanet_bf16.cu'),
                    '-o', str(cls.probe)]
         result = subprocess.run(command, capture_output=True, text=True, timeout=180)
         (BUILD / 'build.log').write_text(' '.join(command) + '\n' + result.stdout + result.stderr)

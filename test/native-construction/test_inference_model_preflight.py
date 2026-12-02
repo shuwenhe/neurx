@@ -19,4 +19,16 @@ class PreflightTests(unittest.TestCase):
  def test_model_index_checks_referenced_shards(self):
   with tempfile.TemporaryDirectory() as d:
    p=pathlib.Path(d);self.fixture(p);(p/'model.safetensors').unlink();(p/'model.safetensors.index.json').write_text(json.dumps({'weight_map':{'w':'model-00001-of-00002.safetensors'}}));self.assertIn('missing shard','; '.join(preflight.check_model(p)['errors']))
+ def test_qwen_reports_native_manifest_failure(self):
+  with tempfile.TemporaryDirectory() as d:
+   p=pathlib.Path(d);self.fixture(p,'qwen3_5_moe')
+   runtime=p/'runtime'
+   runtime.write_text('#!/bin/sh\nprintf "invalid native manifest\\n" >&2\nexit 1\n')
+   runtime.chmod(0o755)
+   self.assertEqual(preflight.check_model(p,runtime)['errors'],['invalid native manifest'])
+ def test_asset_failure_prevents_native_preflight(self):
+  with tempfile.TemporaryDirectory() as d:
+   p=pathlib.Path(d);self.fixture(p,'qwen3_5_moe')
+   (p/'tokenizer.json').unlink()
+   self.assertEqual(preflight.check_model(p,p/'missing-runtime')['errors'],['missing tokenizer.json'])
 if __name__=='__main__':unittest.main()

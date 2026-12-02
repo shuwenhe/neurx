@@ -89,6 +89,7 @@ DeltaNetBF16Session::DeltaNetBF16Session(const DeltaConfig& c,const DeltaWeights
 }
 DeltaNetBF16Session::~DeltaNetBF16Session()=default;
 int DeltaNetBF16Session::length()const{std::lock_guard<std::mutex> lock(impl_->mutex);return impl_->past;}
+uint64_t DeltaNetBF16Session::allocated_bytes() const { return impl_->used; }
 void DeltaNetBF16Session::reset(const std::vector<float>& state,const std::vector<float>& history){
  auto& s=*impl_;std::lock_guard<std::mutex> lock(s.mutex);s.same();
  if((!state.empty()&&state.size()!=size_t(s.sc))||(!history.empty()&&history.size()!=size_t(s.hc)))throw std::invalid_argument("state/history shape mismatch");
@@ -97,14 +98,14 @@ void DeltaNetBF16Session::reset(const std::vector<float>& state,const std::vecto
  if(history.empty())ck(cudaMemset(s.history,0,s.hc*sizeof(B)));else s.upload(s.history,history);
  ck(cudaDeviceSynchronize());s.past=0;s.valid=true;
 }
-DeltaNetBF16Session::Trace DeltaNetBF16Session::forward(const std::vector<float>& input,int position){
+DeltaNetBF16Session::Trace DeltaNetBF16Session::forward(const std::vector<float>& input,int position,bool collect_trace){
  auto& s=*impl_;std::lock_guard<std::mutex> lock(s.mutex);s.same();auto& c=s.c;
  if(!s.valid)throw std::runtime_error("invalid session: reset required");
  if(input.empty()||input.size()%c.hidden)throw std::invalid_argument("input shape mismatch");
  auto rows=input.size()/c.hidden;
  if(position!=s.past||rows>uint64_t(c.max_chunk)||rows>uint64_t(c.context-s.past))throw std::invalid_argument("position/chunk/context mismatch");
  uint64_t per=uint64_t(s.raw)*3+uint64_t(s.vw)*3+uint64_t(c.value_heads)*4+2ULL*s.kw+c.hidden+s.sc+s.hc;
- if(rows>(64ULL<<20)/(per*sizeof(float)*2))throw std::invalid_argument("trace exceeds 64MiB host budget");
+ if(collect_trace && rows>(64ULL<<20)/(per*sizeof(float)*2))throw std::invalid_argument("trace exceeds 64MiB host budget");
  for(float x:input)if(!std::isfinite(x))throw std::invalid_argument("nonfinite input");
  Trace trace;
  try{
@@ -118,10 +119,13 @@ DeltaNetBF16Session::Trace DeltaNetBF16Session::forward(const std::vector<float>
   recurrent<<<blocks(s.vw),256>>>(s.q,s.k,s.act,s.beta,s.decay,s.state,s.core,c.key_heads,c.value_heads,c.key_dim,c.value_dim);
   norm_gate<<<blocks(c.value_heads),256>>>(s.core,s.z,s.norm,s.gated,c.value_heads,c.value_dim,float(c.epsilon));
   project<<<blocks(c.hidden),256>>>(s.gated,s.wo,s.out,s.vw,c.hidden);ck(cudaGetLastError());
-  s.snapshot(trace,"qkv",s.qkv,s.raw);s.snapshot(trace,"z",s.z,s.vw);s.snapshot(trace,"a",s.a,c.value_heads);s.snapshot(trace,"b",s.bb,c.value_heads);
-  s.snapshot(trace,"conv",s.pre,s.raw);s.snapshot(trace,"activated",s.act,s.raw);s.snapshot(trace,"q",s.q,s.kw);s.snapshot(trace,"k",s.k,s.kw);
-  s.snapshot(trace,"beta",s.beta,c.value_heads);s.snapshot(trace,"decay",s.decay,c.value_heads);s.snapshot(trace,"core",s.core,s.vw);s.snapshot(trace,"gated",s.gated,s.vw);
-  s.snapshot(trace,"output",s.out,c.hidden);s.snapshot(trace,"state",s.state,s.sc);s.snapshot(trace,"history",s.history,s.hc);
+  if (collect_trace) {
+    s.snapshot(trace,"qkv",s.qkv,s.raw);s.snapshot(trace,"z",s.z,s.vw);s.snapshot(trace,"a",s.a,c.value_heads);s.snapshot(trace,"b",s.bb,c.value_heads);
+    s.snapshot(trace,"conv",s.pre,s.raw);s.snapshot(trace,"activated",s.act,s.raw);s.snapshot(trace,"q",s.q,s.kw);s.snapshot(trace,"k",s.k,s.kw);
+    s.snapshot(trace,"beta",s.beta,c.value_heads);s.snapshot(trace,"decay",s.decay,c.value_heads);s.snapshot(trace,"core",s.core,s.vw);s.snapshot(trace,"gated",s.gated,s.vw);
+    s.snapshot(trace,"state",s.state,s.sc);s.snapshot(trace,"history",s.history,s.hc);
+  }
+  s.snapshot(trace,"output",s.out,c.hidden);
  }
  ck(cudaDeviceSynchronize());s.past+=rows;return trace;
  }catch(...){s.valid=false;throw;}

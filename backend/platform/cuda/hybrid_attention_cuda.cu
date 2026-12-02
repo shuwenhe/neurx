@@ -65,17 +65,17 @@ AttentionTrace FullAttentionSession::forward(const std::vector<float>& input,int
   finite(input);int rows=int(rows64),qw=c.query_heads*c.head_dim,kw=c.kv_heads*c.head_dim;
   try{
     check(cudaMemcpy(s.x,input.data(),input.size()*sizeof(float),cudaMemcpyHostToDevice));
-    kernels::linear<<<blocks(rows*2*qw),256>>>(s.x,s.wq,s.qg,rows,c.hidden,2*qw);
-    kernels::linear<<<blocks(rows*kw),256>>>(s.x,s.wk,s.k,rows,c.hidden,kw);
-    kernels::linear<<<blocks(rows*kw),256>>>(s.x,s.wv,s.v,rows,c.hidden,kw);
-    kernels::normalize_qg<<<blocks(rows*c.query_heads),256>>>(s.qg,s.qn,s.q,s.gate,rows,c.query_heads,c.head_dim,float(c.epsilon));
-    kernels::normalize_k<<<blocks(rows*c.kv_heads),256>>>(s.k,s.kn,rows*c.kv_heads,c.head_dim,float(c.epsilon));
-    kernels::partial_rope<<<blocks(rows*c.query_heads*c.rotary_dim/2),256>>>(s.q,rows,c.query_heads,c.head_dim,c.rotary_dim,position,float(c.theta));
-    kernels::partial_rope<<<blocks(rows*c.kv_heads*c.rotary_dim/2),256>>>(s.k,rows,c.kv_heads,c.head_dim,c.rotary_dim,position,float(c.theta));
+    kernels::linear<<<blocks(rows*2*qw),256>>>(s.x,s.wq,s.qg,rows,c.hidden,2*qw,c.bf16);
+    kernels::linear<<<blocks(rows*kw),256>>>(s.x,s.wk,s.k,rows,c.hidden,kw,c.bf16);
+    kernels::linear<<<blocks(rows*kw),256>>>(s.x,s.wv,s.v,rows,c.hidden,kw,c.bf16);
+    kernels::normalize_qg<<<blocks(rows*c.query_heads),256>>>(s.qg,s.qn,s.q,s.gate,rows,c.query_heads,c.head_dim,float(c.epsilon),c.bf16);
+    kernels::normalize_k<<<blocks(rows*c.kv_heads),256>>>(s.k,s.kn,rows*c.kv_heads,c.head_dim,float(c.epsilon),c.bf16);
+    kernels::partial_rope<<<blocks(rows*c.query_heads*c.rotary_dim/2),256>>>(s.q,rows,c.query_heads,c.head_dim,c.rotary_dim,position,float(c.theta),c.bf16);
+    kernels::partial_rope<<<blocks(rows*c.kv_heads*c.rotary_dim/2),256>>>(s.k,rows,c.kv_heads,c.head_dim,c.rotary_dim,position,float(c.theta),c.bf16);
     check(cudaGetLastError());check(cudaMemcpy(s.keys+position*kw,s.k,rows*kw*sizeof(float),cudaMemcpyDeviceToDevice));
     check(cudaMemcpy(s.values+position*kw,s.v,rows*kw*sizeof(float),cudaMemcpyDeviceToDevice));
-    kernels::gated_gqa<<<blocks(rows*qw),256>>>(s.q,s.gate,s.keys,s.values,s.att,rows,position,c.query_heads,c.kv_heads,c.head_dim);
-    kernels::linear<<<blocks(rows*c.hidden),256>>>(s.att,s.wo,s.out,rows,qw,c.hidden);
+    kernels::gated_gqa<<<blocks(rows*qw),256>>>(s.q,s.gate,s.keys,s.values,s.att,rows,position,c.query_heads,c.kv_heads,c.head_dim,c.bf16);
+    kernels::linear<<<blocks(rows*c.hidden),256>>>(s.att,s.wo,s.out,rows,qw,c.hidden,c.bf16);
     check(cudaGetLastError());check(cudaDeviceSynchronize());
     AttentionTrace t;t.output=s.read(s.out,rows*c.hidden);
     if(trace){t.q=s.read(s.q,rows*qw);t.k=s.read(s.k,rows*kw);t.v=s.read(s.v,rows*kw);t.attention=s.read(s.att,rows*qw);}
