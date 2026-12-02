@@ -182,6 +182,15 @@ native-stage4:
 native-stage4-test:
 	@S_NATIVE_COMPILER='$(S_NATIVE_COMPILER)' S_REPO_ROOT='$(S_REPO_ROOT)' python3 -m unittest discover -s test/native-stage4 -v
 
+# Native S source-level checks; checkpoint audit requires the local model.
+.PHONY: qwen35-s-runtime-test
+qwen35-s-runtime-test:
+	@echo 'NOTE: partial S checks; checkpoint mutation safety and shared ownership are not accepted.'
+	@S_COMPILER='$(S_REPO_ROOT)/bin/s' test/native-construction/run_qwen35_tensor_runtime.sh
+	@S_COMPILER='$(S_REPO_ROOT)/bin/s' test/native-construction/run_qwen35_tensor_import.sh
+	@S_COMPILER='$(S_REPO_ROOT)/bin/s' test/native-construction/run_qwen35_weight_session.sh
+	@S_COMPILER='$(S_REPO_ROOT)/bin/s' test/native-construction/run_qwen35_checkpoint_audit.sh
+
 include build/mk/layout.mk
 include build/mk/compiler.mk
 include build/mk/testing.mk
