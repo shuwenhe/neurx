@@ -1,4 +1,5 @@
 #include "qwen35_model_session.h"
+#include "qwen35_cache_capacity.h"
 #include "hybrid_complete_stack.h"
 #include "hybrid_layer_ops.cuh"
 #include "qwen35_real_layer.h"
@@ -116,7 +117,7 @@ struct Qwen35ModelSession::Impl {
     check(cudaMemGetInfo(&available, &total));
     const uint64_t room = std::min(budget - used, available > headroom ? available - headroom : 0);
     const uint64_t bytes_per_slot = 6ULL * c.hidden_size * c.moe.intermediate * layers.size();
-    const uint64_t slots = std::min({uint64_t{16}, c.moe.experts, room / bytes_per_slot});
+    const uint64_t slots = qwen35_cache_capacity(room, bytes_per_slot, c.moe.experts, c.moe.top_k);
     if (slots >= c.moe.top_k) {
       for (auto& layer : layers) {
         const uint64_t previous = layer->allocated_bytes();

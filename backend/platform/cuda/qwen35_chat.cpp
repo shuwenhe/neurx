@@ -1,4 +1,5 @@
 #include "qwen35_model_session.h"
+#include "qwen35_conversation.h"
 #include "qwen35_real_layer.h"
 #include "../../../src/runtime/model/bpe_tokenizer.h"
 
@@ -7,6 +8,7 @@
 #include <algorithm>
 #include <charconv>
 #include <chrono>
+#include <cstdlib>
 #include <fstream>
 #include <iostream>
 #include <stdexcept>
@@ -79,6 +81,10 @@ int main(int argc, char** argv) {
       return 0;
     }
     const int max_tokens = positive_int(argv[2]);
+    const char* conversation_option = std::getenv("NEURX_CHAT_MULTITURN");
+    const bool multiturn = conversation_option && std::string_view(conversation_option) == "1";
+    neurx::cuda::hybrid::Qwen35Conversation conversation(
+        [&](const std::string& text, bool special) { return tokenizer.encode(text, special); });
     constexpr int context = 2048;
     Qwen35ModelSession model(directory, context, 32, 12ULL << 30, 512ULL << 20);
     std::cerr << "checkpoint_load_s=" << model.checkpoint_seconds()
@@ -88,10 +94,17 @@ int main(int argc, char** argv) {
     std::string prompt;
     while (std::getline(std::cin, prompt)) {
       if (prompt.empty()) continue;
-      const auto tokens = prompt_ids(tokenizer, prompt);
-      if (max_tokens > context || tokens.size() > size_t(context - max_tokens + 1))
+      if (multiturn && prompt == "/reset") {
+        model.reset();
+        conversation.reset();
+        std::cerr << "conversation_reset=1\n";
+        continue;
+      }
+      const auto tokens = multiturn ? conversation.begin_turn(prompt) : prompt_ids(tokenizer, prompt);
+      const int past = multiturn ? model.length() : 0;
+      if (max_tokens > context - past || tokens.size() > size_t(context - past - max_tokens + 1))
         throw std::invalid_argument("prompt plus generation exceeds session context");
-      model.reset();
+      if (!multiturn) model.reset();
       const auto begin = Clock::now();
       auto logits = model.prefill(tokens);
       const double prefill = elapsed(begin);
@@ -100,6 +113,7 @@ int main(int argc, char** argv) {
       auto token = greedy(tokenizer, logits);
       const double ttft = elapsed(begin);
       double decode_seconds = 0;
+      std::optional<int32_t> pending;
       for (int step = 0; step < max_tokens; ++step) {
         if (std::find(eos.begin(), eos.end(), token) != eos.end()) break;
         ++generated;
@@ -110,8 +124,11 @@ int main(int argc, char** argv) {
           token = greedy(tokenizer, logits);
           decode_seconds += elapsed(decode_begin);
           ++decode_steps;
+        } else {
+          pending = token;
         }
       }
+      if (multiturn) conversation.finish_turn(pending);
       std::cout << std::endl;
       rusage usage{};
       getrusage(RUSAGE_SELF, &usage);
@@ -119,7 +136,9 @@ int main(int argc, char** argv) {
                 << " prefill_s=" << prefill << " ttft_s=" << ttft << " decode_s=" << decode_seconds
                 << " tpot_s=" << (decode_steps ? decode_seconds / decode_steps : 0)
                 << " decode_tokens_per_s=" << (decode_seconds > 0 ? decode_steps / decode_seconds : 0)
-                << " peak_rss_kib=" << usage.ru_maxrss << '\n';
+                << " peak_rss_kib=" << usage.ru_maxrss;
+      if (multiturn) std::cerr << " session_tokens=" << model.length();
+      std::cerr << '\n';
     }
     if (std::cin.bad()) throw std::runtime_error("cannot read Qwen prompt");
   } catch (const std::exception& error) {
