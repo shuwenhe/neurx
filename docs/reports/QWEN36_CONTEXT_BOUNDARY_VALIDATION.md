@@ -1,6 +1,6 @@
 # Qwen3.6 上下文边界验收
 
-状态：**PARTIAL**。更新：2026-12-03T08:57:52+00:00。输入由 NeurX 原生 tokenizer 验证，数据在 `artifact/build/qwen36_phase4_20261203_arSx8J/`。
+状态：**PARTIAL**。更新：2026-12-03T09:45:23+00:00。输入由 NeurX 原生 tokenizer 验证，数据在 `artifact/build/qwen36_phase4_20261203_arSx8J/`。
 
 ## 代码审计
 
@@ -21,6 +21,7 @@
 | 2048 | 1 | 2048 | 1 | 1401.48 | 0 | PASS |
 | 2047 | 1 | 2047 | 1 | 1521.33 | 0 | PASS |
 | 2047 | 2 | 2047 | 2 | 1526.66 | 0 | PASS |
+| 1900 | 2 | 1900 | 2 | 1379.54 | 0 | PASS |
 
 命令：`artifact/build/qwen36_long_context_gpu/run_20261203_K9stA8/build/qwen35_chat MODEL MAX_OUTPUT < prompt`；每次日志、UTC 起止、退出码在 `boundary_logs/` 和 `boundary_results.csv`。首个长请求期间曾有低优先级编译，耗时不能作为无干扰性能基准。Cache 的实际配置见每次日志中的 TRACE_CACHE。
 
