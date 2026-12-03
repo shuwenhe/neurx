@@ -59,6 +59,17 @@ void check_prefill_expert_reuse() {
     throw std::runtime_error("decode cache failed to reuse the overlapping route");
   if (cached.forward(first, load, false).output != first_expected || reads != 5)
     throw std::runtime_error("decode cache did not evict least recently used weights");
+
+  MoESession seeded(config, weights, 8ULL << 20, 0);
+  const std::vector<float> last(input.end() - 4, input.end());
+  const auto last_expected = moe.forward(last, load, true).output;
+  reads = 0;
+  if (seeded.forward(input, load, false).output != expected || reads != 3)
+    throw std::runtime_error("seeding changed grouped prefill output or read count");
+  if (seeded.forward(last, load, false).output != last_expected || reads != 3)
+    throw std::runtime_error("grouped prefill did not preserve the final row's experts for decode");
+  if (seeded.forward(input, load, false).output != expected || reads != 4)
+    throw std::runtime_error("warm prefill did not reuse exactly the final row's experts");
 }
 
 int main(int argc, char** argv) {
