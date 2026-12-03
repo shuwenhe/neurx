@@ -6,6 +6,7 @@
 #include <limits>
 #include <mutex>
 #include <stdexcept>
+#include <utility>
 #include <string>
 
 namespace neurx::cuda::hybrid {
@@ -183,6 +184,28 @@ struct MoESession::Impl {
       upload_into(gate_up,weights.gate_up,gate_count,"expert gate_up");
       upload_into(down,weights.down,down_count,"expert down");
     }
+  }
+  std::pair<B*, B*> cache_expert(int32_t id,
+                                const std::function<ExpertWeights(int32_t)>& loader,
+                                size_t gate_count, size_t down_count) {
+    auto slot = std::find_if(decode_cache.begin(), decode_cache.end(),
+                             [id](const auto& entry) { return entry.id == id; });
+    const bool hit = slot != decode_cache.end();
+    if (!hit) {
+      slot = std::min_element(decode_cache.begin(), decode_cache.end(),
+                              [](const auto& a, const auto& b) { return a.last_use < b.last_use; });
+    }
+    const size_t index = slot - decode_cache.begin();
+    B* gate_up = cached_gate_up + index * gate_count;
+    B* down = cached_down + index * down_count;
+    if (!hit) {
+      slot->id = -1;
+      slot->last_use = 0;
+      upload_expert(gate_up, down, loader(id), gate_count, down_count);
+      slot->id = id;
+    }
+    slot->last_use = ++cache_clock;
+    return {gate_up, down};
   }
   void read(const float* ptr,std::vector<float>& out,int n){
     out.resize(size_t(n));ck(cudaMemcpy(out.data(),ptr,size_t(n)*sizeof(float),cudaMemcpyDeviceToHost));
@@ -367,34 +390,28 @@ MoETrace MoESession::forward(const std::vector<float>& input,const std::function
   }
   const size_t gate_count = size_t(2*c.intermediate)*c.hidden;
   const size_t down_count = size_t(c.hidden)*c.intermediate;
+  const bool use_cache = !collect_trace && !s.decode_cache.empty();
+  const auto last_row_experts = host_indices.cend() - c.top_k;
   int32_t loaded_expert = -1;
+  B* gate_up = s.expert_gate_up_bf16;
+  B* down = s.expert_down_bf16;
   for (const auto& route : routes) {
-    const B* x_token = s.x_bf16 + size_t(route.token)*c.hidden;
+    const B* x_token = s.x_bf16+size_t(route.token)*c.hidden;
     float* routed = s.routed_output + size_t(route.token)*c.hidden;
-    B* gate_up = s.expert_gate_up_bf16;
-    B* down = s.expert_down_bf16;
-    if (!collect_trace && tokens == 1 && !s.decode_cache.empty()) {
-      auto slot = std::find_if(s.decode_cache.begin(), s.decode_cache.end(), [&](const auto& entry) {
-        return entry.id == route.expert;
-      });
-      const bool hit = slot != s.decode_cache.end();
-      if (!hit) {
-        slot = std::min_element(s.decode_cache.begin(), s.decode_cache.end(), [](const auto& a, const auto& b) {
-          return a.last_use < b.last_use;
-        });
-      }
-      const size_t index = slot - s.decode_cache.begin();
-      gate_up = s.cached_gate_up + index * gate_count;
-      down = s.cached_down + index * down_count;
-      if (!hit) {
-        slot->id = -1;
-        slot->last_use = 0;
+    if (!group_prefill || route.expert != loaded_expert) {
+      // The final row's groups can upload directly to the existing decode cache.
+      if (use_cache && (tokens == 1 ||
+                        (group_prefill && std::find(last_row_experts, host_indices.cend(),
+                                                    route.expert) != host_indices.cend()))) {
+        const auto [cached_gate_up, cached_down] =
+            s.cache_expert(route.expert, expert_loader, gate_count, down_count);
+        gate_up = cached_gate_up;
+        down = cached_down;
+      } else {
+        gate_up = s.expert_gate_up_bf16;
+        down = s.expert_down_bf16;
         s.upload_expert(gate_up, down, expert_loader(route.expert), gate_count, down_count);
-        slot->id = route.expert;
       }
-      slot->last_use = ++s.cache_clock;
-    } else if (!group_prefill || route.expert != loaded_expert) {
-      s.upload_expert(gate_up, down, expert_loader(route.expert), gate_count, down_count);
       loaded_expert = route.expert;
     }
     expert_gate_up<<<blocks(c.intermediate),256>>>(x_token,gate_up,s.tmp_gate,s.tmp_up,c.hidden,c.intermediate,c.round_intermediates);

@@ -1,0 +1,3290 @@
+{
+  "schema_version": 1,
+  "baseline_commit": "42ccca147e7f918e488de4e06890da2c933833be",
+  "gpu": "NVIDIA GeForce RTX 4060 Ti",
+  "model_path": "/app/shuwen/model/Qwen3.6-35B-A3B",
+  "weights": "BF16",
+  "checkpoint_context": 262144,
+  "native_context": 2048,
+  "prefill_chunk": 32,
+  "model_shards": 26,
+  "weight_payload_bytes": 71903645408.0,
+  "evidence_directory": "artifact/build/qwen36_perf_20261203_s5A7eY",
+  "gpu_sampling_ms": 500,
+  "experiment": "independent processes, retained OS page cache, one benchmark request at a time",
+  "baseline_binary_sha256": "f1629b8d53928b52eb8494407d8f1229954238fc64f54b99ab7de73b6aabef2f",
+  "device_dram_bandwidth": {
+    "status": "BLOCKED",
+    "reason": "GPU counters require administrative profiling permission"
+  },
+  "baseline": {
+    "prefill32": {
+      "required": 3,
+      "completed": 3,
+      "passed": 3,
+      "status": "PASS",
+      "samples": [
+        {
+          "case": "prefill32",
+          "repetition": 1,
+          "status": "PASS",
+          "exit_code": 0,
+          "started_utc": "2026-12-03T13:01:55.872238+00:00",
+          "wall_s": 44.0563169800007,
+          "command": [
+            "/app/shuwen/neurx/artifact/build/qwen36_perf_20261203_s5A7eY/bin/qwen35_chat",
+            "/app/shuwen/model/Qwen3.6-35B-A3B",
+            "1"
+          ],
+          "prompt": "artifact/build/qwen36_perf_20261203_s5A7eY/prompts/prefill32.txt",
+          "prompt_sha256": "bbf7e99c74938ae4582afbeefdbccd1fb975abf4e7b1511f313b96c5006330b2",
+          "output_sha256": "fa649e968cd7276ea12cf659e683c2e49fa521d1d676e25f236888481c5ff1e5",
+          "expected_prompt_tokens": 32,
+          "expected_output_tokens": 1,
+          "metrics": {
+            "checkpoint_load_s": 0.00624442,
+            "weight_binding_s": 8.69437,
+            "tracked_device_bytes": 12010044192,
+            "prompt_tokens": 32,
+            "generated_tokens": 1,
+            "prefill_s": 34.4141,
+            "ttft_s": 34.4167,
+            "decode_s": 0.0,
+            "tpot_s": 0.0,
+            "decode_tokens_per_s": 0.0,
+            "peak_rss_kib": 359500,
+            "model_load_s": 8.700614419999999,
+            "prefill_tokens_per_s": 0.9298514271766515
+          },
+          "gpu": {
+            "samples": 88,
+            "peak_device_vram_mib": 11999,
+            "device_gpu_util_mean_pct": 21.75,
+            "device_gpu_util_peak_pct": 71,
+            "device_memory_activity_mean_pct": 0.9545454545454546
+          },
+          "evidence": "artifact/build/qwen36_perf_20261203_s5A7eY/baseline/prefill32_r1/result.json"
+        },
+        {
+          "case": "prefill32",
+          "repetition": 2,
+          "status": "PASS",
+          "exit_code": 0,
+          "started_utc": "2026-12-03T13:02:39.963599+00:00",
+          "wall_s": 44.260026254996774,
+          "command": [
+            "/app/shuwen/neurx/artifact/build/qwen36_perf_20261203_s5A7eY/bin/qwen35_chat",
+            "/app/shuwen/model/Qwen3.6-35B-A3B",
+            "1"
+          ],
+          "prompt": "artifact/build/qwen36_perf_20261203_s5A7eY/prompts/prefill32.txt",
+          "prompt_sha256": "bbf7e99c74938ae4582afbeefdbccd1fb975abf4e7b1511f313b96c5006330b2",
+          "output_sha256": "fa649e968cd7276ea12cf659e683c2e49fa521d1d676e25f236888481c5ff1e5",
+          "expected_prompt_tokens": 32,
+          "expected_output_tokens": 1,
+          "metrics": {
+            "checkpoint_load_s": 0.00622471,
+            "weight_binding_s": 9.29007,
+            "tracked_device_bytes": 12010044192,
+            "prompt_tokens": 32,
+            "generated_tokens": 1,
+            "prefill_s": 33.9847,
+            "ttft_s": 33.9872,
+            "decode_s": 0.0,
+            "tpot_s": 0.0,
+            "decode_tokens_per_s": 0.0,
+            "peak_rss_kib": 359580,
+            "model_load_s": 9.29629471,
+            "prefill_tokens_per_s": 0.9416001906740387
+          },
+          "gpu": {
+            "samples": 89,
+            "peak_device_vram_mib": 11999,
+            "device_gpu_util_mean_pct": 22.764044943820224,
+            "device_gpu_util_peak_pct": 68,
+            "device_memory_activity_mean_pct": 0.9887640449438202
+          },
+          "evidence": "artifact/build/qwen36_perf_20261203_s5A7eY/baseline/prefill32_r2/result.json"
+        },
+        {
+          "case": "prefill32",
+          "repetition": 3,
+          "status": "PASS",
+          "exit_code": 0,
+          "started_utc": "2026-12-03T13:03:24.593954+00:00",
+          "wall_s": 44.60207372500008,
+          "command": [
+            "/app/shuwen/neurx/artifact/build/qwen36_perf_20261203_s5A7eY/bin/qwen35_chat",
+            "/app/shuwen/model/Qwen3.6-35B-A3B",
+            "1"
+          ],
+          "prompt": "artifact/build/qwen36_perf_20261203_s5A7eY/prompts/prefill32.txt",
+          "prompt_sha256": "bbf7e99c74938ae4582afbeefdbccd1fb975abf4e7b1511f313b96c5006330b2",
+          "output_sha256": "fa649e968cd7276ea12cf659e683c2e49fa521d1d676e25f236888481c5ff1e5",
+          "expected_prompt_tokens": 32,
+          "expected_output_tokens": 1,
+          "metrics": {
+            "checkpoint_load_s": 0.00732541,
+            "weight_binding_s": 8.82396,
+            "tracked_device_bytes": 12010044192,
+            "prompt_tokens": 32,
+            "generated_tokens": 1,
+            "prefill_s": 34.7944,
+            "ttft_s": 34.7973,
+            "decode_s": 0.0,
+            "tpot_s": 0.0,
+            "decode_tokens_per_s": 0.0,
+            "peak_rss_kib": 359552,
+            "model_load_s": 8.83128541,
+            "prefill_tokens_per_s": 0.9196882256914906
+          },
+          "gpu": {
+            "samples": 90,
+            "peak_device_vram_mib": 11999,
+            "device_gpu_util_mean_pct": 22.27777777777778,
+            "device_gpu_util_peak_pct": 69,
+            "device_memory_activity_mean_pct": 1.4444444444444444
+          },
+          "evidence": "artifact/build/qwen36_perf_20261203_s5A7eY/baseline/prefill32_r3/result.json"
+        }
+      ],
+      "measurements": {
+        "model_load_s": {
+          "median": 8.83128541,
+          "min": 8.700614419999999,
+          "max": 9.29629471
+        },
+        "ttft_s": {
+          "median": 34.4167,
+          "min": 33.9872,
+          "max": 34.7973
+        },
+        "prefill_tokens_per_s": {
+          "median": 0.9298514271766515,
+          "min": 0.9196882256914906,
+          "max": 0.9416001906740387
+        },
+        "decode_tokens_per_s": null,
+        "peak_device_vram_mib": {
+          "median": 11999,
+          "min": 11999,
+          "max": 11999
+        },
+        "peak_rss_kib": {
+          "median": 359552,
+          "min": 359500,
+          "max": 359580
+        },
+        "device_gpu_util_mean_pct": {
+          "median": 22.27777777777778,
+          "min": 21.75,
+          "max": 22.764044943820224
+        },
+        "device_memory_activity_mean_pct": {
+          "median": 0.9887640449438202,
+          "min": 0.9545454545454546,
+          "max": 1.4444444444444444
+        }
+      },
+      "input_tokens": 32,
+      "output_tokens": 1
+    },
+    "prefill128": {
+      "required": 3,
+      "completed": 3,
+      "passed": 3,
+      "status": "PASS",
+      "samples": [
+        {
+          "case": "prefill128",
+          "repetition": 1,
+          "status": "PASS",
+          "exit_code": 0,
+          "started_utc": "2026-12-03T13:05:51.022964+00:00",
+          "wall_s": 104.5503586180057,
+          "command": [
+            "/app/shuwen/neurx/artifact/build/qwen36_perf_20261203_s5A7eY/bin/qwen35_chat",
+            "/app/shuwen/model/Qwen3.6-35B-A3B",
+            "1"
+          ],
+          "prompt": "artifact/build/qwen36_perf_20261203_s5A7eY/prompts/prefill128.txt",
+          "prompt_sha256": "c6e4f83cb6c228eb84d5bc030a423c21f272d15b68871691914226b942c1e069",
+          "output_sha256": "fa649e968cd7276ea12cf659e683c2e49fa521d1d676e25f236888481c5ff1e5",
+          "expected_prompt_tokens": 128,
+          "expected_output_tokens": 1,
+          "metrics": {
+            "checkpoint_load_s": 0.00617551,
+            "weight_binding_s": 8.74745,
+            "tracked_device_bytes": 12010044192,
+            "prompt_tokens": 128,
+            "generated_tokens": 1,
+            "prefill_s": 94.8425,
+            "ttft_s": 94.8449,
+            "decode_s": 0.0,
+            "tpot_s": 0.0,
+            "decode_tokens_per_s": 0.0,
+            "peak_rss_kib": 359504,
+            "model_load_s": 8.75362551,
+            "prefill_tokens_per_s": 1.349605925613517
+          },
+          "gpu": {
+            "samples": 209,
+            "peak_device_vram_mib": 11999,
+            "device_gpu_util_mean_pct": 32.688995215311,
+            "device_gpu_util_peak_pct": 98,
+            "device_memory_activity_mean_pct": 1.5311004784688995
+          },
+          "evidence": "artifact/build/qwen36_perf_20261203_s5A7eY/baseline/prefill128_r1/result.json"
+        },
+        {
+          "case": "prefill128",
+          "repetition": 2,
+          "status": "PASS",
+          "exit_code": 0,
+          "started_utc": "2026-12-03T13:07:35.693121+00:00",
+          "wall_s": 113.39119825400121,
+          "command": [
+            "/app/shuwen/neurx/artifact/build/qwen36_perf_20261203_s5A7eY/bin/qwen35_chat",
+            "/app/shuwen/model/Qwen3.6-35B-A3B",
+            "1"
+          ],
+          "prompt": "artifact/build/qwen36_perf_20261203_s5A7eY/prompts/prefill128.txt",
+          "prompt_sha256": "c6e4f83cb6c228eb84d5bc030a423c21f272d15b68871691914226b942c1e069",
+          "output_sha256": "fa649e968cd7276ea12cf659e683c2e49fa521d1d676e25f236888481c5ff1e5",
+          "expected_prompt_tokens": 128,
+          "expected_output_tokens": 1,
+          "metrics": {
+            "checkpoint_load_s": 0.00623019,
+            "weight_binding_s": 8.45545,
+            "tracked_device_bytes": 12010044192,
+            "prompt_tokens": 128,
+            "generated_tokens": 1,
+            "prefill_s": 104.024,
+            "ttft_s": 104.026,
+            "decode_s": 0.0,
+            "tpot_s": 0.0,
+            "decode_tokens_per_s": 0.0,
+            "peak_rss_kib": 359644,
+            "model_load_s": 8.461680190000001,
+            "prefill_tokens_per_s": 1.2304852726293931
+          },
+          "gpu": {
+            "samples": 227,
+            "peak_device_vram_mib": 11999,
+            "device_gpu_util_mean_pct": 29.26872246696035,
+            "device_gpu_util_peak_pct": 74,
+            "device_memory_activity_mean_pct": 1.171806167400881
+          },
+          "evidence": "artifact/build/qwen36_perf_20261203_s5A7eY/baseline/prefill128_r2/result.json"
+        },
+        {
+          "case": "prefill128",
+          "repetition": 3,
+          "status": "PASS",
+          "exit_code": 0,
+          "started_utc": "2026-12-03T13:09:29.352996+00:00",
+          "wall_s": 113.85809415699623,
+          "command": [
+            "/app/shuwen/neurx/artifact/build/qwen36_perf_20261203_s5A7eY/bin/qwen35_chat",
+            "/app/shuwen/model/Qwen3.6-35B-A3B",
+            "1"
+          ],
+          "prompt": "artifact/build/qwen36_perf_20261203_s5A7eY/prompts/prefill128.txt",
+          "prompt_sha256": "c6e4f83cb6c228eb84d5bc030a423c21f272d15b68871691914226b942c1e069",
+          "output_sha256": "fa649e968cd7276ea12cf659e683c2e49fa521d1d676e25f236888481c5ff1e5",
+          "expected_prompt_tokens": 128,
+          "expected_output_tokens": 1,
+          "metrics": {
+            "checkpoint_load_s": 0.0062207,
+            "weight_binding_s": 8.7464,
+            "tracked_device_bytes": 12010044192,
+            "prompt_tokens": 128,
+            "generated_tokens": 1,
+            "prefill_s": 104.18,
+            "ttft_s": 104.182,
+            "decode_s": 0.0,
+            "tpot_s": 0.0,
+            "decode_tokens_per_s": 0.0,
+            "peak_rss_kib": 359460,
+            "model_load_s": 8.7526207,
+            "prefill_tokens_per_s": 1.2286427337300825
+          },
+          "gpu": {
+            "samples": 228,
+            "peak_device_vram_mib": 11999,
+            "device_gpu_util_mean_pct": 29.736842105263158,
+            "device_gpu_util_peak_pct": 81,
+            "device_memory_activity_mean_pct": 1.3508771929824561
+          },
+          "evidence": "artifact/build/qwen36_perf_20261203_s5A7eY/baseline/prefill128_r3/result.json"
+        }
+      ],
+      "measurements": {
+        "model_load_s": {
+          "median": 8.7526207,
+          "min": 8.461680190000001,
+          "max": 8.75362551
+        },
+        "ttft_s": {
+          "median": 104.026,
+          "min": 94.8449,
+          "max": 104.182
+        },
+        "prefill_tokens_per_s": {
+          "median": 1.2304852726293931,
+          "min": 1.2286427337300825,
+          "max": 1.349605925613517
+        },
+        "decode_tokens_per_s": null,
+        "peak_device_vram_mib": {
+          "median": 11999,
+          "min": 11999,
+          "max": 11999
+        },
+        "peak_rss_kib": {
+          "median": 359504,
+          "min": 359460,
+          "max": 359644
+        },
+        "device_gpu_util_mean_pct": {
+          "median": 29.736842105263158,
+          "min": 29.26872246696035,
+          "max": 32.688995215311
+        },
+        "device_memory_activity_mean_pct": {
+          "median": 1.3508771929824561,
+          "min": 1.171806167400881,
+          "max": 1.5311004784688995
+        }
+      },
+      "input_tokens": 128,
+      "output_tokens": 1
+    },
+    "prefill512": {
+      "required": 3,
+      "completed": 0,
+      "passed": 0,
+      "status": "PENDING",
+      "samples": [],
+      "measurements": {
+        "model_load_s": null,
+        "ttft_s": null,
+        "prefill_tokens_per_s": null,
+        "decode_tokens_per_s": null,
+        "peak_device_vram_mib": null,
+        "peak_rss_kib": null,
+        "device_gpu_util_mean_pct": null,
+        "device_memory_activity_mean_pct": null
+      },
+      "input_tokens": 512,
+      "output_tokens": 1
+    },
+    "prefill1024": {
+      "required": 3,
+      "completed": 0,
+      "passed": 0,
+      "status": "PENDING",
+      "samples": [],
+      "measurements": {
+        "model_load_s": null,
+        "ttft_s": null,
+        "prefill_tokens_per_s": null,
+        "decode_tokens_per_s": null,
+        "peak_device_vram_mib": null,
+        "peak_rss_kib": null,
+        "device_gpu_util_mean_pct": null,
+        "device_memory_activity_mean_pct": null
+      },
+      "input_tokens": 1024,
+      "output_tokens": 1
+    },
+    "prefill1900": {
+      "required": 3,
+      "completed": 0,
+      "passed": 0,
+      "status": "PENDING",
+      "samples": [],
+      "measurements": {
+        "model_load_s": null,
+        "ttft_s": null,
+        "prefill_tokens_per_s": null,
+        "decode_tokens_per_s": null,
+        "peak_device_vram_mib": null,
+        "peak_rss_kib": null,
+        "device_gpu_util_mean_pct": null,
+        "device_memory_activity_mean_pct": null
+      },
+      "input_tokens": 1900,
+      "output_tokens": 1
+    },
+    "prefill2047": {
+      "required": 3,
+      "completed": 0,
+      "passed": 0,
+      "status": "PENDING",
+      "samples": [],
+      "measurements": {
+        "model_load_s": null,
+        "ttft_s": null,
+        "prefill_tokens_per_s": null,
+        "decode_tokens_per_s": null,
+        "peak_device_vram_mib": null,
+        "peak_rss_kib": null,
+        "device_gpu_util_mean_pct": null,
+        "device_memory_activity_mean_pct": null
+      },
+      "input_tokens": 2047,
+      "output_tokens": 1
+    },
+    "decode32_8": {
+      "required": 3,
+      "completed": 3,
+      "passed": 3,
+      "status": "PASS",
+      "samples": [
+        {
+          "case": "decode32_8",
+          "repetition": 1,
+          "status": "PASS",
+          "exit_code": 0,
+          "started_utc": "2026-12-03T13:11:25.770298+00:00",
+          "wall_s": 48.66791374100285,
+          "command": [
+            "/app/shuwen/neurx/artifact/build/qwen36_perf_20261203_s5A7eY/bin/qwen35_chat",
+            "/app/shuwen/model/Qwen3.6-35B-A3B",
+            "8"
+          ],
+          "gpu_uuid": "GPU-08bdb9d9-7a10-86d7-0551-25f7047115cf",
+          "binary_sha256": "f1629b8d53928b52eb8494407d8f1229954238fc64f54b99ab7de73b6aabef2f",
+          "missing_measurements": [],
+          "prompt": "artifact/build/qwen36_perf_20261203_s5A7eY/prompts/decode32.txt",
+          "prompt_sha256": "2a6f3becc8f480c8b00cc845705f06bde4d7fbddf8c9859512ccdd0aa8f3bd5c",
+          "output_sha256": "445cfcc5d0ee71ab8cecc47c166b0335e05089991b9d75e07b17854950cbcfb3",
+          "expected_prompt_tokens": 32,
+          "expected_output_tokens": 8,
+          "metrics": {
+            "checkpoint_load_s": 0.00622135,
+            "weight_binding_s": 8.25459,
+            "tracked_device_bytes": 12010044192,
+            "prompt_tokens": 32,
+            "generated_tokens": 8,
+            "prefill_s": 30.4897,
+            "ttft_s": 30.4904,
+            "decode_s": 9.03599,
+            "tpot_s": 1.29086,
+            "decode_tokens_per_s": 0.77468,
+            "peak_rss_kib": 359600,
+            "model_load_s": 8.26081135,
+            "prefill_tokens_per_s": 1.0495347609192613
+          },
+          "gpu": {
+            "samples": 98,
+            "peak_device_vram_mib": 11999,
+            "device_gpu_util_mean_pct": 27.06122448979592,
+            "device_gpu_util_peak_pct": 74,
+            "device_memory_activity_mean_pct": 1.9387755102040816
+          },
+          "evidence": "artifact/build/qwen36_perf_20261203_s5A7eY/baseline/decode32_8_r1/result.json"
+        },
+        {
+          "case": "decode32_8",
+          "repetition": 2,
+          "status": "PASS",
+          "exit_code": 0,
+          "started_utc": "2026-12-03T13:12:14.854452+00:00",
+          "wall_s": 41.6695227329983,
+          "command": [
+            "/app/shuwen/neurx/artifact/build/qwen36_perf_20261203_s5A7eY/bin/qwen35_chat",
+            "/app/shuwen/model/Qwen3.6-35B-A3B",
+            "8"
+          ],
+          "gpu_uuid": "GPU-08bdb9d9-7a10-86d7-0551-25f7047115cf",
+          "binary_sha256": "f1629b8d53928b52eb8494407d8f1229954238fc64f54b99ab7de73b6aabef2f",
+          "missing_measurements": [],
+          "prompt": "artifact/build/qwen36_perf_20261203_s5A7eY/prompts/decode32.txt",
+          "prompt_sha256": "2a6f3becc8f480c8b00cc845705f06bde4d7fbddf8c9859512ccdd0aa8f3bd5c",
+          "output_sha256": "445cfcc5d0ee71ab8cecc47c166b0335e05089991b9d75e07b17854950cbcfb3",
+          "expected_prompt_tokens": 32,
+          "expected_output_tokens": 8,
+          "metrics": {
+            "checkpoint_load_s": 0.00636309,
+            "weight_binding_s": 7.36632,
+            "tracked_device_bytes": 12010044192,
+            "prompt_tokens": 32,
+            "generated_tokens": 8,
+            "prefill_s": 24.6044,
+            "ttft_s": 24.6051,
+            "decode_s": 8.92378,
+            "tpot_s": 1.27483,
+            "decode_tokens_per_s": 0.784421,
+            "peak_rss_kib": 359656,
+            "model_load_s": 7.37268309,
+            "prefill_tokens_per_s": 1.3005803839963586
+          },
+          "gpu": {
+            "samples": 84,
+            "peak_device_vram_mib": 11999,
+            "device_gpu_util_mean_pct": 28.571428571428573,
+            "device_gpu_util_peak_pct": 74,
+            "device_memory_activity_mean_pct": 1.7023809523809523
+          },
+          "evidence": "artifact/build/qwen36_perf_20261203_s5A7eY/baseline/decode32_8_r2/result.json"
+        },
+        {
+          "case": "decode32_8",
+          "repetition": 3,
+          "status": "PASS",
+          "exit_code": 0,
+          "started_utc": "2026-12-03T13:12:56.939820+00:00",
+          "wall_s": 45.97909390299901,
+          "command": [
+            "/app/shuwen/neurx/artifact/build/qwen36_perf_20261203_s5A7eY/bin/qwen35_chat",
+            "/app/shuwen/model/Qwen3.6-35B-A3B",
+            "8"
+          ],
+          "gpu_uuid": "GPU-08bdb9d9-7a10-86d7-0551-25f7047115cf",
+          "binary_sha256": "f1629b8d53928b52eb8494407d8f1229954238fc64f54b99ab7de73b6aabef2f",
+          "missing_measurements": [],
+          "prompt": "artifact/build/qwen36_perf_20261203_s5A7eY/prompts/decode32.txt",
+          "prompt_sha256": "2a6f3becc8f480c8b00cc845705f06bde4d7fbddf8c9859512ccdd0aa8f3bd5c",
+          "output_sha256": "445cfcc5d0ee71ab8cecc47c166b0335e05089991b9d75e07b17854950cbcfb3",
+          "expected_prompt_tokens": 32,
+          "expected_output_tokens": 8,
+          "metrics": {
+            "checkpoint_load_s": 0.00663448,
+            "weight_binding_s": 7.47328,
+            "tracked_device_bytes": 12010044192,
+            "prompt_tokens": 32,
+            "generated_tokens": 8,
+            "prefill_s": 27.014,
+            "ttft_s": 27.0164,
+            "decode_s": 10.5927,
+            "tpot_s": 1.51324,
+            "decode_tokens_per_s": 0.660835,
+            "peak_rss_kib": 359608,
+            "model_load_s": 7.47991448,
+            "prefill_tokens_per_s": 1.1845709632042645
+          },
+          "gpu": {
+            "samples": 92,
+            "peak_device_vram_mib": 11999,
+            "device_gpu_util_mean_pct": 25.152173913043477,
+            "device_gpu_util_peak_pct": 75,
+            "device_memory_activity_mean_pct": 1.0434782608695652
+          },
+          "evidence": "artifact/build/qwen36_perf_20261203_s5A7eY/baseline/decode32_8_r3/result.json"
+        }
+      ],
+      "measurements": {
+        "model_load_s": {
+          "median": 7.47991448,
+          "min": 7.37268309,
+          "max": 8.26081135
+        },
+        "ttft_s": {
+          "median": 27.0164,
+          "min": 24.6051,
+          "max": 30.4904
+        },
+        "prefill_tokens_per_s": {
+          "median": 1.1845709632042645,
+          "min": 1.0495347609192613,
+          "max": 1.3005803839963586
+        },
+        "decode_tokens_per_s": {
+          "median": 0.77468,
+          "min": 0.660835,
+          "max": 0.784421
+        },
+        "peak_device_vram_mib": {
+          "median": 11999,
+          "min": 11999,
+          "max": 11999
+        },
+        "peak_rss_kib": {
+          "median": 359608,
+          "min": 359600,
+          "max": 359656
+        },
+        "device_gpu_util_mean_pct": {
+          "median": 27.06122448979592,
+          "min": 25.152173913043477,
+          "max": 28.571428571428573
+        },
+        "device_memory_activity_mean_pct": {
+          "median": 1.7023809523809523,
+          "min": 1.0434782608695652,
+          "max": 1.9387755102040816
+        }
+      },
+      "input_tokens": 32,
+      "output_tokens": 8
+    },
+    "decode32_32": {
+      "required": 3,
+      "completed": 3,
+      "passed": 3,
+      "status": "PASS",
+      "samples": [
+        {
+          "case": "decode32_32",
+          "repetition": 1,
+          "status": "PASS",
+          "exit_code": 0,
+          "started_utc": "2026-12-03T13:13:43.036580+00:00",
+          "wall_s": 72.74973537500045,
+          "command": [
+            "/app/shuwen/neurx/artifact/build/qwen36_perf_20261203_s5A7eY/bin/qwen35_chat",
+            "/app/shuwen/model/Qwen3.6-35B-A3B",
+            "32"
+          ],
+          "gpu_uuid": "GPU-08bdb9d9-7a10-86d7-0551-25f7047115cf",
+          "binary_sha256": "f1629b8d53928b52eb8494407d8f1229954238fc64f54b99ab7de73b6aabef2f",
+          "missing_measurements": [],
+          "prompt": "artifact/build/qwen36_perf_20261203_s5A7eY/prompts/decode32.txt",
+          "prompt_sha256": "2a6f3becc8f480c8b00cc845705f06bde4d7fbddf8c9859512ccdd0aa8f3bd5c",
+          "output_sha256": "a650fd34eadd1381f44f714c80f1890b132e9fb942328f48dd056aa95141a205",
+          "expected_prompt_tokens": 32,
+          "expected_output_tokens": 32,
+          "metrics": {
+            "checkpoint_load_s": 0.00628695,
+            "weight_binding_s": 8.66108,
+            "tracked_device_bytes": 12010044192,
+            "prompt_tokens": 32,
+            "generated_tokens": 32,
+            "prefill_s": 33.409,
+            "ttft_s": 33.4119,
+            "decode_s": 29.7762,
+            "tpot_s": 0.960521,
+            "decode_tokens_per_s": 1.0411,
+            "peak_rss_kib": 359580,
+            "model_load_s": 8.66736695,
+            "prefill_tokens_per_s": 0.9578257355802329
+          },
+          "gpu": {
+            "samples": 146,
+            "peak_device_vram_mib": 11999,
+            "device_gpu_util_mean_pct": 27.267123287671232,
+            "device_gpu_util_peak_pct": 69,
+            "device_memory_activity_mean_pct": 1.952054794520548
+          },
+          "evidence": "artifact/build/qwen36_perf_20261203_s5A7eY/baseline/decode32_32_r1/result.json"
+        },
+        {
+          "case": "decode32_32",
+          "repetition": 2,
+          "status": "PASS",
+          "exit_code": 0,
+          "started_utc": "2026-12-03T13:14:56.153566+00:00",
+          "wall_s": 67.352002075997,
+          "command": [
+            "/app/shuwen/neurx/artifact/build/qwen36_perf_20261203_s5A7eY/bin/qwen35_chat",
+            "/app/shuwen/model/Qwen3.6-35B-A3B",
+            "32"
+          ],
+          "gpu_uuid": "GPU-08bdb9d9-7a10-86d7-0551-25f7047115cf",
+          "binary_sha256": "f1629b8d53928b52eb8494407d8f1229954238fc64f54b99ab7de73b6aabef2f",
+          "missing_measurements": [],
+          "prompt": "artifact/build/qwen36_perf_20261203_s5A7eY/prompts/decode32.txt",
+          "prompt_sha256": "2a6f3becc8f480c8b00cc845705f06bde4d7fbddf8c9859512ccdd0aa8f3bd5c",
+          "output_sha256": "a650fd34eadd1381f44f714c80f1890b132e9fb942328f48dd056aa95141a205",
+          "expected_prompt_tokens": 32,
+          "expected_output_tokens": 32,
+          "metrics": {
+            "checkpoint_load_s": 0.00635475,
+            "weight_binding_s": 7.32061,
+            "tracked_device_bytes": 12010044192,
+            "prompt_tokens": 32,
+            "generated_tokens": 32,
+            "prefill_s": 24.729,
+            "ttft_s": 24.7298,
+            "decode_s": 34.464,
+            "tpot_s": 1.11174,
+            "decode_tokens_per_s": 0.899489,
+            "peak_rss_kib": 359584,
+            "model_load_s": 7.32696475,
+            "prefill_tokens_per_s": 1.294027255449068
+          },
+          "gpu": {
+            "samples": 135,
+            "peak_device_vram_mib": 11999,
+            "device_gpu_util_mean_pct": 32.370370370370374,
+            "device_gpu_util_peak_pct": 75,
+            "device_memory_activity_mean_pct": 2.4
+          },
+          "evidence": "artifact/build/qwen36_perf_20261203_s5A7eY/baseline/decode32_32_r2/result.json"
+        },
+        {
+          "case": "decode32_32",
+          "repetition": 3,
+          "status": "PASS",
+          "exit_code": 0,
+          "started_utc": "2026-12-03T13:16:03.775505+00:00",
+          "wall_s": 79.54511428399564,
+          "command": [
+            "/app/shuwen/neurx/artifact/build/qwen36_perf_20261203_s5A7eY/bin/qwen35_chat",
+            "/app/shuwen/model/Qwen3.6-35B-A3B",
+            "32"
+          ],
+          "gpu_uuid": "GPU-08bdb9d9-7a10-86d7-0551-25f7047115cf",
+          "binary_sha256": "f1629b8d53928b52eb8494407d8f1229954238fc64f54b99ab7de73b6aabef2f",
+          "missing_measurements": [],
+          "prompt": "artifact/build/qwen36_perf_20261203_s5A7eY/prompts/decode32.txt",
+          "prompt_sha256": "2a6f3becc8f480c8b00cc845705f06bde4d7fbddf8c9859512ccdd0aa8f3bd5c",
+          "output_sha256": "a650fd34eadd1381f44f714c80f1890b132e9fb942328f48dd056aa95141a205",
+          "expected_prompt_tokens": 32,
+          "expected_output_tokens": 32,
+          "metrics": {
+            "checkpoint_load_s": 0.00621788,
+            "weight_binding_s": 8.66111,
+            "tracked_device_bytes": 12010044192,
+            "prompt_tokens": 32,
+            "generated_tokens": 32,
+            "prefill_s": 33.6134,
+            "ttft_s": 33.6157,
+            "decode_s": 36.3521,
+            "tpot_s": 1.17265,
+            "decode_tokens_per_s": 0.852769,
+            "peak_rss_kib": 359464,
+            "model_load_s": 8.66732788,
+            "prefill_tokens_per_s": 0.9520012852017351
+          },
+          "gpu": {
+            "samples": 159,
+            "peak_device_vram_mib": 11999,
+            "device_gpu_util_mean_pct": 24.540880503144653,
+            "device_gpu_util_peak_pct": 55,
+            "device_memory_activity_mean_pct": 1.5660377358490567
+          },
+          "evidence": "artifact/build/qwen36_perf_20261203_s5A7eY/baseline/decode32_32_r3/result.json"
+        }
+      ],
+      "measurements": {
+        "model_load_s": {
+          "median": 8.66732788,
+          "min": 7.32696475,
+          "max": 8.66736695
+        },
+        "ttft_s": {
+          "median": 33.4119,
+          "min": 24.7298,
+          "max": 33.6157
+        },
+        "prefill_tokens_per_s": {
+          "median": 0.9578257355802329,
+          "min": 0.9520012852017351,
+          "max": 1.294027255449068
+        },
+        "decode_tokens_per_s": {
+          "median": 0.899489,
+          "min": 0.852769,
+          "max": 1.0411
+        },
+        "peak_device_vram_mib": {
+          "median": 11999,
+          "min": 11999,
+          "max": 11999
+        },
+        "peak_rss_kib": {
+          "median": 359580,
+          "min": 359464,
+          "max": 359584
+        },
+        "device_gpu_util_mean_pct": {
+          "median": 27.267123287671232,
+          "min": 24.540880503144653,
+          "max": 32.370370370370374
+        },
+        "device_memory_activity_mean_pct": {
+          "median": 1.952054794520548,
+          "min": 1.5660377358490567,
+          "max": 2.4
+        }
+      },
+      "input_tokens": 32,
+      "output_tokens": 32
+    },
+    "decode32_64": {
+      "required": 3,
+      "completed": 3,
+      "passed": 3,
+      "status": "PASS",
+      "samples": [
+        {
+          "case": "decode32_64",
+          "repetition": 1,
+          "status": "PASS",
+          "exit_code": 0,
+          "started_utc": "2026-12-03T13:17:23.441037+00:00",
+          "wall_s": 113.60117378999712,
+          "command": [
+            "/app/shuwen/neurx/artifact/build/qwen36_perf_20261203_s5A7eY/bin/qwen35_chat",
+            "/app/shuwen/model/Qwen3.6-35B-A3B",
+            "64"
+          ],
+          "gpu_uuid": "GPU-08bdb9d9-7a10-86d7-0551-25f7047115cf",
+          "binary_sha256": "f1629b8d53928b52eb8494407d8f1229954238fc64f54b99ab7de73b6aabef2f",
+          "missing_measurements": [],
+          "prompt": "artifact/build/qwen36_perf_20261203_s5A7eY/prompts/decode32.txt",
+          "prompt_sha256": "2a6f3becc8f480c8b00cc845705f06bde4d7fbddf8c9859512ccdd0aa8f3bd5c",
+          "output_sha256": "93d8293e098a811eeb3503e59a9abeaac2a83dc085a1633c81889146d630c452",
+          "expected_prompt_tokens": 32,
+          "expected_output_tokens": 64,
+          "metrics": {
+            "checkpoint_load_s": 0.0061813,
+            "weight_binding_s": 8.6246,
+            "tracked_device_bytes": 12010044192,
+            "prompt_tokens": 32,
+            "generated_tokens": 64,
+            "prefill_s": 33.2823,
+            "ttft_s": 33.2847,
+            "decode_s": 70.7872,
+            "tpot_s": 1.12361,
+            "decode_tokens_per_s": 0.889992,
+            "peak_rss_kib": 359596,
+            "model_load_s": 8.630781299999999,
+            "prefill_tokens_per_s": 0.9614720136529026
+          },
+          "gpu": {
+            "samples": 227,
+            "peak_device_vram_mib": 11999,
+            "device_gpu_util_mean_pct": 26.52863436123348,
+            "device_gpu_util_peak_pct": 86,
+            "device_memory_activity_mean_pct": 2.537444933920705
+          },
+          "evidence": "artifact/build/qwen36_perf_20261203_s5A7eY/baseline/decode32_64_r1/result.json"
+        },
+        {
+          "case": "decode32_64",
+          "repetition": 2,
+          "status": "PASS",
+          "exit_code": 0,
+          "started_utc": "2026-12-03T13:19:17.111274+00:00",
+          "wall_s": 114.52355275199807,
+          "command": [
+            "/app/shuwen/neurx/artifact/build/qwen36_perf_20261203_s5A7eY/bin/qwen35_chat",
+            "/app/shuwen/model/Qwen3.6-35B-A3B",
+            "64"
+          ],
+          "gpu_uuid": "GPU-08bdb9d9-7a10-86d7-0551-25f7047115cf",
+          "binary_sha256": "f1629b8d53928b52eb8494407d8f1229954238fc64f54b99ab7de73b6aabef2f",
+          "missing_measurements": [],
+          "prompt": "artifact/build/qwen36_perf_20261203_s5A7eY/prompts/decode32.txt",
+          "prompt_sha256": "2a6f3becc8f480c8b00cc845705f06bde4d7fbddf8c9859512ccdd0aa8f3bd5c",
+          "output_sha256": "93d8293e098a811eeb3503e59a9abeaac2a83dc085a1633c81889146d630c452",
+          "expected_prompt_tokens": 32,
+          "expected_output_tokens": 64,
+          "metrics": {
+            "checkpoint_load_s": 0.00930501,
+            "weight_binding_s": 8.64675,
+            "tracked_device_bytes": 12010044192,
+            "prompt_tokens": 32,
+            "generated_tokens": 64,
+            "prefill_s": 33.5495,
+            "ttft_s": 33.5519,
+            "decode_s": 71.4251,
+            "tpot_s": 1.13373,
+            "decode_tokens_per_s": 0.882043,
+            "peak_rss_kib": 359360,
+            "model_load_s": 8.656055010000001,
+            "prefill_tokens_per_s": 0.9538145128839476
+          },
+          "gpu": {
+            "samples": 229,
+            "peak_device_vram_mib": 11999,
+            "device_gpu_util_mean_pct": 25.694323144104803,
+            "device_gpu_util_peak_pct": 68,
+            "device_memory_activity_mean_pct": 2.458515283842795
+          },
+          "evidence": "artifact/build/qwen36_perf_20261203_s5A7eY/baseline/decode32_64_r2/result.json"
+        },
+        {
+          "case": "decode32_64",
+          "repetition": 3,
+          "status": "PASS",
+          "exit_code": 0,
+          "started_utc": "2026-12-03T13:21:11.805019+00:00",
+          "wall_s": 112.01640767000208,
+          "command": [
+            "/app/shuwen/neurx/artifact/build/qwen36_perf_20261203_s5A7eY/bin/qwen35_chat",
+            "/app/shuwen/model/Qwen3.6-35B-A3B",
+            "64"
+          ],
+          "gpu_uuid": "GPU-08bdb9d9-7a10-86d7-0551-25f7047115cf",
+          "binary_sha256": "f1629b8d53928b52eb8494407d8f1229954238fc64f54b99ab7de73b6aabef2f",
+          "missing_measurements": [],
+          "prompt": "artifact/build/qwen36_perf_20261203_s5A7eY/prompts/decode32.txt",
+          "prompt_sha256": "2a6f3becc8f480c8b00cc845705f06bde4d7fbddf8c9859512ccdd0aa8f3bd5c",
+          "output_sha256": "93d8293e098a811eeb3503e59a9abeaac2a83dc085a1633c81889146d630c452",
+          "expected_prompt_tokens": 32,
+          "expected_output_tokens": 64,
+          "metrics": {
+            "checkpoint_load_s": 0.00617702,
+            "weight_binding_s": 8.78291,
+            "tracked_device_bytes": 12010044192,
+            "prompt_tokens": 32,
+            "generated_tokens": 64,
+            "prefill_s": 33.2508,
+            "ttft_s": 33.2531,
+            "decode_s": 69.0562,
+            "tpot_s": 1.09613,
+            "decode_tokens_per_s": 0.9123,
+            "peak_rss_kib": 359508,
+            "model_load_s": 8.78908702,
+            "prefill_tokens_per_s": 0.9623828599612642
+          },
+          "gpu": {
+            "samples": 224,
+            "peak_device_vram_mib": 11999,
+            "device_gpu_util_mean_pct": 26.491071428571427,
+            "device_gpu_util_peak_pct": 73,
+            "device_memory_activity_mean_pct": 2.3973214285714284
+          },
+          "evidence": "artifact/build/qwen36_perf_20261203_s5A7eY/baseline/decode32_64_r3/result.json"
+        }
+      ],
+      "measurements": {
+        "model_load_s": {
+          "median": 8.656055010000001,
+          "min": 8.630781299999999,
+          "max": 8.78908702
+        },
+        "ttft_s": {
+          "median": 33.2847,
+          "min": 33.2531,
+          "max": 33.5519
+        },
+        "prefill_tokens_per_s": {
+          "median": 0.9614720136529026,
+          "min": 0.9538145128839476,
+          "max": 0.9623828599612642
+        },
+        "decode_tokens_per_s": {
+          "median": 0.889992,
+          "min": 0.882043,
+          "max": 0.9123
+        },
+        "peak_device_vram_mib": {
+          "median": 11999,
+          "min": 11999,
+          "max": 11999
+        },
+        "peak_rss_kib": {
+          "median": 359508,
+          "min": 359360,
+          "max": 359596
+        },
+        "device_gpu_util_mean_pct": {
+          "median": 26.491071428571427,
+          "min": 25.694323144104803,
+          "max": 26.52863436123348
+        },
+        "device_memory_activity_mean_pct": {
+          "median": 2.458515283842795,
+          "min": 2.3973214285714284,
+          "max": 2.537444933920705
+        }
+      },
+      "input_tokens": 32,
+      "output_tokens": 64
+    },
+    "decode32_128": {
+      "required": 3,
+      "completed": 3,
+      "passed": 3,
+      "status": "PASS",
+      "samples": [
+        {
+          "case": "decode32_128",
+          "repetition": 1,
+          "status": "PASS",
+          "exit_code": 0,
+          "started_utc": "2026-12-03T13:23:03.991087+00:00",
+          "wall_s": 178.83312736100197,
+          "command": [
+            "/app/shuwen/neurx/artifact/build/qwen36_perf_20261203_s5A7eY/bin/qwen35_chat",
+            "/app/shuwen/model/Qwen3.6-35B-A3B",
+            "128"
+          ],
+          "gpu_uuid": "GPU-08bdb9d9-7a10-86d7-0551-25f7047115cf",
+          "binary_sha256": "f1629b8d53928b52eb8494407d8f1229954238fc64f54b99ab7de73b6aabef2f",
+          "missing_measurements": [],
+          "prompt": "artifact/build/qwen36_perf_20261203_s5A7eY/prompts/decode32.txt",
+          "prompt_sha256": "2a6f3becc8f480c8b00cc845705f06bde4d7fbddf8c9859512ccdd0aa8f3bd5c",
+          "output_sha256": "db4af6fa842a2c93c794dfb7f067cc4282d6c12bb33795f755b8201a4eb9a97b",
+          "expected_prompt_tokens": 32,
+          "expected_output_tokens": 128,
+          "metrics": {
+            "checkpoint_load_s": 0.0063018,
+            "weight_binding_s": 8.45861,
+            "tracked_device_bytes": 12010044192,
+            "prompt_tokens": 32,
+            "generated_tokens": 128,
+            "prefill_s": 32.9225,
+            "ttft_s": 32.9248,
+            "decode_s": 136.546,
+            "tpot_s": 1.07516,
+            "decode_tokens_per_s": 0.93009,
+            "peak_rss_kib": 359500,
+            "model_load_s": 8.4649118,
+            "prefill_tokens_per_s": 0.9719796491760954
+          },
+          "gpu": {
+            "samples": 358,
+            "peak_device_vram_mib": 11999,
+            "device_gpu_util_mean_pct": 29.058659217877096,
+            "device_gpu_util_peak_pct": 66,
+            "device_memory_activity_mean_pct": 2.701117318435754
+          },
+          "evidence": "artifact/build/qwen36_perf_20261203_s5A7eY/baseline/decode32_128_r1/result.json"
+        },
+        {
+          "case": "decode32_128",
+          "repetition": 2,
+          "status": "PASS",
+          "exit_code": 0,
+          "started_utc": "2026-12-03T13:26:03.247018+00:00",
+          "wall_s": 179.14084196000476,
+          "command": [
+            "/app/shuwen/neurx/artifact/build/qwen36_perf_20261203_s5A7eY/bin/qwen35_chat",
+            "/app/shuwen/model/Qwen3.6-35B-A3B",
+            "128"
+          ],
+          "gpu_uuid": "GPU-08bdb9d9-7a10-86d7-0551-25f7047115cf",
+          "binary_sha256": "f1629b8d53928b52eb8494407d8f1229954238fc64f54b99ab7de73b6aabef2f",
+          "missing_measurements": [],
+          "prompt": "artifact/build/qwen36_perf_20261203_s5A7eY/prompts/decode32.txt",
+          "prompt_sha256": "2a6f3becc8f480c8b00cc845705f06bde4d7fbddf8c9859512ccdd0aa8f3bd5c",
+          "output_sha256": "db4af6fa842a2c93c794dfb7f067cc4282d6c12bb33795f755b8201a4eb9a97b",
+          "expected_prompt_tokens": 32,
+          "expected_output_tokens": 128,
+          "metrics": {
+            "checkpoint_load_s": 0.00620207,
+            "weight_binding_s": 8.39558,
+            "tracked_device_bytes": 12010044192,
+            "prompt_tokens": 32,
+            "generated_tokens": 128,
+            "prefill_s": 32.9218,
+            "ttft_s": 32.9244,
+            "decode_s": 136.929,
+            "tpot_s": 1.07818,
+            "decode_tokens_per_s": 0.927489,
+            "peak_rss_kib": 359656,
+            "model_load_s": 8.401782070000001,
+            "prefill_tokens_per_s": 0.9720003159001027
+          },
+          "gpu": {
+            "samples": 358,
+            "peak_device_vram_mib": 11999,
+            "device_gpu_util_mean_pct": 27.910614525139664,
+            "device_gpu_util_peak_pct": 69,
+            "device_memory_activity_mean_pct": 2.5027932960893855
+          },
+          "evidence": "artifact/build/qwen36_perf_20261203_s5A7eY/baseline/decode32_128_r2/result.json"
+        },
+        {
+          "case": "decode32_128",
+          "repetition": 3,
+          "status": "PASS",
+          "exit_code": 0,
+          "started_utc": "2026-12-03T13:29:02.508795+00:00",
+          "wall_s": 181.53211502900376,
+          "command": [
+            "/app/shuwen/neurx/artifact/build/qwen36_perf_20261203_s5A7eY/bin/qwen35_chat",
+            "/app/shuwen/model/Qwen3.6-35B-A3B",
+            "128"
+          ],
+          "gpu_uuid": "GPU-08bdb9d9-7a10-86d7-0551-25f7047115cf",
+          "binary_sha256": "f1629b8d53928b52eb8494407d8f1229954238fc64f54b99ab7de73b6aabef2f",
+          "missing_measurements": [],
+          "prompt": "artifact/build/qwen36_perf_20261203_s5A7eY/prompts/decode32.txt",
+          "prompt_sha256": "2a6f3becc8f480c8b00cc845705f06bde4d7fbddf8c9859512ccdd0aa8f3bd5c",
+          "output_sha256": "db4af6fa842a2c93c794dfb7f067cc4282d6c12bb33795f755b8201a4eb9a97b",
+          "expected_prompt_tokens": 32,
+          "expected_output_tokens": 128,
+          "metrics": {
+            "checkpoint_load_s": 0.0062554,
+            "weight_binding_s": 8.71222,
+            "tracked_device_bytes": 12010044192,
+            "prompt_tokens": 32,
+            "generated_tokens": 128,
+            "prefill_s": 33.1985,
+            "ttft_s": 33.201,
+            "decode_s": 138.61,
+            "tpot_s": 1.09141,
+            "decode_tokens_per_s": 0.916242,
+            "peak_rss_kib": 359420,
+            "model_load_s": 8.7184754,
+            "prefill_tokens_per_s": 0.9638989713390664
+          },
+          "gpu": {
+            "samples": 363,
+            "peak_device_vram_mib": 11999,
+            "device_gpu_util_mean_pct": 28.889807162534435,
+            "device_gpu_util_peak_pct": 81,
+            "device_memory_activity_mean_pct": 2.534435261707989
+          },
+          "evidence": "artifact/build/qwen36_perf_20261203_s5A7eY/baseline/decode32_128_r3/result.json"
+        }
+      ],
+      "measurements": {
+        "model_load_s": {
+          "median": 8.4649118,
+          "min": 8.401782070000001,
+          "max": 8.7184754
+        },
+        "ttft_s": {
+          "median": 32.9248,
+          "min": 32.9244,
+          "max": 33.201
+        },
+        "prefill_tokens_per_s": {
+          "median": 0.9719796491760954,
+          "min": 0.9638989713390664,
+          "max": 0.9720003159001027
+        },
+        "decode_tokens_per_s": {
+          "median": 0.927489,
+          "min": 0.916242,
+          "max": 0.93009
+        },
+        "peak_device_vram_mib": {
+          "median": 11999,
+          "min": 11999,
+          "max": 11999
+        },
+        "peak_rss_kib": {
+          "median": 359500,
+          "min": 359420,
+          "max": 359656
+        },
+        "device_gpu_util_mean_pct": {
+          "median": 28.889807162534435,
+          "min": 27.910614525139664,
+          "max": 29.058659217877096
+        },
+        "device_memory_activity_mean_pct": {
+          "median": 2.534435261707989,
+          "min": 2.5027932960893855,
+          "max": 2.701117318435754
+        }
+      },
+      "input_tokens": 32,
+      "output_tokens": 128
+    }
+  },
+  "profile": {
+    "baseline": {
+      "prompt_tokens": 32,
+      "generated_tokens": 8,
+      "full_logits_copies": 8,
+      "metric_notes": [
+        "Activity times are summed per event category. CPU APIs include waits and can overlap GPU work.",
+        "CUPTI trace boundaries exclude CLI tokenization, first embedding and final host token selection.",
+        "H2D throughput is transfer throughput over active copy time. NVML memory busy is utilization, not DRAM bandwidth.",
+        "Large pread counts calls of 1 MiB and above only. This includes page-cache hits and is not physical disk throughput.",
+        "Expert-sized transfer attribution is by exact size. Within request phases production source only transfers expert slices in those sizes.",
+        "Current production D2D copies are K and V writes. GQA folds QK, softmax, AV and KV reads into one kernel.",
+        "CPU Top-K windows use the fixed route-table sizes of a single 32-token-or-shorter prefill chunk or one decode row.",
+        "CUDA allocation and free counts are API activity records and can cover both driver and runtime calls."
+      ],
+      "phases": {
+        "startup_reset_and_first_embedding": {
+          "phase_span_seconds": 9.366116909,
+          "category_totals": {
+            "api": {
+              "seconds": 0.861580976,
+              "count": 5822,
+              "phase_percent": 9.198913320974007
+            },
+            "copy": {
+              "seconds": 0.47843914,
+              "count": 855,
+              "phase_percent": 5.1081909893764275,
+              "bytes": 4425456896,
+              "GB_per_active_second": 9.249780224920562
+            },
+            "driver": {
+              "seconds": 0.003060906,
+              "count": 117,
+              "phase_percent": 0.032680629867632156
+            },
+            "pread": {
+              "seconds": 0.535985566,
+              "count": 243,
+              "phase_percent": 5.722601705782317,
+              "bytes": 1017118720,
+              "GB_per_active_second": 1.8976606545408352
+            }
+          },
+          "breakdown": {
+            "api": {
+              "cudaDeviceSynchronize_v3020": {
+                "seconds": 0.000473239,
+                "count": 70,
+                "phase_percent": 0.005052670221799812
+              },
+              "cudaGetDevice_v3020": {
+                "seconds": 0.000505901,
+                "count": 274,
+                "phase_percent": 0.005401395315852553
+              },
+              "cudaMalloc_v3020": {
+                "seconds": 0.138816009,
+                "count": 1996,
+                "phase_percent": 1.4821084377732914
+              },
+              "cudaMemGetInfo_v3020": {
+                "seconds": 0.232218609,
+                "count": 2507,
+                "phase_percent": 2.4793477516478433
+              },
+              "cudaMemcpy_v3020": {
+                "seconds": 0.488244691,
+                "count": 855,
+                "phase_percent": 5.212882731912523
+              },
+              "cudaMemset_v3020": {
+                "seconds": 0.001322527,
+                "count": 120,
+                "phase_percent": 0.01412033410269703
+              }
+            },
+            "copy": {
+              "H2D": {
+                "seconds": 0.326940195,
+                "count": 472,
+                "phase_percent": 3.4906695931356535,
+                "bytes": 3072793856,
+                "GB_per_active_second": 9.398642023811114
+              },
+              "H2D.expert_sized": {
+                "seconds": 0.151498945,
+                "count": 383,
+                "phase_percent": 1.6175213962407737,
+                "bytes": 1352663040,
+                "GB_per_active_second": 8.928531086470603
+              }
+            },
+            "driver": {
+              "cuDeviceGet": {
+                "seconds": 3.429e-06,
+                "count": 1,
+                "phase_percent": 3.6610689716087544e-05
+              },
+              "cuDeviceGetAttribute": {
+                "seconds": 0.002816002,
+                "count": 111,
+                "phase_percent": 0.03006584294601399
+              },
+              "cuDeviceGetCount": {
+                "seconds": 1.27e-07,
+                "count": 1,
+                "phase_percent": 1.3559514709662056e-06
+              },
+              "cuDeviceGetName": {
+                "seconds": 1.0741e-05,
+                "count": 1,
+                "phase_percent": 0.00011467932873738592
+              },
+              "cuDeviceGetUuid": {
+                "seconds": 6.5e-08,
+                "count": 1,
+                "phase_percent": 6.939909103370342e-07
+              },
+              "cuDeviceTotalMem_v2": {
+                "seconds": 1.99e-07,
+                "count": 1,
+                "phase_percent": 2.1246798639549205e-06
+              },
+              "cuModuleGetLoadingMode": {
+                "seconds": 0.000230343,
+                "count": 1,
+                "phase_percent": 0.0024593222809194378
+              }
+            },
+            "pread": {
+              "expert_sized": {
+                "seconds": 0.535985566,
+                "count": 243,
+                "phase_percent": 5.722601705782317,
+                "bytes": 1017118720,
+                "GB_per_active_second": 1.8976606545408352
+              }
+            }
+          },
+          "gpu_active_union_seconds": 0.47843914,
+          "gpu_or_large_pread_union_seconds": 0.995486241,
+          "cuda_memory_api_calls": {
+            "allocation": 1996,
+            "free": 0
+          },
+          "device_samples": {
+            "count": 47,
+            "peak_vram_MiB": 5793,
+            "mean_gpu_utilization_percent": 6.914893617021277,
+            "mean_memory_controller_busy_percent": 0.23404255319148937
+          }
+        },
+        "prefill": {
+          "phase_span_seconds": 33.930007116,
+          "category_totals": {
+            "api": {
+              "seconds": 5.695621478,
+              "count": 55274,
+              "phase_percent": 16.786384566698715
+            },
+            "copy": {
+              "seconds": 2.564974519,
+              "count": 9081,
+              "phase_percent": 7.5596050134350365,
+              "bytes": 20877969408,
+              "GB_per_active_second": 8.139640083496673
+            },
+            "kernel": {
+              "seconds": 7.0384328,
+              "count": 44613,
+              "phase_percent": 20.74397678708698
+            },
+            "pread": {
+              "seconds": 25.604257666,
+              "count": 6600,
+              "phase_percent": 75.46198731542877,
+              "bytes": 20761804800,
+              "GB_per_active_second": 0.8108731395704429
+            }
+          },
+          "breakdown": {
+            "api": {
+              "cudaDeviceSynchronize_v3020": {
+                "seconds": 0.311439032,
+                "count": 240,
+                "phase_percent": 0.917886727625053
+              },
+              "cudaGetDevice_v3020": {
+                "seconds": 0.000269137,
+                "count": 159,
+                "phase_percent": 0.0007932123299587699
+              },
+              "cudaGetLastError_v3020": {
+                "seconds": 0.000310498,
+                "count": 1183,
+                "phase_percent": 0.000915113276983611
+              },
+              "cudaLaunchKernel_v7000": {
+                "seconds": 0.457190903,
+                "count": 44612,
+                "phase_percent": 1.3474530124233528
+              },
+              "cudaMemcpy_v3020": {
+                "seconds": 4.926411908,
+                "count": 9080,
+                "phase_percent": 14.51933650104337
+              }
+            },
+            "copy": {
+              "D2D.kv_updates": {
+                "seconds": 1.9936e-05,
+                "count": 20,
+                "phase_percent": 5.875625057148603e-05,
+                "bytes": 1310720,
+                "GB_per_active_second": 65.74638844301765
+              },
+              "D2H": {
+                "seconds": 0.005282589,
+                "count": 1211,
+                "phase_percent": 0.015569077194531291,
+                "bytes": 61286400,
+                "GB_per_active_second": 11.60158399602922
+              },
+              "H2D": {
+                "seconds": 0.004731067,
+                "count": 1250,
+                "phase_percent": 0.013943607449964323,
+                "bytes": 53567488,
+                "GB_per_active_second": 11.32249617263928
+              },
+              "H2D.expert_sized": {
+                "seconds": 2.554940927,
+                "count": 6600,
+                "phase_percent": 7.530033572539968,
+                "bytes": 20761804800,
+                "GB_per_active_second": 8.12613887882661
+              }
+            },
+            "kernel": {
+              "attention.qk_normalization": {
+                "seconds": 0.002346886,
+                "count": 20,
+                "phase_percent": 0.006916844997929001,
+                "kernel_time_percent": 0.03334387166415796
+              },
+              "attention.qk_softmax_av_and_kv_reads": {
+                "seconds": 0.025810723,
+                "count": 10,
+                "phase_percent": 0.07607049097207151,
+                "kernel_time_percent": 0.36671122298702635
+              },
+              "attention.qkv_and_output_projection": {
+                "seconds": 0.228344987,
+                "count": 40,
+                "phase_percent": 0.6729883262898636,
+                "kernel_time_percent": 3.2442589634442487
+              },
+              "attention.rope": {
+                "seconds": 3.1969e-05,
+                "count": 20,
+                "phase_percent": 9.422043411516035e-05,
+                "kernel_time_percent": 0.0004542062261360228
+              },
+              "deltanet.projections": {
+                "seconds": 0.98747664,
+                "count": 4800,
+                "phase_percent": 2.910334314472768,
+                "kernel_time_percent": 14.029780038533579
+              },
+              "deltanet.state_and_misc": {
+                "seconds": 0.090559285,
+                "count": 4800,
+                "phase_percent": 0.26690028295719387,
+                "kernel_time_percent": 1.2866399037012899
+              },
+              "layer.rmsnorm_and_residual": {
+                "seconds": 0.019311527,
+                "count": 161,
+                "phase_percent": 0.056915776451144554,
+                "kernel_time_percent": 0.2743725421375054
+              },
+              "lm_head.activation_cast": {
+                "seconds": 9.28e-07,
+                "count": 1,
+                "phase_percent": 2.7350421614335394e-06,
+                "kernel_time_percent": 1.3184753287692114e-05
+              },
+              "lm_head.projection": {
+                "seconds": 0.006447295,
+                "count": 1,
+                "phase_percent": 0.01900174962521514,
+                "kernel_time_percent": 0.09160128658186521
+              },
+              "moe.buffer_rounding_and_aggregation": {
+                "seconds": 0.00831276,
+                "count": 9120,
+                "phase_percent": 0.024499729609782615,
+                "kernel_time_percent": 0.11810526911615893
+              },
+              "moe.expert_down_and_aggregation": {
+                "seconds": 0.629852585,
+                "count": 10240,
+                "phase_percent": 1.8563290683867475,
+                "kernel_time_percent": 8.94876178969841
+              },
+              "moe.expert_gate_up": {
+                "seconds": 4.370510211,
+                "count": 10240,
+                "phase_percent": 12.88095872204827,
+                "kernel_time_percent": 62.09493413079117
+              },
+              "moe.router": {
+                "seconds": 0.008769133,
+                "count": 40,
+                "phase_percent": 0.025844772062735104,
+                "kernel_time_percent": 0.12458928356892177
+              },
+              "moe.shared_expert": {
+                "seconds": 0.660657871,
+                "count": 5120,
+                "phase_percent": 1.9471197537369829,
+                "kernel_time_percent": 9.38643430679625
+              }
+            },
+            "pread": {
+              "expert_sized": {
+                "seconds": 25.604257666,
+                "count": 6600,
+                "phase_percent": 75.46198731542877,
+                "bytes": 20761804800,
+                "GB_per_active_second": 0.8108731395704429
+              }
+            }
+          },
+          "gpu_active_union_seconds": 9.603405353,
+          "gpu_or_large_pread_union_seconds": 32.07923256,
+          "cuda_memory_api_calls": {
+            "allocation": 0,
+            "free": 0
+          },
+          "estimated_cpu_top_k_window": {
+            "count": 40,
+            "seconds": 0.017619528
+          },
+          "device_samples": {
+            "count": 169,
+            "peak_vram_MiB": 12011,
+            "mean_gpu_utilization_percent": 23.964497041420117,
+            "mean_memory_controller_busy_percent": 0.9704142011834319
+          }
+        },
+        "decode": {
+          "phase_span_seconds": 11.873445544,
+          "category_totals": {
+            "api": {
+              "seconds": 2.278203437,
+              "count": 24062,
+              "phase_percent": 19.187382706709283
+            },
+            "copy": {
+              "seconds": 0.88838105,
+              "count": 6654,
+              "phase_percent": 7.482082995267746,
+              "bytes": 7267433984,
+              "GB_per_active_second": 8.180536926130966
+            },
+            "kernel": {
+              "seconds": 1.827549364,
+              "count": 12831,
+              "phase_percent": 15.39190420529207
+            },
+            "pread": {
+              "seconds": 8.605665268,
+              "count": 2300,
+              "phase_percent": 72.47824766711204,
+              "bytes": 7235174400,
+              "GB_per_active_second": 0.8407455059754482
+            }
+          },
+          "breakdown": {
+            "api": {
+              "cudaDeviceSynchronize_v3020": {
+                "seconds": 0.553196592,
+                "count": 1680,
+                "phase_percent": 4.659107501272421
+              },
+              "cudaGetDevice_v3020": {
+                "seconds": 0.001333724,
+                "count": 1127,
+                "phase_percent": 0.011232830394998271
+              },
+              "cudaGetLastError_v3020": {
+                "seconds": 0.000592614,
+                "count": 1771,
+                "phase_percent": 0.004991087025277723
+              },
+              "cudaLaunchKernel_v7000": {
+                "seconds": 0.149421126,
+                "count": 12831,
+                "phase_percent": 1.2584478991063115
+              },
+              "cudaMemcpy_v3020": {
+                "seconds": 1.573659381,
+                "count": 6653,
+                "phase_percent": 13.253603388910273
+              }
+            },
+            "copy": {
+              "D2D.kv_updates": {
+                "seconds": 0.00012953,
+                "count": 140,
+                "phase_percent": 0.0010909217507251321,
+                "bytes": 286720,
+                "GB_per_active_second": 2.2135412645719144
+              },
+              "D2H": {
+                "seconds": 0.002683448,
+                "count": 1967,
+                "phase_percent": 0.02260041527167339,
+                "bytes": 20142080,
+                "GB_per_active_second": 7.5060444621993785
+              },
+              "H2D": {
+                "seconds": 0.001150666,
+                "count": 2247,
+                "phase_percent": 0.009691087525823245,
+                "bytes": 11830784,
+                "GB_per_active_second": 10.281683824845786
+              },
+              "H2D.expert_sized": {
+                "seconds": 0.884417406,
+                "count": 2300,
+                "phase_percent": 7.448700570719525,
+                "bytes": 7235174400,
+                "GB_per_active_second": 8.180723661605548
+              }
+            },
+            "kernel": {
+              "attention.qk_normalization": {
+                "seconds": 0.003893111,
+                "count": 140,
+                "phase_percent": 0.0327883846822147,
+                "kernel_time_percent": 0.21302357554266313
+              },
+              "attention.qk_softmax_av_and_kv_reads": {
+                "seconds": 0.042168543,
+                "count": 70,
+                "phase_percent": 0.35515000968955474,
+                "kernel_time_percent": 2.3073818869496763
+              },
+              "attention.qkv_and_output_projection": {
+                "seconds": 0.119821484,
+                "count": 280,
+                "phase_percent": 1.0091551231356706,
+                "kernel_time_percent": 6.556402051857243
+              },
+              "attention.rope": {
+                "seconds": 0.000210081,
+                "count": 140,
+                "phase_percent": 0.0017693347665721185,
+                "kernel_time_percent": 0.011495229849233228
+              },
+              "deltanet.projections": {
+                "seconds": 0.214684131,
+                "count": 1050,
+                "phase_percent": 1.808103049821845,
+                "kernel_time_percent": 11.747104358927729
+              },
+              "deltanet.state_and_misc": {
+                "seconds": 0.019879412,
+                "count": 1050,
+                "phase_percent": 0.16742749125628192,
+                "kernel_time_percent": 1.0877633398908286
+              },
+              "layer.rmsnorm_and_residual": {
+                "seconds": 0.067933209,
+                "count": 1127,
+                "phase_percent": 0.5721440229649988,
+                "kernel_time_percent": 3.71717505081849
+              },
+              "lm_head.activation_cast": {
+                "seconds": 6.335e-06,
+                "count": 7,
+                "phase_percent": 5.3354352588926986e-05,
+                "kernel_time_percent": 0.00034663906347976494
+              },
+              "lm_head.projection": {
+                "seconds": 0.045123838,
+                "count": 7,
+                "phase_percent": 0.38003996256000344,
+                "kernel_time_percent": 2.46908996762946
+              },
+              "moe.buffer_rounding_and_aggregation": {
+                "seconds": 0.002874401,
+                "count": 3080,
+                "phase_percent": 0.024208651055400838,
+                "kernel_time_percent": 0.15728171597558005
+              },
+              "moe.expert_down_and_aggregation": {
+                "seconds": 0.150330416,
+                "count": 2240,
+                "phase_percent": 1.266106080521558,
+                "kernel_time_percent": 8.225792362235747
+              },
+              "moe.expert_gate_up": {
+                "seconds": 0.950846119,
+                "count": 2240,
+                "phase_percent": 8.008173495017967,
+                "kernel_time_percent": 52.0284780116068
+              },
+              "moe.router": {
+                "seconds": 0.060129222,
+                "count": 280,
+                "phase_percent": 0.5064176340151326,
+                "kernel_time_percent": 3.290155832967147
+              },
+              "moe.shared_expert": {
+                "seconds": 0.149649062,
+                "count": 1120,
+                "phase_percent": 1.2603676114522802,
+                "kernel_time_percent": 8.188509976685916
+              }
+            },
+            "pread": {
+              "expert_sized": {
+                "seconds": 8.605665268,
+                "count": 2300,
+                "phase_percent": 72.47824766711204,
+                "bytes": 7235174400,
+                "GB_per_active_second": 0.8407455059754482
+              }
+            }
+          },
+          "gpu_active_union_seconds": 2.715930414,
+          "gpu_or_large_pread_union_seconds": 11.049141355,
+          "cuda_memory_api_calls": {
+            "allocation": 0,
+            "free": 0
+          },
+          "estimated_cpu_top_k_window": {
+            "count": 280,
+            "seconds": 0.004880545
+          },
+          "device_samples": {
+            "count": 59,
+            "peak_vram_MiB": 12011,
+            "mean_gpu_utilization_percent": 20.864406779661017,
+            "mean_memory_controller_busy_percent": 1.847457627118644
+          }
+        }
+      }
+    },
+    "candidate": {
+      "prompt_tokens": 32,
+      "generated_tokens": 8,
+      "full_logits_copies": 8,
+      "metric_notes": [
+        "Activity times are summed per event category. CPU APIs include waits and can overlap GPU work.",
+        "Prefill and decode windows exclude CLI tokenization, first embedding and final host token selection.",
+        "Only complete events inside each window are summed; boundary API timings can be omitted.",
+        "H2D throughput is transfer throughput over active copy time. NVML memory busy is utilization, not DRAM bandwidth.",
+        "Large pread counts calls of 1 MiB and above only. This includes page-cache hits and is not physical disk throughput.",
+        "Expert-sized transfer attribution is by exact size. Startup matches can include other weights.",
+        "Within request phases the production source reads and transfers expert slices at the matching sizes.",
+        "Current production D2D copies are K and V writes. GQA folds QK, softmax, AV and KV reads into one kernel.",
+        "CPU Top-K windows use the fixed route-table sizes of a single 32-token-or-shorter prefill chunk or one decode row.",
+        "CUDA allocation and free counts are API activity records and can cover both driver and runtime calls."
+      ],
+      "phases": {
+        "startup_reset_and_first_embedding": {
+          "phase_span_seconds": 8.776319183,
+          "category_totals": {
+            "api": {
+              "seconds": 0.813110007,
+              "count": 5822,
+              "phase_percent": 9.26481808655067
+            },
+            "copy": {
+              "seconds": 0.467778871,
+              "count": 855,
+              "phase_percent": 5.330012061390179,
+              "bytes": 4425456896,
+              "GB_per_active_second": 9.460574579906583
+            },
+            "driver": {
+              "seconds": 0.001901136,
+              "count": 117,
+              "phase_percent": 0.021662110964270294
+            },
+            "pread": {
+              "seconds": 0.52826627,
+              "count": 243,
+              "phase_percent": 6.019223537622333,
+              "bytes": 1017118720,
+              "GB_per_active_second": 1.9253902392821711
+            }
+          },
+          "breakdown": {
+            "api": {
+              "cudaDeviceSynchronize_v3020": {
+                "seconds": 0.000249258,
+                "count": 70,
+                "phase_percent": 0.002840120041244858
+              },
+              "cudaGetDevice_v3020": {
+                "seconds": 0.000451148,
+                "count": 274,
+                "phase_percent": 0.0051405149538531775
+              },
+              "cudaMalloc_v3020": {
+                "seconds": 0.130869562,
+                "count": 1996,
+                "phase_percent": 1.4911668465009609
+              },
+              "cudaMemGetInfo_v3020": {
+                "seconds": 0.20568671,
+                "count": 2507,
+                "phase_percent": 2.343655759448921
+              },
+              "cudaMemcpy_v3020": {
+                "seconds": 0.475009389,
+                "count": 855,
+                "phase_percent": 5.412398741377909
+              },
+              "cudaMemset_v3020": {
+                "seconds": 0.00084394,
+                "count": 120,
+                "phase_percent": 0.009616104227780796
+              }
+            },
+            "copy": {
+              "H2D": {
+                "seconds": 0.319056933,
+                "count": 472,
+                "phase_percent": 3.635429914832896,
+                "bytes": 3072793856,
+                "GB_per_active_second": 9.630863768128807
+              },
+              "H2D.expert_sized": {
+                "seconds": 0.148721938,
+                "count": 383,
+                "phase_percent": 1.694582146557283,
+                "bytes": 1352663040,
+                "GB_per_active_second": 9.09524887982565
+              }
+            },
+            "driver": {
+              "cuDeviceGet": {
+                "seconds": 3.377e-06,
+                "count": 1,
+                "phase_percent": 3.8478545841192205e-05
+              },
+              "cuDeviceGetAttribute": {
+                "seconds": 0.001645293,
+                "count": 111,
+                "phase_percent": 0.018746959467779874
+              },
+              "cuDeviceGetCount": {
+                "seconds": 1.95e-07,
+                "count": 1,
+                "phase_percent": 2.22188819633772e-06
+              },
+              "cuDeviceGetName": {
+                "seconds": 1.228e-05,
+                "count": 1,
+                "phase_percent": 0.00013992198487706254
+              },
+              "cuDeviceGetUuid": {
+                "seconds": 5.3e-08,
+                "count": 1,
+                "phase_percent": 6.038978174661495e-07
+              },
+              "cuDeviceTotalMem_v2": {
+                "seconds": 2.3e-07,
+                "count": 1,
+                "phase_percent": 2.6206886418342334e-06
+              },
+              "cuModuleGetLoadingMode": {
+                "seconds": 0.000239708,
+                "count": 1,
+                "phase_percent": 0.0027313044911165237
+              }
+            },
+            "pread": {
+              "expert_sized": {
+                "seconds": 0.52826627,
+                "count": 243,
+                "phase_percent": 6.019223537622333,
+                "bytes": 1017118720,
+                "GB_per_active_second": 1.9253902392821711
+              }
+            }
+          },
+          "gpu_active_union_seconds": 0.467778871,
+          "gpu_or_large_pread_union_seconds": 0.97722633,
+          "cuda_memory_api_calls": {
+            "allocation": 1996,
+            "free": 0
+          },
+          "device_samples": {
+            "count": 44,
+            "peak_vram_MiB": 9993,
+            "mean_gpu_utilization_percent": 3.5681818181818183,
+            "mean_memory_controller_busy_percent": 0.13636363636363635
+          }
+        },
+        "prefill": {
+          "phase_span_seconds": 33.559025787,
+          "category_totals": {
+            "api": {
+              "seconds": 5.685586177,
+              "count": 55274,
+              "phase_percent": 16.94204776111965
+            },
+            "copy": {
+              "seconds": 2.566213855,
+              "count": 9081,
+              "phase_percent": 7.646866364023273,
+              "bytes": 20877969408,
+              "GB_per_active_second": 8.135709098180362
+            },
+            "kernel": {
+              "seconds": 7.043339722,
+              "count": 44613,
+              "phase_percent": 20.98791474670408
+            },
+            "pread": {
+              "seconds": 25.19854311,
+              "count": 6600,
+              "phase_percent": 75.08723068999619,
+              "bytes": 20761804800,
+              "GB_per_active_second": 0.8239287767299814
+            }
+          },
+          "breakdown": {
+            "api": {
+              "cudaDeviceSynchronize_v3020": {
+                "seconds": 0.313773133,
+                "count": 240,
+                "phase_percent": 0.9349888014971772
+              },
+              "cudaGetDevice_v3020": {
+                "seconds": 0.000261032,
+                "count": 159,
+                "phase_percent": 0.0007778294925984348
+              },
+              "cudaGetLastError_v3020": {
+                "seconds": 0.000335644,
+                "count": 1183,
+                "phase_percent": 0.0010001601421040678
+              },
+              "cudaLaunchKernel_v7000": {
+                "seconds": 0.46999294,
+                "count": 44612,
+                "phase_percent": 1.4004963760958298
+              },
+              "cudaMemcpy_v3020": {
+                "seconds": 4.901223428,
+                "count": 9080,
+                "phase_percent": 14.604784593891939
+              }
+            },
+            "copy": {
+              "D2D.kv_updates": {
+                "seconds": 2e-05,
+                "count": 20,
+                "phase_percent": 5.959648568745861e-05,
+                "bytes": 1310720,
+                "GB_per_active_second": 65.536
+              },
+              "D2H": {
+                "seconds": 0.005282627,
+                "count": 1211,
+                "phase_percent": 0.015741300219884118,
+                "bytes": 61286400,
+                "GB_per_active_second": 11.60150054130265
+              },
+              "H2D": {
+                "seconds": 0.004711731,
+                "count": 1250,
+                "phase_percent": 0.014040130455232752,
+                "bytes": 53567488,
+                "GB_per_active_second": 11.36896142840073
+              },
+              "H2D.expert_sized": {
+                "seconds": 2.556199497,
+                "count": 6600,
+                "phase_percent": 7.617025336862469,
+                "bytes": 20761804800,
+                "GB_per_active_second": 8.122137894310054
+              }
+            },
+            "kernel": {
+              "attention.qk_normalization": {
+                "seconds": 0.002343551,
+                "count": 20,
+                "phase_percent": 0.006983370181466466,
+                "kernel_time_percent": 0.03327329210998975
+              },
+              "attention.qk_softmax_av_and_kv_reads": {
+                "seconds": 0.025817989,
+                "count": 10,
+                "phase_percent": 0.07693307059587319,
+                "kernel_time_percent": 0.3665589055623292
+              },
+              "attention.qkv_and_output_projection": {
+                "seconds": 0.229788965,
+                "count": 40,
+                "phase_percent": 0.6847307381879214,
+                "kernel_time_percent": 3.2625000932760635
+              },
+              "attention.rope": {
+                "seconds": 3.184e-05,
+                "count": 20,
+                "phase_percent": 9.48776052144341e-05,
+                "kernel_time_percent": 0.0004520582742948943
+              },
+              "deltanet.projections": {
+                "seconds": 0.987759892,
+                "count": 4800,
+                "phase_percent": 2.943350913311183,
+                "kernel_time_percent": 14.024027393066303
+              },
+              "deltanet.state_and_misc": {
+                "seconds": 0.090734245,
+                "count": 4800,
+                "phase_percent": 0.27037210667524314,
+                "kernel_time_percent": 1.2882275821027052
+              },
+              "layer.rmsnorm_and_residual": {
+                "seconds": 0.019261135,
+                "count": 161,
+                "phase_percent": 0.0573947978175854,
+                "kernel_time_percent": 0.2734659374705084
+              },
+              "lm_head.activation_cast": {
+                "seconds": 9.6e-07,
+                "count": 1,
+                "phase_percent": 2.8606313129980126e-06,
+                "kernel_time_percent": 1.3629897717433996e-05
+              },
+              "lm_head.projection": {
+                "seconds": 0.006441111,
+                "count": 1,
+                "phase_percent": 0.019193378976141613,
+                "kernel_time_percent": 0.09144967095483231
+              },
+              "moe.buffer_rounding_and_aggregation": {
+                "seconds": 0.009081276,
+                "count": 9120,
+                "phase_percent": 0.027060606757893065,
+                "kernel_time_percent": 0.12893423231644596
+              },
+              "moe.expert_down_and_aggregation": {
+                "seconds": 0.632685828,
+                "count": 10240,
+                "phase_percent": 1.8852925946529948,
+                "kernel_time_percent": 8.982753253031289
+              },
+              "moe.expert_gate_up": {
+                "seconds": 4.370069182,
+                "count": 10240,
+                "phase_percent": 13.022038272913345,
+                "kernel_time_percent": 62.04541246746922
+              },
+              "moe.router": {
+                "seconds": 0.008778427,
+                "count": 40,
+                "phase_percent": 0.026158169953195008,
+                "kernel_time_percent": 0.12463443971870934
+              },
+              "moe.shared_expert": {
+                "seconds": 0.660545321,
+                "count": 5120,
+                "phase_percent": 1.9683089884447127,
+                "kernel_time_percent": 9.37829704474959
+              }
+            },
+            "pread": {
+              "expert_sized": {
+                "seconds": 25.19854311,
+                "count": 6600,
+                "phase_percent": 75.08723068999619,
+                "bytes": 20761804800,
+                "GB_per_active_second": 0.8239287767299814
+              }
+            }
+          },
+          "gpu_active_union_seconds": 9.609548741,
+          "gpu_or_large_pread_union_seconds": 31.669769093,
+          "cuda_memory_api_calls": {
+            "allocation": 0,
+            "free": 0
+          },
+          "estimated_cpu_top_k_window": {
+            "count": 40,
+            "seconds": 0.019273906
+          },
+          "device_samples": {
+            "count": 167,
+            "peak_vram_MiB": 12011,
+            "mean_gpu_utilization_percent": 28.35928143712575,
+            "mean_memory_controller_busy_percent": 1.8502994011976048
+          }
+        },
+        "decode": {
+          "phase_span_seconds": 10.889033324,
+          "category_totals": {
+            "api": {
+              "seconds": 2.174443056,
+              "count": 23828,
+              "phase_percent": 19.96911012483921
+            },
+            "copy": {
+              "seconds": 0.801464138,
+              "count": 6420,
+              "phase_percent": 7.36028731066082,
+              "bytes": 6531333632,
+              "GB_per_active_second": 8.149252502174962
+            },
+            "kernel": {
+              "seconds": 1.828250572,
+              "count": 12831,
+              "phase_percent": 16.789833565578682
+            },
+            "pread": {
+              "seconds": 7.822200058,
+              "count": 2066,
+              "phase_percent": 71.83557828553487,
+              "bytes": 6499074048,
+              "GB_per_active_second": 0.8308498887538935
+            }
+          },
+          "breakdown": {
+            "api": {
+              "cudaDeviceSynchronize_v3020": {
+                "seconds": 0.56591685,
+                "count": 1680,
+                "phase_percent": 5.197126624203543
+              },
+              "cudaGetDevice_v3020": {
+                "seconds": 0.001281213,
+                "count": 1127,
+                "phase_percent": 0.01176608576609036
+              },
+              "cudaGetLastError_v3020": {
+                "seconds": 0.000562127,
+                "count": 1771,
+                "phase_percent": 0.0051623223409652235
+              },
+              "cudaLaunchKernel_v7000": {
+                "seconds": 0.146087263,
+                "count": 12831,
+                "phase_percent": 1.341599925844804
+              },
+              "cudaMemcpy_v3020": {
+                "seconds": 1.460595603,
+                "count": 6419,
+                "phase_percent": 13.413455166683814
+              }
+            },
+            "copy": {
+              "D2D.kv_updates": {
+                "seconds": 0.000129826,
+                "count": 140,
+                "phase_percent": 0.001192263777114693,
+                "bytes": 286720,
+                "GB_per_active_second": 2.2084944464128915
+              },
+              "D2H": {
+                "seconds": 0.00268708,
+                "count": 1967,
+                "phase_percent": 0.02467693798013764,
+                "bytes": 20142080,
+                "GB_per_active_second": 7.495898893966684
+              },
+              "H2D": {
+                "seconds": 0.001158859,
+                "count": 2247,
+                "phase_percent": 0.010642441486939101,
+                "bytes": 11830784,
+                "GB_per_active_second": 10.20899350136643
+              },
+              "H2D.expert_sized": {
+                "seconds": 0.797488373,
+                "count": 2066,
+                "phase_percent": 7.323775667416627,
+                "bytes": 6499074048,
+                "GB_per_active_second": 8.149427964136601
+              }
+            },
+            "kernel": {
+              "attention.qk_normalization": {
+                "seconds": 0.003897982,
+                "count": 140,
+                "phase_percent": 0.03579731904583893,
+                "kernel_time_percent": 0.21320830195260565
+              },
+              "attention.qk_softmax_av_and_kv_reads": {
+                "seconds": 0.042232261,
+                "count": 70,
+                "phase_percent": 0.38784215038554326,
+                "kernel_time_percent": 2.309982102387659
+              },
+              "attention.qkv_and_output_projection": {
+                "seconds": 0.119871485,
+                "count": 280,
+                "phase_percent": 1.1008459744153503,
+                "kernel_time_percent": 6.556622316210603
+              },
+              "attention.rope": {
+                "seconds": 0.000210816,
+                "count": 140,
+                "phase_percent": 0.0019360396256236127,
+                "kernel_time_percent": 0.011531023330646607
+              },
+              "deltanet.projections": {
+                "seconds": 0.214802746,
+                "count": 1050,
+                "phase_percent": 1.9726521134485233,
+                "kernel_time_percent": 11.74908676577184
+              },
+              "deltanet.state_and_misc": {
+                "seconds": 0.019922636,
+                "count": 1050,
+                "phase_percent": 0.1829605568024984,
+                "kernel_time_percent": 1.089710366025254
+              },
+              "layer.rmsnorm_and_residual": {
+                "seconds": 0.068073873,
+                "count": 1127,
+                "phase_percent": 0.6251599290265887,
+                "kernel_time_percent": 3.72344327646134
+              },
+              "lm_head.activation_cast": {
+                "seconds": 6.4e-06,
+                "count": 7,
+                "phase_percent": 5.877473058966643e-05,
+                "kernel_time_percent": 0.00035006142473122657
+              },
+              "lm_head.projection": {
+                "seconds": 0.045114564,
+                "count": 7,
+                "phase_percent": 0.4143119288703538,
+                "kernel_time_percent": 2.467635710932517
+              },
+              "moe.buffer_rounding_and_aggregation": {
+                "seconds": 0.002885521,
+                "count": 3080,
+                "phase_percent": 0.026499331154035136,
+                "kernel_time_percent": 0.15782962380498025
+              },
+              "moe.expert_down_and_aggregation": {
+                "seconds": 0.150539416,
+                "count": 2240,
+                "phase_percent": 1.382486502894644,
+                "kernel_time_percent": 8.234069131744816
+              },
+              "moe.expert_gate_up": {
+                "seconds": 0.950805012,
+                "count": 2240,
+                "phase_percent": 8.731766941188214,
+                "kernel_time_percent": 52.0062745534861
+              },
+              "moe.router": {
+                "seconds": 0.060131468,
+                "count": 280,
+                "phase_percent": 0.5522204424470545,
+                "kernel_time_percent": 3.2890167748844004
+              },
+              "moe.shared_expert": {
+                "seconds": 0.149756392,
+                "count": 1120,
+                "phase_percent": 1.3752955615438245,
+                "kernel_time_percent": 8.19123999158251
+              }
+            },
+            "pread": {
+              "expert_sized": {
+                "seconds": 7.822200058,
+                "count": 2066,
+                "phase_percent": 71.83557828553487,
+                "bytes": 6499074048,
+                "GB_per_active_second": 0.8308498887538935
+              }
+            }
+          },
+          "gpu_active_union_seconds": 2.62971471,
+          "gpu_or_large_pread_union_seconds": 10.14901741,
+          "cuda_memory_api_calls": {
+            "allocation": 0,
+            "free": 0
+          },
+          "estimated_cpu_top_k_window": {
+            "count": 280,
+            "seconds": 0.004976701
+          },
+          "device_samples": {
+            "count": 54,
+            "peak_vram_MiB": 12011,
+            "mean_gpu_utilization_percent": 22.5,
+            "mean_memory_controller_busy_percent": 1.8703703703703705
+          }
+        }
+      }
+    }
+  },
+  "profiling_matrix": {
+    "decode32_8": {
+      "prompt_tokens": 32,
+      "generated_tokens": 8,
+      "full_logits_copies": 8,
+      "metric_notes": [
+        "Activity times are summed per event category. CPU APIs include waits and can overlap GPU work.",
+        "CUPTI trace boundaries exclude CLI tokenization, first embedding and final host token selection.",
+        "H2D throughput is transfer throughput over active copy time. NVML memory busy is utilization, not DRAM bandwidth.",
+        "Large pread counts calls of 1 MiB and above only. This includes page-cache hits and is not physical disk throughput.",
+        "Expert-sized transfer attribution is by exact size. Within request phases production source only transfers expert slices in those sizes.",
+        "Current production D2D copies are K and V writes. GQA folds QK, softmax, AV and KV reads into one kernel.",
+        "CPU Top-K windows use the fixed route-table sizes of a single 32-token-or-shorter prefill chunk or one decode row.",
+        "CUDA allocation and free counts are API activity records and can cover both driver and runtime calls."
+      ],
+      "phases": {
+        "startup_reset_and_first_embedding": {
+          "phase_span_seconds": 9.366116909,
+          "category_totals": {
+            "api": {
+              "seconds": 0.861580976,
+              "count": 5822,
+              "phase_percent": 9.198913320974007
+            },
+            "copy": {
+              "seconds": 0.47843914,
+              "count": 855,
+              "phase_percent": 5.1081909893764275,
+              "bytes": 4425456896,
+              "GB_per_active_second": 9.249780224920562
+            },
+            "driver": {
+              "seconds": 0.003060906,
+              "count": 117,
+              "phase_percent": 0.032680629867632156
+            },
+            "pread": {
+              "seconds": 0.535985566,
+              "count": 243,
+              "phase_percent": 5.722601705782317,
+              "bytes": 1017118720,
+              "GB_per_active_second": 1.8976606545408352
+            }
+          },
+          "breakdown": {
+            "api": {
+              "cudaDeviceSynchronize_v3020": {
+                "seconds": 0.000473239,
+                "count": 70,
+                "phase_percent": 0.005052670221799812
+              },
+              "cudaGetDevice_v3020": {
+                "seconds": 0.000505901,
+                "count": 274,
+                "phase_percent": 0.005401395315852553
+              },
+              "cudaMalloc_v3020": {
+                "seconds": 0.138816009,
+                "count": 1996,
+                "phase_percent": 1.4821084377732914
+              },
+              "cudaMemGetInfo_v3020": {
+                "seconds": 0.232218609,
+                "count": 2507,
+                "phase_percent": 2.4793477516478433
+              },
+              "cudaMemcpy_v3020": {
+                "seconds": 0.488244691,
+                "count": 855,
+                "phase_percent": 5.212882731912523
+              },
+              "cudaMemset_v3020": {
+                "seconds": 0.001322527,
+                "count": 120,
+                "phase_percent": 0.01412033410269703
+              }
+            },
+            "copy": {
+              "H2D": {
+                "seconds": 0.326940195,
+                "count": 472,
+                "phase_percent": 3.4906695931356535,
+                "bytes": 3072793856,
+                "GB_per_active_second": 9.398642023811114
+              },
+              "H2D.expert_sized": {
+                "seconds": 0.151498945,
+                "count": 383,
+                "phase_percent": 1.6175213962407737,
+                "bytes": 1352663040,
+                "GB_per_active_second": 8.928531086470603
+              }
+            },
+            "driver": {
+              "cuDeviceGet": {
+                "seconds": 3.429e-06,
+                "count": 1,
+                "phase_percent": 3.6610689716087544e-05
+              },
+              "cuDeviceGetAttribute": {
+                "seconds": 0.002816002,
+                "count": 111,
+                "phase_percent": 0.03006584294601399
+              },
+              "cuDeviceGetCount": {
+                "seconds": 1.27e-07,
+                "count": 1,
+                "phase_percent": 1.3559514709662056e-06
+              },
+              "cuDeviceGetName": {
+                "seconds": 1.0741e-05,
+                "count": 1,
+                "phase_percent": 0.00011467932873738592
+              },
+              "cuDeviceGetUuid": {
+                "seconds": 6.5e-08,
+                "count": 1,
+                "phase_percent": 6.939909103370342e-07
+              },
+              "cuDeviceTotalMem_v2": {
+                "seconds": 1.99e-07,
+                "count": 1,
+                "phase_percent": 2.1246798639549205e-06
+              },
+              "cuModuleGetLoadingMode": {
+                "seconds": 0.000230343,
+                "count": 1,
+                "phase_percent": 0.0024593222809194378
+              }
+            },
+            "pread": {
+              "expert_sized": {
+                "seconds": 0.535985566,
+                "count": 243,
+                "phase_percent": 5.722601705782317,
+                "bytes": 1017118720,
+                "GB_per_active_second": 1.8976606545408352
+              }
+            }
+          },
+          "gpu_active_union_seconds": 0.47843914,
+          "gpu_or_large_pread_union_seconds": 0.995486241,
+          "cuda_memory_api_calls": {
+            "allocation": 1996,
+            "free": 0
+          },
+          "device_samples": {
+            "count": 47,
+            "peak_vram_MiB": 5793,
+            "mean_gpu_utilization_percent": 6.914893617021277,
+            "mean_memory_controller_busy_percent": 0.23404255319148937
+          }
+        },
+        "prefill": {
+          "phase_span_seconds": 33.930007116,
+          "category_totals": {
+            "api": {
+              "seconds": 5.695621478,
+              "count": 55274,
+              "phase_percent": 16.786384566698715
+            },
+            "copy": {
+              "seconds": 2.564974519,
+              "count": 9081,
+              "phase_percent": 7.5596050134350365,
+              "bytes": 20877969408,
+              "GB_per_active_second": 8.139640083496673
+            },
+            "kernel": {
+              "seconds": 7.0384328,
+              "count": 44613,
+              "phase_percent": 20.74397678708698
+            },
+            "pread": {
+              "seconds": 25.604257666,
+              "count": 6600,
+              "phase_percent": 75.46198731542877,
+              "bytes": 20761804800,
+              "GB_per_active_second": 0.8108731395704429
+            }
+          },
+          "breakdown": {
+            "api": {
+              "cudaDeviceSynchronize_v3020": {
+                "seconds": 0.311439032,
+                "count": 240,
+                "phase_percent": 0.917886727625053
+              },
+              "cudaGetDevice_v3020": {
+                "seconds": 0.000269137,
+                "count": 159,
+                "phase_percent": 0.0007932123299587699
+              },
+              "cudaGetLastError_v3020": {
+                "seconds": 0.000310498,
+                "count": 1183,
+                "phase_percent": 0.000915113276983611
+              },
+              "cudaLaunchKernel_v7000": {
+                "seconds": 0.457190903,
+                "count": 44612,
+                "phase_percent": 1.3474530124233528
+              },
+              "cudaMemcpy_v3020": {
+                "seconds": 4.926411908,
+                "count": 9080,
+                "phase_percent": 14.51933650104337
+              }
+            },
+            "copy": {
+              "D2D.kv_updates": {
+                "seconds": 1.9936e-05,
+                "count": 20,
+                "phase_percent": 5.875625057148603e-05,
+                "bytes": 1310720,
+                "GB_per_active_second": 65.74638844301765
+              },
+              "D2H": {
+                "seconds": 0.005282589,
+                "count": 1211,
+                "phase_percent": 0.015569077194531291,
+                "bytes": 61286400,
+                "GB_per_active_second": 11.60158399602922
+              },
+              "H2D": {
+                "seconds": 0.004731067,
+                "count": 1250,
+                "phase_percent": 0.013943607449964323,
+                "bytes": 53567488,
+                "GB_per_active_second": 11.32249617263928
+              },
+              "H2D.expert_sized": {
+                "seconds": 2.554940927,
+                "count": 6600,
+                "phase_percent": 7.530033572539968,
+                "bytes": 20761804800,
+                "GB_per_active_second": 8.12613887882661
+              }
+            },
+            "kernel": {
+              "attention.qk_normalization": {
+                "seconds": 0.002346886,
+                "count": 20,
+                "phase_percent": 0.006916844997929001,
+                "kernel_time_percent": 0.03334387166415796
+              },
+              "attention.qk_softmax_av_and_kv_reads": {
+                "seconds": 0.025810723,
+                "count": 10,
+                "phase_percent": 0.07607049097207151,
+                "kernel_time_percent": 0.36671122298702635
+              },
+              "attention.qkv_and_output_projection": {
+                "seconds": 0.228344987,
+                "count": 40,
+                "phase_percent": 0.6729883262898636,
+                "kernel_time_percent": 3.2442589634442487
+              },
+              "attention.rope": {
+                "seconds": 3.1969e-05,
+                "count": 20,
+                "phase_percent": 9.422043411516035e-05,
+                "kernel_time_percent": 0.0004542062261360228
+              },
+              "deltanet.projections": {
+                "seconds": 0.98747664,
+                "count": 4800,
+                "phase_percent": 2.910334314472768,
+                "kernel_time_percent": 14.029780038533579
+              },
+              "deltanet.state_and_misc": {
+                "seconds": 0.090559285,
+                "count": 4800,
+                "phase_percent": 0.26690028295719387,
+                "kernel_time_percent": 1.2866399037012899
+              },
+              "layer.rmsnorm_and_residual": {
+                "seconds": 0.019311527,
+                "count": 161,
+                "phase_percent": 0.056915776451144554,
+                "kernel_time_percent": 0.2743725421375054
+              },
+              "lm_head.activation_cast": {
+                "seconds": 9.28e-07,
+                "count": 1,
+                "phase_percent": 2.7350421614335394e-06,
+                "kernel_time_percent": 1.3184753287692114e-05
+              },
+              "lm_head.projection": {
+                "seconds": 0.006447295,
+                "count": 1,
+                "phase_percent": 0.01900174962521514,
+                "kernel_time_percent": 0.09160128658186521
+              },
+              "moe.buffer_rounding_and_aggregation": {
+                "seconds": 0.00831276,
+                "count": 9120,
+                "phase_percent": 0.024499729609782615,
+                "kernel_time_percent": 0.11810526911615893
+              },
+              "moe.expert_down_and_aggregation": {
+                "seconds": 0.629852585,
+                "count": 10240,
+                "phase_percent": 1.8563290683867475,
+                "kernel_time_percent": 8.94876178969841
+              },
+              "moe.expert_gate_up": {
+                "seconds": 4.370510211,
+                "count": 10240,
+                "phase_percent": 12.88095872204827,
+                "kernel_time_percent": 62.09493413079117
+              },
+              "moe.router": {
+                "seconds": 0.008769133,
+                "count": 40,
+                "phase_percent": 0.025844772062735104,
+                "kernel_time_percent": 0.12458928356892177
+              },
+              "moe.shared_expert": {
+                "seconds": 0.660657871,
+                "count": 5120,
+                "phase_percent": 1.9471197537369829,
+                "kernel_time_percent": 9.38643430679625
+              }
+            },
+            "pread": {
+              "expert_sized": {
+                "seconds": 25.604257666,
+                "count": 6600,
+                "phase_percent": 75.46198731542877,
+                "bytes": 20761804800,
+                "GB_per_active_second": 0.8108731395704429
+              }
+            }
+          },
+          "gpu_active_union_seconds": 9.603405353,
+          "gpu_or_large_pread_union_seconds": 32.07923256,
+          "cuda_memory_api_calls": {
+            "allocation": 0,
+            "free": 0
+          },
+          "estimated_cpu_top_k_window": {
+            "count": 40,
+            "seconds": 0.017619528
+          },
+          "device_samples": {
+            "count": 169,
+            "peak_vram_MiB": 12011,
+            "mean_gpu_utilization_percent": 23.964497041420117,
+            "mean_memory_controller_busy_percent": 0.9704142011834319
+          }
+        },
+        "decode": {
+          "phase_span_seconds": 11.873445544,
+          "category_totals": {
+            "api": {
+              "seconds": 2.278203437,
+              "count": 24062,
+              "phase_percent": 19.187382706709283
+            },
+            "copy": {
+              "seconds": 0.88838105,
+              "count": 6654,
+              "phase_percent": 7.482082995267746,
+              "bytes": 7267433984,
+              "GB_per_active_second": 8.180536926130966
+            },
+            "kernel": {
+              "seconds": 1.827549364,
+              "count": 12831,
+              "phase_percent": 15.39190420529207
+            },
+            "pread": {
+              "seconds": 8.605665268,
+              "count": 2300,
+              "phase_percent": 72.47824766711204,
+              "bytes": 7235174400,
+              "GB_per_active_second": 0.8407455059754482
+            }
+          },
+          "breakdown": {
+            "api": {
+              "cudaDeviceSynchronize_v3020": {
+                "seconds": 0.553196592,
+                "count": 1680,
+                "phase_percent": 4.659107501272421
+              },
+              "cudaGetDevice_v3020": {
+                "seconds": 0.001333724,
+                "count": 1127,
+                "phase_percent": 0.011232830394998271
+              },
+              "cudaGetLastError_v3020": {
+                "seconds": 0.000592614,
+                "count": 1771,
+                "phase_percent": 0.004991087025277723
+              },
+              "cudaLaunchKernel_v7000": {
+                "seconds": 0.149421126,
+                "count": 12831,
+                "phase_percent": 1.2584478991063115
+              },
+              "cudaMemcpy_v3020": {
+                "seconds": 1.573659381,
+                "count": 6653,
+                "phase_percent": 13.253603388910273
+              }
+            },
+            "copy": {
+              "D2D.kv_updates": {
+                "seconds": 0.00012953,
+                "count": 140,
+                "phase_percent": 0.0010909217507251321,
+                "bytes": 286720,
+                "GB_per_active_second": 2.2135412645719144
+              },
+              "D2H": {
+                "seconds": 0.002683448,
+                "count": 1967,
+                "phase_percent": 0.02260041527167339,
+                "bytes": 20142080,
+                "GB_per_active_second": 7.5060444621993785
+              },
+              "H2D": {
+                "seconds": 0.001150666,
+                "count": 2247,
+                "phase_percent": 0.009691087525823245,
+                "bytes": 11830784,
+                "GB_per_active_second": 10.281683824845786
+              },
+              "H2D.expert_sized": {
+                "seconds": 0.884417406,
+                "count": 2300,
+                "phase_percent": 7.448700570719525,
+                "bytes": 7235174400,
+                "GB_per_active_second": 8.180723661605548
+              }
+            },
+            "kernel": {
+              "attention.qk_normalization": {
+                "seconds": 0.003893111,
+                "count": 140,
+                "phase_percent": 0.0327883846822147,
+                "kernel_time_percent": 0.21302357554266313
+              },
+              "attention.qk_softmax_av_and_kv_reads": {
+                "seconds": 0.042168543,
+                "count": 70,
+                "phase_percent": 0.35515000968955474,
+                "kernel_time_percent": 2.3073818869496763
+              },
+              "attention.qkv_and_output_projection": {
+                "seconds": 0.119821484,
+                "count": 280,
+                "phase_percent": 1.0091551231356706,
+                "kernel_time_percent": 6.556402051857243
+              },
+              "attention.rope": {
+                "seconds": 0.000210081,
+                "count": 140,
+                "phase_percent": 0.0017693347665721185,
+                "kernel_time_percent": 0.011495229849233228
+              },
+              "deltanet.projections": {
+                "seconds": 0.214684131,
+                "count": 1050,
+                "phase_percent": 1.808103049821845,
+                "kernel_time_percent": 11.747104358927729
+              },
+              "deltanet.state_and_misc": {
+                "seconds": 0.019879412,
+                "count": 1050,
+                "phase_percent": 0.16742749125628192,
+                "kernel_time_percent": 1.0877633398908286
+              },
+              "layer.rmsnorm_and_residual": {
+                "seconds": 0.067933209,
+                "count": 1127,
+                "phase_percent": 0.5721440229649988,
+                "kernel_time_percent": 3.71717505081849
+              },
+              "lm_head.activation_cast": {
+                "seconds": 6.335e-06,
+                "count": 7,
+                "phase_percent": 5.3354352588926986e-05,
+                "kernel_time_percent": 0.00034663906347976494
+              },
+              "lm_head.projection": {
+                "seconds": 0.045123838,
+                "count": 7,
+                "phase_percent": 0.38003996256000344,
+                "kernel_time_percent": 2.46908996762946
+              },
+              "moe.buffer_rounding_and_aggregation": {
+                "seconds": 0.002874401,
+                "count": 3080,
+                "phase_percent": 0.024208651055400838,
+                "kernel_time_percent": 0.15728171597558005
+              },
+              "moe.expert_down_and_aggregation": {
+                "seconds": 0.150330416,
+                "count": 2240,
+                "phase_percent": 1.266106080521558,
+                "kernel_time_percent": 8.225792362235747
+              },
+              "moe.expert_gate_up": {
+                "seconds": 0.950846119,
+                "count": 2240,
+                "phase_percent": 8.008173495017967,
+                "kernel_time_percent": 52.0284780116068
+              },
+              "moe.router": {
+                "seconds": 0.060129222,
+                "count": 280,
+                "phase_percent": 0.5064176340151326,
+                "kernel_time_percent": 3.290155832967147
+              },
+              "moe.shared_expert": {
+                "seconds": 0.149649062,
+                "count": 1120,
+                "phase_percent": 1.2603676114522802,
+                "kernel_time_percent": 8.188509976685916
+              }
+            },
+            "pread": {
+              "expert_sized": {
+                "seconds": 8.605665268,
+                "count": 2300,
+                "phase_percent": 72.47824766711204,
+                "bytes": 7235174400,
+                "GB_per_active_second": 0.8407455059754482
+              }
+            }
+          },
+          "gpu_active_union_seconds": 2.715930414,
+          "gpu_or_large_pread_union_seconds": 11.049141355,
+          "cuda_memory_api_calls": {
+            "allocation": 0,
+            "free": 0
+          },
+          "estimated_cpu_top_k_window": {
+            "count": 280,
+            "seconds": 0.004880545
+          },
+          "device_samples": {
+            "count": 59,
+            "peak_vram_MiB": 12011,
+            "mean_gpu_utilization_percent": 20.864406779661017,
+            "mean_memory_controller_busy_percent": 1.847457627118644
+          }
+        }
+      }
+    }
+  },
+  "paired": {
+    "ab-baseline": {
+      "decode32_8": {
+        "required": 3,
+        "completed": 2,
+        "passed": 2,
+        "status": "PARTIAL",
+        "samples": [
+          {
+            "case": "decode32_8",
+            "repetition": 1,
+            "status": "PASS",
+            "exit_code": 0,
+            "started_utc": "2026-12-03T13:33:00.899312+00:00",
+            "wall_s": 54.30063295400032,
+            "command": [
+              "/app/shuwen/neurx/artifact/build/qwen36_perf_20261203_s5A7eY/bin/qwen35_chat",
+              "/app/shuwen/model/Qwen3.6-35B-A3B",
+              "8"
+            ],
+            "gpu_uuid": "GPU-08bdb9d9-7a10-86d7-0551-25f7047115cf",
+            "binary_sha256": "f1629b8d53928b52eb8494407d8f1229954238fc64f54b99ab7de73b6aabef2f",
+            "missing_measurements": [],
+            "prompt": "artifact/build/qwen36_perf_20261203_s5A7eY/prompts/decode32.txt",
+            "prompt_sha256": "2a6f3becc8f480c8b00cc845705f06bde4d7fbddf8c9859512ccdd0aa8f3bd5c",
+            "output_sha256": "445cfcc5d0ee71ab8cecc47c166b0335e05089991b9d75e07b17854950cbcfb3",
+            "expected_prompt_tokens": 32,
+            "expected_output_tokens": 8,
+            "metrics": {
+              "checkpoint_load_s": 0.00684767,
+              "weight_binding_s": 8.56332,
+              "tracked_device_bytes": 12010044192,
+              "prompt_tokens": 32,
+              "generated_tokens": 8,
+              "prefill_s": 33.0725,
+              "ttft_s": 33.0748,
+              "decode_s": 11.7423,
+              "tpot_s": 1.67747,
+              "decode_tokens_per_s": 0.596136,
+              "peak_rss_kib": 359640,
+              "model_load_s": 8.57016767,
+              "prefill_tokens_per_s": 0.9675712449920629
+            },
+            "gpu": {
+              "samples": 109,
+              "peak_device_vram_mib": 11999,
+              "device_gpu_util_mean_pct": 21.788990825688074,
+              "device_gpu_util_peak_pct": 68,
+              "device_memory_activity_mean_pct": 1.110091743119266
+            },
+            "evidence": "artifact/build/qwen36_perf_20261203_s5A7eY/ab-baseline/decode32_8_r1/result.json"
+          },
+          {
+            "case": "decode32_8",
+            "repetition": 2,
+            "status": "PASS",
+            "exit_code": 0,
+            "started_utc": "2026-12-03T13:35:43.691771+00:00",
+            "wall_s": 55.103642260000925,
+            "command": [
+              "/app/shuwen/neurx/artifact/build/qwen36_perf_20261203_s5A7eY/bin/qwen35_chat",
+              "/app/shuwen/model/Qwen3.6-35B-A3B",
+              "8"
+            ],
+            "gpu_uuid": "GPU-08bdb9d9-7a10-86d7-0551-25f7047115cf",
+            "binary_sha256": "f1629b8d53928b52eb8494407d8f1229954238fc64f54b99ab7de73b6aabef2f",
+            "missing_measurements": [],
+            "prompt": "artifact/build/qwen36_perf_20261203_s5A7eY/prompts/decode32.txt",
+            "prompt_sha256": "2a6f3becc8f480c8b00cc845705f06bde4d7fbddf8c9859512ccdd0aa8f3bd5c",
+            "output_sha256": "445cfcc5d0ee71ab8cecc47c166b0335e05089991b9d75e07b17854950cbcfb3",
+            "expected_prompt_tokens": 32,
+            "expected_output_tokens": 8,
+            "metrics": {
+              "checkpoint_load_s": 0.00621511,
+              "weight_binding_s": 8.92574,
+              "tracked_device_bytes": 12010044192,
+              "prompt_tokens": 32,
+              "generated_tokens": 8,
+              "prefill_s": 33.363,
+              "ttft_s": 33.3654,
+              "decode_s": 11.8895,
+              "tpot_s": 1.6985,
+              "decode_tokens_per_s": 0.588756,
+              "peak_rss_kib": 359440,
+              "model_load_s": 8.931955109999999,
+              "prefill_tokens_per_s": 0.9591463597398315
+            },
+            "gpu": {
+              "samples": 111,
+              "peak_device_vram_mib": 11999,
+              "device_gpu_util_mean_pct": 22.52252252252252,
+              "device_gpu_util_peak_pct": 88,
+              "device_memory_activity_mean_pct": 1.2432432432432432
+            },
+            "evidence": "artifact/build/qwen36_perf_20261203_s5A7eY/ab-baseline/decode32_8_r2/result.json"
+          }
+        ],
+        "measurements": {
+          "model_load_s": {
+            "median": 8.75106139,
+            "min": 8.57016767,
+            "max": 8.931955109999999
+          },
+          "ttft_s": {
+            "median": 33.2201,
+            "min": 33.0748,
+            "max": 33.3654
+          },
+          "prefill_tokens_per_s": {
+            "median": 0.9633588023659472,
+            "min": 0.9591463597398315,
+            "max": 0.9675712449920629
+          },
+          "decode_tokens_per_s": {
+            "median": 0.592446,
+            "min": 0.588756,
+            "max": 0.596136
+          },
+          "peak_device_vram_mib": {
+            "median": 11999.0,
+            "min": 11999,
+            "max": 11999
+          },
+          "peak_rss_kib": {
+            "median": 359540.0,
+            "min": 359440,
+            "max": 359640
+          },
+          "device_gpu_util_mean_pct": {
+            "median": 22.155756674105298,
+            "min": 21.788990825688074,
+            "max": 22.52252252252252
+          },
+          "device_memory_activity_mean_pct": {
+            "median": 1.1766674931812546,
+            "min": 1.110091743119266,
+            "max": 1.2432432432432432
+          }
+        }
+      },
+      "decode32_32": {
+        "required": 3,
+        "completed": 0,
+        "passed": 0,
+        "status": "PENDING",
+        "samples": [],
+        "measurements": {
+          "model_load_s": null,
+          "ttft_s": null,
+          "prefill_tokens_per_s": null,
+          "decode_tokens_per_s": null,
+          "peak_device_vram_mib": null,
+          "peak_rss_kib": null,
+          "device_gpu_util_mean_pct": null,
+          "device_memory_activity_mean_pct": null
+        }
+      },
+      "decode32_128": {
+        "required": 3,
+        "completed": 0,
+        "passed": 0,
+        "status": "PENDING",
+        "samples": [],
+        "measurements": {
+          "model_load_s": null,
+          "ttft_s": null,
+          "prefill_tokens_per_s": null,
+          "decode_tokens_per_s": null,
+          "peak_device_vram_mib": null,
+          "peak_rss_kib": null,
+          "device_gpu_util_mean_pct": null,
+          "device_memory_activity_mean_pct": null
+        }
+      }
+    },
+    "ab-candidate": {
+      "decode32_8": {
+        "required": 3,
+        "completed": 2,
+        "passed": 2,
+        "status": "PARTIAL",
+        "samples": [
+          {
+            "case": "decode32_8",
+            "repetition": 1,
+            "status": "PASS",
+            "exit_code": 0,
+            "started_utc": "2026-12-03T13:33:55.649289+00:00",
+            "wall_s": 53.85474389099545,
+            "command": [
+              "/app/shuwen/neurx/artifact/build/qwen36_perf_20261203_s5A7eY/candidate/qwen35_chat",
+              "/app/shuwen/model/Qwen3.6-35B-A3B",
+              "8"
+            ],
+            "gpu_uuid": "GPU-08bdb9d9-7a10-86d7-0551-25f7047115cf",
+            "binary_sha256": "295325a15e8f1863ca9d00b8db631ff5c8599c34704489845d55b2bffdc0d66d",
+            "missing_measurements": [],
+            "prompt": "artifact/build/qwen36_perf_20261203_s5A7eY/prompts/decode32.txt",
+            "prompt_sha256": "2a6f3becc8f480c8b00cc845705f06bde4d7fbddf8c9859512ccdd0aa8f3bd5c",
+            "output_sha256": "445cfcc5d0ee71ab8cecc47c166b0335e05089991b9d75e07b17854950cbcfb3",
+            "expected_prompt_tokens": 32,
+            "expected_output_tokens": 8,
+            "metrics": {
+              "checkpoint_load_s": 0.00610618,
+              "weight_binding_s": 8.99926,
+              "tracked_device_bytes": 12010044192,
+              "prompt_tokens": 32,
+              "generated_tokens": 8,
+              "prefill_s": 33.2588,
+              "ttft_s": 33.2611,
+              "decode_s": 10.6937,
+              "tpot_s": 1.52766,
+              "decode_tokens_per_s": 0.654594,
+              "peak_rss_kib": 359480,
+              "model_load_s": 9.00536618,
+              "prefill_tokens_per_s": 0.9621513704643583
+            },
+            "gpu": {
+              "samples": 108,
+              "peak_device_vram_mib": 11999,
+              "device_gpu_util_mean_pct": 22.916666666666668,
+              "device_gpu_util_peak_pct": 68,
+              "device_memory_activity_mean_pct": 1.4722222222222223
+            },
+            "evidence": "artifact/build/qwen36_perf_20261203_s5A7eY/ab-candidate/decode32_8_r1/result.json"
+          },
+          {
+            "case": "decode32_8",
+            "repetition": 2,
+            "status": "PASS",
+            "exit_code": 0,
+            "started_utc": "2026-12-03T13:34:49.926125+00:00",
+            "wall_s": 53.300948427997355,
+            "command": [
+              "/app/shuwen/neurx/artifact/build/qwen36_perf_20261203_s5A7eY/candidate/qwen35_chat",
+              "/app/shuwen/model/Qwen3.6-35B-A3B",
+              "8"
+            ],
+            "gpu_uuid": "GPU-08bdb9d9-7a10-86d7-0551-25f7047115cf",
+            "binary_sha256": "295325a15e8f1863ca9d00b8db631ff5c8599c34704489845d55b2bffdc0d66d",
+            "missing_measurements": [],
+            "prompt": "artifact/build/qwen36_perf_20261203_s5A7eY/prompts/decode32.txt",
+            "prompt_sha256": "2a6f3becc8f480c8b00cc845705f06bde4d7fbddf8c9859512ccdd0aa8f3bd5c",
+            "output_sha256": "445cfcc5d0ee71ab8cecc47c166b0335e05089991b9d75e07b17854950cbcfb3",
+            "expected_prompt_tokens": 32,
+            "expected_output_tokens": 8,
+            "metrics": {
+              "checkpoint_load_s": 0.00609566,
+              "weight_binding_s": 8.47898,
+              "tracked_device_bytes": 12010044192,
+              "prompt_tokens": 32,
+              "generated_tokens": 8,
+              "prefill_s": 33.1709,
+              "ttft_s": 33.1736,
+              "decode_s": 10.7729,
+              "tpot_s": 1.53899,
+              "decode_tokens_per_s": 0.649777,
+              "peak_rss_kib": 359584,
+              "model_load_s": 8.48507566,
+              "prefill_tokens_per_s": 0.9647009879141053
+            },
+            "gpu": {
+              "samples": 107,
+              "peak_device_vram_mib": 11999,
+              "device_gpu_util_mean_pct": 22.42056074766355,
+              "device_gpu_util_peak_pct": 60,
+              "device_memory_activity_mean_pct": 1.1869158878504673
+            },
+            "evidence": "artifact/build/qwen36_perf_20261203_s5A7eY/ab-candidate/decode32_8_r2/result.json"
+          }
+        ],
+        "measurements": {
+          "model_load_s": {
+            "median": 8.74522092,
+            "min": 8.48507566,
+            "max": 9.00536618
+          },
+          "ttft_s": {
+            "median": 33.217349999999996,
+            "min": 33.1736,
+            "max": 33.2611
+          },
+          "prefill_tokens_per_s": {
+            "median": 0.9634261791892318,
+            "min": 0.9621513704643583,
+            "max": 0.9647009879141053
+          },
+          "decode_tokens_per_s": {
+            "median": 0.6521855000000001,
+            "min": 0.649777,
+            "max": 0.654594
+          },
+          "peak_device_vram_mib": {
+            "median": 11999.0,
+            "min": 11999,
+            "max": 11999
+          },
+          "peak_rss_kib": {
+            "median": 359532.0,
+            "min": 359480,
+            "max": 359584
+          },
+          "device_gpu_util_mean_pct": {
+            "median": 22.668613707165107,
+            "min": 22.42056074766355,
+            "max": 22.916666666666668
+          },
+          "device_memory_activity_mean_pct": {
+            "median": 1.3295690550363448,
+            "min": 1.1869158878504673,
+            "max": 1.4722222222222223
+          }
+        }
+      },
+      "decode32_32": {
+        "required": 3,
+        "completed": 0,
+        "passed": 0,
+        "status": "PENDING",
+        "samples": [],
+        "measurements": {
+          "model_load_s": null,
+          "ttft_s": null,
+          "prefill_tokens_per_s": null,
+          "decode_tokens_per_s": null,
+          "peak_device_vram_mib": null,
+          "peak_rss_kib": null,
+          "device_gpu_util_mean_pct": null,
+          "device_memory_activity_mean_pct": null
+        }
+      },
+      "decode32_128": {
+        "required": 3,
+        "completed": 0,
+        "passed": 0,
+        "status": "PENDING",
+        "samples": [],
+        "measurements": {
+          "model_load_s": null,
+          "ttft_s": null,
+          "prefill_tokens_per_s": null,
+          "decode_tokens_per_s": null,
+          "peak_device_vram_mib": null,
+          "peak_rss_kib": null,
+          "device_gpu_util_mean_pct": null,
+          "device_memory_activity_mean_pct": null
+        }
+      }
+    }
+  },
+  "optimization": {
+    "strategy": "seed_decode_cache_from_last_row_of_grouped_prefill_chunk",
+    "comparison": {
+      "8": {
+        "status": "PENDING",
+        "baseline_n": 2,
+        "candidate_n": 2
+      },
+      "32": {
+        "status": "PENDING",
+        "baseline_n": 0,
+        "candidate_n": 0
+      }
+    },
+    "profile": {
+      "prefill": {
+        "expert_pread_bytes_baseline": 20761804800,
+        "expert_pread_bytes_candidate": 20761804800,
+        "expert_pread_bytes_change_pct": 0.0,
+        "expert_uploads_baseline": 3300,
+        "expert_uploads_candidate": 3300
+      },
+      "decode": {
+        "expert_pread_bytes_baseline": 7235174400,
+        "expert_pread_bytes_candidate": 6499074048,
+        "expert_pread_bytes_change_pct": -10.173913043478255,
+        "expert_uploads_baseline": 1150,
+        "expert_uploads_candidate": 1033
+      }
+    }
+  },
+  "regression": {
+    "formal_chinese": {
+      "status": "PENDING",
+      "exit_code": null,
+      "prompt_tokens": null,
+      "generated_tokens": null
+    },
+    "formal_english32": {
+      "status": "PENDING",
+      "exit_code": null,
+      "prompt_tokens": null,
+      "generated_tokens": null
+    },
+    "formal_english128": {
+      "status": "PENDING",
+      "exit_code": null,
+      "prompt_tokens": null,
+      "generated_tokens": null
+    },
+    "green": {
+      "status": "PASS",
+      "exit_code": 0
+    },
+    "multiturn": {
+      "status": "PENDING",
+      "exit_code": null
+    },
+    "native": {
+      "status": "PENDING",
+      "exit_code": null
+    },
+    "memcheck": {
+      "status": "PENDING",
+      "exit_code": null,
+      "errors": null
+    },
+    "initcheck": {
+      "status": "PENDING",
+      "exit_code": null,
+      "errors": null
+    },
+    "checkpoint_regression": {
+      "status": "PASS",
+      "summary": ".........                                                                [100%]\n9 passed in 10.33s"
+    },
+    "baseline_missing_reuse": {
+      "status": "PASS",
+      "exit_code": 1
+    },
+    "production_compare": {
+      "status": "PENDING",
+      "exit_code": null,
+      "results": null
+    },
+    "independent_bf16": {
+      "status": "PENDING",
+      "exit_code": null,
+      "results": null
+    }
+  },
+  "vllm": {
+    "status": "BLOCKED",
+    "revision": "632ba4f90c",
+    "runtime_probe": "LLM import failed: missing cloudpickle",
+    "bf16_text_weights_gib": 64.5604,
+    "routed_bf16_experts_gib": 60.0,
+    "host_memory_gib": 31.1,
+    "gpu_memory_mib": 16380,
+    "host_weight_lower_bound_gib": 48.564,
+    "model_load_attempted": false
+  }
+}
