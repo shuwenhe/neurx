@@ -62,3 +62,15 @@ The alternate `/app/shuwen/s/.bootstrap/native-imports/stage1 --compile-unit` at
 ## Phase A.1 recovery
 
 A source-order workaround restored reproducible native stage1 builds without modifying the borrow checker. Native stage1 compiled and ran the tested S-to-C integer calls, including ELF relocations and six/seven/eight arguments. See [Phase A.1 evidence](S_COMPILER_PHASE_A1_BOOTSTRAP_RECOVERY.md) for exact tests and limits; full stage2/3 convergence, pointer ABI, shared-library linking and S-to-CUDA remain unverified.
+
+## Phase A.2 acceptance in progress
+
+A fresh stage1 reproduced SHA-256 `7016d6c364c687440acb278122eb5f48fe56c9d9aedc9e316376fb6445c23fa1` and passed native S source-to-object integer tests including signed `INT_MIN`/`INT_MAX` register and stack arguments. Stage2 and subsequent stages require their own completed evidence. Eight original regression scripts fail after expanding MIR coverage, so Phase A remains **PARTIAL**, and the test subset is not a full regression acceptance. See `/app/shuwen/s/docs/reports/NATIVE_EXTERNAL_CALL_PHASE_A_ACCEPTANCE.md` and `test/native-s-cuda-bridge/bootstrap-recovery/phase_a_acceptance.json` for status and logs. This is not native S-to-CUDA execution.
+
+## Phase A.2.1 — stage2 and regression diagnostics
+
+The newly built stage2 completed in 2067.37 s and passed native ELF, official source-dependent execution, and the tested integer S-to-C object/link/run checks. The eight original failures are seed-hosted scripts, not eight stage2 compiler failures: seven omit the prelude source; the eighth omits the declaration giving an index-producing function its `int` return type. Isolated fixture copies show the seed-hosted field-resolution errors disappear when omitted fields are explicitly initialized; later SSA and frontend typing errors remain unresolved. Stage3 subsequently completed, passed native execution and tested integer calls, and matched stage2 byte-for-byte; the previously queued stage4 is running. Phase A remains **PARTIAL**; see [A.2.1 diagnostics](S_COMPILER_PHASE_A2_1_DIAGNOSTICS.md) and the machine-readable acceptance record. No CUDA inference claim follows.
+
+## Phase A.2.2 convergence
+
+Stage4 completed and passed native artifact and source-dependent execution checks. Stage2, stage3 and stage4 executables and assembly files compare byte-for-byte. Native S integer external-call object/link/run tests, including argument counts 0–8, passed. The corrected frontend, MIR and AMD64 backend regressions passed; one seed-hosted SSA regression still fails on a duplicate value ID while the same SSA preservation and full fixture pass as a native executable. Phase A remains **PARTIAL**; see [A.2.2 evidence](S_COMPILER_PHASE_A2_2_CONVERGENCE.md).

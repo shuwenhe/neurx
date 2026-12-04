@@ -1,0 +1,884 @@
+{
+  "phase": "4B",
+  "status": "PARTIAL",
+  "s_head": "7077376555947812469d84d8d28abdc989bea46a",
+  "neurx_head": "6f2a61c2fb8833ac20d3b657a09aba04cd4cbae8",
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 4060 Ti",
+    "vram_mib": 16380,
+    "driver": "580.159.03",
+    "nvcc": "12.0.140",
+    "bf16_supported": true
+  },
+  "model": {
+    "path": "/app/shuwen/model/Qwen3.6-35B-A3B",
+    "architecture": "Qwen3_5MoeForConditionalGeneration",
+    "type": "qwen3_5_moe",
+    "shards": 26,
+    "tensor_count": 1045,
+    "dtype_counts": {
+      "BF16": 1045
+    },
+    "payload_bytes": 71903645408,
+    "integrity": "index/header/range/overlap only; payload hashes NOT RUN",
+    "integrity_errors": []
+  },
+  "new_runs": {
+    "chinese": {
+      "run": {
+        "exit_code": 0,
+        "wall_seconds": 65.652,
+        "samples": 63
+      },
+      "requests": [
+        {
+          "prompt_tokens": 19,
+          "generated_tokens": 31,
+          "prefill_s": 21.4931,
+          "ttft_s": 21.4959,
+          "decode_s": 30.9297,
+          "tpot_s": 0.997733,
+          "decode_tokens_per_s": 1.00227,
+          "peak_rss_kib": 359460
+        }
+      ],
+      "gpu": {
+        "samples": 63,
+        "peak_device_wide_mib": 13526,
+        "mean_utilization_percent": 32.71
+      },
+      "cpu": {
+        "user_seconds": 24.44,
+        "system_seconds": 24.02,
+        "cpu_percent": 74.0,
+        "max_rss_kib": 359460.0
+      }
+    },
+    "english": {
+      "run": {
+        "exit_code": 0,
+        "wall_seconds": 70.78,
+        "samples": 68
+      },
+      "requests": [
+        {
+          "prompt_tokens": 25,
+          "generated_tokens": 32,
+          "prefill_s": 27.3963,
+          "ttft_s": 27.399,
+          "decode_s": 29.8662,
+          "tpot_s": 0.963427,
+          "decode_tokens_per_s": 1.03796,
+          "peak_rss_kib": 359548
+        }
+      ],
+      "gpu": {
+        "samples": 68,
+        "peak_device_wide_mib": 13696,
+        "mean_utilization_percent": 34.04
+      },
+      "cpu": {
+        "user_seconds": 25.92,
+        "system_seconds": 25.44,
+        "cpu_percent": 73.0,
+        "max_rss_kib": 359548.0
+      }
+    },
+    "multiturn": {
+      "run": {
+        "exit_code": 0,
+        "wall_seconds": 332.484,
+        "samples": 319
+      },
+      "requests": [
+        {
+          "prompt_tokens": 23,
+          "generated_tokens": 1,
+          "prefill_s": 25.3964,
+          "ttft_s": 25.3987,
+          "decode_s": 2.08863,
+          "tpot_s": 2.08863,
+          "decode_tokens_per_s": 0.478784,
+          "peak_rss_kib": 359372,
+          "session_tokens": 24
+        },
+        {
+          "prompt_tokens": 22,
+          "generated_tokens": 1,
+          "prefill_s": 24.2564,
+          "ttft_s": 24.2841,
+          "decode_s": 1.00683,
+          "tpot_s": 1.00683,
+          "decode_tokens_per_s": 0.993215,
+          "peak_rss_kib": 359372,
+          "session_tokens": 47
+        },
+        {
+          "prompt_tokens": 25,
+          "generated_tokens": 1,
+          "prefill_s": 26.826,
+          "ttft_s": 26.8283,
+          "decode_s": 1.3883,
+          "tpot_s": 1.3883,
+          "decode_tokens_per_s": 0.720305,
+          "peak_rss_kib": 359372,
+          "session_tokens": 73
+        },
+        {
+          "prompt_tokens": 22,
+          "generated_tokens": 1,
+          "prefill_s": 29.8188,
+          "ttft_s": 29.8195,
+          "decode_s": 0.856512,
+          "tpot_s": 0.856512,
+          "decode_tokens_per_s": 1.16753,
+          "peak_rss_kib": 359372,
+          "session_tokens": 96
+        },
+        {
+          "prompt_tokens": 26,
+          "generated_tokens": 1,
+          "prefill_s": 26.5171,
+          "ttft_s": 26.5198,
+          "decode_s": 1.35135,
+          "tpot_s": 1.35135,
+          "decode_tokens_per_s": 0.739998,
+          "peak_rss_kib": 359372,
+          "session_tokens": 123
+        },
+        {
+          "prompt_tokens": 23,
+          "generated_tokens": 1,
+          "prefill_s": 26.7441,
+          "ttft_s": 26.7469,
+          "decode_s": 0.830679,
+          "tpot_s": 0.830679,
+          "decode_tokens_per_s": 1.20383,
+          "peak_rss_kib": 359372,
+          "session_tokens": 147
+        },
+        {
+          "prompt_tokens": 26,
+          "generated_tokens": 2,
+          "prefill_s": 30.4974,
+          "ttft_s": 30.5009,
+          "decode_s": 2.75385,
+          "tpot_s": 1.37693,
+          "decode_tokens_per_s": 0.726255,
+          "peak_rss_kib": 359372,
+          "session_tokens": 175
+        },
+        {
+          "prompt_tokens": 24,
+          "generated_tokens": 2,
+          "prefill_s": 27.54,
+          "ttft_s": 27.5424,
+          "decode_s": 1.77062,
+          "tpot_s": 0.885311,
+          "decode_tokens_per_s": 1.12955,
+          "peak_rss_kib": 359372,
+          "session_tokens": 201
+        },
+        {
+          "prompt_tokens": 22,
+          "generated_tokens": 1,
+          "prefill_s": 25.9539,
+          "ttft_s": 25.9567,
+          "decode_s": 1.31395,
+          "tpot_s": 1.31395,
+          "decode_tokens_per_s": 0.761062,
+          "peak_rss_kib": 359372,
+          "session_tokens": 224
+        },
+        {
+          "prompt_tokens": 24,
+          "generated_tokens": 1,
+          "prefill_s": 28.6532,
+          "ttft_s": 28.6558,
+          "decode_s": 1.29938,
+          "tpot_s": 1.29938,
+          "decode_tokens_per_s": 0.769595,
+          "peak_rss_kib": 359372,
+          "session_tokens": 249
+        },
+        {
+          "prompt_tokens": 20,
+          "generated_tokens": 7,
+          "prefill_s": 22.6463,
+          "ttft_s": 22.6488,
+          "decode_s": 9.3018,
+          "tpot_s": 1.32883,
+          "decode_tokens_per_s": 0.752543,
+          "peak_rss_kib": 359372,
+          "session_tokens": 27
+        }
+      ],
+      "gpu": {
+        "samples": 319,
+        "peak_device_wide_mib": 13790,
+        "mean_utilization_percent": 31.87
+      },
+      "cpu": {
+        "user_seconds": 91.05,
+        "system_seconds": 116.78,
+        "cpu_percent": 62.0,
+        "max_rss_kib": 359372.0
+      }
+    },
+    "repeat": {
+      "run": {
+        "exit_code": 0,
+        "wall_seconds": 102.139,
+        "samples": 98
+      },
+      "requests": [
+        {
+          "prompt_tokens": 19,
+          "generated_tokens": 31,
+          "prefill_s": 17.3948,
+          "ttft_s": 17.3975,
+          "decode_s": 30.05,
+          "tpot_s": 0.969354,
+          "decode_tokens_per_s": 1.03161,
+          "peak_rss_kib": 359208
+        },
+        {
+          "prompt_tokens": 19,
+          "generated_tokens": 31,
+          "prefill_s": 16.3344,
+          "ttft_s": 16.3379,
+          "decode_s": 30.2515,
+          "tpot_s": 0.975855,
+          "decode_tokens_per_s": 1.02474,
+          "peak_rss_kib": 359208
+        }
+      ],
+      "gpu": {
+        "samples": 98,
+        "peak_device_wide_mib": 13683,
+        "mean_utilization_percent": 34.26
+      },
+      "cpu": {
+        "user_seconds": 39.0,
+        "system_seconds": 35.79,
+        "cpu_percent": 73.0,
+        "max_rss_kib": 359208.0
+      }
+    }
+  },
+  "numerical": {
+    "status": "PARTIAL two-token",
+    "exit_code": 0,
+    "logits": {
+      "max_abs": 0.15625,
+      "max_relative": 303.54545454545456,
+      "mean_abs": 0.027251013099532765,
+      "relative_l2": 0.009213974587524371,
+      "nonfinite": 0
+    },
+    "native_argmax": 20,
+    "reference_argmax": 20,
+    "layer_count": 40
+  },
+  "sanitizer": {
+    "memcheck": 0,
+    "initcheck": 0
+  },
+  "context": {
+    "512": {
+      "count": 512,
+      "exit_code": 0,
+      "result": "PASS"
+    },
+    "1024": {
+      "count": 1024,
+      "exit_code": null,
+      "result": "IN PROGRESS"
+    },
+    "2048": {
+      "count": 2048,
+      "exit_code": null,
+      "result": "NOT RUN"
+    },
+    "4096": {
+      "count": 4096,
+      "exit_code": 1,
+      "result": "REJECTED"
+    }
+  },
+  "empty_input_exit": 0,
+  "binding_template_exit": 0,
+  "preflight_tests_exit": 0,
+  "fp64_selfconsistency_exit": 0,
+  "cache_capacity_exit": 0,
+  "profile": {
+    "prompt_tokens": 25,
+    "generated_tokens": 8,
+    "full_logits_copies": 8,
+    "metric_notes": [
+      "Activity times are summed per event category. CPU APIs include waits and can overlap GPU work.",
+      "Prefill and decode windows exclude CLI tokenization, first embedding and final host token selection.",
+      "Only complete events inside each window are summed; boundary API timings can be omitted.",
+      "H2D throughput is transfer throughput over active copy time. NVML memory busy is utilization, not DRAM bandwidth.",
+      "Large pread counts calls of 1 MiB and above only. This includes page-cache hits and is not physical disk throughput.",
+      "Expert-sized transfer attribution is by exact size. Startup matches can include other weights.",
+      "Within request phases the production source reads and transfers expert slices at the matching sizes.",
+      "Current production D2D copies are K and V writes. GQA folds QK, softmax, AV and KV reads into one kernel.",
+      "CPU Top-K windows use the fixed route-table sizes of a single 32-token-or-shorter prefill chunk or one decode row.",
+      "CUDA allocation and free counts are API activity records and can cover both driver and runtime calls."
+    ],
+    "phases": {
+      "startup_reset_and_first_embedding": {
+        "phase_span_seconds": 10.65088652,
+        "category_totals": {
+          "api": {
+            "seconds": 0.901169675,
+            "count": 5824,
+            "phase_percent": 8.460982785872362
+          },
+          "copy": {
+            "seconds": 0.489191081,
+            "count": 855,
+            "phase_percent": 4.592961159443468,
+            "bytes": 4425399552,
+            "GB_per_active_second": 9.04636188982358
+          },
+          "driver": {
+            "seconds": 0.002508063,
+            "count": 117,
+            "phase_percent": 0.023547927163531546
+          },
+          "pread": {
+            "seconds": 0.337395014,
+            "count": 243,
+            "phase_percent": 3.167764611579018,
+            "bytes": 1017118720,
+            "GB_per_active_second": 3.0146228539109354
+          }
+        },
+        "breakdown": {
+          "api": {
+            "cudaDeviceSynchronize_v3020": {
+              "seconds": 0.002252564,
+              "count": 70,
+              "phase_percent": 0.021149075203929595
+            },
+            "cudaGetDevice_v3020": {
+              "seconds": 0.000634454,
+              "count": 274,
+              "phase_percent": 0.005956818700571415
+            },
+            "cudaGetLastError_v3020": {
+              "seconds": 7.38e-07,
+              "count": 1,
+              "phase_percent": 6.9290006856631115e-06
+            },
+            "cudaLaunchKernel_v7000": {
+              "seconds": 0.00121416,
+              "count": 1,
+              "phase_percent": 0.011399614461388515
+            },
+            "cudaMalloc_v3020": {
+              "seconds": 0.163796382,
+              "count": 1996,
+              "phase_percent": 1.5378661831804024
+            },
+            "cudaMemGetInfo_v3020": {
+              "seconds": 0.24995291,
+              "count": 2507,
+              "phase_percent": 2.346780331671396
+            },
+            "cudaMemcpy_v3020": {
+              "seconds": 0.481123956,
+              "count": 855,
+              "phase_percent": 4.517219811670662
+            },
+            "cudaMemset_v3020": {
+              "seconds": 0.002194511,
+              "count": 120,
+              "phase_percent": 0.020604021983326885
+            }
+          },
+          "copy": {
+            "H2D": {
+              "seconds": 0.348006592,
+              "count": 472,
+              "phase_percent": 3.2673955482158306,
+              "bytes": 3072736512,
+              "GB_per_active_second": 8.829535366962244
+            },
+            "H2D.expert_sized": {
+              "seconds": 0.141184489,
+              "count": 383,
+              "phase_percent": 1.3255656112276368,
+              "bytes": 1352663040,
+              "GB_per_active_second": 9.58081903742273
+            }
+          },
+          "driver": {
+            "cuDeviceGet": {
+              "seconds": 2.714e-06,
+              "count": 1,
+              "phase_percent": 2.548144696597519e-05
+            },
+            "cuDeviceGetAttribute": {
+              "seconds": 0.002267927,
+              "count": 111,
+              "phase_percent": 0.021293316718203094
+            },
+            "cuDeviceGetCount": {
+              "seconds": 1.8e-07,
+              "count": 1,
+              "phase_percent": 1.6900001672349055e-06
+            },
+            "cuDeviceGetName": {
+              "seconds": 1.1619e-05,
+              "count": 1,
+              "phase_percent": 0.00010908951079501314
+            },
+            "cuDeviceGetUuid": {
+              "seconds": 4.3e-08,
+              "count": 1,
+              "phase_percent": 4.03722262172783e-07
+            },
+            "cuDeviceTotalMem_v2": {
+              "seconds": 1.79e-07,
+              "count": 1,
+              "phase_percent": 1.6806112774169337e-06
+            },
+            "cuModuleGetLoadingMode": {
+              "seconds": 0.000225401,
+              "count": 1,
+              "phase_percent": 0.0021162651538606386
+            }
+          },
+          "pread": {
+            "expert_sized": {
+              "seconds": 0.337395014,
+              "count": 243,
+              "phase_percent": 3.167764611579018,
+              "bytes": 1017118720,
+              "GB_per_active_second": 3.0146228539109354
+            }
+          }
+        },
+        "gpu_active_union_seconds": 0.489191081,
+        "gpu_or_large_pread_union_seconds": 0.797935085,
+        "cuda_memory_api_calls": {
+          "allocation": 1996,
+          "free": 0
+        }
+      },
+      "prefill": {
+        "phase_span_seconds": 27.115654464,
+        "category_totals": {
+          "api": {
+            "seconds": 4.728461892,
+            "count": 44202,
+            "phase_percent": 17.438125634318457
+          },
+          "copy": {
+            "seconds": 2.318308188,
+            "count": 7881,
+            "phase_percent": 8.5497039766379,
+            "bytes": 18399109632,
+            "GB_per_active_second": 7.936438186793825
+          },
+          "kernel": {
+            "seconds": 5.245614795,
+            "count": 34953,
+            "phase_percent": 19.345337218263797
+          },
+          "pread": {
+            "seconds": 20.27059394,
+            "count": 5820,
+            "phase_percent": 74.75605638400572,
+            "bytes": 18308136960,
+            "GB_per_active_second": 0.9031870015348942
+          }
+        },
+        "breakdown": {
+          "api": {
+            "cudaDeviceSynchronize_v3020": {
+              "seconds": 0.242897299,
+              "count": 239,
+              "phase_percent": 0.8957825425990796
+            },
+            "cudaGetDevice_v3020": {
+              "seconds": 0.000329723,
+              "count": 159,
+              "phase_percent": 0.0012159876149688937
+            },
+            "cudaGetLastError_v3020": {
+              "seconds": 0.000248987,
+              "count": 972,
+              "phase_percent": 0.0009182407908707005
+            },
+            "cudaLaunchKernel_v7000": {
+              "seconds": 0.344830564,
+              "count": 34952,
+              "phase_percent": 1.2717028993632187
+            },
+            "cudaMemcpy_v3020": {
+              "seconds": 4.140155319,
+              "count": 7880,
+              "phase_percent": 15.268505963950316
+            }
+          },
+          "copy": {
+            "D2D.kv_updates": {
+              "seconds": 1.8301e-05,
+              "count": 20,
+              "phase_percent": 6.749237797043496e-05,
+              "bytes": 1024000,
+              "GB_per_active_second": 55.953226599639365
+            },
+            "D2H": {
+              "seconds": 0.004163798,
+              "count": 1001,
+              "phase_percent": 0.015355697962326711,
+              "bytes": 48097280,
+              "GB_per_active_second": 11.551300039050886
+            },
+            "H2D": {
+              "seconds": 0.00396285,
+              "count": 1040,
+              "phase_percent": 0.014614620514733525,
+              "bytes": 41851392,
+              "GB_per_active_second": 10.560932662099246
+            },
+            "H2D.expert_sized": {
+              "seconds": 2.310163239,
+              "count": 5820,
+              "phase_percent": 8.51966616578287,
+              "bytes": 18308136960,
+              "GB_per_active_second": 7.925040382828115
+            }
+          },
+          "kernel": {
+            "attention.qk_normalization": {
+              "seconds": 0.002961924,
+              "count": 20,
+              "phase_percent": 0.010923298952390722,
+              "kernel_time_percent": 0.05646476372651758
+            },
+            "attention.qk_softmax_av_and_kv_reads": {
+              "seconds": 0.016668636,
+              "count": 10,
+              "phase_percent": 0.06147237206511116,
+              "kernel_time_percent": 0.31776324895011665
+            },
+            "attention.qkv_and_output_projection": {
+              "seconds": 0.172222561,
+              "count": 40,
+              "phase_percent": 0.6351407126412923,
+              "kernel_time_percent": 3.2831720919377956
+            },
+            "attention.rope": {
+              "seconds": 2.9211e-05,
+              "count": 20,
+              "phase_percent": 0.0001077274385494987,
+              "kernel_time_percent": 0.0005568651367203565
+            },
+            "deltanet.projections": {
+              "seconds": 0.732009579,
+              "count": 3750,
+              "phase_percent": 2.69958292901191,
+              "kernel_time_percent": 13.954695638302201
+            },
+            "deltanet.state_and_misc": {
+              "seconds": 0.066716814,
+              "count": 3750,
+              "phase_percent": 0.24604537607077245,
+              "kernel_time_percent": 1.2718588117372427
+            },
+            "layer.rmsnorm_and_residual": {
+              "seconds": 0.017412373,
+              "count": 161,
+              "phase_percent": 0.06421520462697101,
+              "kernel_time_percent": 0.33194151077576406
+            },
+            "lm_head.activation_cast": {
+              "seconds": 8.64e-07,
+              "count": 1,
+              "phase_percent": 3.1863512685894654e-06,
+              "kernel_time_percent": 1.647090062395632e-05
+            },
+            "lm_head.projection": {
+              "seconds": 0.011115778,
+              "count": 1,
+              "phase_percent": 0.04099395061534592,
+              "kernel_time_percent": 0.2119061050879166
+            },
+            "moe.buffer_rounding_and_aggregation": {
+              "seconds": 0.006647286,
+              "count": 7160,
+              "phase_percent": 0.024514569651362263,
+              "kernel_time_percent": 0.1267208184317316
+            },
+            "moe.expert_down_and_aggregation": {
+              "seconds": 0.467267605,
+              "count": 8000,
+              "phase_percent": 1.723239266160314,
+              "kernel_time_percent": 8.907775794848467
+            },
+            "moe.expert_gate_up": {
+              "seconds": 3.222861615,
+              "count": 8000,
+              "phase_percent": 11.885612494726324,
+              "kernel_time_percent": 61.43915901091247
+            },
+            "moe.router": {
+              "seconds": 0.008076991,
+              "count": 40,
+              "phase_percent": 0.02978718810096724,
+              "kernel_time_percent": 0.15397606030276573
+            },
+            "moe.shared_expert": {
+              "seconds": 0.521623558,
+              "count": 4000,
+              "phase_percent": 1.9236989418512163,
+              "kernel_time_percent": 9.943992808949671
+            }
+          },
+          "pread": {
+            "expert_sized": {
+              "seconds": 20.27059394,
+              "count": 5820,
+              "phase_percent": 74.75605638400572,
+              "bytes": 18308136960,
+              "GB_per_active_second": 0.9031870015348942
+            }
+          }
+        },
+        "gpu_active_union_seconds": 7.563922983,
+        "gpu_or_large_pread_union_seconds": 25.383583226,
+        "cuda_memory_api_calls": {
+          "allocation": 0,
+          "free": 0
+        },
+        "estimated_cpu_top_k_window": {
+          "count": 40,
+          "seconds": 0.011812078
+        }
+      },
+      "decode": {
+        "phase_span_seconds": 8.314137755,
+        "category_totals": {
+          "api": {
+            "seconds": 2.278459481,
+            "count": 23778,
+            "phase_percent": 27.404639520553626
+          },
+          "copy": {
+            "seconds": 0.830377206,
+            "count": 6370,
+            "phase_percent": 9.987532447374033,
+            "bytes": 6374047232,
+            "GB_per_active_second": 7.676086465215424
+          },
+          "kernel": {
+            "seconds": 1.740432748,
+            "count": 12831,
+            "phase_percent": 20.933412451018498
+          },
+          "pread": {
+            "seconds": 5.174773924,
+            "count": 2016,
+            "phase_percent": 62.240656535766036,
+            "bytes": 6341787648,
+            "GB_per_active_second": 1.2255197504547062
+          }
+        },
+        "breakdown": {
+          "api": {
+            "cudaDeviceSynchronize_v3020": {
+              "seconds": 0.64900263,
+              "count": 1680,
+              "phase_percent": 7.806012470862649
+            },
+            "cudaGetDevice_v3020": {
+              "seconds": 0.001231525,
+              "count": 1127,
+              "phase_percent": 0.014812419956108845
+            },
+            "cudaGetLastError_v3020": {
+              "seconds": 0.000495771,
+              "count": 1771,
+              "phase_percent": 0.005962987559375602
+            },
+            "cudaLaunchKernel_v7000": {
+              "seconds": 0.129696611,
+              "count": 12831,
+              "phase_percent": 1.5599526351605415
+            },
+            "cudaMemcpy_v3020": {
+              "seconds": 1.498032944,
+              "count": 6369,
+              "phase_percent": 18.017899007014947
+            }
+          },
+          "copy": {
+            "D2D.kv_updates": {
+              "seconds": 0.000118663,
+              "count": 140,
+              "phase_percent": 0.0014272436119865564,
+              "bytes": 286720,
+              "GB_per_active_second": 2.416254434828043
+            },
+            "D2H": {
+              "seconds": 0.002639584,
+              "count": 1967,
+              "phase_percent": 0.03174813886638567,
+              "bytes": 20142080,
+              "GB_per_active_second": 7.630778183228872
+            },
+            "H2D": {
+              "seconds": 0.001178091,
+              "count": 2247,
+              "phase_percent": 0.014169731543015549,
+              "bytes": 11830784,
+              "GB_per_active_second": 10.04233459045184
+            },
+            "H2D.expert_sized": {
+              "seconds": 0.826440868,
+              "count": 2016,
+              "phase_percent": 9.940187333352645,
+              "bytes": 6341787648,
+              "GB_per_active_second": 7.673613314098596
+            }
+          },
+          "kernel": {
+            "attention.qk_normalization": {
+              "seconds": 0.003620897,
+              "count": 140,
+              "phase_percent": 0.04355108258607389,
+              "kernel_time_percent": 0.20804578655285108
+            },
+            "attention.qk_softmax_av_and_kv_reads": {
+              "seconds": 0.031960023,
+              "count": 70,
+              "phase_percent": 0.3844057428658757,
+              "kernel_time_percent": 1.8363262261484405
+            },
+            "attention.qkv_and_output_projection": {
+              "seconds": 0.130913604,
+              "count": 280,
+              "phase_percent": 1.5745902685010296,
+              "kernel_time_percent": 7.521899605166473
+            },
+            "attention.rope": {
+              "seconds": 0.000192922,
+              "count": 140,
+              "phase_percent": 0.0023204089911064985,
+              "kernel_time_percent": 0.011084714432183276
+            },
+            "deltanet.projections": {
+              "seconds": 0.207682377,
+              "count": 1050,
+              "phase_percent": 2.497942458014998,
+              "kernel_time_percent": 11.932801036906254
+            },
+            "deltanet.state_and_misc": {
+              "seconds": 0.018666263,
+              "count": 1050,
+              "phase_percent": 0.22451231324347953,
+              "kernel_time_percent": 1.0725069969782022
+            },
+            "layer.rmsnorm_and_residual": {
+              "seconds": 0.063827272,
+              "count": 1127,
+              "phase_percent": 0.7676956273861979,
+              "kernel_time_percent": 3.6673219389457277
+            },
+            "lm_head.activation_cast": {
+              "seconds": 6.337e-06,
+              "count": 7,
+              "phase_percent": 7.621956944589979e-05,
+              "kernel_time_percent": 0.0003641048473307628
+            },
+            "lm_head.projection": {
+              "seconds": 0.060844092,
+              "count": 7,
+              "phase_percent": 0.7318148170375125,
+              "kernel_time_percent": 3.4959174417924714
+            },
+            "moe.buffer_rounding_and_aggregation": {
+              "seconds": 0.002684155,
+              "count": 3080,
+              "phase_percent": 0.032284225726062675,
+              "kernel_time_percent": 0.15422342535696762
+            },
+            "moe.expert_down_and_aggregation": {
+              "seconds": 0.137983918,
+              "count": 2240,
+              "phase_percent": 1.6596299227423614,
+              "kernel_time_percent": 7.928138456286966
+            },
+            "moe.expert_gate_up": {
+              "seconds": 0.889479139,
+              "count": 2240,
+              "phase_percent": 10.698393089109935,
+              "kernel_time_percent": 51.106780197174274
+            },
+            "moe.router": {
+              "seconds": 0.055107366,
+              "count": 280,
+              "phase_percent": 0.662815166453782,
+              "kernel_time_percent": 3.1663025223655468
+            },
+            "moe.shared_expert": {
+              "seconds": 0.137464383,
+              "count": 1120,
+              "phase_percent": 1.6533811087906372,
+              "kernel_time_percent": 7.8982875470463165
+            }
+          },
+          "pread": {
+            "expert_sized": {
+              "seconds": 5.174773924,
+              "count": 2016,
+              "phase_percent": 62.240656535766036,
+              "bytes": 6341787648,
+              "GB_per_active_second": 1.2255197504547062
+            }
+          }
+        },
+        "gpu_active_union_seconds": 2.570809954,
+        "gpu_or_large_pread_union_seconds": 7.461969659,
+        "cuda_memory_api_calls": {
+          "allocation": 0,
+          "free": 0
+        },
+        "estimated_cpu_top_k_window": {
+          "count": 280,
+          "seconds": 0.004286161
+        }
+      }
+    }
+  },
+  "gates": {
+    "A": "PASS metadata checks; full payload hashes not verified",
+    "B": "PASS",
+    "C": "PASS",
+    "D": "PASS",
+    "E": "PARTIAL: fixed two-token logits and 40-layer comparison only",
+    "F": "PASS for real-model probe paths only",
+    "G": "PARTIAL: same prompt repeated twice within one process; no controlled multiple-run distribution",
+    "H": "PARTIAL: 2048 CLI limit, 4096 rejection observed; longer tests not yet complete",
+    "I": "PARTIAL: 4 binding/template and 6 preflight tests; not complete suite"
+  },
+  "optimizations": {
+    "code_changes": false,
+    "status": "NOT IMPLEMENTED: profiling identifies large expert reads as dominant but no safe A/B improvement and post-change reference validated"
+  },
+  "historical_baseline": {
+    "prompt_tokens": 19,
+    "generated_tokens": 31,
+    "ttft_s": 28.5783,
+    "decode_tokens_per_s": 1.43822,
+    "source": "docs/reports/QWEN36_PHASE4A_BASELINE.md"
+  },
+  "evidence_dir": "/app/shuwen/neurx/artifact/build/qwen36_phase4b_current_TIXNGQ",
+  "runtime": "C++/CUDA, not S orchestration"
+}

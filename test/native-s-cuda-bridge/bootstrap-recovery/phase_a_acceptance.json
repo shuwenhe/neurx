@@ -1,0 +1,798 @@
+{
+  "s_head": "7077376555947812469d84d8d28abdc989bea46a",
+  "neurx_head": "6f2a61c2fb8833ac20d3b657a09aba04cd4cbae8",
+  "s_status": "M src/cmd/compile/internal/abi/abiutils.s\n M src/cmd/compile/internal/codegen/amd64_program.s",
+  "neurx_status": "M test/native-s-cuda-bridge/bootstrap-recovery/accept_phase_a.py\n?? test/native-s-cuda-bridge/bootstrap-recovery/phase_a_signed/",
+  "compiler": "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_20261204_pcozd5/stage1",
+  "compiler_sha256": "7016d6c364c687440acb278122eb5f48fe56c9d9aedc9e316376fb6445c23fa1",
+  "results": [
+    {
+      "name": "phase_a_compile",
+      "status": "PASS",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 0.024,
+      "command": [
+        "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_20261204_pcozd5/stage4",
+        "--emit-native-object",
+        "main.s",
+        "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_9ZDoQg/phase_a/test.o"
+      ],
+      "log": "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_9ZDoQg/phase_a_compile.log"
+    },
+    {
+      "name": "phase_a_symbols",
+      "status": "PASS",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 0.003,
+      "command": [
+        "readelf",
+        "-Ws",
+        "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_9ZDoQg/phase_a/test.o"
+      ],
+      "log": "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_9ZDoQg/phase_a_symbols.log"
+    },
+    {
+      "name": "phase_a_relocations",
+      "status": "PASS",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 0.003,
+      "command": [
+        "readelf",
+        "-r",
+        "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_9ZDoQg/phase_a/test.o"
+      ],
+      "log": "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_9ZDoQg/phase_a_relocations.log"
+    },
+    {
+      "name": "phase_a_elf_contract",
+      "status": "PASS",
+      "expected_symbols": [
+        "bridge_zero",
+        "bridge_negative",
+        "bridge_sum7"
+      ]
+    },
+    {
+      "name": "phase_a_link",
+      "status": "PASS",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 0.073,
+      "command": [
+        "cc",
+        "-no-pie",
+        "/app/shuwen/neurx/test/native-s-cuda-bridge/external-call/phase_a/host.c",
+        "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_9ZDoQg/phase_a/test.o",
+        "-o",
+        "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_9ZDoQg/phase_a/test"
+      ],
+      "log": "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_9ZDoQg/phase_a_link.log"
+    },
+    {
+      "name": "phase_a_run",
+      "status": "PASS",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 0.002,
+      "command": [
+        "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_9ZDoQg/phase_a/test"
+      ],
+      "log": "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_9ZDoQg/phase_a_run.log"
+    },
+    {
+      "name": "extended_compile",
+      "status": "PASS",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 0.029,
+      "command": [
+        "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_20261204_pcozd5/stage4",
+        "--emit-native-object",
+        "main.s",
+        "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_9ZDoQg/extended/test.o"
+      ],
+      "log": "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_9ZDoQg/extended_compile.log"
+    },
+    {
+      "name": "extended_symbols",
+      "status": "PASS",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 0.003,
+      "command": [
+        "readelf",
+        "-Ws",
+        "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_9ZDoQg/extended/test.o"
+      ],
+      "log": "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_9ZDoQg/extended_symbols.log"
+    },
+    {
+      "name": "extended_relocations",
+      "status": "PASS",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 0.003,
+      "command": [
+        "readelf",
+        "-r",
+        "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_9ZDoQg/extended/test.o"
+      ],
+      "log": "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_9ZDoQg/extended_relocations.log"
+    },
+    {
+      "name": "extended_elf_contract",
+      "status": "PASS",
+      "expected_symbols": [
+        "bridge_min",
+        "bridge_max",
+        "bridge_sum6",
+        "bridge_sum8"
+      ]
+    },
+    {
+      "name": "extended_link",
+      "status": "PASS",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 0.076,
+      "command": [
+        "cc",
+        "-no-pie",
+        "/app/shuwen/neurx/test/native-s-cuda-bridge/bootstrap-recovery/phase_a_extended/host.c",
+        "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_9ZDoQg/extended/test.o",
+        "-o",
+        "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_9ZDoQg/extended/test"
+      ],
+      "log": "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_9ZDoQg/extended_link.log"
+    },
+    {
+      "name": "extended_run",
+      "status": "PASS",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 0.002,
+      "command": [
+        "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_9ZDoQg/extended/test"
+      ],
+      "log": "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_9ZDoQg/extended_run.log"
+    },
+    {
+      "name": "signed_compile",
+      "status": "PASS",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 0.029,
+      "command": [
+        "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_20261204_pcozd5/stage4",
+        "--emit-native-object",
+        "main.s",
+        "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_9ZDoQg/signed/test.o"
+      ],
+      "log": "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_9ZDoQg/signed_compile.log"
+    },
+    {
+      "name": "signed_symbols",
+      "status": "PASS",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 0.003,
+      "command": [
+        "readelf",
+        "-Ws",
+        "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_9ZDoQg/signed/test.o"
+      ],
+      "log": "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_9ZDoQg/signed_symbols.log"
+    },
+    {
+      "name": "signed_relocations",
+      "status": "PASS",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 0.003,
+      "command": [
+        "readelf",
+        "-r",
+        "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_9ZDoQg/signed/test.o"
+      ],
+      "log": "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_9ZDoQg/signed_relocations.log"
+    },
+    {
+      "name": "signed_elf_contract",
+      "status": "PASS",
+      "expected_symbols": [
+        "bridge_identity",
+        "bridge_edges8"
+      ]
+    },
+    {
+      "name": "signed_link",
+      "status": "PASS",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 0.074,
+      "command": [
+        "cc",
+        "-no-pie",
+        "/app/shuwen/neurx/test/native-s-cuda-bridge/bootstrap-recovery/phase_a_signed/host.c",
+        "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_9ZDoQg/signed/test.o",
+        "-o",
+        "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_9ZDoQg/signed/test"
+      ],
+      "log": "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_9ZDoQg/signed_link.log"
+    },
+    {
+      "name": "signed_run",
+      "status": "PASS",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 0.002,
+      "command": [
+        "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_9ZDoQg/signed/test"
+      ],
+      "log": "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_9ZDoQg/signed_run.log"
+    },
+    {
+      "name": "abi_compile",
+      "status": "PASS",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 0.027,
+      "command": [
+        "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_20261204_pcozd5/stage4",
+        "--emit-native-object",
+        "main.s",
+        "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_9ZDoQg/abi/test.o"
+      ],
+      "log": "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_9ZDoQg/abi_compile.log"
+    },
+    {
+      "name": "abi_symbols",
+      "status": "PASS",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 0.003,
+      "command": [
+        "readelf",
+        "-Ws",
+        "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_9ZDoQg/abi/test.o"
+      ],
+      "log": "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_9ZDoQg/abi_symbols.log"
+    },
+    {
+      "name": "abi_relocations",
+      "status": "PASS",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 0.003,
+      "command": [
+        "readelf",
+        "-r",
+        "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_9ZDoQg/abi/test.o"
+      ],
+      "log": "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_9ZDoQg/abi_relocations.log"
+    },
+    {
+      "name": "abi_elf_contract",
+      "status": "PASS",
+      "expected_symbols": [
+        "alignment0",
+        "alignment7",
+        "alignment8"
+      ]
+    },
+    {
+      "name": "abi_link",
+      "status": "PASS",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 0.077,
+      "command": [
+        "cc",
+        "-no-pie",
+        "/app/shuwen/neurx/test/native-s-cuda-bridge/bootstrap-recovery/phase_a_abi/host.c",
+        "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_9ZDoQg/abi/test.o",
+        "-o",
+        "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_9ZDoQg/abi/test"
+      ],
+      "log": "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_9ZDoQg/abi_link.log"
+    },
+    {
+      "name": "abi_run",
+      "status": "PASS",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 0.002,
+      "command": [
+        "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_9ZDoQg/abi/test"
+      ],
+      "log": "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_9ZDoQg/abi_run.log"
+    },
+    {
+      "name": "counts_compile",
+      "status": "PASS",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 0.03,
+      "command": [
+        "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_20261204_pcozd5/stage4",
+        "--emit-native-object",
+        "main.s",
+        "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_9ZDoQg/counts/test.o"
+      ],
+      "log": "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_9ZDoQg/counts_compile.log"
+    },
+    {
+      "name": "counts_symbols",
+      "status": "PASS",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 0.003,
+      "command": [
+        "readelf",
+        "-Ws",
+        "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_9ZDoQg/counts/test.o"
+      ],
+      "log": "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_9ZDoQg/counts_symbols.log"
+    },
+    {
+      "name": "counts_relocations",
+      "status": "PASS",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 0.003,
+      "command": [
+        "readelf",
+        "-r",
+        "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_9ZDoQg/counts/test.o"
+      ],
+      "log": "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_9ZDoQg/counts_relocations.log"
+    },
+    {
+      "name": "counts_elf_contract",
+      "status": "PASS",
+      "expected_symbols": [
+        "bridge_two",
+        "bridge_three",
+        "bridge_four",
+        "bridge_five"
+      ]
+    },
+    {
+      "name": "counts_link",
+      "status": "PASS",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 0.076,
+      "command": [
+        "cc",
+        "-no-pie",
+        "/app/shuwen/neurx/test/native-s-cuda-bridge/bootstrap-recovery/phase_a_counts/host.c",
+        "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_9ZDoQg/counts/test.o",
+        "-o",
+        "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_9ZDoQg/counts/test"
+      ],
+      "log": "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_9ZDoQg/counts_link.log"
+    },
+    {
+      "name": "counts_run",
+      "status": "PASS",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 0.002,
+      "command": [
+        "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_9ZDoQg/counts/test"
+      ],
+      "log": "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_9ZDoQg/counts_run.log"
+    },
+    {
+      "name": "float_rejection",
+      "status": "PASS",
+      "exit_code": 1,
+      "expected_exit": 1,
+      "elapsed_seconds": 0.008,
+      "command": [
+        "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_20261204_pcozd5/stage4",
+        "--emit-native-object",
+        "main.s",
+        "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_9ZDoQg/float/test.o"
+      ],
+      "log": "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_9ZDoQg/float_rejection.log"
+    },
+    {
+      "name": "bad_symbol_rejection",
+      "status": "PASS",
+      "exit_code": 1,
+      "expected_exit": 1,
+      "elapsed_seconds": 0.007,
+      "command": [
+        "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_20261204_pcozd5/stage4",
+        "--emit-native-object",
+        "main.s",
+        "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_9ZDoQg/bad_symbol/test.o"
+      ],
+      "log": "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_9ZDoQg/bad_symbol_rejection.log"
+    },
+    {
+      "name": "lexer",
+      "status": "PASS",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 0.172,
+      "command": [
+        "bash",
+        "/app/shuwen/s/test/native-bootstrap-diagnostic/frontend_lexer_native_check.sh"
+      ],
+      "log": "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_9ZDoQg/lexer.log"
+    },
+    {
+      "name": "parser",
+      "status": "PASS",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 1.985,
+      "command": [
+        "bash",
+        "/app/shuwen/s/test/native-bootstrap-diagnostic/canonical_frontend_parser_check.sh",
+        "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_20261204_pcozd5/stage4"
+      ],
+      "log": "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_9ZDoQg/parser.log"
+    },
+    {
+      "name": "parser_ast",
+      "status": "PASS",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 2.84,
+      "command": [
+        "bash",
+        "/app/shuwen/s/test/native-bootstrap-diagnostic/canonical_parser_ast_check.sh"
+      ],
+      "log": "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_9ZDoQg/parser_ast.log"
+    },
+    {
+      "name": "semantic",
+      "status": "PASS",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 5.354,
+      "command": [
+        "bash",
+        "/app/shuwen/s/test/native-bootstrap-diagnostic/canonical_semantic_diagnostics_check.sh"
+      ],
+      "log": "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_9ZDoQg/semantic.log"
+    },
+    {
+      "name": "semantic_types",
+      "status": "PASS",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 5.445,
+      "command": [
+        "bash",
+        "/app/shuwen/s/test/native-bootstrap-diagnostic/canonical_semantic_ast_check.sh"
+      ],
+      "log": "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_9ZDoQg/semantic_types.log"
+    },
+    {
+      "name": "external_contract",
+      "status": "PASS",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 0.286,
+      "command": [
+        "bash",
+        "/app/shuwen/s/test/native-bootstrap-diagnostic/canonical_external_contract_check.sh",
+        "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_20261204_pcozd5/stage4"
+      ],
+      "log": "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_9ZDoQg/external_contract.log"
+    },
+    {
+      "name": "mir_validation",
+      "status": "PASS",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 6.774,
+      "command": [
+        "bash",
+        "/app/shuwen/s/test/program-ir/check.sh"
+      ],
+      "log": "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_9ZDoQg/mir_validation.log"
+    },
+    {
+      "name": "ssa_lower_validation",
+      "status": "FAIL",
+      "exit_code": 1,
+      "expected_exit": 0,
+      "elapsed_seconds": 19.896,
+      "command": [
+        "bash",
+        "/app/shuwen/s/test/function-ssa/check.sh"
+      ],
+      "log": "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_9ZDoQg/ssa_lower_validation.log"
+    },
+    {
+      "name": "ssa_interface",
+      "status": "PASS",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 5.505,
+      "command": [
+        "bash",
+        "/app/shuwen/s/test/native-bootstrap-diagnostic/canonical_backend_ssa_interface_check.sh"
+      ],
+      "log": "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_9ZDoQg/ssa_interface.log"
+    },
+    {
+      "name": "mir_aggregate",
+      "status": "PASS",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 0.599,
+      "command": [
+        "bash",
+        "/app/shuwen/s/test/native-bootstrap-diagnostic/canonical_aggregate_mir_check.sh"
+      ],
+      "log": "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_9ZDoQg/mir_aggregate.log"
+    },
+    {
+      "name": "mir_bitwise",
+      "status": "PASS",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 0.597,
+      "command": [
+        "bash",
+        "/app/shuwen/s/test/native-bootstrap-diagnostic/canonical_bitwise_mir_check.sh"
+      ],
+      "log": "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_9ZDoQg/mir_bitwise.log"
+    },
+    {
+      "name": "mir_cfg",
+      "status": "PASS",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 0.492,
+      "command": [
+        "bash",
+        "/app/shuwen/s/test/native-bootstrap-diagnostic/canonical_cfg_mir_check.sh"
+      ],
+      "log": "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_9ZDoQg/mir_cfg.log"
+    },
+    {
+      "name": "mir_enum",
+      "status": "PASS",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 0.585,
+      "command": [
+        "bash",
+        "/app/shuwen/s/test/native-bootstrap-diagnostic/canonical_enum_mir_check.sh"
+      ],
+      "log": "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_9ZDoQg/mir_enum.log"
+    },
+    {
+      "name": "borrow_discard",
+      "status": "PASS",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 0.224,
+      "command": [
+        "bash",
+        "/app/shuwen/s/test/native-bootstrap-diagnostic/native_discard_borrow_check.sh"
+      ],
+      "log": "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_9ZDoQg/borrow_discard.log"
+    },
+    {
+      "name": "borrow_generic_caller",
+      "status": "PASS",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 0.063,
+      "command": [
+        "bash",
+        "/app/shuwen/s/test/native-bootstrap-diagnostic/native_generic_caller_borrow_check.sh"
+      ],
+      "log": "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_9ZDoQg/borrow_generic_caller.log"
+    },
+    {
+      "name": "native_backend",
+      "status": "PASS",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 23.926,
+      "command": [
+        "bash",
+        "/app/shuwen/s/test/native-codegen/check.sh"
+      ],
+      "log": "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_9ZDoQg/native_backend.log"
+    },
+    {
+      "name": "native_frontend",
+      "status": "PASS",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 8.954,
+      "command": [
+        "bash",
+        "/app/shuwen/s/test/native-frontend/check.sh"
+      ],
+      "log": "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_9ZDoQg/native_frontend.log"
+    },
+    {
+      "name": "borrow_field_alias",
+      "status": "PASS",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 0.163,
+      "command": [
+        "bash",
+        "/app/shuwen/s/test/native-bootstrap-diagnostic/native_field_reborrow_check.sh"
+      ],
+      "log": "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_9ZDoQg/borrow_field_alias.log"
+    },
+    {
+      "name": "external_signature",
+      "status": "PASS",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 0.179,
+      "command": [
+        "bash",
+        "/app/shuwen/s/test/native-external-abi/run_signature_metadata.sh"
+      ],
+      "log": "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_9ZDoQg/external_signature.log"
+    },
+    {
+      "name": "external_metadata",
+      "status": "PASS",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 0.164,
+      "command": [
+        "bash",
+        "/app/shuwen/s/test/native-external-abi/run_metadata_lowering.sh"
+      ],
+      "log": "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_9ZDoQg/external_metadata.log"
+    },
+    {
+      "name": "borrow_escape_alias_effect_forged_ir",
+      "status": "PASS",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 0.282,
+      "command": [
+        "bash",
+        "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_9ZDoQg/record_borrow_isolated.sh"
+      ],
+      "log": "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_9ZDoQg/borrow_escape_alias_effect_forged_ir.log"
+    }
+  ],
+  "bootstrap_stage2_stage3_stage4": "NOT RUN by this regression script",
+  "phase_a_status": "PARTIAL",
+  "gates": {
+    "A": "PASS",
+    "B": "PASS",
+    "C": "PASS",
+    "D": "PASS",
+    "E": "PASS: tested integer ABI",
+    "F": "FAIL: seed-hosted SSA regression",
+    "G": "PASS: partial status reported"
+  },
+  "starting_s_head": "7077376555947812469d84d8d28abdc989bea46a",
+  "starting_neurx_head": "fdf3846c0b471965f9472e6f43f14b2ae47dfe20",
+  "ending_s_head": "7077376555947812469d84d8d28abdc989bea46a",
+  "ending_neurx_head": "6f2a61c2fb8833ac20d3b657a09aba04cd4cbae8",
+  "ending_s_status": "M src/cmd/compile/internal/abi/abiutils.s\n M src/cmd/compile/internal/codegen/amd64_program.s\n M test/function-ssa/check.sh\n M test/function-ssa/lower_test.s\n M test/function-ssa/mir_call_metadata_test.s\n M test/native-bootstrap-diagnostic/canonical_aggregate_mir_check.sh\n M test/native-bootstrap-diagnostic/canonical_bitwise_mir_check.sh\n M test/native-bootstrap-diagnostic/canonical_cfg_mir_check.sh\n M test/native-bootstrap-diagnostic/canonical_enum_mir_check.sh\n M test/native-codegen/check.sh\n M test/native-codegen/generate.s\n M test/native-frontend/check.sh\n M test/native-frontend/frontend_test.s\n M test/native-frontend/program.s\n M test/program-ir/check.sh\n M test/program-ir/module_test.s",
+  "ending_neurx_status": "M docs/reports/QWEN36_NATIVE_EXTERNAL_CALL_INVESTIGATION.md\n M test/native-s-cuda-bridge/bootstrap-recovery/accept_phase_a.py\n?? docs/reports/S_COMPILER_PHASE_A2_1_DIAGNOSTICS.md\n?? docs/reports/S_COMPILER_PHASE_A2_2_CONVERGENCE.md\n?? test/native-s-cuda-bridge/bootstrap-recovery/phase_a2_1/\n?? test/native-s-cuda-bridge/bootstrap-recovery/phase_a_abi/\n?? test/native-s-cuda-bridge/bootstrap-recovery/phase_a_acceptance.json\n?? test/native-s-cuda-bridge/bootstrap-recovery/phase_a_counts/\n?? test/native-s-cuda-bridge/bootstrap-recovery/phase_a_signed/",
+  "stage1_sha256": "7016d6c364c687440acb278122eb5f48fe56c9d9aedc9e316376fb6445c23fa1",
+  "stage1_build": {
+    "compile_command": "S_SOURCE_ROOT=/app/shuwen/s s_seed --compile-native-unit stage1.ir <270 source closure>",
+    "emit_command": "s_seed --emit-standalone-amd64 stage1.ir stage1",
+    "compile_seconds": 78.68,
+    "compile_peak_rss_kib": 747844,
+    "emit_seconds": 9.91,
+    "emit_peak_rss_kib": 793996,
+    "exit_code": 0,
+    "official_execution_check": "PASS",
+    "three_elf_headers_symbols_relocations_match": "PASS",
+    "source_integrity_during_stage2": "PASS"
+  },
+  "stage2_sha256": "01c7a82b0fb98d789adccd2e3340be8be8e3f7cebb245b067184540b44c79049",
+  "stage3_sha256": "01c7a82b0fb98d789adccd2e3340be8be8e3f7cebb245b067184540b44c79049",
+  "stage4_sha256": "01c7a82b0fb98d789adccd2e3340be8be8e3f7cebb245b067184540b44c79049",
+  "build_evidence": "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_20261204_pcozd5",
+  "full_regression": "FAIL: eight original suites fail, additional suites not run",
+  "limitations": [
+    "Only tested C int range; no full-width C integer ABI claim",
+    "Broader ABI coverage beyond the documented integer tests is not established",
+    "No pointer, shared library, or CUDA testing"
+  ],
+  "borrow_checker": "Not weakened; targeted checks passed; full ownership suite not established",
+  "stage2_progress": "COMPLETED; true-selfhost and official execution checks pass",
+  "rbp_probe": {
+    "status": "PASS",
+    "compiler": "stage1",
+    "exit_code": 0,
+    "logs": "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_20261204_pcozd5/rbp_probe/"
+  },
+  "stage2_build": {
+    "compile_seconds": 2067.37,
+    "compile_peak_rss_kib": 2965016,
+    "compile_cpu_percent": 99,
+    "compile_exit": 0,
+    "emit_seconds": 0.97,
+    "emit_peak_rss_kib": 70776,
+    "emit_exit": 0,
+    "true_selfhost": "PASS",
+    "source_execution": "PASS",
+    "version_identity": "--version returns usage; native verification and source-dependent execution passed",
+    "elf": "ELF64 x86-64 SYSV, statically linked, no dynamic section",
+    "log_dir": "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_20261204_pcozd5/"
+  },
+  "phase_a2_1": {
+    "starting_s_head": "7077376555947812469d84d8d28abdc989bea46a",
+    "starting_neurx_head": "6f2a61c2fb8833ac20d3b657a09aba04cd4cbae8",
+    "gates": {
+      "A": "PASS",
+      "B": "PASS",
+      "C": "PASS: source closure diagnosed",
+      "D": "PASS: seed type inference reproduced",
+      "E": "PARTIAL: omitted-field failures isolated; later SSA/frontend errors unresolved",
+      "F": "PASS: stage2 native source-to-object integer tests",
+      "G": "PARTIAL"
+    },
+    "diagnostics_report": "/app/shuwen/neurx/docs/reports/S_COMPILER_PHASE_A2_1_DIAGNOSTICS.md",
+    "dependency_matrix": "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a21_diag_828qqy/s-phase-a21-yko55_4y/summary.json",
+    "stage2_regression_summary": "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_TVFSC3/summary.json",
+    "stage3": "PASS: 906.97 s, stage3 ELF and assembly byte-identical to stage2, native execution and integer ABI tests pass",
+    "original_failures": "Eight failing scripts execute seed, not the selected stage2 compiler",
+    "remaining_blockers": [
+      "isolated function-ssa lower_test duplicate value: sample.main",
+      "isolated frontend_test.s array-index diagnostic",
+      "full original regressions still fail",
+      "stage4 and stage2/3/4 convergence not completed"
+    ],
+    "isolated_successes": [
+      "program-ir with prelude, enum and explicit fixture fields",
+      "native-codegen with prelude and explicit fixture metadata",
+      "function-ssa MIR call metadata with prelude and explicit fixture fields"
+    ],
+    "stage4": "IN PROGRESS: stage3 self-compilation, PID 418678",
+    "stage3_regression_summary": "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_p8N0Of/summary.json"
+  },
+  "stage4_build": {
+    "compile_seconds": 897.87,
+    "compile_exit": 0,
+    "compile_cpu_percent": 99,
+    "compile_peak_rss_kib": 2135292,
+    "emit_seconds": 0.83,
+    "emit_exit": 0,
+    "true_selfhost": "PASS",
+    "source_execution": "PASS",
+    "elf": "ELF64 x86-64 SYSV static",
+    "stage2_stage3_stage4_binary_and_sasm_cmp": "PASS"
+  },
+  "phase_a2_2": {
+    "gates": {
+      "A": "PASS",
+      "B": "PASS",
+      "C": "PARTIAL: seed-hosted divergence, exact cause unresolved",
+      "D": "PASS",
+      "E": "FAIL: ssa_lower_validation",
+      "F": "PASS: tested integer ABI 0–8",
+      "G": "PASS"
+    },
+    "starting_s_head": "7077376555947812469d84d8d28abdc989bea46a",
+    "starting_neurx_head": "6f2a61c2fb8833ac20d3b657a09aba04cd4cbae8",
+    "stage4_summary": "/app/shuwen/neurx/artifact/build/native_s_cuda_bridge/phase_a2_accept_9ZDoQg/summary.json",
+    "diagnostics": "/app/shuwen/neurx/docs/reports/S_COMPILER_PHASE_A2_2_CONVERGENCE.md",
+    "failures": [
+      "ssa_lower_validation: seed-hosted duplicate value sample.main"
+    ],
+    "scope": "acceptance script suite; broader full regression not established",
+    "source_integrity": "PASS"
+  }
+}
