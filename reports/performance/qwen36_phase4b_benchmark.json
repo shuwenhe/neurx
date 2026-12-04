@@ -1,4 +1,5 @@
 {
+  "neurx_head_at_report": "cb95e729ecfa391c7e73633d5855a2d2091b2393",
   "phase": "4B",
   "status": "PARTIAL",
   "s_head": "7077376555947812469d84d8d28abdc989bea46a",
@@ -264,6 +265,126 @@
         "cpu_percent": 73.0,
         "max_rss_kib": 359208.0
       }
+    },
+    "long-response": {
+      "run": {
+        "exit_code": 0,
+        "wall_seconds": 173.116,
+        "samples": 166
+      },
+      "requests": [
+        {
+          "prompt_tokens": 32,
+          "generated_tokens": 128,
+          "prefill_s": 27.7432,
+          "ttft_s": 27.746,
+          "decode_s": 136.855,
+          "tpot_s": 1.0776,
+          "decode_tokens_per_s": 0.927987,
+          "peak_rss_kib": 359196
+        }
+      ],
+      "gpu": {
+        "samples": 166,
+        "peak_device_wide_mib": 13527,
+        "mean_utilization_percent": 35.48
+      },
+      "cpu": {
+        "user_seconds": 66.22,
+        "system_seconds": 59.94,
+        "cpu_percent": 73.0,
+        "max_rss_kib": 359196.0
+      }
+    },
+    "baseline-1": {
+      "run": {
+        "exit_code": 0,
+        "wall_seconds": 41.468,
+        "samples": 40
+      },
+      "requests": [
+        {
+          "prompt_tokens": 25,
+          "generated_tokens": 8,
+          "prefill_s": 23.0388,
+          "ttft_s": 23.0406,
+          "decode_s": 8.70834,
+          "tpot_s": 1.24405,
+          "decode_tokens_per_s": 0.803827,
+          "peak_rss_kib": 359220
+        }
+      ],
+      "gpu": {
+        "samples": 40,
+        "peak_device_wide_mib": 13599,
+        "mean_utilization_percent": 28.5
+      },
+      "cpu": {
+        "user_seconds": 14.75,
+        "system_seconds": 14.88,
+        "cpu_percent": 72.0,
+        "max_rss_kib": 359220.0
+      }
+    },
+    "baseline-2": {
+      "run": {
+        "exit_code": 0,
+        "wall_seconds": 41.341,
+        "samples": 40
+      },
+      "requests": [
+        {
+          "prompt_tokens": 25,
+          "generated_tokens": 8,
+          "prefill_s": 22.7917,
+          "ttft_s": 22.7946,
+          "decode_s": 7.5344,
+          "tpot_s": 1.07634,
+          "decode_tokens_per_s": 0.929072,
+          "peak_rss_kib": 359252
+        }
+      ],
+      "gpu": {
+        "samples": 40,
+        "peak_device_wide_mib": 13499,
+        "mean_utilization_percent": 31.05
+      },
+      "cpu": {
+        "user_seconds": 15.04,
+        "system_seconds": 13.86,
+        "cpu_percent": 71.0,
+        "max_rss_kib": 359252.0
+      }
+    },
+    "baseline-3": {
+      "run": {
+        "exit_code": 0,
+        "wall_seconds": 42.587,
+        "samples": 41
+      },
+      "requests": [
+        {
+          "prompt_tokens": 25,
+          "generated_tokens": 8,
+          "prefill_s": 23.4216,
+          "ttft_s": 23.4239,
+          "decode_s": 9.08296,
+          "tpot_s": 1.29757,
+          "decode_tokens_per_s": 0.770674,
+          "peak_rss_kib": 359264
+        }
+      ],
+      "gpu": {
+        "samples": 41,
+        "peak_device_wide_mib": 13642,
+        "mean_utilization_percent": 28.63
+      },
+      "cpu": {
+        "user_seconds": 15.25,
+        "system_seconds": 15.15,
+        "cpu_percent": 72.0,
+        "max_rss_kib": 359264.0
+      }
     }
   },
   "numerical": {
@@ -288,21 +409,58 @@
     "512": {
       "count": 512,
       "exit_code": 0,
+      "requests": [
+        {
+          "prompt_tokens": 512,
+          "generated_tokens": 1,
+          "prefill_s": 248.625,
+          "ttft_s": 248.627,
+          "decode_s": 0,
+          "tpot_s": 0,
+          "decode_tokens_per_s": 0,
+          "peak_rss_kib": 359048
+        }
+      ],
       "result": "PASS"
     },
     "1024": {
       "count": 1024,
-      "exit_code": null,
-      "result": "IN PROGRESS"
+      "exit_code": 0,
+      "requests": [
+        {
+          "prompt_tokens": 1024,
+          "generated_tokens": 1,
+          "prefill_s": 449.859,
+          "ttft_s": 449.862,
+          "decode_s": 0,
+          "tpot_s": 0,
+          "decode_tokens_per_s": 0,
+          "peak_rss_kib": 359256
+        }
+      ],
+      "result": "PASS"
     },
     "2048": {
       "count": 2048,
-      "exit_code": null,
-      "result": "NOT RUN"
+      "exit_code": 0,
+      "requests": [
+        {
+          "prompt_tokens": 2048,
+          "generated_tokens": 1,
+          "prefill_s": 914.329,
+          "ttft_s": 914.332,
+          "decode_s": 0,
+          "tpot_s": 0,
+          "decode_tokens_per_s": 0,
+          "peak_rss_kib": 359024
+        }
+      ],
+      "result": "PASS"
     },
     "4096": {
       "count": 4096,
       "exit_code": 1,
+      "requests": [],
       "result": "REJECTED"
     }
   },
@@ -311,6 +469,7 @@
   "preflight_tests_exit": 0,
   "fp64_selfconsistency_exit": 0,
   "cache_capacity_exit": 0,
+  "cuda_layer_regression_exit": 0,
   "profile": {
     "prompt_tokens": 25,
     "generated_tokens": 8,
@@ -862,11 +1021,11 @@
     "B": "PASS",
     "C": "PASS",
     "D": "PASS",
-    "E": "PARTIAL: fixed two-token logits and 40-layer comparison only",
+    "E": "PARTIAL: 43 synthetic CUDA reference tests pass; real-model logits lack enforced error threshold",
     "F": "PASS for real-model probe paths only",
-    "G": "PARTIAL: same prompt repeated twice within one process; no controlled multiple-run distribution",
-    "H": "PARTIAL: 2048 CLI limit, 4096 rejection observed; longer tests not yet complete",
-    "I": "PARTIAL: 4 binding/template and 6 preflight tests; not complete suite"
+    "G": "PARTIAL: three independent fixed-prompt runs completed, with uncontrolled desktop load and substantial decode variation",
+    "H": "PASS: 512, 1024, 2048 inference and 4096 rejection",
+    "I": "PARTIAL: 43 CUDA layer/stack, 4 binding/template and 6 preflight tests; not complete suite"
   },
   "optimizations": {
     "code_changes": false,

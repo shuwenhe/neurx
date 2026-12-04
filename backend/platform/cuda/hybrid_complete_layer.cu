@@ -20,6 +20,7 @@ void CompleteDecoderLayer::reset() { mixer_->reset(); }  // the MoE half is stat
 bool CompleteDecoderLayer::try_enable_decode_cache(int entries) {
   return moe_->try_enable_decode_cache(entries);
 }
+size_t CompleteDecoderLayer::decode_cache_slots() const { return moe_->decode_cache_slots(); }
 
 uint64_t CompleteDecoderLayer::allocated_bytes() const {
   return mixer_->allocated_bytes() + moe_->allocated_bytes();

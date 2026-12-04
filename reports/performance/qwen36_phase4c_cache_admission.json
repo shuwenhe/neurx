@@ -1,0 +1,3172 @@
+{
+  "phase": "4C cache admission",
+  "status": "PARTIAL",
+  "neurx_initial_head": "cb95e729ecfa391c7e73633d5855a2d2091b2393",
+  "neurx_final_head": "cb95e729ecfa391c7e73633d5855a2d2091b2393",
+  "model": "/app/shuwen/model/Qwen3.6-35B-A3B",
+  "gpu": "NVIDIA RTX 4060 Ti 16380 MiB",
+  "cuda_headroom_bytes": 536870912,
+  "calculation": {
+    "layers": 40,
+    "hidden": 2048,
+    "intermediate": 512,
+    "top_k": 8,
+    "bf16_bytes": 2,
+    "gate_up_bytes_per_layer_slot": 4194304,
+    "down_bytes_per_layer_slot": 2097152,
+    "weight_bytes_per_layer_slot": 6291456,
+    "weight_bytes_cross_layer_slot_group": 251658240,
+    "min_top_k_weight_bytes": 2013265920,
+    "host_metadata": "CachedExpert id and last_use are host vector metadata; allocator and vector overhead not measured",
+    "gpu_alignment": "weight requests are multiples of 512; CUDA allocator internal overhead not measured; 512 MiB free-memory headroom reserved"
+  },
+  "negative_admission": {
+    "268435456": {
+      "exit_code": 1,
+      "diagnostic": "NeurX Qwen3.5 MoE: expert cache admission rejected: insufficient expert cache capacity; requested_cache_budget=268435456 minimum_required_budget=2013265920 available_gpu_memory=14786101248 required_slots=8 available_slots=1",
+      "gpu_before": "14228, 1721",
+      "gpu_after": "14227, 1722"
+    },
+    "536870912": {
+      "exit_code": 1,
+      "diagnostic": "NeurX Qwen3.5 MoE: expert cache admission rejected: insufficient expert cache capacity; requested_cache_budget=536870912 minimum_required_budget=2013265920 available_gpu_memory=14786101248 required_slots=8 available_slots=2",
+      "gpu_before": "14227, 1722",
+      "gpu_after": "14227, 1722"
+    },
+    "1073741824": {
+      "exit_code": 1,
+      "diagnostic": "NeurX Qwen3.5 MoE: expert cache admission rejected: insufficient expert cache capacity; requested_cache_budget=1073741824 minimum_required_budget=2013265920 available_gpu_memory=14788132864 required_slots=8 available_slots=4",
+      "gpu_before": "14227, 1722",
+      "gpu_after": "14229, 1720"
+    }
+  },
+  "experiments": {
+    "cache-2g-1": {
+      "exit_code": 0,
+      "wall_seconds": 79.81141195700184,
+      "gpu_samples": 69,
+      "io_samples": 69,
+      "cold": "first request of new process; OS page cache not cleared",
+      "warm": "second identical request in same process",
+      "requests": [
+        {
+          "prompt_tokens": 25,
+          "generated_tokens": 8,
+          "prefill_s": 22.8481,
+          "ttft_s": 22.8515,
+          "decode_s": 12.4328,
+          "tpot_s": 1.77611,
+          "decode_tokens_per_s": 0.563028,
+          "peak_rss_kib": 359092
+        },
+        {
+          "prompt_tokens": 25,
+          "generated_tokens": 8,
+          "prefill_s": 22.5446,
+          "ttft_s": 22.547,
+          "decode_s": 12.5153,
+          "tpot_s": 1.78789,
+          "decode_tokens_per_s": 0.559317,
+          "peak_rss_kib": 359092
+        }
+      ],
+      "slots": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "cache_per_layer": [
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 6,
+          "misses": 122,
+          "evictions": 114,
+          "h2d_bytes": 767557632,
+          "load_ns": 745207193
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 8,
+          "misses": 120,
+          "evictions": 112,
+          "h2d_bytes": 754974720,
+          "load_ns": 815613835
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 16,
+          "misses": 112,
+          "evictions": 104,
+          "h2d_bytes": 704643072,
+          "load_ns": 889234271
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 14,
+          "misses": 114,
+          "evictions": 106,
+          "h2d_bytes": 717225984,
+          "load_ns": 935529876
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 23,
+          "misses": 105,
+          "evictions": 97,
+          "h2d_bytes": 660602880,
+          "load_ns": 972444328
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 26,
+          "misses": 102,
+          "evictions": 94,
+          "h2d_bytes": 641728512,
+          "load_ns": 770495159
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 30,
+          "misses": 98,
+          "evictions": 90,
+          "h2d_bytes": 616562688,
+          "load_ns": 783439813
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 25,
+          "misses": 103,
+          "evictions": 95,
+          "h2d_bytes": 648019968,
+          "load_ns": 649486757
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 55,
+          "misses": 73,
+          "evictions": 65,
+          "h2d_bytes": 459276288,
+          "load_ns": 631286342
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 39,
+          "misses": 89,
+          "evictions": 81,
+          "h2d_bytes": 559939584,
+          "load_ns": 530685738
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 29,
+          "misses": 99,
+          "evictions": 91,
+          "h2d_bytes": 622854144,
+          "load_ns": 884196434
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 22,
+          "misses": 106,
+          "evictions": 98,
+          "h2d_bytes": 666894336,
+          "load_ns": 959778572
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 28,
+          "misses": 100,
+          "evictions": 92,
+          "h2d_bytes": 629145600,
+          "load_ns": 817687997
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 37,
+          "misses": 91,
+          "evictions": 83,
+          "h2d_bytes": 572522496,
+          "load_ns": 626458506
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 58,
+          "misses": 70,
+          "evictions": 62,
+          "h2d_bytes": 440401920,
+          "load_ns": 486041937
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 46,
+          "misses": 82,
+          "evictions": 74,
+          "h2d_bytes": 515899392,
+          "load_ns": 623301185
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 27,
+          "misses": 101,
+          "evictions": 93,
+          "h2d_bytes": 635437056,
+          "load_ns": 717163794
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 24,
+          "misses": 104,
+          "evictions": 96,
+          "h2d_bytes": 654311424,
+          "load_ns": 700323024
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 40,
+          "misses": 88,
+          "evictions": 80,
+          "h2d_bytes": 553648128,
+          "load_ns": 578806421
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 29,
+          "misses": 99,
+          "evictions": 91,
+          "h2d_bytes": 622854144,
+          "load_ns": 748017256
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 51,
+          "misses": 77,
+          "evictions": 69,
+          "h2d_bytes": 484442112,
+          "load_ns": 468557217
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 32,
+          "misses": 96,
+          "evictions": 88,
+          "h2d_bytes": 603979776,
+          "load_ns": 585426257
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 30,
+          "misses": 98,
+          "evictions": 90,
+          "h2d_bytes": 616562688,
+          "load_ns": 593878838
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 12,
+          "misses": 116,
+          "evictions": 108,
+          "h2d_bytes": 729808896,
+          "load_ns": 742010975
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 32,
+          "misses": 96,
+          "evictions": 88,
+          "h2d_bytes": 603979776,
+          "load_ns": 619388710
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 37,
+          "misses": 91,
+          "evictions": 83,
+          "h2d_bytes": 572522496,
+          "load_ns": 575929394
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 35,
+          "misses": 93,
+          "evictions": 85,
+          "h2d_bytes": 585105408,
+          "load_ns": 621383355
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 47,
+          "misses": 81,
+          "evictions": 73,
+          "h2d_bytes": 509607936,
+          "load_ns": 515615965
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 24,
+          "misses": 104,
+          "evictions": 96,
+          "h2d_bytes": 654311424,
+          "load_ns": 655984748
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 33,
+          "misses": 95,
+          "evictions": 87,
+          "h2d_bytes": 597688320,
+          "load_ns": 742252869
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 49,
+          "misses": 79,
+          "evictions": 71,
+          "h2d_bytes": 497025024,
+          "load_ns": 652534029
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 39,
+          "misses": 89,
+          "evictions": 81,
+          "h2d_bytes": 559939584,
+          "load_ns": 671909334
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 19,
+          "misses": 109,
+          "evictions": 101,
+          "h2d_bytes": 685768704,
+          "load_ns": 663561298
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 28,
+          "misses": 100,
+          "evictions": 92,
+          "h2d_bytes": 629145600,
+          "load_ns": 669726093
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 23,
+          "misses": 105,
+          "evictions": 97,
+          "h2d_bytes": 660602880,
+          "load_ns": 616896289
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 49,
+          "misses": 79,
+          "evictions": 71,
+          "h2d_bytes": 497025024,
+          "load_ns": 487647780
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 24,
+          "misses": 104,
+          "evictions": 96,
+          "h2d_bytes": 654311424,
+          "load_ns": 644869743
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 25,
+          "misses": 103,
+          "evictions": 95,
+          "h2d_bytes": 648019968,
+          "load_ns": 657964478
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 25,
+          "misses": 103,
+          "evictions": 95,
+          "h2d_bytes": 648019968,
+          "load_ns": 826513830
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 18,
+          "misses": 110,
+          "evictions": 102,
+          "h2d_bytes": 692060160,
+          "load_ns": 620246555
+        }
+      ],
+      "cache_totals": {
+        "requests": 5120,
+        "hits": 1214,
+        "misses": 3906,
+        "evictions": 3586,
+        "h2d_bytes": 24574427136,
+        "load_ns": 27497496195
+      },
+      "gpu": {
+        "sample_count": 69,
+        "peak_device_used_mib": 8772,
+        "min_device_free_mib": 7176,
+        "mean_device_util_pct": 31.507246376811594
+      },
+      "proc_io_last_sample": {
+        "rchar": 61057141631,
+        "read_bytes": 40543977472
+      }
+    },
+    "cache-2g-2": {
+      "exit_code": 0,
+      "wall_seconds": 89.86614363500121,
+      "gpu_samples": 78,
+      "io_samples": 78,
+      "cold": "first request of new process; OS page cache not cleared",
+      "warm": "second identical request in same process",
+      "requests": [
+        {
+          "prompt_tokens": 25,
+          "generated_tokens": 8,
+          "prefill_s": 23.8776,
+          "ttft_s": 23.88,
+          "decode_s": 12.4401,
+          "tpot_s": 1.77716,
+          "decode_tokens_per_s": 0.562697,
+          "peak_rss_kib": 359356
+        },
+        {
+          "prompt_tokens": 25,
+          "generated_tokens": 8,
+          "prefill_s": 31.2721,
+          "ttft_s": 31.2748,
+          "decode_s": 12.7141,
+          "tpot_s": 1.8163,
+          "decode_tokens_per_s": 0.55057,
+          "peak_rss_kib": 359356
+        }
+      ],
+      "slots": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "cache_per_layer": [
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 6,
+          "misses": 122,
+          "evictions": 114,
+          "h2d_bytes": 767557632,
+          "load_ns": 957041540
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 8,
+          "misses": 120,
+          "evictions": 112,
+          "h2d_bytes": 754974720,
+          "load_ns": 853812659
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 16,
+          "misses": 112,
+          "evictions": 104,
+          "h2d_bytes": 704643072,
+          "load_ns": 1045842033
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 14,
+          "misses": 114,
+          "evictions": 106,
+          "h2d_bytes": 717225984,
+          "load_ns": 983132119
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 23,
+          "misses": 105,
+          "evictions": 97,
+          "h2d_bytes": 660602880,
+          "load_ns": 1168395223
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 26,
+          "misses": 102,
+          "evictions": 94,
+          "h2d_bytes": 641728512,
+          "load_ns": 752849733
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 30,
+          "misses": 98,
+          "evictions": 90,
+          "h2d_bytes": 616562688,
+          "load_ns": 791225501
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 25,
+          "misses": 103,
+          "evictions": 95,
+          "h2d_bytes": 648019968,
+          "load_ns": 683531676
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 55,
+          "misses": 73,
+          "evictions": 65,
+          "h2d_bytes": 459276288,
+          "load_ns": 752059989
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 39,
+          "misses": 89,
+          "evictions": 81,
+          "h2d_bytes": 559939584,
+          "load_ns": 548552418
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 29,
+          "misses": 99,
+          "evictions": 91,
+          "h2d_bytes": 622854144,
+          "load_ns": 914181253
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 22,
+          "misses": 106,
+          "evictions": 98,
+          "h2d_bytes": 666894336,
+          "load_ns": 971048969
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 28,
+          "misses": 100,
+          "evictions": 92,
+          "h2d_bytes": 629145600,
+          "load_ns": 857617392
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 37,
+          "misses": 91,
+          "evictions": 83,
+          "h2d_bytes": 572522496,
+          "load_ns": 610871943
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 58,
+          "misses": 70,
+          "evictions": 62,
+          "h2d_bytes": 440401920,
+          "load_ns": 489488833
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 46,
+          "misses": 82,
+          "evictions": 74,
+          "h2d_bytes": 515899392,
+          "load_ns": 598654591
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 27,
+          "misses": 101,
+          "evictions": 93,
+          "h2d_bytes": 635437056,
+          "load_ns": 721380409
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 24,
+          "misses": 104,
+          "evictions": 96,
+          "h2d_bytes": 654311424,
+          "load_ns": 666665774
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 40,
+          "misses": 88,
+          "evictions": 80,
+          "h2d_bytes": 553648128,
+          "load_ns": 523390354
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 29,
+          "misses": 99,
+          "evictions": 91,
+          "h2d_bytes": 622854144,
+          "load_ns": 719794675
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 51,
+          "misses": 77,
+          "evictions": 69,
+          "h2d_bytes": 484442112,
+          "load_ns": 488233665
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 32,
+          "misses": 96,
+          "evictions": 88,
+          "h2d_bytes": 603979776,
+          "load_ns": 2958738713
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 30,
+          "misses": 98,
+          "evictions": 90,
+          "h2d_bytes": 616562688,
+          "load_ns": 578352762
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 12,
+          "misses": 116,
+          "evictions": 108,
+          "h2d_bytes": 729808896,
+          "load_ns": 755409238
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 32,
+          "misses": 96,
+          "evictions": 88,
+          "h2d_bytes": 603979776,
+          "load_ns": 543840286
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 37,
+          "misses": 91,
+          "evictions": 83,
+          "h2d_bytes": 572522496,
+          "load_ns": 498716434
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 35,
+          "misses": 93,
+          "evictions": 85,
+          "h2d_bytes": 585105408,
+          "load_ns": 549252577
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 47,
+          "misses": 81,
+          "evictions": 73,
+          "h2d_bytes": 509607936,
+          "load_ns": 480676555
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 24,
+          "misses": 104,
+          "evictions": 96,
+          "h2d_bytes": 654311424,
+          "load_ns": 600847914
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 33,
+          "misses": 95,
+          "evictions": 87,
+          "h2d_bytes": 597688320,
+          "load_ns": 722910393
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 49,
+          "misses": 79,
+          "evictions": 71,
+          "h2d_bytes": 497025024,
+          "load_ns": 663682353
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 39,
+          "misses": 89,
+          "evictions": 81,
+          "h2d_bytes": 559939584,
+          "load_ns": 703956186
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 19,
+          "misses": 109,
+          "evictions": 101,
+          "h2d_bytes": 685768704,
+          "load_ns": 663147831
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 28,
+          "misses": 100,
+          "evictions": 92,
+          "h2d_bytes": 629145600,
+          "load_ns": 691564259
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 23,
+          "misses": 105,
+          "evictions": 97,
+          "h2d_bytes": 660602880,
+          "load_ns": 632506744
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 49,
+          "misses": 79,
+          "evictions": 71,
+          "h2d_bytes": 497025024,
+          "load_ns": 511858958
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 24,
+          "misses": 104,
+          "evictions": 96,
+          "h2d_bytes": 654311424,
+          "load_ns": 623075211
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 25,
+          "misses": 103,
+          "evictions": 95,
+          "h2d_bytes": 648019968,
+          "load_ns": 674512266
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 25,
+          "misses": 103,
+          "evictions": 95,
+          "h2d_bytes": 648019968,
+          "load_ns": 809063550
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 18,
+          "misses": 110,
+          "evictions": 102,
+          "h2d_bytes": 692060160,
+          "load_ns": 619880202
+        }
+      ],
+      "cache_totals": {
+        "requests": 5120,
+        "hits": 1214,
+        "misses": 3906,
+        "evictions": 3586,
+        "h2d_bytes": 24574427136,
+        "load_ns": 30379763181
+      },
+      "gpu": {
+        "sample_count": 78,
+        "peak_device_used_mib": 8854,
+        "min_device_free_mib": 7094,
+        "mean_device_util_pct": 24.371794871794872
+      },
+      "proc_io_last_sample": {
+        "rchar": 61057141632,
+        "read_bytes": 39705612288
+      }
+    },
+    "cache-2g-3": {
+      "exit_code": 0,
+      "wall_seconds": 81.85339586700138,
+      "gpu_samples": 71,
+      "io_samples": 71,
+      "cold": "first request of new process; OS page cache not cleared",
+      "warm": "second identical request in same process",
+      "requests": [
+        {
+          "prompt_tokens": 25,
+          "generated_tokens": 8,
+          "prefill_s": 23.8273,
+          "ttft_s": 23.8297,
+          "decode_s": 12.6926,
+          "tpot_s": 1.81322,
+          "decode_tokens_per_s": 0.551504,
+          "peak_rss_kib": 359328
+        },
+        {
+          "prompt_tokens": 25,
+          "generated_tokens": 8,
+          "prefill_s": 23.3927,
+          "ttft_s": 23.395,
+          "decode_s": 12.9356,
+          "tpot_s": 1.84795,
+          "decode_tokens_per_s": 0.54114,
+          "peak_rss_kib": 359328
+        }
+      ],
+      "slots": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "cache_per_layer": [
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 6,
+          "misses": 122,
+          "evictions": 114,
+          "h2d_bytes": 767557632,
+          "load_ns": 1009849863
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 8,
+          "misses": 120,
+          "evictions": 112,
+          "h2d_bytes": 754974720,
+          "load_ns": 866229096
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 16,
+          "misses": 112,
+          "evictions": 104,
+          "h2d_bytes": 704643072,
+          "load_ns": 1062387619
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 14,
+          "misses": 114,
+          "evictions": 106,
+          "h2d_bytes": 717225984,
+          "load_ns": 977687204
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 23,
+          "misses": 105,
+          "evictions": 97,
+          "h2d_bytes": 660602880,
+          "load_ns": 1212715118
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 26,
+          "misses": 102,
+          "evictions": 94,
+          "h2d_bytes": 641728512,
+          "load_ns": 778156419
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 30,
+          "misses": 98,
+          "evictions": 90,
+          "h2d_bytes": 616562688,
+          "load_ns": 803290909
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 25,
+          "misses": 103,
+          "evictions": 95,
+          "h2d_bytes": 648019968,
+          "load_ns": 701311364
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 55,
+          "misses": 73,
+          "evictions": 65,
+          "h2d_bytes": 459276288,
+          "load_ns": 691040101
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 39,
+          "misses": 89,
+          "evictions": 81,
+          "h2d_bytes": 559939584,
+          "load_ns": 496072128
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 29,
+          "misses": 99,
+          "evictions": 91,
+          "h2d_bytes": 622854144,
+          "load_ns": 896383397
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 22,
+          "misses": 106,
+          "evictions": 98,
+          "h2d_bytes": 666894336,
+          "load_ns": 996770621
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 28,
+          "misses": 100,
+          "evictions": 92,
+          "h2d_bytes": 629145600,
+          "load_ns": 896084805
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 37,
+          "misses": 91,
+          "evictions": 83,
+          "h2d_bytes": 572522496,
+          "load_ns": 627666864
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 58,
+          "misses": 70,
+          "evictions": 62,
+          "h2d_bytes": 440401920,
+          "load_ns": 501988090
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 46,
+          "misses": 82,
+          "evictions": 74,
+          "h2d_bytes": 515899392,
+          "load_ns": 591886327
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 27,
+          "misses": 101,
+          "evictions": 93,
+          "h2d_bytes": 635437056,
+          "load_ns": 768719306
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 24,
+          "misses": 104,
+          "evictions": 96,
+          "h2d_bytes": 654311424,
+          "load_ns": 653349761
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 40,
+          "misses": 88,
+          "evictions": 80,
+          "h2d_bytes": 553648128,
+          "load_ns": 525117107
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 29,
+          "misses": 99,
+          "evictions": 91,
+          "h2d_bytes": 622854144,
+          "load_ns": 727502029
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 51,
+          "misses": 77,
+          "evictions": 69,
+          "h2d_bytes": 484442112,
+          "load_ns": 512433552
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 32,
+          "misses": 96,
+          "evictions": 88,
+          "h2d_bytes": 603979776,
+          "load_ns": 567204688
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 30,
+          "misses": 98,
+          "evictions": 90,
+          "h2d_bytes": 616562688,
+          "load_ns": 584635496
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 12,
+          "misses": 116,
+          "evictions": 108,
+          "h2d_bytes": 729808896,
+          "load_ns": 752593107
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 32,
+          "misses": 96,
+          "evictions": 88,
+          "h2d_bytes": 603979776,
+          "load_ns": 555037500
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 37,
+          "misses": 91,
+          "evictions": 83,
+          "h2d_bytes": 572522496,
+          "load_ns": 505493659
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 35,
+          "misses": 93,
+          "evictions": 85,
+          "h2d_bytes": 585105408,
+          "load_ns": 572361302
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 47,
+          "misses": 81,
+          "evictions": 73,
+          "h2d_bytes": 509607936,
+          "load_ns": 505607955
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 24,
+          "misses": 104,
+          "evictions": 96,
+          "h2d_bytes": 654311424,
+          "load_ns": 671831134
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 33,
+          "misses": 95,
+          "evictions": 87,
+          "h2d_bytes": 597688320,
+          "load_ns": 728083772
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 49,
+          "misses": 79,
+          "evictions": 71,
+          "h2d_bytes": 497025024,
+          "load_ns": 689965486
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 39,
+          "misses": 89,
+          "evictions": 81,
+          "h2d_bytes": 559939584,
+          "load_ns": 695956539
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 19,
+          "misses": 109,
+          "evictions": 101,
+          "h2d_bytes": 685768704,
+          "load_ns": 660957608
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 28,
+          "misses": 100,
+          "evictions": 92,
+          "h2d_bytes": 629145600,
+          "load_ns": 679310994
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 23,
+          "misses": 105,
+          "evictions": 97,
+          "h2d_bytes": 660602880,
+          "load_ns": 612504098
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 49,
+          "misses": 79,
+          "evictions": 71,
+          "h2d_bytes": 497025024,
+          "load_ns": 506620103
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 24,
+          "misses": 104,
+          "evictions": 96,
+          "h2d_bytes": 654311424,
+          "load_ns": 641617208
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 25,
+          "misses": 103,
+          "evictions": 95,
+          "h2d_bytes": 648019968,
+          "load_ns": 689071190
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 25,
+          "misses": 103,
+          "evictions": 95,
+          "h2d_bytes": 648019968,
+          "load_ns": 814706633
+        },
+        {
+          "slots": 8,
+          "occupied": 8,
+          "requests": 128,
+          "hits": 18,
+          "misses": 110,
+          "evictions": 102,
+          "h2d_bytes": 692060160,
+          "load_ns": 639057539
+        }
+      ],
+      "cache_totals": {
+        "requests": 5120,
+        "hits": 1214,
+        "misses": 3906,
+        "evictions": 3586,
+        "h2d_bytes": 24574427136,
+        "load_ns": 28369257691
+      },
+      "gpu": {
+        "sample_count": 71,
+        "peak_device_used_mib": 8857,
+        "min_device_free_mib": 7092,
+        "mean_device_util_pct": 29.64788732394366
+      },
+      "proc_io_last_sample": {
+        "rchar": 60736277376,
+        "read_bytes": 39127597056
+      }
+    },
+    "cache-4g-1": {
+      "exit_code": 0,
+      "wall_seconds": 77.25500094900053,
+      "gpu_samples": 67,
+      "io_samples": 67,
+      "cold": "first request of new process; OS page cache not cleared",
+      "warm": "second identical request in same process",
+      "requests": [
+        {
+          "prompt_tokens": 25,
+          "generated_tokens": 8,
+          "prefill_s": 24.2959,
+          "ttft_s": 24.298,
+          "decode_s": 10.7987,
+          "tpot_s": 1.54267,
+          "decode_tokens_per_s": 0.648228,
+          "peak_rss_kib": 359048
+        },
+        {
+          "prompt_tokens": 25,
+          "generated_tokens": 8,
+          "prefill_s": 22.9918,
+          "ttft_s": 22.9946,
+          "decode_s": 9.68728,
+          "tpot_s": 1.3839,
+          "decode_tokens_per_s": 0.722597,
+          "peak_rss_kib": 359048
+        }
+      ],
+      "slots": [
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17
+      ],
+      "cache_per_layer": [
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 6,
+          "misses": 122,
+          "evictions": 105,
+          "h2d_bytes": 767557632,
+          "load_ns": 878311322
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 12,
+          "misses": 116,
+          "evictions": 99,
+          "h2d_bytes": 729808896,
+          "load_ns": 827941217
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 19,
+          "misses": 109,
+          "evictions": 92,
+          "h2d_bytes": 685768704,
+          "load_ns": 1013042799
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 28,
+          "misses": 100,
+          "evictions": 83,
+          "h2d_bytes": 629145600,
+          "load_ns": 891962797
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 35,
+          "misses": 93,
+          "evictions": 76,
+          "h2d_bytes": 585105408,
+          "load_ns": 1022560593
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 52,
+          "misses": 76,
+          "evictions": 59,
+          "h2d_bytes": 478150656,
+          "load_ns": 691949248
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 62,
+          "misses": 66,
+          "evictions": 49,
+          "h2d_bytes": 415236096,
+          "load_ns": 680800696
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 54,
+          "misses": 74,
+          "evictions": 57,
+          "h2d_bytes": 465567744,
+          "load_ns": 567693387
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 75,
+          "misses": 53,
+          "evictions": 36,
+          "h2d_bytes": 333447168,
+          "load_ns": 541636196
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 69,
+          "misses": 59,
+          "evictions": 42,
+          "h2d_bytes": 371195904,
+          "load_ns": 416918086
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 46,
+          "misses": 82,
+          "evictions": 65,
+          "h2d_bytes": 515899392,
+          "load_ns": 812605721
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 45,
+          "misses": 83,
+          "evictions": 66,
+          "h2d_bytes": 522190848,
+          "load_ns": 850740582
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 54,
+          "misses": 74,
+          "evictions": 57,
+          "h2d_bytes": 465567744,
+          "load_ns": 747111073
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 63,
+          "misses": 65,
+          "evictions": 48,
+          "h2d_bytes": 408944640,
+          "load_ns": 490468322
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 89,
+          "misses": 39,
+          "evictions": 22,
+          "h2d_bytes": 245366784,
+          "load_ns": 339929319
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 87,
+          "misses": 41,
+          "evictions": 24,
+          "h2d_bytes": 257949696,
+          "load_ns": 367076455
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 60,
+          "misses": 68,
+          "evictions": 51,
+          "h2d_bytes": 427819008,
+          "load_ns": 594698929
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 72,
+          "misses": 56,
+          "evictions": 39,
+          "h2d_bytes": 352321536,
+          "load_ns": 467061039
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 79,
+          "misses": 49,
+          "evictions": 32,
+          "h2d_bytes": 308281344,
+          "load_ns": 369995234
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 48,
+          "misses": 80,
+          "evictions": 63,
+          "h2d_bytes": 503316480,
+          "load_ns": 639168023
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 89,
+          "misses": 39,
+          "evictions": 22,
+          "h2d_bytes": 245366784,
+          "load_ns": 296599610
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 78,
+          "misses": 50,
+          "evictions": 33,
+          "h2d_bytes": 314572800,
+          "load_ns": 390755800
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 54,
+          "misses": 74,
+          "evictions": 57,
+          "h2d_bytes": 465567744,
+          "load_ns": 489755828
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 27,
+          "misses": 101,
+          "evictions": 84,
+          "h2d_bytes": 635437056,
+          "load_ns": 740444746
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 72,
+          "misses": 56,
+          "evictions": 39,
+          "h2d_bytes": 352321536,
+          "load_ns": 412625100
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 93,
+          "misses": 35,
+          "evictions": 18,
+          "h2d_bytes": 220200960,
+          "load_ns": 258219405
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 74,
+          "misses": 54,
+          "evictions": 37,
+          "h2d_bytes": 339738624,
+          "load_ns": 379420865
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 80,
+          "misses": 48,
+          "evictions": 31,
+          "h2d_bytes": 301989888,
+          "load_ns": 328476851
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 49,
+          "misses": 79,
+          "evictions": 62,
+          "h2d_bytes": 497025024,
+          "load_ns": 486282851
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 64,
+          "misses": 64,
+          "evictions": 47,
+          "h2d_bytes": 402653184,
+          "load_ns": 550211490
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 79,
+          "misses": 49,
+          "evictions": 32,
+          "h2d_bytes": 308281344,
+          "load_ns": 488061942
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 73,
+          "misses": 55,
+          "evictions": 38,
+          "h2d_bytes": 346030080,
+          "load_ns": 521421050
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 48,
+          "misses": 80,
+          "evictions": 63,
+          "h2d_bytes": 503316480,
+          "load_ns": 519712278
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 43,
+          "misses": 85,
+          "evictions": 68,
+          "h2d_bytes": 534773760,
+          "load_ns": 595146815
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 40,
+          "misses": 88,
+          "evictions": 71,
+          "h2d_bytes": 553648128,
+          "load_ns": 581304398
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 65,
+          "misses": 63,
+          "evictions": 46,
+          "h2d_bytes": 396361728,
+          "load_ns": 445177138
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 52,
+          "misses": 76,
+          "evictions": 59,
+          "h2d_bytes": 478150656,
+          "load_ns": 510913205
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 38,
+          "misses": 90,
+          "evictions": 73,
+          "h2d_bytes": 566231040,
+          "load_ns": 604039313
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 51,
+          "misses": 77,
+          "evictions": 60,
+          "h2d_bytes": 484442112,
+          "load_ns": 626581602
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 28,
+          "misses": 100,
+          "evictions": 83,
+          "h2d_bytes": 629145600,
+          "load_ns": 543877730
+        }
+      ],
+      "cache_totals": {
+        "requests": 5120,
+        "hits": 2252,
+        "misses": 2868,
+        "evictions": 2188,
+        "h2d_bytes": 18043895808,
+        "load_ns": 22980699055
+      },
+      "gpu": {
+        "sample_count": 67,
+        "peak_device_used_mib": 11021,
+        "min_device_free_mib": 4927,
+        "mean_device_util_pct": 31.34328358208955
+      },
+      "proc_io_last_sample": {
+        "rchar": 54526610305,
+        "read_bytes": 37487509504
+      }
+    },
+    "cache-4g-2": {
+      "exit_code": 0,
+      "wall_seconds": 73.95533571800115,
+      "gpu_samples": 65,
+      "io_samples": 65,
+      "cold": "first request of new process; OS page cache not cleared",
+      "warm": "second identical request in same process",
+      "requests": [
+        {
+          "prompt_tokens": 25,
+          "generated_tokens": 8,
+          "prefill_s": 23.4855,
+          "ttft_s": 23.4878,
+          "decode_s": 10.1188,
+          "tpot_s": 1.44554,
+          "decode_tokens_per_s": 0.691782,
+          "peak_rss_kib": 359308
+        },
+        {
+          "prompt_tokens": 25,
+          "generated_tokens": 8,
+          "prefill_s": 21.2474,
+          "ttft_s": 21.2495,
+          "decode_s": 9.51803,
+          "tpot_s": 1.35972,
+          "decode_tokens_per_s": 0.735446,
+          "peak_rss_kib": 359308
+        }
+      ],
+      "slots": [
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17
+      ],
+      "cache_per_layer": [
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 6,
+          "misses": 122,
+          "evictions": 105,
+          "h2d_bytes": 767557632,
+          "load_ns": 826492259
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 12,
+          "misses": 116,
+          "evictions": 99,
+          "h2d_bytes": 729808896,
+          "load_ns": 782568667
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 19,
+          "misses": 109,
+          "evictions": 92,
+          "h2d_bytes": 685768704,
+          "load_ns": 918255485
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 28,
+          "misses": 100,
+          "evictions": 83,
+          "h2d_bytes": 629145600,
+          "load_ns": 854249477
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 35,
+          "misses": 93,
+          "evictions": 76,
+          "h2d_bytes": 585105408,
+          "load_ns": 948848320
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 52,
+          "misses": 76,
+          "evictions": 59,
+          "h2d_bytes": 478150656,
+          "load_ns": 688320631
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 62,
+          "misses": 66,
+          "evictions": 49,
+          "h2d_bytes": 415236096,
+          "load_ns": 692553659
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 54,
+          "misses": 74,
+          "evictions": 57,
+          "h2d_bytes": 465567744,
+          "load_ns": 550937039
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 75,
+          "misses": 53,
+          "evictions": 36,
+          "h2d_bytes": 333447168,
+          "load_ns": 521874134
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 69,
+          "misses": 59,
+          "evictions": 42,
+          "h2d_bytes": 371195904,
+          "load_ns": 429978999
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 46,
+          "misses": 82,
+          "evictions": 65,
+          "h2d_bytes": 515899392,
+          "load_ns": 803238111
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 45,
+          "misses": 83,
+          "evictions": 66,
+          "h2d_bytes": 522190848,
+          "load_ns": 830234042
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 54,
+          "misses": 74,
+          "evictions": 57,
+          "h2d_bytes": 465567744,
+          "load_ns": 727221624
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 63,
+          "misses": 65,
+          "evictions": 48,
+          "h2d_bytes": 408944640,
+          "load_ns": 545602261
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 89,
+          "misses": 39,
+          "evictions": 22,
+          "h2d_bytes": 245366784,
+          "load_ns": 320864587
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 87,
+          "misses": 41,
+          "evictions": 24,
+          "h2d_bytes": 257949696,
+          "load_ns": 349300974
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 60,
+          "misses": 68,
+          "evictions": 51,
+          "h2d_bytes": 427819008,
+          "load_ns": 550123191
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 72,
+          "misses": 56,
+          "evictions": 39,
+          "h2d_bytes": 352321536,
+          "load_ns": 452789577
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 79,
+          "misses": 49,
+          "evictions": 32,
+          "h2d_bytes": 308281344,
+          "load_ns": 351295392
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 48,
+          "misses": 80,
+          "evictions": 63,
+          "h2d_bytes": 503316480,
+          "load_ns": 632801250
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 89,
+          "misses": 39,
+          "evictions": 22,
+          "h2d_bytes": 245366784,
+          "load_ns": 282565059
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 78,
+          "misses": 50,
+          "evictions": 33,
+          "h2d_bytes": 314572800,
+          "load_ns": 356521872
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 54,
+          "misses": 74,
+          "evictions": 57,
+          "h2d_bytes": 465567744,
+          "load_ns": 442994429
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 27,
+          "misses": 101,
+          "evictions": 84,
+          "h2d_bytes": 635437056,
+          "load_ns": 702161681
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 72,
+          "misses": 56,
+          "evictions": 39,
+          "h2d_bytes": 352321536,
+          "load_ns": 369114039
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 93,
+          "misses": 35,
+          "evictions": 18,
+          "h2d_bytes": 220200960,
+          "load_ns": 244784733
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 74,
+          "misses": 54,
+          "evictions": 37,
+          "h2d_bytes": 339738624,
+          "load_ns": 344693763
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 80,
+          "misses": 48,
+          "evictions": 31,
+          "h2d_bytes": 301989888,
+          "load_ns": 314629135
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 49,
+          "misses": 79,
+          "evictions": 62,
+          "h2d_bytes": 497025024,
+          "load_ns": 515709266
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 64,
+          "misses": 64,
+          "evictions": 47,
+          "h2d_bytes": 402653184,
+          "load_ns": 520748871
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 79,
+          "misses": 49,
+          "evictions": 32,
+          "h2d_bytes": 308281344,
+          "load_ns": 446110857
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 73,
+          "misses": 55,
+          "evictions": 38,
+          "h2d_bytes": 346030080,
+          "load_ns": 463378013
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 48,
+          "misses": 80,
+          "evictions": 63,
+          "h2d_bytes": 503316480,
+          "load_ns": 464373832
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 43,
+          "misses": 85,
+          "evictions": 68,
+          "h2d_bytes": 534773760,
+          "load_ns": 564170917
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 40,
+          "misses": 88,
+          "evictions": 71,
+          "h2d_bytes": 553648128,
+          "load_ns": 541460366
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 65,
+          "misses": 63,
+          "evictions": 46,
+          "h2d_bytes": 396361728,
+          "load_ns": 438958007
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 52,
+          "misses": 76,
+          "evictions": 59,
+          "h2d_bytes": 478150656,
+          "load_ns": 476141654
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 38,
+          "misses": 90,
+          "evictions": 73,
+          "h2d_bytes": 566231040,
+          "load_ns": 599003490
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 51,
+          "misses": 77,
+          "evictions": 60,
+          "h2d_bytes": 484442112,
+          "load_ns": 604708806
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 28,
+          "misses": 100,
+          "evictions": 83,
+          "h2d_bytes": 629145600,
+          "load_ns": 524475902
+        }
+      ],
+      "cache_totals": {
+        "requests": 5120,
+        "hits": 2252,
+        "misses": 2868,
+        "evictions": 2188,
+        "h2d_bytes": 18043895808,
+        "load_ns": 21994254371
+      },
+      "gpu": {
+        "sample_count": 65,
+        "peak_device_used_mib": 11019,
+        "min_device_free_mib": 4929,
+        "mean_device_util_pct": 27
+      },
+      "proc_io_last_sample": {
+        "rchar": 54423849856,
+        "read_bytes": 37569388544
+      }
+    },
+    "cache-4g-3": {
+      "exit_code": 0,
+      "wall_seconds": 75.05841330100156,
+      "gpu_samples": 65,
+      "io_samples": 65,
+      "cold": "first request of new process; OS page cache not cleared",
+      "warm": "second identical request in same process",
+      "requests": [
+        {
+          "prompt_tokens": 25,
+          "generated_tokens": 8,
+          "prefill_s": 23.1066,
+          "ttft_s": 23.1092,
+          "decode_s": 10.3684,
+          "tpot_s": 1.48119,
+          "decode_tokens_per_s": 0.675131,
+          "peak_rss_kib": 359232
+        },
+        {
+          "prompt_tokens": 25,
+          "generated_tokens": 8,
+          "prefill_s": 22.8993,
+          "ttft_s": 22.9021,
+          "decode_s": 9.5129,
+          "tpot_s": 1.35899,
+          "decode_tokens_per_s": 0.735843,
+          "peak_rss_kib": 359232
+        }
+      ],
+      "slots": [
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17
+      ],
+      "cache_per_layer": [
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 6,
+          "misses": 122,
+          "evictions": 105,
+          "h2d_bytes": 767557632,
+          "load_ns": 822705531
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 12,
+          "misses": 116,
+          "evictions": 99,
+          "h2d_bytes": 729808896,
+          "load_ns": 779633820
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 19,
+          "misses": 109,
+          "evictions": 92,
+          "h2d_bytes": 685768704,
+          "load_ns": 872408240
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 28,
+          "misses": 100,
+          "evictions": 83,
+          "h2d_bytes": 629145600,
+          "load_ns": 828108724
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 35,
+          "misses": 93,
+          "evictions": 76,
+          "h2d_bytes": 585105408,
+          "load_ns": 986455522
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 52,
+          "misses": 76,
+          "evictions": 59,
+          "h2d_bytes": 478150656,
+          "load_ns": 665298246
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 62,
+          "misses": 66,
+          "evictions": 49,
+          "h2d_bytes": 415236096,
+          "load_ns": 682828090
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 54,
+          "misses": 74,
+          "evictions": 57,
+          "h2d_bytes": 465567744,
+          "load_ns": 565448451
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 75,
+          "misses": 53,
+          "evictions": 36,
+          "h2d_bytes": 333447168,
+          "load_ns": 536989414
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 69,
+          "misses": 59,
+          "evictions": 42,
+          "h2d_bytes": 371195904,
+          "load_ns": 434615412
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 46,
+          "misses": 82,
+          "evictions": 65,
+          "h2d_bytes": 515899392,
+          "load_ns": 794204103
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 45,
+          "misses": 83,
+          "evictions": 66,
+          "h2d_bytes": 522190848,
+          "load_ns": 854899598
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 54,
+          "misses": 74,
+          "evictions": 57,
+          "h2d_bytes": 465567744,
+          "load_ns": 711087577
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 63,
+          "misses": 65,
+          "evictions": 48,
+          "h2d_bytes": 408944640,
+          "load_ns": 495877994
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 89,
+          "misses": 39,
+          "evictions": 22,
+          "h2d_bytes": 245366784,
+          "load_ns": 324185486
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 87,
+          "misses": 41,
+          "evictions": 24,
+          "h2d_bytes": 257949696,
+          "load_ns": 387770041
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 60,
+          "misses": 68,
+          "evictions": 51,
+          "h2d_bytes": 427819008,
+          "load_ns": 558568044
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 72,
+          "misses": 56,
+          "evictions": 39,
+          "h2d_bytes": 352321536,
+          "load_ns": 460140354
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 79,
+          "misses": 49,
+          "evictions": 32,
+          "h2d_bytes": 308281344,
+          "load_ns": 354416713
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 48,
+          "misses": 80,
+          "evictions": 63,
+          "h2d_bytes": 503316480,
+          "load_ns": 656755564
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 89,
+          "misses": 39,
+          "evictions": 22,
+          "h2d_bytes": 245366784,
+          "load_ns": 289156567
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 78,
+          "misses": 50,
+          "evictions": 33,
+          "h2d_bytes": 314572800,
+          "load_ns": 355855837
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 54,
+          "misses": 74,
+          "evictions": 57,
+          "h2d_bytes": 465567744,
+          "load_ns": 465974991
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 27,
+          "misses": 101,
+          "evictions": 84,
+          "h2d_bytes": 635437056,
+          "load_ns": 733020017
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 72,
+          "misses": 56,
+          "evictions": 39,
+          "h2d_bytes": 352321536,
+          "load_ns": 394763890
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 93,
+          "misses": 35,
+          "evictions": 18,
+          "h2d_bytes": 220200960,
+          "load_ns": 247440950
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 74,
+          "misses": 54,
+          "evictions": 37,
+          "h2d_bytes": 339738624,
+          "load_ns": 359397707
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 80,
+          "misses": 48,
+          "evictions": 31,
+          "h2d_bytes": 301989888,
+          "load_ns": 326288803
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 49,
+          "misses": 79,
+          "evictions": 62,
+          "h2d_bytes": 497025024,
+          "load_ns": 475996898
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 64,
+          "misses": 64,
+          "evictions": 47,
+          "h2d_bytes": 402653184,
+          "load_ns": 551700086
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 79,
+          "misses": 49,
+          "evictions": 32,
+          "h2d_bytes": 308281344,
+          "load_ns": 489775749
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 73,
+          "misses": 55,
+          "evictions": 38,
+          "h2d_bytes": 346030080,
+          "load_ns": 530755079
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 48,
+          "misses": 80,
+          "evictions": 63,
+          "h2d_bytes": 503316480,
+          "load_ns": 528409098
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 43,
+          "misses": 85,
+          "evictions": 68,
+          "h2d_bytes": 534773760,
+          "load_ns": 603649924
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 40,
+          "misses": 88,
+          "evictions": 71,
+          "h2d_bytes": 553648128,
+          "load_ns": 571213954
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 65,
+          "misses": 63,
+          "evictions": 46,
+          "h2d_bytes": 396361728,
+          "load_ns": 419388632
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 52,
+          "misses": 76,
+          "evictions": 59,
+          "h2d_bytes": 478150656,
+          "load_ns": 498082876
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 38,
+          "misses": 90,
+          "evictions": 73,
+          "h2d_bytes": 566231040,
+          "load_ns": 598352226
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 51,
+          "misses": 77,
+          "evictions": 60,
+          "h2d_bytes": 484442112,
+          "load_ns": 599562505
+        },
+        {
+          "slots": 17,
+          "occupied": 17,
+          "requests": 128,
+          "hits": 28,
+          "misses": 100,
+          "evictions": 83,
+          "h2d_bytes": 629145600,
+          "load_ns": 525770109
+        }
+      ],
+      "cache_totals": {
+        "requests": 5120,
+        "hits": 2252,
+        "misses": 2868,
+        "evictions": 2188,
+        "h2d_bytes": 18043895808,
+        "load_ns": 22336952822
+      },
+      "gpu": {
+        "sample_count": 65,
+        "peak_device_used_mib": 11022,
+        "min_device_free_mib": 4926,
+        "mean_device_util_pct": 27.523076923076925
+      },
+      "proc_io_last_sample": {
+        "rchar": 54501444481,
+        "read_bytes": 37511196672
+      }
+    }
+  },
+  "baseline": {
+    "baseline-1": {
+      "exit_code": 0,
+      "wall_seconds": 40.08768688000055,
+      "gpu_samples": 35,
+      "io_samples": 35,
+      "cache_state": "new process, OS page cache not cleared",
+      "requests": [
+        {
+          "prompt_tokens": 25,
+          "generated_tokens": 8,
+          "prefill_s": 23.1433,
+          "ttft_s": 23.1457,
+          "decode_s": 8.48538,
+          "tpot_s": 1.2122,
+          "decode_tokens_per_s": 0.824949,
+          "peak_rss_kib": 359184
+        }
+      ],
+      "slots": [],
+      "cache_per_layer": [],
+      "cache_totals": null,
+      "gpu": {
+        "sample_count": 35,
+        "peak_device_used_mib": 13400,
+        "min_device_free_mib": 2549,
+        "mean_device_util_pct": 32.65714285714286
+      },
+      "proc_io_last_sample": {
+        "rchar": 28221901582,
+        "read_bytes": 18602102784
+      }
+    },
+    "baseline-2": {
+      "exit_code": 0,
+      "wall_seconds": 41.469481546999305,
+      "gpu_samples": 36,
+      "io_samples": 35,
+      "cache_state": "new process, OS page cache not cleared",
+      "requests": [
+        {
+          "prompt_tokens": 25,
+          "generated_tokens": 8,
+          "prefill_s": 23.1289,
+          "ttft_s": 23.1317,
+          "decode_s": 8.80041,
+          "tpot_s": 1.2572,
+          "decode_tokens_per_s": 0.795417,
+          "peak_rss_kib": 359064
+        }
+      ],
+      "slots": [],
+      "cache_per_layer": [],
+      "cache_totals": null,
+      "gpu": {
+        "sample_count": 36,
+        "peak_device_used_mib": 13426,
+        "min_device_free_mib": 2523,
+        "mean_device_util_pct": 28.88888888888889
+      },
+      "proc_io_last_sample": {
+        "rchar": 28127529742,
+        "read_bytes": 18458415104
+      }
+    },
+    "baseline-3": {
+      "exit_code": 0,
+      "wall_seconds": 41.403377890997945,
+      "gpu_samples": 36,
+      "io_samples": 36,
+      "cache_state": "new process, OS page cache not cleared",
+      "requests": [
+        {
+          "prompt_tokens": 25,
+          "generated_tokens": 8,
+          "prefill_s": 23.6083,
+          "ttft_s": 23.6112,
+          "decode_s": 9.06354,
+          "tpot_s": 1.29479,
+          "decode_tokens_per_s": 0.772326,
+          "peak_rss_kib": 359248
+        }
+      ],
+      "slots": [],
+      "cache_per_layer": [],
+      "cache_totals": null,
+      "gpu": {
+        "sample_count": 36,
+        "peak_device_used_mib": 13310,
+        "min_device_free_mib": 2639,
+        "mean_device_util_pct": 24.02777777777778
+      },
+      "proc_io_last_sample": {
+        "rchar": 28316273422,
+        "read_bytes": 18741051392
+      }
+    }
+  },
+  "unit_test_exit": 0,
+  "sanitizers": {
+    "memcheck": 0,
+    "initcheck": 0,
+    "racecheck-direct": 0,
+    "synccheck-direct": 0
+  },
+  "layer_regression_exit": 1,
+  "reference_exit": 0,
+  "trace_bitwise_comparison": "trace_cmp_exit=0",
+  "rollback_repeat": "expert cache admission rejected: CUDA cache allocation failed; all layers rolled back; requested_cache_budget=2147483648 minimum_required_budget=2013265920 available_gpu_memory=9716760576 required_slots=8 available_slots=31\nafter_second_free=14722990080 repeat_delta=32833536\nbefore_free=14776729600 after_free=14690156544 delta=-86573056",
+  "real_layer_exit": 0,
+  "budget_trace": {
+    "2147483648": {
+      "exit_code": 0,
+      "comparison": "trace_cmp_exit=0"
+    },
+    "4294967296": {
+      "exit_code": 0,
+      "comparison": "trace_cmp_exit=0"
+    }
+  },
+  "verified_final_runs": {
+    "268435456": {
+      "exit_code": 1,
+      "log": "NeurX Qwen3.5 MoE: expert cache admission rejected: insufficient expert cache capacity; requested_cache_budget=268435456 minimum_required_budget=2013265920 available_gpu_memory=14369554432 required_slots=8 available_slots=1\n"
+    },
+    "536870912": {
+      "exit_code": 1,
+      "log": "NeurX Qwen3.5 MoE: expert cache admission rejected: insufficient expert cache capacity; requested_cache_budget=536870912 minimum_required_budget=2013265920 available_gpu_memory=14370013184 required_slots=8 available_slots=2\n"
+    },
+    "1073741824": {
+      "exit_code": 1,
+      "log": "NeurX Qwen3.5 MoE: expert cache admission rejected: insufficient expert cache capacity; requested_cache_budget=1073741824 minimum_required_budget=2013265920 available_gpu_memory=14368964608 required_slots=8 available_slots=4\n"
+    },
+    "2147483648": {
+      "exit_code": 0,
+      "log": "checkpoint_load_s=0.00611935 weight_binding_s=15.2039 tracked_device_bytes=6976879392\ncache_layer_slots=8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8\nA\nprompt_tokens=25 generated_tokens=1 prefill_s=25.6691 ttft_s=25.6698 decode_s=0 tpot_s=0 decode_tokens_per_s=0 peak_rss_kib=359376\ncache_stats slots=8 occupied=8 requests=8 hits=0 misses=8 evictions=0 h2d_bytes=50331648 load_ns=53624198\ncache_stats slots=8 occupied=8 requests=8 hits=0 misses=8 evictions=0 h2d_bytes=50331648 load_ns=56005157\ncache_stats slots=8 occupied=8 requests=8 hits=0 misses=8 evictions=0 h2d_bytes=50331648 load_ns=52955309\ncache_stats slots=8 occupied=8 requests=8 hits=0 misses=8 evictions=0 h2d_bytes=50331648 load_ns=91974461\ncache_stats slots=8 occupied=8 requests=8 hits=0 misses=8 evictions=0 h2d_bytes=50331648 load_ns=63479021\ncache_stats slots=8 occupied=8 requests=8 hits=0 misses=8 evictions=0 h2d_bytes=50331648 load_ns=56813103\ncache_stats slots=8 occupied=8 requests=8 hits=0 misses=8 evictions=0 h2d_bytes=50331648 load_ns=159930146\ncache_stats slots=8 occupied=8 requests=8 hits=0 misses=8 evictions=0 h2d_bytes=50331648 load_ns=60276231\ncache_stats slots=8 occupied=8 requests=8 hits=0 misses=8 evictions=0 h2d_bytes=50331648 load_ns=78770497\ncache_stats slots=8 occupied=8 requests=8 hits=0 misses=8 evictions=0 h2d_bytes=50331648 load_ns=72777280\ncache_stats slots=8 occupied=8 requests=8 hits=0 misses=8 evictions=0 h2d_bytes=50331648 load_ns=86245910\ncache_stats slots=8 occupied=8 requests=8 hits=0 misses=8 evictions=0 h2d_bytes=50331648 load_ns=77825579\ncache_stat"
+    },
+    "4294967296": {
+      "exit_code": 0,
+      "log": "checkpoint_load_s=0.00627792 weight_binding_s=11.124 tracked_device_bytes=9241803552\ncache_layer_slots=17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17\nA\nprompt_tokens=25 generated_tokens=1 prefill_s=25.4696 ttft_s=25.4703 decode_s=0 tpot_s=0 decode_tokens_per_s=0 peak_rss_kib=359408\ncache_stats slots=17 occupied=8 requests=8 hits=0 misses=8 evictions=0 h2d_bytes=50331648 load_ns=58522772\ncache_stats slots=17 occupied=8 requests=8 hits=0 misses=8 evictions=0 h2d_bytes=50331648 load_ns=55504102\ncache_stats slots=17 occupied=8 requests=8 hits=0 misses=8 evictions=0 h2d_bytes=50331648 load_ns=55336090\ncache_stats slots=17 occupied=8 requests=8 hits=0 misses=8 evictions=0 h2d_bytes=50331648 load_ns=87452556\ncache_stats slots=17 occupied=8 requests=8 hits=0 misses=8 evictions=0 h2d_bytes=50331648 load_ns=63595969\ncache_stats slots=17 occupied=8 requests=8 hits=0 misses=8 evictions=0 h2d_bytes=50331648 load_ns=59815625\ncache_stats slots=17 occupied=8 requests=8 hits=0 misses=8 evictions=0 h2d_bytes=50331648 load_ns=114681756\ncache_stats slots=17 occupied=8 requests=8 hits=0 misses=8 evictions=0 h2d_bytes=50331648 load_ns=59475765\ncache_stats slots=17 occupied=8 requests=8 hits=0 misses=8 evictions=0 h2d_bytes=50331648 load_ns=66911645\ncache_stats slots=17 occupied=8 requests=8 hits=0 misses=8 evictions=0 h2d_bytes=50331648 load_ns=70935112\ncache_stats slots=17 occupied=8 requests=8 hits=0 misses=8 evictions=0 h2d_bytes=50331648 load_ns=88332728\ncache_stats slots=17 occupied=8 requests=8 hits=0 misses=8 evictio"
+    }
+  },
+  "binary_hashes": "812f7f422a6cc9de925b4ac2b53380a18601c226a37616d4995fec134ae09c38  /app/shuwen/neurx/artifact/build/qwen36_phase4c_gEudEEV6/qwen35_chat\nb7f12a2cee5a309b24afe0343fa7ed701bbfe4c960464cd1ac0f8e99d4067073  /app/shuwen/neurx/artifact/build/qwen36_phase4c_gEudEEV6/qwen35_chat_verified\n0ed2de3710dc6adb67e88ff20896d18a5f4ff678eca19406c8eb96cc81b2e233  /app/shuwen/neurx/artifact/build/qwen36_phase4c_gEudEEV6/real_model_probe",
+  "cupti_profile": {
+    "2": {
+      "pread_large_bytes": 29737615360,
+      "pread_large_count": 9373,
+      "pread_large_seconds": 22.25301190800009,
+      "h2d_total_bytes": 33199578368,
+      "h2d_expert_sized_bytes": 30073159680,
+      "h2d_expert_sized_count": 9513
+    },
+    "4": {
+      "pread_large_bytes": 26906460160,
+      "pread_large_count": 8473,
+      "pread_large_seconds": 24.57524640900008,
+      "h2d_total_bytes": 30368423168,
+      "h2d_expert_sized_bytes": 27242004480,
+      "h2d_expert_sized_count": 8613
+    }
+  },
+  "rollback_probe_exit": 0,
+  "gates": {
+    "A": "PASS source BF16 tensor calculation",
+    "B": "PASS weight bytes; host metadata and allocator overhead extra",
+    "C": "PASS",
+    "D": "PASS",
+    "E": "PASS",
+    "F": "PASS for completed runs",
+    "G": "PARTIAL: repeated fault-injection showed no continuing device-wide decrease; allocator overhead and cleanup failures not fully validated",
+    "H": "PARTIAL: real-model numerical validation not complete",
+    "I": "PASS for synthetic cache insertion/lookup/eviction paths only",
+    "J": "PARTIAL: complete allocator-overhead, cache reset and full regression evidence pending"
+  },
+  "evidence_directory": "/app/shuwen/neurx/artifact/build/qwen36_phase4c_gEudEEV6"
+}

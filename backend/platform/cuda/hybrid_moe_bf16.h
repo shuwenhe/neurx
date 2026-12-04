@@ -1,4 +1,5 @@
 #pragma once
+#include <cstddef>
 #include <cstdint>
 #include <cuda_runtime_api.h>
 #include <functional>
@@ -58,6 +59,7 @@ class MoESession {
   MoETrace forward(const std::vector<float>& input,
                    const std::function<ExpertWeights(int32_t)>& expert_loader, bool trace = true);
   uint64_t allocated_bytes() const;
+  size_t decode_cache_slots() const;
   bool try_enable_decode_cache(int entries);
  private:
   struct Impl;
