@@ -1,0 +1,3 @@
+# Phase 4E stability — PARTIAL
+
+Current HEAD, hardware, software, exact commands and metrics are in [Phase 4A](QWEN36_PHASE4A_BASELINE.md). One 10-turn real model sample, one reset and post-reset question, one Chinese single-turn run and memcheck/initcheck of a short real model probe passed. The independent two-token BF16 comparison is documented there. Fifty turns, repeated reset, repeated initialization/destruction, long generation, memory growth, allocation-failure recovery and extended stability were not run. No production files were modified. Reproduce the samples and checks using Phase 4A and its linked raw logs; these samples are not a production stability gate.

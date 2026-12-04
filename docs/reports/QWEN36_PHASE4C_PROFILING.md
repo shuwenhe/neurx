@@ -1,0 +1,3 @@
+# Phase 4C profiling — NOT RUN
+
+Current HEAD, machine, software, baseline commands, limited independent numerical reference and the measured single-run metrics are in [Phase 4A](QWEN36_PHASE4A_BASELINE.md). No current-run phase-by-phase kernel, PCIe, expert-cache or page-fault profiling was performed; the single-run timing is not a top-five attribution. Historical profiling is in `reports/performance/qwen36_profiling.md` and cannot be used as current-run results. No production files were modified for this phase. Reproduce the current baseline using the commands in Phase 4A before collecting a new trace.

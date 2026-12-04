@@ -1,0 +1,37 @@
+{
+  "git_head": "fdf3846c0b471965f9472e6f43f14b2ae47dfe20",
+  "status": "PARTIAL",
+  "environment": {
+    "gpu": "NVIDIA GeForce RTX 4060 Ti",
+    "gpu_total_mib": 16380,
+    "driver": "580.159.03",
+    "nvcc": "12.0.140",
+    "cpu": "Intel Core i5-12400F",
+    "ram_gib_approx": 31
+  },
+  "model": "/app/shuwen/model/Qwen3.6-35B-A3B",
+  "run": {
+    "input_tokens": 19,
+    "generated_tokens": 31,
+    "checkpoint_load_s": 0.00618676,
+    "weight_binding_s": 9.67909,
+    "prefill_s": 28.5761,
+    "ttft_s": 28.5783,
+    "decode_s": 21.5545,
+    "tpot_s": 0.695306,
+    "decode_tokens_per_s": 1.43822,
+    "peak_rss_kib": 359480,
+    "tracked_device_bytes": 12010044192,
+    "sampled_device_wide_peak_mib": 13345,
+    "exit_code": 0,
+    "repetitions": 1,
+    "log": "artifact/build/qwen36_phase4_20261204/single.log",
+    "command": "printf '你好，请用一句话介绍你自己。\\n' | timeout 240s make inference CHAT_MODEL_PATH=/app/shuwen/model/Qwen3.6-35B-A3B CHAT_MAX_NEW_TOKENS=32"
+  },
+  "limitations": [
+    "Not a 32-input-token benchmark",
+    "One sample; desktop GPU usage included",
+    "GPU sampling started after process launch",
+    "No current phase breakdown or A/B optimization"
+  ]
+}
