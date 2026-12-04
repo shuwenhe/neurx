@@ -86,10 +86,23 @@ int main(int argc, char** argv) {
     neurx::cuda::hybrid::Qwen35Conversation conversation(
         [&](const std::string& text, bool special) { return tokenizer.encode(text, special); });
     constexpr int context = 2048;
-    Qwen35ModelSession model(directory, context, 32, 12ULL << 30, 512ULL << 20);
+    uint64_t cache_budget = 0;
+    if (const char* requested = std::getenv("NEURX_QWEN_CACHE_BUDGET_BYTES")) {
+      const std::string_view value(requested);
+      const auto parsed = std::from_chars(value.data(), value.data() + value.size(), cache_budget);
+      if (parsed.ec != std::errc{} || parsed.ptr != value.data() + value.size() || !cache_budget)
+        throw std::invalid_argument("NEURX_QWEN_CACHE_BUDGET_BYTES must be a positive integer");
+    }
+    Qwen35ModelSession model(directory, context, 32, 12ULL << 30, 512ULL << 20, cache_budget);
     std::cerr << "checkpoint_load_s=" << model.checkpoint_seconds()
               << " weight_binding_s=" << model.binding_seconds()
               << " tracked_device_bytes=" << model.allocated_bytes() << '\n';
+    if (std::getenv("NEURX_QWEN_REPORT_CACHE")) {
+      std::cerr << "cache_layer_slots=";
+      const auto slots = model.cache_layer_slots();
+      for (size_t i = 0; i < slots.size(); ++i) std::cerr << (i ? "," : "") << slots[i];
+      std::cerr << '\n';
+    }
 
     std::string prompt;
     while (std::getline(std::cin, prompt)) {

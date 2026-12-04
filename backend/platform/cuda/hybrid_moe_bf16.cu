@@ -2,7 +2,10 @@
 #include <cuda_bf16.h>
 #include <cuda_runtime.h>
 #include <algorithm>
+#include <chrono>
 #include <cmath>
+#include <cstdio>
+#include <cstdlib>
 #include <limits>
 #include <mutex>
 #include <stdexcept>
@@ -123,6 +126,9 @@ struct MoESession::Impl {
     uint64_t last_use = 0;
   };
   std::vector<CachedExpert> decode_cache;
+  const bool report_cache = std::getenv("NEURX_QWEN_REPORT_CACHE") != nullptr;
+  uint64_t cache_requests=0, cache_hits=0, cache_misses=0, cache_evictions=0;
+  uint64_t cache_transfer_bytes=0, cache_load_ns=0;
   B *cached_gate_up=nullptr,*cached_down=nullptr;
   uint64_t cache_clock=0;
   int32_t* top_indices=nullptr;
@@ -131,6 +137,15 @@ struct MoESession::Impl {
   Impl(const MoEConfig& config,uint64_t b,uint64_t h):c(config),budget(b),headroom(h){ck(cudaGetDevice(&device));}
   ~Impl(){
     int previous=0;cudaGetDevice(&previous);cudaSetDevice(device);
+    if (report_cache && !decode_cache.empty()) {
+      const auto occupied=std::count_if(decode_cache.begin(),decode_cache.end(),
+                                        [](const auto& entry){return entry.id>=0;});
+      std::fprintf(stderr,"cache_stats slots=%zu occupied=%zu requests=%llu hits=%llu misses=%llu evictions=%llu h2d_bytes=%llu load_ns=%llu\n",
+                   decode_cache.size(),size_t(occupied), (unsigned long long)cache_requests,
+                   (unsigned long long)cache_hits,(unsigned long long)cache_misses,
+                   (unsigned long long)cache_evictions,(unsigned long long)cache_transfer_bytes,
+                   (unsigned long long)cache_load_ns);
+    }
     for(void* p:allocations)cudaFree(p);
     cudaSetDevice(previous);
   }
@@ -191,6 +206,7 @@ struct MoESession::Impl {
     auto slot = std::find_if(decode_cache.begin(), decode_cache.end(),
                              [id](const auto& entry) { return entry.id == id; });
     const bool hit = slot != decode_cache.end();
+    if (report_cache) { ++cache_requests; if (hit) ++cache_hits; }
     if (!hit) {
       slot = std::min_element(decode_cache.begin(), decode_cache.end(),
                               [](const auto& a, const auto& b) { return a.last_use < b.last_use; });
@@ -199,10 +215,18 @@ struct MoESession::Impl {
     B* gate_up = cached_gate_up + index * gate_count;
     B* down = cached_down + index * down_count;
     if (!hit) {
+      const bool evicting = slot->id >= 0;
+      const auto start = report_cache ? std::chrono::steady_clock::now() : std::chrono::steady_clock::time_point{};
       slot->id = -1;
       slot->last_use = 0;
       upload_expert(gate_up, down, loader(id), gate_count, down_count);
       slot->id = id;
+      if (report_cache) {
+        ++cache_misses;
+        if (evicting) ++cache_evictions;
+        cache_transfer_bytes += (gate_count + down_count) * sizeof(B);
+        cache_load_ns += std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now() - start).count();
+      }
     }
     slot->last_use = ++cache_clock;
     return {gate_up, down};
@@ -257,12 +281,16 @@ uint64_t MoESession::allocated_bytes() const {
   std::lock_guard<std::mutex> lock(impl_->mutex);
   return impl_->used;
 }
+size_t MoESession::decode_cache_slots() const {
+  std::lock_guard<std::mutex> lock(impl_->mutex);
+  return impl_->decode_cache.size();
+}
 
 bool MoESession::try_enable_decode_cache(int entries) {
   auto& s = *impl_;
   std::lock_guard<std::mutex> lock(s.mutex);
   s.same();
-  if (!s.c.immutable_experts || entries < 1 || entries > s.c.experts)
+  if (!s.c.immutable_experts || entries < s.c.top_k || entries > s.c.experts)
     throw std::invalid_argument("invalid immutable expert cache configuration");
   if (!s.decode_cache.empty()) throw std::logic_error("decode expert cache already enabled");
   std::vector<Impl::CachedExpert> slots(entries);

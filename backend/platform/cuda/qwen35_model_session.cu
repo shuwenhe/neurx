@@ -10,6 +10,7 @@
 #include <chrono>
 #include <limits>
 #include <mutex>
+#include <sstream>
 #include <stdexcept>
 
 namespace neurx::cuda::hybrid {
@@ -17,6 +18,12 @@ namespace {
 
 void check(cudaError_t status) {
   if (status != cudaSuccess) throw std::runtime_error(cudaGetErrorString(status));
+}
+
+uint64_t cache_product(uint64_t a, uint64_t b) {
+  if (b && a > std::numeric_limits<uint64_t>::max() / b)
+    throw std::overflow_error("expert cache admission rejected: cache size overflow");
+  return a * b;
 }
 
 __global__ void cast_hidden(const float* input, __nv_bfloat16* output, int hidden) {
@@ -38,6 +45,7 @@ struct Qwen35ModelSession::Impl {
   bool usable = true;
   mutable std::mutex mutex;
   std::unique_ptr<CompleteDecoderStack> stack;
+  std::vector<size_t> cache_slots;
   float *input = nullptr, *normalized = nullptr, *scale = nullptr, *logits = nullptr;
   __nv_bfloat16 *activation = nullptr, *head = nullptr;
 
@@ -71,7 +79,7 @@ struct Qwen35ModelSession::Impl {
     used += bytes;
   }
 
-  void initialize(uint64_t budget, uint64_t headroom) {
+  void initialize(uint64_t budget, uint64_t headroom, uint64_t cache_budget) {
     const auto binding_start = Clock::now();
     const auto& c = checkpoint.config();
     if (c.weight_dtype != "bfloat16")
@@ -81,6 +89,36 @@ struct Qwen35ModelSession::Impl {
       throw std::invalid_argument("Qwen model dimension exceeds CUDA session range");
     hidden = static_cast<int>(c.hidden_size);
     vocab = static_cast<int>(c.vocab_size);
+    // The two BF16 expert tensors contain 3 * hidden * intermediate elements.
+    const uint64_t bytes_per_slot = cache_product(cache_product(cache_product(6, c.hidden_size),
+                                                                 c.moe.intermediate), c.layer_types.size());
+    const uint64_t minimum_cache_bytes = cache_product(bytes_per_slot, c.moe.top_k);
+    size_t initial_free = 0, total_memory = 0;
+    check(cudaMemGetInfo(&initial_free, &total_memory));
+    const auto reject_cache = [&](const char* reason, uint64_t available_slots, size_t free_bytes) {
+      std::ostringstream msg;
+      msg << "expert cache admission rejected: " << reason
+          << "; requested_cache_budget=" << cache_budget
+          << " minimum_required_budget=" << minimum_cache_bytes
+          << " available_gpu_memory=" << free_bytes
+          << " required_slots=" << c.moe.top_k
+          << " available_slots=" << available_slots;
+      throw std::runtime_error(msg.str());
+    };
+    if (!bytes_per_slot || !c.moe.top_k)
+      reject_cache("invalid cache dimensions", 0, initial_free);
+    if (cache_budget && cache_budget / bytes_per_slot < c.moe.top_k)
+      reject_cache("insufficient expert cache capacity", cache_budget / bytes_per_slot, initial_free);
+    if (cache_budget && (cache_budget / bytes_per_slot > 28 ||
+                         cache_budget / bytes_per_slot > c.moe.experts))
+      reject_cache("requested slots exceed supported cache capacity", std::min<uint64_t>(28, c.moe.experts), initial_free);
+    if (cache_budget) {
+      const auto requested_slots = cache_budget / bytes_per_slot;
+      const auto initially_available = std::min<uint64_t>(budget / bytes_per_slot,
+          initial_free > headroom ? (initial_free - headroom) / bytes_per_slot : 0);
+      if (requested_slots > initially_available)
+        reject_cache("insufficient device budget or GPU memory before model allocation", initially_available, initial_free);
+    }
     std::vector<std::unique_ptr<CompleteDecoderLayer>> layers;
     std::vector<std::function<ExpertWeights(int32_t)>> loaders;
     for (size_t index = 0; index < c.layer_types.size(); ++index) {
@@ -116,14 +154,22 @@ struct Qwen35ModelSession::Impl {
     size_t available, total;
     check(cudaMemGetInfo(&available, &total));
     const uint64_t room = std::min(budget - used, available > headroom ? available - headroom : 0);
-    const uint64_t bytes_per_slot = 6ULL * c.hidden_size * c.moe.intermediate * layers.size();
-    const uint64_t slots = qwen35_cache_capacity(room, bytes_per_slot, c.moe.experts, c.moe.top_k);
-    if (slots >= c.moe.top_k) {
-      for (auto& layer : layers) {
-        const uint64_t previous = layer->allocated_bytes();
-        if (!layer->try_enable_decode_cache(static_cast<int>(slots))) break;
-        used += layer->allocated_bytes() - previous;
-      }
+    const uint64_t slots = qwen35_cache_capacity(cache_budget ? cache_budget : room,
+                                                  bytes_per_slot, c.moe.experts, c.moe.top_k);
+    if (slots < c.moe.top_k)
+      reject_cache("insufficient expert cache capacity", slots, available);
+    if (slots > room / bytes_per_slot)
+      reject_cache("insufficient device budget or GPU memory after reserve", room / bytes_per_slot, available);
+    for (auto& layer : layers) {
+      const uint64_t previous = layer->allocated_bytes();
+      // A failure throws while layers are local, destroying all earlier allocations.
+      if (!layer->try_enable_decode_cache(static_cast<int>(slots)))
+        reject_cache("CUDA cache allocation failed; all layers rolled back", room / bytes_per_slot, available);
+      const auto actual_slots = layer->decode_cache_slots();
+      if (actual_slots != slots)
+        reject_cache("per-layer cache capacity mismatch", actual_slots, available);
+      cache_slots.push_back(actual_slots);
+      used += layer->allocated_bytes() - previous;
     }
     stack = std::make_unique<CompleteDecoderStack>(std::move(layers), std::move(loaders), hidden, chunk);
     binding_time = std::chrono::duration<double>(Clock::now() - binding_start).count();
@@ -180,9 +226,9 @@ struct Qwen35ModelSession::Impl {
 };
 
 Qwen35ModelSession::Qwen35ModelSession(const std::string& directory, int context, int chunk,
-                                       uint64_t budget, uint64_t headroom)
+                                       uint64_t budget, uint64_t headroom, uint64_t cache_budget)
     : impl_(std::make_unique<Impl>(directory, context, chunk)) {
-  impl_->initialize(budget, headroom);
+  impl_->initialize(budget, headroom, cache_budget);
 }
 Qwen35ModelSession::~Qwen35ModelSession() = default;
 
@@ -208,6 +254,7 @@ int Qwen35ModelSession::length() const {
   return impl_->stack->length();
 }
 uint64_t Qwen35ModelSession::allocated_bytes() const { return impl_->used; }
+std::vector<size_t> Qwen35ModelSession::cache_layer_slots() const { return impl_->cache_slots; }
 double Qwen35ModelSession::checkpoint_seconds() const { return impl_->checkpoint_time; }
 double Qwen35ModelSession::binding_seconds() const { return impl_->binding_time; }
 

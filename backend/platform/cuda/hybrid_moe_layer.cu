@@ -86,6 +86,7 @@ MoEDecoderLayer::~MoEDecoderLayer() = default;
 bool MoEDecoderLayer::try_enable_decode_cache(int entries) {
   return impl_->moe->try_enable_decode_cache(entries);
 }
+size_t MoEDecoderLayer::decode_cache_slots() const { return impl_->moe->decode_cache_slots(); }
 
 uint64_t MoEDecoderLayer::allocated_bytes() const {
   return impl_->used + impl_->moe->allocated_bytes();
