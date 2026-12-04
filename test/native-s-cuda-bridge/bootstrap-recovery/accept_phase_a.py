@@ -26,7 +26,7 @@ meta={'s_head':command_output(['git','rev-parse','HEAD'],sroot),'neurx_head':com
       's_status':command_output(['git','status','--short'],sroot),'neurx_status':command_output(['git','status','--short'],root),
       'compiler':str(compiler),'compiler_sha256':hashlib.sha256(compiler.read_bytes()).hexdigest(),'results':results,
       'bootstrap_stage2_stage3_stage4':'NOT RUN by this regression script'}
-for label, fixture in [('phase_a','external-call/phase_a'),('extended','bootstrap-recovery/phase_a_extended')]:
+for label, fixture in [('phase_a','external-call/phase_a'),('extended','bootstrap-recovery/phase_a_extended'),('signed','bootstrap-recovery/phase_a_signed'),('abi','bootstrap-recovery/phase_a_abi'),('counts','bootstrap-recovery/phase_a_counts')]:
     src=root/'test/native-s-cuda-bridge'/fixture
     wd=out/label; wd.mkdir(); shutil.copy2(src/'main.s',wd/'main.s')
     obj=wd/'test.o'
@@ -34,7 +34,7 @@ for label, fixture in [('phase_a','external-call/phase_a'),('extended','bootstra
     if rc:
         continue
     for kind,args in [('symbols',['readelf','-Ws',obj]),('relocations',['readelf','-r',obj])]: run(f'{label}_{kind}',args,wd)
-    names=['bridge_zero','bridge_negative','bridge_sum7'] if label=='phase_a' else ['bridge_min','bridge_max','bridge_sum6','bridge_sum8']
+    names={'phase_a':['bridge_zero','bridge_negative','bridge_sum7'], 'extended':['bridge_min','bridge_max','bridge_sum6','bridge_sum8'], 'signed':['bridge_identity','bridge_edges8'], 'abi':['alignment0','alignment7','alignment8'], 'counts':['bridge_two','bridge_three','bridge_four','bridge_five']}[label]
     syms=(out/f'{label}_symbols.log').read_text(); relocs=(out/f'{label}_relocations.log').read_text()
     checks=all(('UND '+n in ' '.join(syms.split()) and 'R_X86_64_PLT32' in relocs and n in relocs) for n in names)
     results.append(dict(name=f'{label}_elf_contract',status='PASS' if checks else 'FAIL',expected_symbols=names))
@@ -56,6 +56,12 @@ suites=[
  ('mir_validation','test/program-ir/check.sh',False),
  ('ssa_lower_validation','test/function-ssa/check.sh',False),
  ('ssa_interface','test/native-bootstrap-diagnostic/canonical_backend_ssa_interface_check.sh',False),
+ ('mir_aggregate','test/native-bootstrap-diagnostic/canonical_aggregate_mir_check.sh',False),
+ ('mir_bitwise','test/native-bootstrap-diagnostic/canonical_bitwise_mir_check.sh',False),
+ ('mir_cfg','test/native-bootstrap-diagnostic/canonical_cfg_mir_check.sh',False),
+ ('mir_enum','test/native-bootstrap-diagnostic/canonical_enum_mir_check.sh',False),
+ ('borrow_discard','test/native-bootstrap-diagnostic/native_discard_borrow_check.sh',False),
+ ('borrow_generic_caller','test/native-bootstrap-diagnostic/native_generic_caller_borrow_check.sh',False),
  ('native_backend','test/native-codegen/check.sh',False),
  ('native_frontend','test/native-frontend/check.sh',False),
  ('borrow_field_alias','test/native-bootstrap-diagnostic/native_field_reborrow_check.sh',False),
@@ -73,4 +79,5 @@ copy=out/'record_borrow_isolated.sh'; copy.write_text(script)
 run('borrow_escape_alias_effect_forged_ir',['bash',copy],sroot,seconds=180)
 (out/'summary.json').write_text(json.dumps(meta,ensure_ascii=False,indent=2)+'\n')
 print(f'summary: {out / "summary.json"}',flush=True)
-sys.exit(1 if any(r['status']!='PASS' for r in results) else 0)
+print('Full Phase A acceptance is not established by this regression script; bootstrap and complete suite evidence are required.',flush=True)
+sys.exit(1 if any(r['status']!='PASS' for r in results) else 2)
