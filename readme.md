@@ -277,6 +277,16 @@ make serve
 make benchmark
 ```
 
+### Qwen3.6 Text Inference
+
+Run a local Qwen3.6-35B-A3B checkpoint with the native CUDA CLI:
+
+```bash
+make inference CHAT_MODEL_PATH=/path/to/Qwen3.6-35B-A3B
+```
+
+The default prefill chunk is 64 tokens. Add `QWEN35_PREFILL_CHUNK=32` to use less GPU workspace. When calling `qwen35_chat` directly, set `NEURX_QWEN_PREFILL_CHUNK`.
+
 ### Development Build
 ```bash
 # With debug symbols and optimizations

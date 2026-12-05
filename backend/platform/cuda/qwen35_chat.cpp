@@ -68,6 +68,11 @@ int main(int argc, char** argv) {
       throw std::invalid_argument("usage: qwen35_chat MODEL_DIRECTORY MAX_NEW_TOKENS|--check");
     const std::string directory = argv[1];
     const bool validate = std::string_view(argv[2]) == "--check";
+    const char* chunk_option = std::getenv("NEURX_QWEN_PREFILL_CHUNK");
+    const std::string_view chunk_value = chunk_option ? chunk_option : "64";
+    if (chunk_value != "32" && chunk_value != "64")
+      throw std::invalid_argument("NEURX_QWEN_PREFILL_CHUNK must be 32 or 64");
+    const int prefill_chunk = chunk_value == "64" ? 64 : 32;
     const auto tokenizer = bpe_tokenizer::from_directory(directory);
     const auto eos = eos_tokens(directory, tokenizer);
     if (validate) {
@@ -93,7 +98,7 @@ int main(int argc, char** argv) {
       if (parsed.ec != std::errc{} || parsed.ptr != value.data() + value.size() || !cache_budget)
         throw std::invalid_argument("NEURX_QWEN_CACHE_BUDGET_BYTES must be a positive integer");
     }
-    Qwen35ModelSession model(directory, context, 32, 12ULL << 30, 512ULL << 20, cache_budget);
+    Qwen35ModelSession model(directory, context, prefill_chunk, 12ULL << 30, 512ULL << 20, cache_budget);
     std::cerr << "checkpoint_load_s=" << model.checkpoint_seconds()
               << " weight_binding_s=" << model.binding_seconds()
               << " tracked_device_bytes=" << model.allocated_bytes() << '\n';
