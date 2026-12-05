@@ -162,6 +162,7 @@ POSTTRAIN_LORA_ALPHA ?= 16.0
 POSTTRAIN_LORA_RANK ?= 8
 CHAT_MODEL_PATH ?= $(CURDIR_UNIX)/../model/Qwen3.6-35B-A3B
 QWEN35_CHAT_MAX_NEW_TOKENS := $(or $(CHAT_MAX_NEW_TOKENS),32)
+QWEN35_PREFILL_CHUNK ?= 64
 CHAT_MAX_NEW_TOKENS ?= $(if $(or $(findstring DeepSeek-V2-Lite,$(CHAT_MODEL_PATH)),$(findstring Qwen2.5-VL-7B,$(CHAT_MODEL_PATH)),$(findstring Qwen3.6-35B-A3B,$(CHAT_MODEL_PATH))),32,1024)
 POSTTRAIN_GOLDEN_DIR ?= /home/shuwen/shuwen/posttrain/golden
 POSTTRAIN_GOLDEN_SOURCE ?= $(CURDIR_UNIX)/script/posttrain_golden.s
@@ -1591,6 +1592,7 @@ $(QWEN35_NATIVE_DIR)/real_model_probe: test/native-construction/qwen36_real_mode
 	@mkdir -p '$(@D)'
 	$(CUDA_NVCC) $(QWEN35_NATIVE_FLAGS) $(filter %.cpp %.cu,$^) -lcrypto -o '$@'
 
+inference: export NEURX_QWEN_PREFILL_CHUNK = $(QWEN35_PREFILL_CHUNK)
 inference:
 	@model="$${NEURX_CHAT_MODEL_PATH:-$(CHAT_MODEL_PATH)}"; \
 	model_type="$$(python3 scripts/check_inference_model.py "$$model" --asset-model-type)" || exit $$?; \
