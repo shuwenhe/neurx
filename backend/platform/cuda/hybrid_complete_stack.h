@@ -27,8 +27,8 @@ class CompleteDecoderStack {
   CompleteDecoderStack(const CompleteDecoderStack&) = delete;
   CompleteDecoderStack& operator=(const CompleteDecoderStack&) = delete;
 
-  CompleteStackTrace prefill(const std::vector<float>& input, bool trace = false);
-  CompleteStackTrace decode(const std::vector<float>& token, bool trace = false);
+  CompleteStackTrace prefill(const std::vector<float>& input, bool trace = false, const Qwen35MropePositions* positions = nullptr);
+  CompleteStackTrace decode(const std::vector<float>& token, bool trace = false, const Qwen35MropePositions* positions = nullptr);
   void reset();
 
   int length() const;
@@ -37,7 +37,7 @@ class CompleteDecoderStack {
   uint64_t allocated_bytes() const;
 
  private:
-  CompleteStackTrace run_chunk(const std::vector<float>& input, int rows, bool trace);
+  CompleteStackTrace run_chunk(const std::vector<float>& input, int rows, bool trace, const Qwen35MropePositions* positions);
   std::vector<std::unique_ptr<CompleteDecoderLayer>> layers_;
   std::vector<std::function<ExpertWeights(int32_t)>> loaders_;
   int hidden_;

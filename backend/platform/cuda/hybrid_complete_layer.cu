@@ -28,8 +28,9 @@ uint64_t CompleteDecoderLayer::allocated_bytes() const {
 
 CompleteLayerTrace CompleteDecoderLayer::forward(
     const std::vector<float>& input, int position,
-    const std::function<ExpertWeights(int32_t)>& expert_loader, bool trace) {
-  DecoderLayerTrace mixer = mixer_->forward(input, position, trace);
+    const std::function<ExpertWeights(int32_t)>& expert_loader, bool trace,
+    const Qwen35MropePositions* positions) {
+  DecoderLayerTrace mixer = mixer_->forward(input, position, trace, positions);
   MoELayerTrace moe = moe_->forward(mixer.output, expert_loader, trace);
 
   CompleteLayerTrace result;

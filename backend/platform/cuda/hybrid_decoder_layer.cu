@@ -123,7 +123,7 @@ uint64_t HybridDecoderLayer::allocated_bytes() const {
 }
 
 DecoderLayerTrace HybridDecoderLayer::forward(const std::vector<float>& input, int position,
-                                              bool trace) {
+                                              bool trace, const Qwen35MropePositions* positions) {
   auto& s = *impl_;
   std::lock_guard<std::mutex> lock(s.mutex);
   s.same_device();
@@ -145,7 +145,7 @@ DecoderLayerTrace HybridDecoderLayer::forward(const std::vector<float>& input, i
   finite(normed);
 
   // Unified dispatch: the same call drives DeltaNet or Full Attention.
-  MixerTrace mixed = s.mixer.forward(normed, position, s.owner, trace);
+  MixerTrace mixed = s.mixer.forward(normed, position, s.owner, trace, positions);
   const std::vector<float>& mixer = mixer_output(mixed);
   if (mixer.size() != input.size()) throw std::runtime_error("mixer output shape mismatch");
 

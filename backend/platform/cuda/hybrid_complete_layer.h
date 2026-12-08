@@ -36,7 +36,7 @@ class CompleteDecoderLayer {
   void reset();
   CompleteLayerTrace forward(const std::vector<float>& input, int position,
                              const std::function<ExpertWeights(int32_t)>& expert_loader,
-                             bool trace = false);
+                             bool trace = false, const Qwen35MropePositions* positions = nullptr);
   uint64_t allocated_bytes() const;
   size_t decode_cache_slots() const;
   bool try_enable_decode_cache(int entries);

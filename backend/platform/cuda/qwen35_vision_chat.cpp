@@ -1,0 +1,56 @@
+#include "qwen35_model_session.h"
+#include "qwen35_vision_encoder.h"
+#include "qwen35_conversation.h"
+#include "../../../src/runtime/model/bpe_tokenizer.h"
+#include <nlohmann/json.hpp>
+#include <algorithm>
+#include <charconv>
+#include <chrono>
+#include <cstdint>
+#include <filesystem>
+#include <fstream>
+#include <iostream>
+#include <optional>
+#include <stdexcept>
+#include <string>
+#include <vector>
+using namespace neurx::cuda::hybrid;
+using neurx::runtime::model::bpe_tokenizer;
+using Clock=std::chrono::steady_clock;
+double elapsed(Clock::time_point t){return std::chrono::duration<double>(Clock::now()-t).count();}
+int positive(const char* s){int x=0;const std::string v(s);auto r=std::from_chars(v.data(),v.data()+v.size(),x);if(r.ec!=std::errc{}||r.ptr!=v.data()+v.size()||x<=0)throw std::invalid_argument("invalid generation limit");return x;}
+int main(int argc,char** argv){try{
+ if(argc<4||argc>11)throw std::invalid_argument("usage: qwen35_vision_chat MODEL_DIR PATCH_FILE MAX_NEW_TOKENS [PATCH_FILE ...]");
+ const std::string dir=argv[1];int max_tokens=positive(argv[3]);auto start=Clock::now();
+ struct EncodedImage{int gh,gw;std::vector<float> visual;};std::vector<EncodedImage> images;
+ {Qwen35VisionEncoder encoder(dir);
+  for(int arg=2;arg<argc;++arg){if(arg==3)continue;
+   std::ifstream f(argv[arg],std::ios::binary);char magic[8];uint32_t gh=0,gw=0,width=0;
+   f.read(magic,8);f.read(reinterpret_cast<char*>(&gh),4);f.read(reinterpret_cast<char*>(&gw),4);f.read(reinterpret_cast<char*>(&width),4);
+   if(!f||std::string(magic,8)!="NQ35VIS1"||gh==0||gw==0||gh>1024||gw>1024||uint64_t(gh)*gw>1024||width!=1536||
+      std::filesystem::file_size(argv[arg])!=20+uint64_t(gh)*gw*width*sizeof(float))throw std::invalid_argument("invalid image patch file");
+   std::vector<float> pixels(size_t(gh)*gw*width);f.read(reinterpret_cast<char*>(pixels.data()),pixels.size()*sizeof(float));if(!f)throw std::runtime_error("truncated image patch file");
+   images.push_back({int(gh),int(gw),encoder.encode(pixels,int(gh),int(gw))});
+  }
+ }
+ const double vision_s=elapsed(start);
+ auto tokenizer=bpe_tokenizer::from_directory(dir);std::ifstream gen(dir+"/generation_config.json");if(!gen)throw std::runtime_error("missing generation config");auto j=nlohmann::json::parse(gen);auto eos=j.at("eos_token_id").is_array()?j.at("eos_token_id").get<std::vector<int32_t>>():std::vector<int32_t>{j.at("eos_token_id").get<int32_t>()};
+ int32_t image_id=tokenizer.token_id("<|image_pad|>");if(image_id<0)throw std::runtime_error("invalid image token");
+ for(const auto& image:images)if(image.visual.size()%2048)throw std::runtime_error("invalid visual embeddings");
+ Qwen35Conversation conversation([&](const std::string& s,bool special){return tokenizer.encode(s,special);});
+ Qwen35ModelSession model(dir,2048,64,12ULL<<30,512ULL<<20);std::cerr<<"vision_s="<<vision_s<<" weight_binding_s="<<model.binding_seconds()<<" tracked_device_bytes="<<model.allocated_bytes()<<'\n';
+ std::string prompt;bool first=true;
+ while(std::getline(std::cin,prompt)){if(prompt.empty())continue;std::vector<int32_t> tokens;std::vector<Qwen35ImageSpan> spans;
+  if(first){tokens=tokenizer.encode("<|im_start|>user\n");
+   for(const auto& image:images){auto marker=tokenizer.encode("<|vision_start|>");tokens.insert(tokens.end(),marker.begin(),marker.end());size_t offset=tokens.size();tokens.insert(tokens.end(),image.visual.size()/2048,image_id);spans.push_back({offset,image.visual,image.gh,image.gw});marker=tokenizer.encode("<|vision_end|>");tokens.insert(tokens.end(),marker.begin(),marker.end());}
+   auto text=tokenizer.encode(prompt,false);tokens.insert(tokens.end(),text.begin(),text.end());auto tail=tokenizer.encode("<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n");tokens.insert(tokens.end(),tail.begin(),tail.end());}
+  else tokens=conversation.begin_turn(prompt);
+  if(tokens.size()+max_tokens>size_t(2048-model.length()+1))throw std::invalid_argument("prompt and response exceed context");
+  bool initial_turn=first;auto begin=Clock::now();auto logits=first?model.prefill_images(tokens,spans):model.prefill(tokens);double prefill=elapsed(begin);first=false;
+  auto greedy=[&](const std::vector<float>& values){int32_t best=-1;for(size_t i=0;i<values.size();++i)if(tokenizer.has_token_id(i)&&(best<0||values[i]>values[best]))best=int32_t(i);if(best<0)throw std::runtime_error("empty vocabulary");return best;};
+  int32_t token=greedy(logits);double ttft=elapsed(begin),cpp_first_token=initial_turn?elapsed(start):ttft,decode_s=0;int generated=0,steps=0;std::optional<int32_t> pending;
+  for(int i=0;i<max_tokens;++i){if(std::find(eos.begin(),eos.end(),token)!=eos.end())break;++generated;std::cout<<tokenizer.decode({token},true)<<std::flush;if(i+1==max_tokens){pending=token;break;}auto t=Clock::now();logits=model.decode(token);token=greedy(logits);decode_s+=elapsed(t);++steps;}
+  conversation.finish_turn(pending);std::cout<<std::endl;std::cerr<<"cpp_first_token_s="<<cpp_first_token<<" prompt_tokens="<<tokens.size()<<" generated_tokens="<<generated<<" prefill_s="<<prefill<<" ttft_s="<<ttft<<" decode_s="<<decode_s<<" decode_tokens_per_s="<<(decode_s>0?steps/decode_s:0)<<" session_tokens="<<model.length()<<'\n';
+ }
+ return 0;
+ }catch(const std::exception& e){std::cerr<<"NeurX image inference: "<<e.what()<<'\n';return 1;}}

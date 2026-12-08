@@ -68,7 +68,7 @@ std::unique_ptr<CompleteDecoderLayer> bind_qwen35_layer(
     const auto& a = c.full;
     const AttentionConfig config{hidden, dimension(a.query_heads), dimension(a.kv_heads),
                                  dimension(a.head_dim), dimension(a.rotary_dim), context, chunk,
-                                 a.theta, c.rms_epsilon, true};
+                                 a.theta, c.rms_epsilon, true, int(a.mrope_section.at(1)), int(a.mrope_section.at(2))};
     const AttentionWeights weights{weight("self_attn.q_proj.weight"), weight("self_attn.k_proj.weight"),
                                    weight("self_attn.v_proj.weight"), weight("self_attn.o_proj.weight"),
                                    weight("self_attn.q_norm.weight"), weight("self_attn.k_norm.weight")};

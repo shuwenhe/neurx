@@ -1,0 +1,4 @@
+image_preprocess_s=0.025239
+vision_s=3.46745 weight_binding_s=4.98924 tracked_device_bytes=12143819552
+cpp_first_token_s=111.19 prompt_tokens=147 generated_tokens=16 prefill_s=102.221 ttft_s=102.224 decode_s=20.1378 decode_tokens_per_s=0.744867 session_tokens=162
+cpp_first_token_s=23.4631 prompt_tokens=30 generated_tokens=1 prefill_s=23.4606 ttft_s=23.4631 decode_s=1.74099 decode_tokens_per_s=0.574386 session_tokens=193

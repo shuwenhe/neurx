@@ -45,7 +45,7 @@ void CompleteDecoderStack::reset() {
 }
 
 CompleteStackTrace CompleteDecoderStack::run_chunk(const std::vector<float>& input, int rows,
-                                                   bool trace) {
+                                                   bool trace, const Qwen35MropePositions* positions) {
   int position = layers_.front()->length();
   for (const auto& layer : layers_)
     if (layer->length() != position)
@@ -55,7 +55,7 @@ CompleteStackTrace CompleteDecoderStack::run_chunk(const std::vector<float>& inp
   if (trace) result.layer_outputs.reserve(layers_.size());
   std::vector<float> hidden = input;
   for (size_t i = 0; i < layers_.size(); ++i) {
-    CompleteLayerTrace layer = layers_[i]->forward(hidden, position, loaders_[i], false);
+    CompleteLayerTrace layer = layers_[i]->forward(hidden, position, loaders_[i], false, positions);
     hidden = std::move(layer.output);
     if (hidden.size() != size_t(rows) * hidden_)
       throw std::runtime_error("layer output shape mismatch");
@@ -71,15 +71,15 @@ CompleteStackTrace CompleteDecoderStack::run_chunk(const std::vector<float>& inp
   return result;
 }
 
-CompleteStackTrace CompleteDecoderStack::prefill(const std::vector<float>& input, bool trace) {
+CompleteStackTrace CompleteDecoderStack::prefill(const std::vector<float>& input, bool trace, const Qwen35MropePositions* positions) {
   if (input.empty() || input.size() % hidden_) throw std::invalid_argument("prefill shape mismatch");
   int rows = int(input.size() / hidden_);
   if (rows > max_chunk_) throw std::invalid_argument("prefill chunk exceeds capacity");
-  return run_chunk(input, rows, trace);
+  return run_chunk(input, rows, trace, positions);
 }
 
-CompleteStackTrace CompleteDecoderStack::decode(const std::vector<float>& token, bool trace) {
+CompleteStackTrace CompleteDecoderStack::decode(const std::vector<float>& token, bool trace, const Qwen35MropePositions* positions) {
   if (token.size() != size_t(hidden_)) throw std::invalid_argument("decode token shape mismatch");
-  return run_chunk(token, 1, trace);
+  return run_chunk(token, 1, trace, positions);
 }
 }  // namespace neurx::cuda::hybrid
