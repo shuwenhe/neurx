@@ -3,6 +3,8 @@
 #include "hybrid_complete_stack.h"
 #include "hybrid_layer_ops.cuh"
 #include "qwen35_real_layer.h"
+#include "../../../src/runtime/model/qwen35_image_positions.h"
+#include "../../../src/runtime/model/strict_model_json.h"
 
 #include <cuda_bf16.h>
 #include <algorithm>
@@ -41,6 +43,9 @@ struct Qwen35ModelSession::Impl {
   double binding_time = 0;
   int context, chunk;
   int hidden = 0, vocab = 0, device = 0;
+  std::string directory;
+  bool multimodal_positioning = false;
+  int next_rope_position = 0;
   uint64_t used = 0;
   bool usable = true;
   mutable std::mutex mutex;
@@ -51,7 +56,7 @@ struct Qwen35ModelSession::Impl {
 
   Impl(const std::string& directory, int capacity, int max_chunk)
       : checkpoint(runtime::model::Qwen35CheckpointBinding::open(directory)),
-        context(capacity), chunk(max_chunk) {
+        context(capacity), chunk(max_chunk), directory(directory) {
     check(cudaGetDevice(&device));
   }
 
@@ -181,8 +186,13 @@ struct Qwen35ModelSession::Impl {
     if (current != device) throw std::runtime_error("Qwen model device mismatch");
   }
 
+  struct ImageInput {
+    const std::vector<Qwen35ImageSpan>& spans;
+    runtime::model::Qwen35ImagePositions positions;
+  };
   std::vector<float> run(const std::vector<int32_t>& tokens, bool decode,
-                         std::vector<std::vector<float>>* trace = nullptr) {
+                         std::vector<std::vector<float>>* trace = nullptr,
+                         const ImageInput* image = nullptr) {
     std::lock_guard<std::mutex> lock(mutex);
     check_device();
     if (!usable) throw std::runtime_error("Qwen model session requires reset");
@@ -191,6 +201,10 @@ struct Qwen35ModelSession::Impl {
       throw std::invalid_argument("Qwen input exceeds session context or is empty");
     for (const int32_t token : tokens)
       if (token < 0 || token >= vocab) throw std::out_of_range("Qwen token ID out of range");
+    if (image && (decode || stack->length() != 0 || multimodal_positioning))
+      throw std::invalid_argument("image prefill requires an empty session");
+    if (!image && multimodal_positioning && tokens.size() > size_t(INT32_MAX-next_rope_position))
+      throw std::invalid_argument("multimodal position overflow");
 
     usable = false;
     CompleteStackTrace state;
@@ -199,11 +213,29 @@ struct Qwen35ModelSession::Impl {
       std::vector<float> embedded;
       embedded.reserve(rows * hidden);
       for (size_t i = 0; i < rows; ++i) {
-        const auto row = read_qwen35_bf16(checkpoint.embedding_row(tokens[first + i]));
-        embedded.insert(embedded.end(), row.begin(), row.end());
+        const size_t token_index=first+i;
+        const Qwen35ImageSpan* selected=nullptr;
+        if(image)for(const auto& span:image->spans)
+          if(token_index>=span.offset && token_index-span.offset<span.embeddings.size()/size_t(hidden)){selected=&span;break;}
+        if(selected){
+          auto begin=selected->embeddings.begin()+(token_index-selected->offset)*hidden;
+          embedded.insert(embedded.end(),begin,begin+hidden);
+        } else {
+          const auto row=read_qwen35_bf16(checkpoint.embedding_row(tokens[token_index]));
+          embedded.insert(embedded.end(),row.begin(),row.end());
+        }
       }
+      Qwen35MropePositions axis;
+      if(image){
+        axis.time.assign(image->positions.time.begin()+first,image->positions.time.begin()+first+rows);
+        axis.height.assign(image->positions.height.begin()+first,image->positions.height.begin()+first+rows);
+        axis.width.assign(image->positions.width.begin()+first,image->positions.width.begin()+first+rows);
+      } else if(multimodal_positioning){
+        for(size_t i=0;i<rows;++i){int p=next_rope_position+int(first+i);axis.time.push_back(p);axis.height.push_back(p);axis.width.push_back(p);}
+      }
+      const auto* positions=(image||multimodal_positioning)?&axis:nullptr;
       const bool trace_chunk = trace && first + rows == tokens.size();
-      state = decode ? stack->decode(embedded) : stack->prefill(embedded, trace_chunk);
+      state = decode ? stack->decode(embedded,false,positions) : stack->prefill(embedded,trace_chunk,positions);
       first += rows;
     }
     check(cudaMemcpy(input, state.output.data() + state.output.size() - hidden,
@@ -220,6 +252,8 @@ struct Qwen35ModelSession::Impl {
     if (!std::all_of(result.begin(), result.end(), [](float value) { return std::isfinite(value); }))
       throw std::runtime_error("nonfinite Qwen logits");
     if (trace) *trace = std::move(state.layer_outputs);
+    if(image){multimodal_positioning=true;next_rope_position=image->positions.next_position;}
+    else if(multimodal_positioning)next_rope_position+=int(tokens.size());
     usable = true;
     return result;
   }
@@ -239,6 +273,38 @@ std::vector<float> Qwen35ModelSession::prefill(const std::vector<int32_t>& token
                                                std::vector<std::vector<float>>* trace) {
   return impl_->run(tokens, false, trace);
 }
+std::vector<float> Qwen35ModelSession::prefill_image(const std::vector<int32_t>& tokens,size_t offset,
+    const std::vector<float>& embeddings,int gh,int gw) {
+  return prefill_images(tokens,{{offset,embeddings,gh,gw}});
+}
+std::vector<float> Qwen35ModelSession::prefill_images(const std::vector<int32_t>& tokens,
+    const std::vector<Qwen35ImageSpan>& images) {
+  constexpr int merge=2;
+  if(images.empty()||tokens.size()>size_t(INT32_MAX))throw std::invalid_argument("empty images or token span too long");
+  const auto cfg=runtime::model::detail::strict_parse(runtime::model::detail::read_small_file(impl_->directory+"/config.json"));
+  if(runtime::model::detail::natural(cfg.at("vision_config").at("spatial_merge_size"))!=uint64_t(merge))
+    throw std::invalid_argument("unsupported image merge size");
+  const auto image_id=runtime::model::detail::natural(cfg.at("image_token_id"));
+  runtime::model::Qwen35ImagePositions positions{{},{},{},0};size_t cursor=0;int current=0;
+  auto text=[&](int p){positions.time.push_back(p);positions.height.push_back(p);positions.width.push_back(p);};
+  for(const auto& image:images){
+    int gh=image.grid_height,gw=image.grid_width;
+    if(gh<=0||gw<=0||gh%merge||gw%merge||uint64_t(gh)*gw>1048576||image.offset<cursor||image.offset>tokens.size())
+      throw std::invalid_argument("invalid or overlapping image grid/span");
+    size_t count=size_t(gh/merge)*size_t(gw/merge);
+    if(count>tokens.size()-image.offset||image.embeddings.size()!=count*size_t(impl_->hidden)||
+       !std::all_of(image.embeddings.begin(),image.embeddings.end(),[](float v){return std::isfinite(v);}))
+      throw std::invalid_argument("invalid image embeddings or token span");
+    for(size_t i=cursor;i<image.offset;++i){if(uint64_t(tokens[i])==image_id)throw std::invalid_argument("unbound image token");text(current++);}
+    for(size_t i=0;i<count;++i)if(uint64_t(tokens[image.offset+i])!=image_id)throw std::invalid_argument("image span does not contain placeholder tokens");
+    for(int y=0;y<gh/merge;++y)for(int x=0;x<gw/merge;++x){positions.time.push_back(current);positions.height.push_back(current+y);positions.width.push_back(current+x);}
+    current+=std::max(gh/merge,gw/merge);cursor=image.offset+count;
+  }
+  for(size_t i=cursor;i<tokens.size();++i){if(uint64_t(tokens[i])==image_id)throw std::invalid_argument("unbound image token");text(current++);}
+  positions.next_position=current;
+  Impl::ImageInput image{images,std::move(positions)};
+  return impl_->run(tokens,false,nullptr,&image);
+}
 std::vector<float> Qwen35ModelSession::decode(int32_t token) {
   return impl_->run({token}, true);
 }
@@ -247,6 +313,8 @@ void Qwen35ModelSession::reset() {
   impl_->check_device();
   impl_->usable = false;
   impl_->stack->reset();
+  impl_->multimodal_positioning = false;
+  impl_->next_rope_position = 0;
   impl_->usable = true;
 }
 int Qwen35ModelSession::length() const {

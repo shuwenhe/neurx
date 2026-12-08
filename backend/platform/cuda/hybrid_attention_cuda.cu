@@ -1,5 +1,6 @@
 #include "hybrid_attention_cuda.h"
 #include "gated_attention_kernels.cuh"
+#include "qwen35_mrope.cuh"
 #include <cuda_runtime.h>
 #include <cmath>
 #include <climits>
@@ -56,13 +57,28 @@ FullAttentionSession::~FullAttentionSession()=default;
 int FullAttentionSession::length()const{std::lock_guard<std::mutex> lock(impl_->mutex);return impl_->past;}
 uint64_t FullAttentionSession::allocated_bytes()const{return impl_->used;}
 void FullAttentionSession::reset(){auto& s=*impl_;std::lock_guard<std::mutex> lock(s.mutex);s.same_device();check(cudaDeviceSynchronize());s.past=0;s.valid=true;}
-AttentionTrace FullAttentionSession::forward(const std::vector<float>& input,int position,bool trace){
+AttentionTrace FullAttentionSession::forward(const std::vector<float>& input,int position,bool trace,const Qwen35MropePositions* mrope){
   auto& s=*impl_;std::lock_guard<std::mutex> lock(s.mutex);s.same_device();const auto& c=s.c;
   if(!s.valid)throw std::runtime_error("invalid session: reset required");
   if(input.empty()||input.size()%c.hidden)throw std::invalid_argument("input shape mismatch");
   uint64_t rows64=input.size()/c.hidden;
   if(position!=s.past||rows64>uint64_t(c.max_chunk)||rows64>uint64_t(c.context-s.past))throw std::invalid_argument("position/chunk/context mismatch");
   finite(input);int rows=int(rows64),qw=c.query_heads*c.head_dim,kw=c.kv_heads*c.head_dim;
+  struct DevicePositions { int* p=nullptr; ~DevicePositions(){if(p)cudaFree(p);} } positions;
+  if(mrope) {
+    if(mrope->time.size()!=rows64||mrope->height.size()!=rows64||mrope->width.size()!=rows64||
+       c.mrope_height_section<0||c.mrope_width_section<0||
+       c.mrope_height_section>c.rotary_dim/2||c.mrope_width_section>c.rotary_dim/2)
+      throw std::invalid_argument("invalid multimodal positions or sections");
+    for(const auto* axis:{&mrope->time,&mrope->height,&mrope->width})
+      for(int value:*axis)if(value<0)throw std::invalid_argument("negative multimodal position");
+    uint64_t bytes=rows64*3*sizeof(int);size_t free=0,total=0;check(cudaMemGetInfo(&free,&total));
+    if(bytes>s.budget-s.used||s.headroom>free||bytes>free-s.headroom)throw std::runtime_error("mrope GPU memory admission rejected");
+    check(cudaMalloc(&positions.p,bytes));
+    check(cudaMemcpy(positions.p,mrope->time.data(),rows64*sizeof(int),cudaMemcpyHostToDevice));
+    check(cudaMemcpy(positions.p+rows,mrope->height.data(),rows64*sizeof(int),cudaMemcpyHostToDevice));
+    check(cudaMemcpy(positions.p+2*rows,mrope->width.data(),rows64*sizeof(int),cudaMemcpyHostToDevice));
+  }
   try{
     check(cudaMemcpy(s.x,input.data(),input.size()*sizeof(float),cudaMemcpyHostToDevice));
     kernels::linear<<<blocks(rows*2*qw),256>>>(s.x,s.wq,s.qg,rows,c.hidden,2*qw,c.bf16);
@@ -70,8 +86,13 @@ AttentionTrace FullAttentionSession::forward(const std::vector<float>& input,int
     kernels::linear<<<blocks(rows*kw),256>>>(s.x,s.wv,s.v,rows,c.hidden,kw,c.bf16);
     kernels::normalize_qg<<<blocks(rows*c.query_heads),256>>>(s.qg,s.qn,s.q,s.gate,rows,c.query_heads,c.head_dim,float(c.epsilon),c.bf16);
     kernels::normalize_k<<<blocks(rows*c.kv_heads),256>>>(s.k,s.kn,rows*c.kv_heads,c.head_dim,float(c.epsilon),c.bf16);
-    kernels::partial_rope<<<blocks(rows*c.query_heads*c.rotary_dim/2),256>>>(s.q,rows,c.query_heads,c.head_dim,c.rotary_dim,position,float(c.theta),c.bf16);
-    kernels::partial_rope<<<blocks(rows*c.kv_heads*c.rotary_dim/2),256>>>(s.k,rows,c.kv_heads,c.head_dim,c.rotary_dim,position,float(c.theta),c.bf16);
+    if(mrope){
+      kernels::multimodal_partial_rope<<<blocks(rows*c.query_heads*c.rotary_dim/2),256>>>(s.q,rows,c.query_heads,c.head_dim,c.rotary_dim,positions.p,positions.p+rows,positions.p+2*rows,c.mrope_height_section,c.mrope_width_section,float(c.theta),c.bf16);
+      kernels::multimodal_partial_rope<<<blocks(rows*c.kv_heads*c.rotary_dim/2),256>>>(s.k,rows,c.kv_heads,c.head_dim,c.rotary_dim,positions.p,positions.p+rows,positions.p+2*rows,c.mrope_height_section,c.mrope_width_section,float(c.theta),c.bf16);
+    }else{
+      kernels::partial_rope<<<blocks(rows*c.query_heads*c.rotary_dim/2),256>>>(s.q,rows,c.query_heads,c.head_dim,c.rotary_dim,position,float(c.theta),c.bf16);
+      kernels::partial_rope<<<blocks(rows*c.kv_heads*c.rotary_dim/2),256>>>(s.k,rows,c.kv_heads,c.head_dim,c.rotary_dim,position,float(c.theta),c.bf16);
+    }
     check(cudaGetLastError());check(cudaMemcpy(s.keys+position*kw,s.k,rows*kw*sizeof(float),cudaMemcpyDeviceToDevice));
     check(cudaMemcpy(s.values+position*kw,s.v,rows*kw*sizeof(float),cudaMemcpyDeviceToDevice));
     kernels::gated_gqa<<<blocks(rows*qw),256>>>(s.q,s.gate,s.keys,s.values,s.att,rows,position,c.query_heads,c.kv_heads,c.head_dim,c.bf16);

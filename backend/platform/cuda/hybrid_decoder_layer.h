@@ -45,7 +45,7 @@ class HybridDecoderLayer {
   void reset();
   // position must equal the current length; input is [rows * hidden] row-major.
   DecoderLayerTrace forward(const std::vector<float>& input, int position,
-                            bool trace = false);
+                            bool trace = false, const Qwen35MropePositions* positions = nullptr);
   uint64_t allocated_bytes() const;
 
  private:

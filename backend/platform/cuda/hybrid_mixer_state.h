@@ -40,7 +40,7 @@ class MixerState {
     validate(owner);std::visit([](auto& p){p->reset();},state_);
   }
   MixerTrace forward(const std::vector<float>& input,int position,uint64_t owner,
-                     bool trace=false) {
+                     bool trace=false,const Qwen35MropePositions* positions=nullptr) {
     validate(owner);
     return std::visit([&](auto& p)->MixerTrace {
       if constexpr (std::is_same_v<typename std::decay_t<decltype(p)>::element_type, DeltaNetBF16Session>) {
@@ -48,6 +48,8 @@ class MixerState {
         DeltaTrace output;
         output.output = std::move(result.at("output"));
         return output;
+      } else if constexpr (std::is_same_v<typename std::decay_t<decltype(p)>::element_type, FullAttentionSession>) {
+        return p->forward(input, position, trace, positions);
       } else {
         return p->forward(input, position, trace);
       }

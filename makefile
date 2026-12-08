@@ -1572,13 +1572,62 @@ QWEN35_NATIVE_SRCS := $(addprefix $(QWEN35_CUDA_DIR)/,qwen35_model_session.cu qw
  hybrid_complete_stack.cu hybrid_complete_layer.cu hybrid_moe_layer.cu hybrid_decoder_layer.cu \
  hybrid_attention_cuda.cu hybrid_deltanet_cuda.cu hybrid_deltanet_bf16.cu hybrid_moe_bf16.cu) \
  $(addprefix $(QWEN35_MODEL_DIR)/,hybrid_config.cpp mapped_weight_store.cpp architecture_registry.cpp \
- qwen35_checkpoint_binding.cpp qwen35_weight_reader.cpp)
+ qwen35_checkpoint_binding.cpp qwen35_weight_reader.cpp qwen35_image_positions.cpp)
 QWEN35_NATIVE_HEADERS := $(wildcard $(QWEN35_CUDA_DIR)/hybrid*.h $(QWEN35_CUDA_DIR)/hybrid*.cuh \
- $(QWEN35_CUDA_DIR)/gated*.cuh $(QWEN35_CUDA_DIR)/qwen35*.h $(QWEN35_MODEL_DIR)/*.h)
+ $(QWEN35_CUDA_DIR)/gated*.cuh $(QWEN35_CUDA_DIR)/qwen35*.h $(QWEN35_CUDA_DIR)/qwen35*.cuh $(QWEN35_MODEL_DIR)/*.h)
 QWEN35_NATIVE_DIR := artifact/build/qwen35_native
 QWEN35_CUDA_ARCH ?= sm_80
 QWEN35_NATIVE_FLAGS := -std=c++17 -O2 -lineinfo -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0 --fmad=false -arch=$(QWEN35_CUDA_ARCH)
 QWEN35_CHAT_BIN := $(QWEN35_NATIVE_DIR)/qwen35_chat
+QWEN35_VISION_SRCS := $(addprefix $(QWEN35_CUDA_DIR)/,qwen35_vision_encoder.cu qwen35_vision_position.cpp \
+ qwen35_vision_block.cu qwen35_vision_attention.cu qwen35_vision_merger.cu qwen35_vision_norm.cu \
+ qwen35_vision_mlp.cu qwen35_vision_patch.cu) $(QWEN35_MODEL_DIR)/qwen35_vision_binding.cpp
+QWEN35_VISION_TEST_DIR := artifact/build/qwen35_vision_components
+
+# These are component checks only; they do not enable end-to-end image inference.
+.PHONY: qwen35-vision-components-test
+qwen35-vision-components-test: check-nvcc
+	@mkdir -p '$(QWEN35_VISION_TEST_DIR)'
+	@python3 -m unittest discover -s test/native-construction -p 'test_qwen35_image_preprocess.py'
+	@python3 -m unittest discover -s test/native-construction -p 'test_qwen35_vision_binding.py'
+	@$(CXX) -std=c++17 -O2 -Wall -Wextra -Werror test/native-construction/qwen35_image_positions_test.cpp src/runtime/model/qwen35_image_positions.cpp -o '$(QWEN35_VISION_TEST_DIR)/positions_test'
+	@'$(QWEN35_VISION_TEST_DIR)/positions_test'
+	@$(CUDA_NVCC) $(QWEN35_NATIVE_FLAGS) test/native-construction/qwen35_mrope_test.cu -o '$(QWEN35_VISION_TEST_DIR)/mrope_test'
+	@'$(QWEN35_VISION_TEST_DIR)/mrope_test'
+	@$(CUDA_NVCC) $(QWEN35_NATIVE_FLAGS) test/native-construction/qwen35_vision_patch_test.cu backend/platform/cuda/qwen35_vision_patch.cu -lcublas -o '$(QWEN35_VISION_TEST_DIR)/patch_test'
+	@'$(QWEN35_VISION_TEST_DIR)/patch_test'
+	@$(CUDA_NVCC) $(QWEN35_NATIVE_FLAGS) test/native-construction/qwen35_vision_patch_checkpoint_test.cu backend/platform/cuda/qwen35_vision_patch.cu src/runtime/model/qwen35_vision_binding.cpp src/runtime/model/mapped_weight_store.cpp -lcrypto -lcublas -o '$(QWEN35_VISION_TEST_DIR)/patch_checkpoint_test'
+	@'$(QWEN35_VISION_TEST_DIR)/patch_checkpoint_test' '$(CHAT_MODEL_PATH)'
+
+# Real-checkpoint numerical probes, independent of external ML frameworks.
+$(QWEN35_NATIVE_DIR)/vision_%_probe: test/native-construction/qwen35_vision_%_checkpoint_test.cu $(QWEN35_VISION_SRCS) $(QWEN35_MODEL_DIR)/mapped_weight_store.cpp $(QWEN35_NATIVE_HEADERS)
+	@mkdir -p '$(@D)'
+	$(CUDA_NVCC) $(QWEN35_NATIVE_FLAGS) $(filter %.cpp %.cu,$^) -lcrypto -lcublas -o '$@'
+
+$(QWEN35_NATIVE_DIR)/mrope_real_probe: test/native-construction/qwen35_mrope_real_checkpoint_test.cu $(QWEN35_CUDA_DIR)/hybrid_attention_cuda.cu $(addprefix $(QWEN35_MODEL_DIR)/,qwen35_checkpoint_binding.cpp qwen35_weight_reader.cpp hybrid_config.cpp mapped_weight_store.cpp architecture_registry.cpp) $(QWEN35_NATIVE_HEADERS)
+	@mkdir -p '$(@D)'
+	$(CUDA_NVCC) $(QWEN35_NATIVE_FLAGS) $(filter %.cpp %.cu,$^) -lcrypto -o '$@'
+
+.PHONY: qwen35-vision-real-test
+qwen35-vision-real-test: check-nvcc $(addprefix $(QWEN35_NATIVE_DIR)/vision_,norm_probe mlp_probe attention_probe block_probe merger_probe encoder_probe) $(QWEN35_NATIVE_DIR)/mrope_real_probe
+	@for test in norm mlp attention block merger encoder; do '$(QWEN35_NATIVE_DIR)'/vision_$${test}_probe '$(CHAT_MODEL_PATH)' || exit $$?; done
+	@'$(QWEN35_NATIVE_DIR)/mrope_real_probe' '$(CHAT_MODEL_PATH)'
+
+$(QWEN35_NATIVE_DIR)/vision_block_probe: test/native-construction/qwen35_vision_block_checkpoint_test.cu $(QWEN35_VISION_SRCS) $(QWEN35_MODEL_DIR)/mapped_weight_store.cpp $(QWEN35_NATIVE_HEADERS)
+	@mkdir -p '$(@D)'
+	$(CUDA_NVCC) $(QWEN35_NATIVE_FLAGS) $(filter %.cpp %.cu,$^) -lcrypto -lcublas -o '$@'
+
+$(QWEN35_NATIVE_DIR)/qwen35_vision_chat: $(QWEN35_CUDA_DIR)/qwen35_vision_chat.cpp $(addprefix $(QWEN35_MODEL_DIR)/,bpe_tokenizer.cpp json.cpp) $(QWEN35_NATIVE_SRCS) $(QWEN35_VISION_SRCS) $(QWEN35_NATIVE_HEADERS)
+	@mkdir -p '$(@D)'
+	$(CUDA_NVCC) $(QWEN35_NATIVE_FLAGS) $(filter %.cpp %.cu,$^) -lcrypto -lcublas -licui18n -licuuc -o '$@'
+
+$(QWEN35_NATIVE_DIR)/multi_image_session_probe: test/native-construction/qwen35_multi_image_session_checkpoint_test.cu $(QWEN35_NATIVE_SRCS) $(QWEN35_VISION_SRCS) $(QWEN35_NATIVE_HEADERS)
+	@mkdir -p '$(@D)'
+	$(CUDA_NVCC) $(QWEN35_NATIVE_FLAGS) $(filter %.cpp %.cu,$^) -lcrypto -lcublas -o '$@'
+
+$(QWEN35_NATIVE_DIR)/image_session_probe: test/native-construction/qwen35_image_session_checkpoint_test.cu $(QWEN35_NATIVE_SRCS) $(QWEN35_VISION_SRCS) $(QWEN35_NATIVE_HEADERS)
+	@mkdir -p '$(@D)'
+	$(CUDA_NVCC) $(QWEN35_NATIVE_FLAGS) $(filter %.cpp %.cu,$^) -lcrypto -lcublas -o '$@'
 
 $(QWEN35_CHAT_BIN): $(QWEN35_CUDA_DIR)/qwen35_chat.cpp $(addprefix $(QWEN35_MODEL_DIR)/,bpe_tokenizer.cpp json.cpp) $(QWEN35_NATIVE_SRCS) $(QWEN35_NATIVE_HEADERS)
 	@mkdir -p '$(@D)'

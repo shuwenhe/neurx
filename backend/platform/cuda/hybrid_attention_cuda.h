@@ -12,7 +12,9 @@ struct AttentionConfig {
   int hidden, query_heads, kv_heads, head_dim, rotary_dim, context, max_chunk;
   double theta, epsilon;
   bool bf16 = false;
+  int mrope_height_section = 0, mrope_width_section = 0;
 };
+struct Qwen35MropePositions { std::vector<int> time, height, width; };
 struct AttentionWeights { std::vector<float> qg,k,v,o,qnorm,knorm; };
 struct AttentionTrace { std::vector<float> output,q,k,v,attention; };
 class FullAttentionSession {
@@ -24,7 +26,8 @@ class FullAttentionSession {
   ~FullAttentionSession();
   FullAttentionSession(const FullAttentionSession&)=delete;
   FullAttentionSession& operator=(const FullAttentionSession&)=delete;
-  AttentionTrace forward(const std::vector<float>& input,int position,bool trace=false);
+  AttentionTrace forward(const std::vector<float>& input,int position,bool trace=false,
+                         const Qwen35MropePositions* mrope=nullptr);
   void reset();
   int length() const;
   uint64_t allocated_bytes() const;
