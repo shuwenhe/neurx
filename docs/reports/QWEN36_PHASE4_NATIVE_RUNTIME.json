@@ -1,0 +1,162 @@
+{
+  "git_head": "44b2b55066647a411d76741b9ad4261e5715ac93",
+  "requested_baseline": "2c8934d74bec41aed751599446b92def081d5322",
+  "baseline_ancestor": true,
+  "git_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "binary": "/tmp/neurx_native_multimodal_phase4/qwen35_vision_chat",
+  "binary_sha256": "00a1403c573fd5e9f6e0e9b901374427ba6df75dce15c7ea7de08c410613585f",
+  "source_sha256": {
+    "backend/platform/cuda/qwen35_vision_chat.cpp": "653c05775dbe8f15c2072eb3ea90a807da16e42077fa427635f53d723718ac13",
+    "src/runtime/model/qwen35_native_image.cpp": "f7f8c03aa8a8901175ef5abdac45aab6800874c4adceaec5b17ef25cab90ef01",
+    "src/runtime/model/qwen35_native_image.h": "59de8e0b30aea0e16f8902004c4c115297bc5f7e42c790fb69630cac39a7477b",
+    "makefile": "ca21c9f98bc38c0061456f7be8ebbd965568b152bf4f0cb91ef0c6baf514988e"
+  },
+  "model": "/app/shuwen/model/Qwen3.6-35B-A3B",
+  "production_path": "C++/CUDA, native PNG/JPEG decoding, C++ resize and patch construction, native tokenizer/session",
+  "fully_native_acceptance": "NOT VERIFIED",
+  "official_fast_resize_parity": "NOT VERIFIED",
+  "pillow_resize_parity": "NOT VERIFIED",
+  "preprocess_comparison_log": "/tmp/neurx_native_multimodal_phase4/preprocess_comparison.json",
+  "native_cases": [
+    {
+      "case": "red",
+      "command": [
+        "/tmp/neurx_native_multimodal_phase4/qwen35_vision_chat",
+        "--native-image",
+        "/app/shuwen/model/Qwen3.6-35B-A3B",
+        "/tmp/neurx_native_multimodal_phase2/red.png",
+        "4",
+        "65536"
+      ],
+      "image_sha256": "ba7fc9794d3db90790d76cdf0b4faf0a1b66ff8acc685667ffb318c06e6d66b6",
+      "prompt": "What is the dominant color in this image? Answer with one word.",
+      "exit": 0,
+      "output": "red",
+      "stderr": "native_resize=256x256 grid=16x16 max_pixels=65536\nvision_s=1.97404 weight_binding_s=10.8749 tracked_device_bytes=12143819552\ncpp_first_token_s=78.3018 prompt_tokens=92 generated_tokens=1 prefill_s=64.8587 ttft_s=64.8593 decode_s=1.43694 decode_tokens_per_s=0.695921 session_tokens=93\n",
+      "sampled_peak_mib": 11704,
+      "wall_s": 80.25317710099989
+    },
+    {
+      "case": "blue",
+      "command": [
+        "/tmp/neurx_native_multimodal_phase4/qwen35_vision_chat",
+        "--native-image",
+        "/app/shuwen/model/Qwen3.6-35B-A3B",
+        "/tmp/neurx_native_multimodal_phase2/blue.png",
+        "4",
+        "65536"
+      ],
+      "image_sha256": "3c5a92cecb3f7b408eac12b8c09edad458f89e6f4bbc548391830068bdf88505",
+      "prompt": "What is the dominant color in this image? Answer with one word.",
+      "exit": 0,
+      "output": "blue",
+      "stderr": "native_resize=256x256 grid=16x16 max_pixels=65536\nvision_s=1.96904 weight_binding_s=8.7719 tracked_device_bytes=12143819552\ncpp_first_token_s=77.9037 prompt_tokens=92 generated_tokens=1 prefill_s=66.678 ttft_s=66.6808 decode_s=1.98676 decode_tokens_per_s=0.503333 session_tokens=93\n",
+      "sampled_peak_mib": 11704,
+      "wall_s": 80.57854502099872
+    },
+    {
+      "case": "ocr",
+      "command": [
+        "/tmp/neurx_native_multimodal_phase4/qwen35_vision_chat",
+        "--native-image",
+        "/app/shuwen/model/Qwen3.6-35B-A3B",
+        "/app/shuwen/neurx/artifact/acceptance/qwen35_vision/text_card.jpg",
+        "8",
+        "65536"
+      ],
+      "image_sha256": "05f6d0f407ce1485b7cb5258c54a0e7bbc00c37de62a824b6f615a60b619d434",
+      "prompt": "Read the text in this image.",
+      "exit": 0,
+      "output": "blue42",
+      "stderr": "native_resize=352x160 grid=10x22 max_pixels=65536\nvision_s=1.86088 weight_binding_s=9.38349 tracked_device_bytes=12143819552\ncpp_first_token_s=69.7143 prompt_tokens=76 generated_tokens=3 prefill_s=57.9983 ttft_s=58.0011 decode_s=4.14636 decode_tokens_per_s=0.723527 session_tokens=79\n",
+      "sampled_peak_mib": 11704,
+      "wall_s": 74.74686155100062
+    },
+    {
+      "case": "scene",
+      "command": [
+        "/tmp/neurx_native_multimodal_phase4/qwen35_vision_chat",
+        "--native-image",
+        "/app/shuwen/model/Qwen3.6-35B-A3B",
+        "/usr/share/backgrounds/Clouds_by_Tibor_Mokanszki.jpg",
+        "20",
+        "65536"
+      ],
+      "image_sha256": "745b1e5329d71dd79e4fcfae346922f0b3653b130da00590b7abe56349f264f5",
+      "prompt": "Describe the main objects in this image.",
+      "exit": 0,
+      "output": "The main objects in this image are:\n\n1. **Two weathered wooden posts** — These",
+      "stderr": "native_resize=320x192 grid=12x20 max_pixels=65536\nvision_s=2.37131 weight_binding_s=9.74502 tracked_device_bytes=12143819552\ncpp_first_token_s=75.582 prompt_tokens=82 generated_tokens=20 prefill_s=62.945 ttft_s=62.9479 decode_s=19.5354 decode_tokens_per_s=0.972592 session_tokens=101\n",
+      "sampled_peak_mib": 11704,
+      "wall_s": 95.7360793600019
+    },
+    {
+      "case": "default_ocr",
+      "command": [
+        "/tmp/neurx_native_multimodal_phase4/qwen35_vision_chat",
+        "--native-image",
+        "/app/shuwen/model/Qwen3.6-35B-A3B",
+        "/app/shuwen/neurx/artifact/acceptance/qwen35_vision/text_card.jpg",
+        "8"
+      ],
+      "image_sha256": "05f6d0f407ce1485b7cb5258c54a0e7bbc00c37de62a824b6f615a60b619d434",
+      "prompt": "Read the text in this image.",
+      "exit": 0,
+      "output": "DRT",
+      "stderr": "native_resize=640x320 grid=20x40 max_pixels=16777216\nvision_s=3.50472 weight_binding_s=8.27139 tracked_device_bytes=12143819552\ncpp_first_token_s=136.548 prompt_tokens=221 generated_tokens=2 prefill_s=124.288 ttft_s=124.289 decode_s=3.22721 decode_tokens_per_s=0.61973 session_tokens=223\n",
+      "sampled_peak_mib": 11704,
+      "wall_s": 140.4162430539982
+    }
+  ],
+  "preprocessing_patch_capacity": {
+    "max_patches_configured": 1024,
+    "boundary_1024_preprocessing": "COMPLETED",
+    "over_1024_preprocessing": "REJECTED",
+    "full_encoder_1024": "NOT VERIFIED"
+  },
+  "sanitizer": {
+    "memcheck": {
+      "status": "RUNNING OR NOT STARTED",
+      "progress_log": "/tmp/neurx_native_multimodal_phase4/full_memcheck_progress.log"
+    },
+    "initcheck": {
+      "status": "RUNNING OR NOT STARTED",
+      "progress_log": "/tmp/neurx_native_multimodal_phase4/full_initcheck_progress.log"
+    }
+  },
+  "mrope_acceptance": "NOT VERIFIED",
+  "chunked_prefill_acceptance": "NOT VERIFIED",
+  "encoder_merger_numerical_acceptance": "NOT VERIFIED",
+  "performance_acceptance": "NOT VERIFIED",
+  "semantic_acceptance": "NOT VERIFIED",
+  "text_historical_regression": "NOT VERIFIED",
+  "production_readiness": "NOT VERIFIED",
+  "limitations": [
+    "official fast resize comparison missing",
+    "Pillow resize comparison has measurable difference",
+    "JPEG EXIF orientation ignored; PNG alpha discarded; color management not independently verified",
+    "native CLI currently supports one image per process",
+    "full model execve/file access audit incomplete",
+    "no full decode-step logits baseline or A/B profiling",
+    "1024 patch full encoder and multi-request safety unverified"
+  ],
+  "default_resolution_result": {
+    "grid_thw": [
+      1,
+      20,
+      40
+    ],
+    "patches": 800,
+    "visual_tokens": 200,
+    "process_exit": 0,
+    "actual_output": "DRT",
+    "expected": "BLUE 42",
+    "semantic_match": false,
+    "native_vs_pillow_unresized_max_abs": 0,
+    "cause": "NOT DETERMINED"
+  },
+  "native_preprocessor_cpu_asan_ubsan": {
+    "png_red_exit": 0,
+    "jpeg_exit": 0
+  }
+}
