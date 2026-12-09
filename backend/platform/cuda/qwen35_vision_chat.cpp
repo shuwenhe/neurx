@@ -2,6 +2,7 @@
 #include "qwen35_vision_encoder.h"
 #include "qwen35_conversation.h"
 #include "../../../src/runtime/model/bpe_tokenizer.h"
+#include "../../../src/runtime/model/qwen35_native_image.h"
 #include <nlohmann/json.hpp>
 #include <algorithm>
 #include <charconv>
@@ -20,11 +21,13 @@ using Clock=std::chrono::steady_clock;
 double elapsed(Clock::time_point t){return std::chrono::duration<double>(Clock::now()-t).count();}
 int positive(const char* s){int x=0;const std::string v(s);auto r=std::from_chars(v.data(),v.data()+v.size(),x);if(r.ec!=std::errc{}||r.ptr!=v.data()+v.size()||x<=0)throw std::invalid_argument("invalid generation limit");return x;}
 int main(int argc,char** argv){try{
- if(argc<4||argc>11)throw std::invalid_argument("usage: qwen35_vision_chat MODEL_DIR PATCH_FILE MAX_NEW_TOKENS [PATCH_FILE ...]");
- const std::string dir=argv[1];int max_tokens=positive(argv[3]);auto start=Clock::now();
+ const bool native=argc>1 && std::string(argv[1])=="--native-image";
+ if((native&&(argc<5||argc>6))||(!native&&(argc<4||argc>11)))throw std::invalid_argument("usage: qwen35_vision_chat --native-image MODEL_DIR IMAGE MAX_NEW_TOKENS [MAX_PIXELS] | MODEL_DIR PATCH_FILE MAX_NEW_TOKENS [PATCH_FILE ...]");
+ const std::string dir=argv[native?2:1];int max_tokens=positive(argv[native?4:3]);auto start=Clock::now();
  struct EncodedImage{int gh,gw;std::vector<float> visual;};std::vector<EncodedImage> images;
  {Qwen35VisionEncoder encoder(dir);
-  for(int arg=2;arg<argc;++arg){if(arg==3)continue;
+  if(native){auto config=neurx::runtime::model::read_image_config(dir);if(argc==6){config.max_pixels=positive(argv[5]);if(config.max_pixels<config.min_pixels)throw std::invalid_argument("max pixels below checkpoint minimum");}auto image=neurx::runtime::model::preprocess_image_file(argv[3],config);if(image.patch_width!=1536)throw std::invalid_argument("unsupported checkpoint patch dimensions");std::cerr<<"native_resize="<<image.width<<"x"<<image.height<<" grid="<<image.grid_h<<"x"<<image.grid_w<<" max_pixels="<<config.max_pixels<<'\n';images.push_back({image.grid_h,image.grid_w,encoder.encode(image.pixels,image.grid_h,image.grid_w)});}
+  else for(int arg=2;arg<argc;++arg){if(arg==3)continue;
    std::ifstream f(argv[arg],std::ios::binary);char magic[8];uint32_t gh=0,gw=0,width=0;
    f.read(magic,8);f.read(reinterpret_cast<char*>(&gh),4);f.read(reinterpret_cast<char*>(&gw),4);f.read(reinterpret_cast<char*>(&width),4);
    if(!f||std::string(magic,8)!="NQ35VIS1"||gh==0||gw==0||gh>1024||gw>1024||uint64_t(gh)*gw>1024||width!=1536||
