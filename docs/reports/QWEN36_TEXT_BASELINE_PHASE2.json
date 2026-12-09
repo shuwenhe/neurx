@@ -43,7 +43,7 @@
     "logits_nan=0 logits_inf=0 logits_min=-10.375 logits_max=29.25 logits_mean=-1.48685 logits_rms=2.5654",
     "logits_nan=0 logits_inf=0 logits_min=-10.875 logits_max=26.875 logits_mean=-1.11826 logits_rms=2.3326"
   ],
-  "timing_line": "prompt_tokens=21 generated_tokens=4 prefill_s=18.3139 ttft_s=18.3147 decode_s=4.13214 tpot_s=1.37738 decode_tokens_per_s=0.726017 peak_rss_kib=359368",
+  "timing_line": "prompt_tokens=21 generated_tokens=4 prefill_s=20.9184 ttft_s=20.9207 decode_s=4.27547 tpot_s=1.42516 decode_tokens_per_s=0.701677 peak_rss_kib=359484",
   "process_gpu_sampled_peak_mib": 11704,
   "exit_code": 0,
   "output": "Seed germination is\n",
