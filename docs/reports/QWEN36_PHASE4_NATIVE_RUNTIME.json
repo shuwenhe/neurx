@@ -158,5 +158,18 @@
   "native_preprocessor_cpu_asan_ubsan": {
     "png_red_exit": 0,
     "jpeg_exit": 0
+  },
+  "phase4_1": {
+    "drt_stable": true,
+    "repeat_55": ["blue42", "blue42"],
+    "repeat_200": ["DRT", "DRT"],
+    "legacy_vs_native_patch_max_abs": 0.0,
+    "visual_injection_embedding_mismatch_count": 0,
+    "replay_logits_sha256": "e37b15b2d1eea3b3a5ac1aab035fca30896181c4c938ecdedb0b93b3a0a86486",
+    "chunk_sizes": [16, 32, 64, 128, 221],
+    "full_memcheck": {"exit_code": 0, "error_summary": "0 errors", "status": "PASS"},
+    "full_initcheck": {"exit_code": 1, "error_summary": "0 errors", "status": "FAIL", "reason": "mrope GPU memory admission rejected"},
+    "root_cause_confirmed": false,
+    "production_ready": false
   }
 }

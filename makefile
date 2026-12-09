@@ -3863,3 +3863,19 @@ qwen36-multimodal-prefill-acceptance:
 .PHONY: qwen36-image-qa-acceptance
 qwen36-image-qa-acceptance:
 	@python3 scripts/qwen36_image_qa_acceptance.py
+
+.PHONY: qwen36-high-resolution-acceptance
+qwen36-high-resolution-acceptance:
+	@python3 scripts/qwen36_phase4_1_acceptance.py --gate high-resolution
+
+.PHONY: qwen36-mrope-acceptance
+qwen36-mrope-acceptance:
+	@python3 scripts/qwen36_phase4_1_acceptance.py --gate mrope
+
+.PHONY: qwen36-chunked-prefill-acceptance
+qwen36-chunked-prefill-acceptance:
+	@python3 scripts/qwen36_phase4_1_acceptance.py --gate chunked-prefill
+
+.PHONY: qwen36-native-runtime-acceptance
+qwen36-native-runtime-acceptance:
+	@python3 scripts/qwen36_phase4_1_acceptance.py --gate native-runtime
