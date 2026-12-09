@@ -33,3 +33,11 @@ Full QA Sanitizer 状态见 JSON 和 `full_*_progress.log`；只有退出 0 且 
 默认配置真实文字卡使用 `[1,20,40]`、800 patches 和 200 视觉 token，完整 27 层及多模态 prefill/decode 进程退出 0，原始回答是 **`DRT`**，与文字 `BLUE 42` 不符；不是语义成功。未 resize 的原生 JPEG patch tensor 与既有 Pillow 路径逐元素一致，因此该样本的上述分辨率结果差异不能简单归咎于 JPEG 解码差异；根因尚未确定，也不能排除模型精度、视觉序列长度或位置等因素。该问题需要针对 55 与 200 视觉 token 构造可复现的逐阶段/位置对照，不应通过缩小图片掩盖。
 
 CPU 独立 AddressSanitizer/UBSan 红色 PNG 测试和 JPEG 图案诊断各退出 0，日志分别为 `native_preprocess_asan.log` 与 `jpeg_asan.log`；这不替代完整 CUDA 检查。
+
+## Phase 4.1 补充结论（2026-12-09）
+
+固定文字卡在 `352x160` 下重复两次输出 `blue42`；在真实默认 `640x320` 下重复两次输出 `DRT`。完整多模态 memcheck 实际退出 0 且 `ERROR SUMMARY: 0 errors`；完整 initcheck 实际退出 1，应用因 `mrope GPU memory admission rejected` 提前失败，不能标记 PASS。
+
+Native 与 Pillow 在 `640x320` 的 patch tensor逐元素一致（max abs 0，mismatch 0）。200 个视觉 token 与全部 409600 个 Merger embedding 的生产注入 mismatch 均为 0。固定 Merger replay 与原始图片的 248320 logits byte-identical，chunk 16/32/64/128/221 的日志 SHA-256 完全一致，因此当前证据排除了 patch tensor、visual injection、chunk boundary 和固定 Merger replay 的直接差异。
+
+800-patch Encoder 已跑完 27 层，Merger 为 `[200,2048]`，409600 元素无 NaN/Inf。55-token 固定 Merger replay 输出 `blue42`，200-token 固定 replay 输出 `DRT`。目前证据不足以确认视觉特征、200-position MRoPE 或 checkpoint OCR 能力中的具体根因，未修改生产代码，也不得宣称生产就绪。

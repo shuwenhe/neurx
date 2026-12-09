@@ -1,0 +1,60 @@
+{
+  "report": "Qwen3.6 Phase 4.1 High-Resolution Multimodal Failure",
+  "checkpoint": "/app/shuwen/model/Qwen3.6-35B-A3B",
+  "head": "0d0b1fd9693aac61d4991d69a964a7fa8833bd49",
+  "branch": "main",
+  "image": "/app/shuwen/neurx/artifact/acceptance/qwen35_vision/text_card.jpg",
+  "image_sha256": "05f6d0f407ce1485b7cb5258c54a0e7bbc00c37de62a824b6f615a60b619d434",
+  "binary": "/tmp/neurx_native_multimodal_phase4/qwen35_vision_chat",
+  "binary_sha256": "00a1403c573fd5e9f6e0e9b901374427ba6df75dce15c7ea7de08c410613585f",
+  "drt_stable": true,
+  "repeat_55": ["blue42", "blue42"],
+  "repeat_200": ["DRT", "DRT"],
+  "legacy_pillow_640x320": {
+    "actual_grid": [1, 20, 40],
+    "patches": 800,
+    "visual_tokens": 200,
+    "answer": "DRT",
+    "patch_tensor_max_abs_native_vs_legacy": 0.0,
+    "patch_tensor_mismatch_count": 0
+  },
+  "visual_injection": {
+    "prompt_tokens": 221,
+    "visual_tokens": 200,
+    "embedding_elements": 409600,
+    "embedding_mismatch_count": 0,
+    "merger_output_sha256": "52dc11b42083782e56c5785e867b20d22ebe05fb0bb07532b9e9cc3a41f0e297",
+    "visual_offset": 4
+  },
+  "fixed_merger_replay": {
+    "55_answer": "blue42",
+    "200_answer": "DRT",
+    "original_vs_replay_200_logit_max_abs": 0.0,
+    "original_vs_replay_200_logit_sha256_match": true
+  },
+  "chunked_prefill": {
+    "tested_chunk_sizes": [16, 32, 64, 128, 221],
+    "all_logits_sha256": "e37b15b2d1eea3b3a5ac1aab035fca30896181c4c938ecdedb0b93b3a0a86486",
+    "all_answers": "DRT",
+    "status": "NOT VERIFIED"
+  },
+  "mrope": {
+    "analytic_cuda_test": "PASS",
+    "real_checkpoint_probe_max_abs_error": 0.0,
+    "full_official_55_64_200_negative_suite": "NOT VERIFIED"
+  },
+  "text_baseline": {
+    "prompt": "Explain how a seed germinates.",
+    "output_ids": [40098, 16731, 31039, 369],
+    "exit_code": 0,
+    "nan": 0,
+    "inf": 0
+  },
+  "sanitizers": {
+    "full_memcheck": {"exit_code": 0, "error_summary": "0 errors", "status": "PASS", "elapsed_s": 742.6690393729987},
+    "full_initcheck": {"exit_code": 1, "error_summary": "0 errors", "status": "FAIL", "reason": "mrope GPU memory admission rejected"}
+  },
+  "root_cause_confirmed": false,
+  "production_fix_applied": false,
+  "production_readiness": "NOT READY"
+}
