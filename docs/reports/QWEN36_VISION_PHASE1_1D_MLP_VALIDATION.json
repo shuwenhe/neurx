@@ -1,0 +1,506 @@
+{
+  "tests": [
+    {
+      "test_case": "gelu_fixed_inputs",
+      "operator": "gelu_tanh",
+      "input_shape": [
+        16
+      ],
+      "reference_type": "fp64_math",
+      "max_abs_error": null,
+      "rmse": null,
+      "nonfinite_count": 0,
+      "acceptance_status": "PASS",
+      "acceptance_scope": "16 inputs under approximate BF16 quantization bound"
+    },
+    {
+      "test_case": "chain_4_1",
+      "operator": "norm2_mlp_residual",
+      "input_shape": [
+        4,
+        1152
+      ],
+      "reference_type": "fp64_math_and_bf16_round_fp64_accum",
+      "measurements": [
+        {
+          "stage": "norm2_bf16_semantic",
+          "max_abs_error": 0.0,
+          "rmse": 0.0,
+          "mean_abs_error": 0.0,
+          "max_relative_error": "0",
+          "nonfinite_count": 0
+        },
+        {
+          "stage": "norm2_fp64_math",
+          "max_abs_error": 0.1104646454,
+          "rmse": 0.006907416611,
+          "mean_abs_error": 0.002511315737,
+          "max_relative_error": "0.184106062",
+          "nonfinite_count": 0
+        },
+        {
+          "stage": "mlp_public_bf16_semantic",
+          "max_abs_error": 0.001953125,
+          "rmse": 2.899964542e-05,
+          "mean_abs_error": 4.834598965e-07,
+          "max_relative_error": "0.006993006993",
+          "nonfinite_count": 0
+        },
+        {
+          "stage": "mlp_public_fp64_math",
+          "max_abs_error": 0.05257689054,
+          "rmse": 0.005849002618,
+          "mean_abs_error": 0.004014914108,
+          "max_relative_error": "19.84923695",
+          "nonfinite_count": 0
+        },
+        {
+          "stage": "residual2_bf16_semantic",
+          "max_abs_error": 0.001953125,
+          "rmse": 2.877224858e-05,
+          "mean_abs_error": 4.238552517e-07,
+          "max_relative_error": "0.01694915254",
+          "nonfinite_count": 0
+        },
+        {
+          "stage": "residual2_fp64_math",
+          "max_abs_error": 0.1012740841,
+          "rmse": 0.007545942183,
+          "mean_abs_error": 0.004817976284,
+          "max_relative_error": "23.58635655",
+          "nonfinite_count": 0
+        }
+      ],
+      "acceptance_status": "NOT VERIFIED",
+      "acceptance_scope": "missing stage isolation, negative controls, complete contract and safety matrix"
+    },
+    {
+      "test_case": "chain_4_2",
+      "operator": "norm2_mlp_residual",
+      "input_shape": [
+        4,
+        1152
+      ],
+      "reference_type": "fp64_math_and_bf16_round_fp64_accum",
+      "measurements": [
+        {
+          "stage": "norm2_bf16_semantic",
+          "max_abs_error": 0.0,
+          "rmse": 0.0,
+          "mean_abs_error": 0.0,
+          "max_relative_error": "0",
+          "nonfinite_count": 0
+        },
+        {
+          "stage": "norm2_fp64_math",
+          "max_abs_error": 0.08957398423,
+          "rmse": 0.006716462082,
+          "mean_abs_error": 0.002449933853,
+          "max_relative_error": "12.64217513",
+          "nonfinite_count": 0
+        },
+        {
+          "stage": "mlp_public_bf16_semantic",
+          "max_abs_error": 0.00390625,
+          "rmse": 6.212320293e-05,
+          "mean_abs_error": 1.649889681e-06,
+          "max_relative_error": "0.0119047619",
+          "nonfinite_count": 0
+        },
+        {
+          "stage": "mlp_public_fp64_math",
+          "max_abs_error": 0.06799968985,
+          "rmse": 0.006076716801,
+          "mean_abs_error": 0.004175395636,
+          "max_relative_error": "330.0974228",
+          "nonfinite_count": 0
+        },
+        {
+          "stage": "residual2_bf16_semantic",
+          "max_abs_error": 0.001953125,
+          "rmse": 3.296275176e-05,
+          "mean_abs_error": 7.417466905e-07,
+          "max_relative_error": "0.007246376812",
+          "nonfinite_count": 0
+        },
+        {
+          "stage": "residual2_fp64_math",
+          "max_abs_error": 0.1155235836,
+          "rmse": 0.008139267373,
+          "mean_abs_error": 0.004980698753,
+          "max_relative_error": "5.132495336",
+          "nonfinite_count": 0
+        }
+      ],
+      "acceptance_status": "NOT VERIFIED",
+      "acceptance_scope": "missing stage isolation, negative controls, complete contract and safety matrix"
+    },
+    {
+      "test_case": "chain_8_1",
+      "operator": "norm2_mlp_residual",
+      "input_shape": [
+        8,
+        1152
+      ],
+      "reference_type": "fp64_math_and_bf16_round_fp64_accum",
+      "measurements": [
+        {
+          "stage": "norm2_bf16_semantic",
+          "max_abs_error": 0.0,
+          "rmse": 0.0,
+          "mean_abs_error": 0.0,
+          "max_relative_error": "0",
+          "nonfinite_count": 0
+        },
+        {
+          "stage": "norm2_fp64_math",
+          "max_abs_error": 0.1104646454,
+          "rmse": 0.007423969661,
+          "mean_abs_error": 0.002615365516,
+          "max_relative_error": "0.184106062",
+          "nonfinite_count": 0
+        },
+        {
+          "stage": "mlp_public_bf16_semantic",
+          "max_abs_error": 0.001953125,
+          "rmse": 2.066294352e-05,
+          "mean_abs_error": 2.682209015e-07,
+          "max_relative_error": "0.006993006993",
+          "nonfinite_count": 0
+        },
+        {
+          "stage": "mlp_public_fp64_math",
+          "max_abs_error": 0.05303184958,
+          "rmse": 0.00578613388,
+          "mean_abs_error": 0.004001905362,
+          "max_relative_error": "19.84923695",
+          "nonfinite_count": 0
+        },
+        {
+          "stage": "residual2_bf16_semantic",
+          "max_abs_error": 0.001953125,
+          "rmse": 2.050338172e-05,
+          "mean_abs_error": 2.384185791e-07,
+          "max_relative_error": "0.01923076923",
+          "nonfinite_count": 0
+        },
+        {
+          "stage": "residual2_fp64_math",
+          "max_abs_error": 0.1012740841,
+          "rmse": 0.007471193871,
+          "mean_abs_error": 0.004818418921,
+          "max_relative_error": "330.7323562",
+          "nonfinite_count": 0
+        }
+      ],
+      "acceptance_status": "NOT VERIFIED",
+      "acceptance_scope": "missing stage isolation, negative controls, complete contract and safety matrix"
+    },
+    {
+      "test_case": "chain_8_2",
+      "operator": "norm2_mlp_residual",
+      "input_shape": [
+        8,
+        1152
+      ],
+      "reference_type": "fp64_math_and_bf16_round_fp64_accum",
+      "measurements": [
+        {
+          "stage": "norm2_bf16_semantic",
+          "max_abs_error": 0.0,
+          "rmse": 0.0,
+          "mean_abs_error": 0.0,
+          "max_relative_error": "0",
+          "nonfinite_count": 0
+        },
+        {
+          "stage": "norm2_fp64_math",
+          "max_abs_error": 0.1186790983,
+          "rmse": 0.007297493168,
+          "mean_abs_error": 0.002589559912,
+          "max_relative_error": "12.64217513",
+          "nonfinite_count": 0
+        },
+        {
+          "stage": "mlp_public_bf16_semantic",
+          "max_abs_error": 0.0078125,
+          "rmse": 0.0001198368855,
+          "mean_abs_error": 3.438701646e-06,
+          "max_relative_error": "0.0119047619",
+          "nonfinite_count": 0
+        },
+        {
+          "stage": "mlp_public_fp64_math",
+          "max_abs_error": 0.07296941667,
+          "rmse": 0.00629841203,
+          "mean_abs_error": 0.004284222784,
+          "max_relative_error": "330.0974228",
+          "nonfinite_count": 0
+        },
+        {
+          "stage": "residual2_bf16_semantic",
+          "max_abs_error": 0.015625,
+          "rmse": 0.000185700849,
+          "mean_abs_error": 4.185570611e-06,
+          "max_relative_error": "0.02298850575",
+          "nonfinite_count": 0
+        },
+        {
+          "stage": "residual2_fp64_math",
+          "max_abs_error": 0.1234001314,
+          "rmse": 0.008300632286,
+          "mean_abs_error": 0.005135449377,
+          "max_relative_error": "5.132495336",
+          "nonfinite_count": 0
+        }
+      ],
+      "acceptance_status": "NOT VERIFIED",
+      "acceptance_scope": "missing stage isolation, negative controls, complete contract and safety matrix"
+    },
+    {
+      "test_case": "chain_16_1",
+      "operator": "norm2_mlp_residual",
+      "input_shape": [
+        16,
+        1152
+      ],
+      "reference_type": "fp64_math_and_bf16_round_fp64_accum",
+      "measurements": [
+        {
+          "stage": "norm2_bf16_semantic",
+          "max_abs_error": 0.0,
+          "rmse": 0.0,
+          "mean_abs_error": 0.0,
+          "max_relative_error": "0",
+          "nonfinite_count": 0
+        },
+        {
+          "stage": "norm2_fp64_math",
+          "max_abs_error": 0.1104646454,
+          "rmse": 0.007190155435,
+          "mean_abs_error": 0.002586837939,
+          "max_relative_error": "1.201660564",
+          "nonfinite_count": 0
+        },
+        {
+          "stage": "mlp_public_bf16_semantic",
+          "max_abs_error": 0.03125,
+          "rmse": 0.0002446831966,
+          "mean_abs_error": 2.730669924e-06,
+          "max_relative_error": "0.7066666667",
+          "nonfinite_count": 0
+        },
+        {
+          "stage": "mlp_public_fp64_math",
+          "max_abs_error": 0.09004016355,
+          "rmse": 0.005835577079,
+          "mean_abs_error": 0.004017486806,
+          "max_relative_error": "366.1833111",
+          "nonfinite_count": 0
+        },
+        {
+          "stage": "residual2_bf16_semantic",
+          "max_abs_error": 0.0625,
+          "rmse": 0.0004749770441,
+          "mean_abs_error": 4.490216573e-06,
+          "max_relative_error": "0.01923076923",
+          "nonfinite_count": 0
+        },
+        {
+          "stage": "residual2_fp64_math",
+          "max_abs_error": 0.1067568768,
+          "rmse": 0.007481128487,
+          "mean_abs_error": 0.004829258526,
+          "max_relative_error": "330.7323562",
+          "nonfinite_count": 0
+        }
+      ],
+      "acceptance_status": "NOT VERIFIED",
+      "acceptance_scope": "missing stage isolation, negative controls, complete contract and safety matrix"
+    },
+    {
+      "test_case": "chain_16_2",
+      "operator": "norm2_mlp_residual",
+      "input_shape": [
+        16,
+        1152
+      ],
+      "reference_type": "fp64_math_and_bf16_round_fp64_accum",
+      "measurements": [
+        {
+          "stage": "norm2_bf16_semantic",
+          "max_abs_error": 0.0,
+          "rmse": 0.0,
+          "mean_abs_error": 0.0,
+          "max_relative_error": "0",
+          "nonfinite_count": 0
+        },
+        {
+          "stage": "norm2_fp64_math",
+          "max_abs_error": 0.1211450559,
+          "rmse": 0.007181723876,
+          "mean_abs_error": 0.002577028524,
+          "max_relative_error": "12.64217513",
+          "nonfinite_count": 0
+        },
+        {
+          "stage": "mlp_public_bf16_semantic",
+          "max_abs_error": 0.015625,
+          "rmse": 0.0001590820519,
+          "mean_abs_error": 3.684855377e-06,
+          "max_relative_error": "0.0119047619",
+          "nonfinite_count": 0
+        },
+        {
+          "stage": "mlp_public_fp64_math",
+          "max_abs_error": 0.07296941667,
+          "rmse": 0.00602252999,
+          "mean_abs_error": 0.004120711899,
+          "max_relative_error": "330.0974228",
+          "nonfinite_count": 0
+        },
+        {
+          "stage": "residual2_bf16_semantic",
+          "max_abs_error": 0.015625,
+          "rmse": 0.000188157362,
+          "mean_abs_error": 4.053115845e-06,
+          "max_relative_error": "0.02298850575",
+          "nonfinite_count": 0
+        },
+        {
+          "stage": "residual2_fp64_math",
+          "max_abs_error": 0.1234001314,
+          "rmse": 0.007786708005,
+          "mean_abs_error": 0.004930338841,
+          "max_relative_error": "116.7751507",
+          "nonfinite_count": 0
+        }
+      ],
+      "acceptance_status": "NOT VERIFIED",
+      "acceptance_scope": "missing stage isolation, negative controls, complete contract and safety matrix"
+    },
+    {
+      "test_case": "chain_64_1",
+      "operator": "norm2_mlp_residual",
+      "input_shape": [
+        64,
+        1152
+      ],
+      "reference_type": "fp64_math_and_bf16_round_fp64_accum",
+      "measurements": [
+        {
+          "stage": "norm2_bf16_semantic",
+          "max_abs_error": 9.536743164e-07,
+          "rmse": 4.967053731e-09,
+          "mean_abs_error": 2.587007152e-11,
+          "max_relative_error": "0.006711409396",
+          "nonfinite_count": 0
+        },
+        {
+          "stage": "norm2_fp64_math",
+          "max_abs_error": 0.1140077229,
+          "rmse": 0.007124110143,
+          "mean_abs_error": 0.002587059814,
+          "max_relative_error": "1.932852865",
+          "nonfinite_count": 0
+        },
+        {
+          "stage": "mlp_public_bf16_semantic",
+          "max_abs_error": 0.03125,
+          "rmse": 0.0002446721152,
+          "mean_abs_error": 5.767119597e-06,
+          "max_relative_error": "0.4222222222",
+          "nonfinite_count": 0
+        },
+        {
+          "stage": "mlp_public_fp64_math",
+          "max_abs_error": 0.09004016355,
+          "rmse": 0.005844064449,
+          "mean_abs_error": 0.004017060803,
+          "max_relative_error": "366.1833111",
+          "nonfinite_count": 0
+        },
+        {
+          "stage": "residual2_bf16_semantic",
+          "max_abs_error": 0.0625,
+          "rmse": 0.0003113227126,
+          "mean_abs_error": 5.775441726e-06,
+          "max_relative_error": "0.3333333333",
+          "nonfinite_count": 0
+        },
+        {
+          "stage": "residual2_fp64_math",
+          "max_abs_error": 0.1275348619,
+          "rmse": 0.007532940978,
+          "mean_abs_error": 0.004832599998,
+          "max_relative_error": "330.7323562",
+          "nonfinite_count": 0
+        }
+      ],
+      "acceptance_status": "NOT VERIFIED",
+      "acceptance_scope": "missing stage isolation, negative controls, complete contract and safety matrix"
+    },
+    {
+      "test_case": "chain_64_2",
+      "operator": "norm2_mlp_residual",
+      "input_shape": [
+        64,
+        1152
+      ],
+      "reference_type": "fp64_math_and_bf16_round_fp64_accum",
+      "measurements": [
+        {
+          "stage": "norm2_bf16_semantic",
+          "max_abs_error": 0.00390625,
+          "rmse": 1.438612429e-05,
+          "mean_abs_error": 5.298190647e-08,
+          "max_relative_error": "0.005747126437",
+          "nonfinite_count": 0
+        },
+        {
+          "stage": "norm2_fp64_math",
+          "max_abs_error": 0.1573345015,
+          "rmse": 0.007172951551,
+          "mean_abs_error": 0.00259036584,
+          "max_relative_error": "12.64217513",
+          "nonfinite_count": 0
+        },
+        {
+          "stage": "mlp_public_bf16_semantic",
+          "max_abs_error": 0.0625,
+          "rmse": 0.0004263859594,
+          "mean_abs_error": 1.549060107e-05,
+          "max_relative_error": "1.396276596",
+          "nonfinite_count": 0
+        },
+        {
+          "stage": "mlp_public_fp64_math",
+          "max_abs_error": 0.0770156748,
+          "rmse": 0.00588370117,
+          "mean_abs_error": 0.004050275446,
+          "max_relative_error": "330.0974228",
+          "nonfinite_count": 0
+        },
+        {
+          "stage": "residual2_bf16_semantic",
+          "max_abs_error": 0.0625,
+          "rmse": 0.000483878245,
+          "mean_abs_error": 1.626006431e-05,
+          "max_relative_error": "0.5",
+          "nonfinite_count": 0
+        },
+        {
+          "stage": "residual2_fp64_math",
+          "max_abs_error": 0.1234001314,
+          "rmse": 0.007534868548,
+          "mean_abs_error": 0.004852234616,
+          "max_relative_error": "116.7751507",
+          "nonfinite_count": 0
+        }
+      ],
+      "acceptance_status": "NOT VERIFIED",
+      "acceptance_scope": "missing stage isolation, negative controls, complete contract and safety matrix"
+    }
+  ],
+  "overall": "NOT VERIFIED"
+}

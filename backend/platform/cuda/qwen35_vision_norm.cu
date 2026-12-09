@@ -1,4 +1,5 @@
 #include "qwen35_vision_norm.h"
+#include "qwen35_vision_observer.h"
 #include <cuda_bf16.h>
 #include <cuda_runtime.h>
 #include <algorithm>
@@ -44,8 +45,9 @@ std::vector<float> qwen35_vision_layer_norm(const std::vector<float>& input,
   check(cudaMemcpy(in.data,input.data(),input.size()*sizeof(float),cudaMemcpyHostToDevice));
   check(cudaMemcpy(w.data,weight.data(),weight.size()*sizeof(float),cudaMemcpyHostToDevice));
   check(cudaMemcpy(b.data,bias.data(),bias.size()*sizeof(float),cudaMemcpyHostToDevice));
+  observe_vision_device("input",in.data,rows,hidden);observe_vision_device("weight",w.data,1,hidden);observe_vision_device("bias",b.data,1,hidden);
   layer_norm<<<(rows+127)/128,128>>>(in.data,w.data,b.data,out.data,int(rows),hidden,epsilon);
-  check(cudaGetLastError());std::vector<float> result(input.size());
+  check(cudaGetLastError());observe_vision_device("output",out.data,rows,hidden);std::vector<float> result(input.size());
   check(cudaMemcpy(result.data(),out.data,result.size()*sizeof(float),cudaMemcpyDeviceToHost));
   if(!std::all_of(result.begin(),result.end(),[](float x){return std::isfinite(x);}))
     throw std::runtime_error("nonfinite vision layernorm output");

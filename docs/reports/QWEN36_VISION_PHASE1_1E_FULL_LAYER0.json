@@ -1,0 +1,558 @@
+{
+  "tests": [
+    {
+      "test_case": "production_observer_weight_readback",
+      "acceptance_status": "PASS",
+      "acceptance_scope": "all 12 layer 0 device buffers versus binding on 2x2; no independent raw checkpoint audit"
+    },
+    {
+      "test_case": "2x2_seed1",
+      "operator": "production_layer0_block",
+      "input_shape": [
+        4,
+        1152
+      ],
+      "reference_type": "independent_fp64_and_bf16_round_fp64_accum",
+      "measurements": [
+        {
+          "reference": "bf16_round_fp64_accum",
+          "elements": 4608,
+          "max_abs_error": 0.0009765625,
+          "rmse": 1.48288775e-05,
+          "mean_abs_error": 2.649095323e-07,
+          "max_relative_error": "0.005434782609",
+          "nonfinite_count": 0,
+          "worst_index": 1063
+        },
+        {
+          "reference": "fp64_math",
+          "elements": 4608,
+          "max_abs_error": 0.05087690789,
+          "rmse": 0.004464620474,
+          "mean_abs_error": 0.00293352237,
+          "max_relative_error": "3.807423952",
+          "nonfinite_count": 0,
+          "worst_index": 672
+        }
+      ],
+      "acceptance_status": "NOT VERIFIED",
+      "acceptance_scope": "full output only; numerical stage contract and full structural controls missing"
+    },
+    {
+      "test_case": "2x2_seed2",
+      "operator": "production_layer0_block",
+      "input_shape": [
+        4,
+        1152
+      ],
+      "reference_type": "independent_fp64_and_bf16_round_fp64_accum",
+      "measurements": [
+        {
+          "reference": "bf16_round_fp64_accum",
+          "elements": 4608,
+          "max_abs_error": 0.015625,
+          "rmse": 0.0006577744635,
+          "mean_abs_error": 8.262528314e-05,
+          "max_relative_error": "0.3333333333",
+          "nonfinite_count": 0,
+          "worst_index": 3086
+        },
+        {
+          "reference": "fp64_math",
+          "elements": 4608,
+          "max_abs_error": 0.06884172417,
+          "rmse": 0.005278915409,
+          "mean_abs_error": 0.003277760199,
+          "max_relative_error": "4.349148907",
+          "nonfinite_count": 0,
+          "worst_index": 2384
+        }
+      ],
+      "acceptance_status": "NOT VERIFIED",
+      "acceptance_scope": "full output only; numerical stage contract and full structural controls missing"
+    },
+    {
+      "test_case": "2x4_seed1",
+      "operator": "production_layer0_block",
+      "input_shape": [
+        8,
+        1152
+      ],
+      "reference_type": "independent_fp64_and_bf16_round_fp64_accum",
+      "measurements": [
+        {
+          "reference": "bf16_round_fp64_accum",
+          "elements": 9216,
+          "max_abs_error": 0.0078125,
+          "rmse": 9.596741874e-05,
+          "mean_abs_error": 1.80138482e-06,
+          "max_relative_error": "0.007518796992",
+          "nonfinite_count": 0,
+          "worst_index": 4962
+        },
+        {
+          "reference": "fp64_math",
+          "elements": 9216,
+          "max_abs_error": 0.05593186849,
+          "rmse": 0.004645746207,
+          "mean_abs_error": 0.002960261702,
+          "max_relative_error": "106.5970805",
+          "nonfinite_count": 0,
+          "worst_index": 2384
+        }
+      ],
+      "acceptance_status": "NOT VERIFIED",
+      "acceptance_scope": "full output only; numerical stage contract and full structural controls missing"
+    },
+    {
+      "test_case": "2x4_seed2",
+      "operator": "production_layer0_block",
+      "input_shape": [
+        8,
+        1152
+      ],
+      "reference_type": "independent_fp64_and_bf16_round_fp64_accum",
+      "measurements": [
+        {
+          "reference": "bf16_round_fp64_accum",
+          "elements": 9216,
+          "max_abs_error": 0.0078125,
+          "rmse": 9.966999279e-05,
+          "mean_abs_error": 1.695421007e-06,
+          "max_relative_error": "0.01492537313",
+          "nonfinite_count": 0,
+          "worst_index": 2562
+        },
+        {
+          "reference": "fp64_math",
+          "elements": 9216,
+          "max_abs_error": 0.08861638417,
+          "rmse": 0.005192516926,
+          "mean_abs_error": 0.003229802552,
+          "max_relative_error": "6.269111926",
+          "nonfinite_count": 0,
+          "worst_index": 2976
+        }
+      ],
+      "acceptance_status": "NOT VERIFIED",
+      "acceptance_scope": "full output only; numerical stage contract and full structural controls missing"
+    },
+    {
+      "test_case": "4x2_seed1",
+      "operator": "production_layer0_block",
+      "input_shape": [
+        8,
+        1152
+      ],
+      "reference_type": "independent_fp64_and_bf16_round_fp64_accum",
+      "measurements": [
+        {
+          "reference": "bf16_round_fp64_accum",
+          "elements": 9216,
+          "max_abs_error": 0.0078125,
+          "rmse": 0.000218990057,
+          "mean_abs_error": 1.019901699e-05,
+          "max_relative_error": "0.07692307692",
+          "nonfinite_count": 0,
+          "worst_index": 7083
+        },
+        {
+          "reference": "fp64_math",
+          "elements": 9216,
+          "max_abs_error": 0.06489912518,
+          "rmse": 0.004818134706,
+          "mean_abs_error": 0.002965707374,
+          "max_relative_error": "87.18313202",
+          "nonfinite_count": 0,
+          "worst_index": 13
+        }
+      ],
+      "acceptance_status": "NOT VERIFIED",
+      "acceptance_scope": "full output only; numerical stage contract and full structural controls missing"
+    },
+    {
+      "test_case": "4x2_seed2",
+      "operator": "production_layer0_block",
+      "input_shape": [
+        8,
+        1152
+      ],
+      "reference_type": "independent_fp64_and_bf16_round_fp64_accum",
+      "measurements": [
+        {
+          "reference": "bf16_round_fp64_accum",
+          "elements": 9216,
+          "max_abs_error": 0.00390625,
+          "rmse": 9.013161338e-05,
+          "mean_abs_error": 2.659029431e-06,
+          "max_relative_error": "0.02380952381",
+          "nonfinite_count": 0,
+          "worst_index": 3673
+        },
+        {
+          "reference": "fp64_math",
+          "elements": 9216,
+          "max_abs_error": 0.05938834779,
+          "rmse": 0.004938499797,
+          "mean_abs_error": 0.00314891927,
+          "max_relative_error": "39.5340485",
+          "nonfinite_count": 0,
+          "worst_index": 5315
+        }
+      ],
+      "acceptance_status": "NOT VERIFIED",
+      "acceptance_scope": "full output only; numerical stage contract and full structural controls missing"
+    },
+    {
+      "test_case": "4x4_seed1",
+      "operator": "production_layer0_block",
+      "input_shape": [
+        16,
+        1152
+      ],
+      "reference_type": "independent_fp64_and_bf16_round_fp64_accum",
+      "measurements": [
+        {
+          "reference": "bf16_round_fp64_accum",
+          "elements": 18432,
+          "max_abs_error": 0.03125,
+          "rmse": 0.002176626722,
+          "mean_abs_error": 0.0006741856535,
+          "max_relative_error": "inf",
+          "nonfinite_count": 0,
+          "worst_index": 6108
+        },
+        {
+          "reference": "fp64_math",
+          "elements": 18432,
+          "max_abs_error": 0.06774706703,
+          "rmse": 0.004810928865,
+          "mean_abs_error": 0.00307811162,
+          "max_relative_error": "24.38763544",
+          "nonfinite_count": 0,
+          "worst_index": 13904
+        }
+      ],
+      "acceptance_status": "NOT VERIFIED",
+      "acceptance_scope": "full output only; numerical stage contract and full structural controls missing"
+    },
+    {
+      "test_case": "4x4_seed2",
+      "operator": "production_layer0_block",
+      "input_shape": [
+        16,
+        1152
+      ],
+      "reference_type": "independent_fp64_and_bf16_round_fp64_accum",
+      "measurements": [
+        {
+          "reference": "bf16_round_fp64_accum",
+          "elements": 18432,
+          "max_abs_error": 0.03125,
+          "rmse": 0.002030742608,
+          "mean_abs_error": 0.0005973821713,
+          "max_relative_error": "inf",
+          "nonfinite_count": 0,
+          "worst_index": 4552
+        },
+        {
+          "reference": "fp64_math",
+          "elements": 18432,
+          "max_abs_error": 0.08379615909,
+          "rmse": 0.005246725568,
+          "mean_abs_error": 0.00319453365,
+          "max_relative_error": "135.4400944",
+          "nonfinite_count": 0,
+          "worst_index": 707
+        }
+      ],
+      "acceptance_status": "NOT VERIFIED",
+      "acceptance_scope": "full output only; numerical stage contract and full structural controls missing"
+    },
+    {
+      "test_case": "8x8_seed1",
+      "operator": "production_layer0_block",
+      "input_shape": [
+        64,
+        1152
+      ],
+      "reference_type": "independent_fp64_and_bf16_round_fp64_accum",
+      "measurements": [
+        {
+          "reference": "bf16_round_fp64_accum",
+          "elements": 73728,
+          "max_abs_error": 0.0625,
+          "rmse": 0.001627581774,
+          "mean_abs_error": 0.0003993759553,
+          "max_relative_error": "inf",
+          "nonfinite_count": 0,
+          "worst_index": 11533
+        },
+        {
+          "reference": "fp64_math",
+          "elements": 73728,
+          "max_abs_error": 0.0919572757,
+          "rmse": 0.004899220139,
+          "mean_abs_error": 0.0030328969,
+          "max_relative_error": "87.01725397",
+          "nonfinite_count": 0,
+          "worst_index": 72131
+        }
+      ],
+      "acceptance_status": "NOT VERIFIED",
+      "acceptance_scope": "full output only; numerical stage contract and full structural controls missing"
+    },
+    {
+      "test_case": "8x8_seed2",
+      "operator": "production_layer0_block",
+      "input_shape": [
+        64,
+        1152
+      ],
+      "reference_type": "independent_fp64_and_bf16_round_fp64_accum",
+      "measurements": [
+        {
+          "reference": "bf16_round_fp64_accum",
+          "elements": 73728,
+          "max_abs_error": 0.125,
+          "rmse": 0.001936689628,
+          "mean_abs_error": 0.000566461227,
+          "max_relative_error": "inf",
+          "nonfinite_count": 0,
+          "worst_index": 35725
+        },
+        {
+          "reference": "fp64_math",
+          "elements": 73728,
+          "max_abs_error": 0.08371565807,
+          "rmse": 0.004999063115,
+          "mean_abs_error": 0.003081624074,
+          "max_relative_error": "76.4469127",
+          "nonfinite_count": 0,
+          "worst_index": 52547
+        }
+      ],
+      "acceptance_status": "NOT VERIFIED",
+      "acceptance_scope": "full output only; numerical stage contract and full structural controls missing"
+    },
+    {
+      "test_case": "invalid_layer_grid_shape",
+      "operator": "production_block",
+      "acceptance_status": "PASS",
+      "acceptance_scope": "three invalid-argument rejection checks"
+    }
+  ],
+  "attention_projection_root_cause": "NOT VERIFIED",
+  "full_layer0_functional_integration": "NOT VERIFIED",
+  "full_layer0_numerical_acceptance": "NOT VERIFIED",
+  "production_device_readback": "NOT VERIFIED",
+  "integrated_negative_controls": "NOT VERIFIED",
+  "text_inference_regression": "NOT VERIFIED",
+  "phase_1_2_readiness": "BLOCKED",
+  "layer0_full_acceptance": "NOT VERIFIED",
+  "phase_1_2_functional_readiness": "BLOCKED",
+  "functional_integration": "NOT VERIFIED",
+  "numerical_acceptance": "NOT VERIFIED",
+  "production_block_interface": "NOT VERIFIED",
+  "production_residual": "NOT VERIFIED",
+  "weight_binding": "NOT VERIFIED",
+  "negative_controls": "NOT VERIFIED",
+  "cuda_memory_safety": "NOT VERIFIED",
+  "performance_baseline": "NOT VERIFIED",
+  "overall": "NOT VERIFIED",
+  "production_observer": {
+    "status": "NOT VERIFIED",
+    "scope": "partial selected live device buffers; no token/channel range or full stage trace",
+    "weight_readback": {
+      "binding_bf16_expansion_vs_actual_device": "PASS",
+      "tensor_count": 12,
+      "mismatch_count": 0,
+      "grids": [
+        "2x2",
+        "4x4",
+        "8x8",
+        "16x16"
+      ],
+      "independent_checkpoint_raw_sha_offset": "NOT VERIFIED"
+    },
+    "disabled_vs_enabled_output": "elementwise float equality on four fixed inputs; bitwise comparison not performed"
+  },
+  "observer_sanitizer": {
+    "status": "partial",
+    "runs": 8,
+    "memcheck_and_initcheck_error_count": 0,
+    "grids": [
+      "2x2",
+      "4x4",
+      "8x8",
+      "16x16"
+    ],
+    "seed_2_not_tested": true
+  },
+  "text_smoke": {
+    "exit_code": 0,
+    "prompt": "Explain how a seed germinates.",
+    "output": "Seed germination is",
+    "ttft_s": 22.1488,
+    "decode_tokens_per_s": 0.982568,
+    "complete_regression": "NOT VERIFIED"
+  },
+  "gate_exit_codes": {
+    "make": 2,
+    "python_script": 2
+  },
+  "multilayer_continuous_layers": 0,
+  "multilayer_experimental_execution": "27 layers completed on 2x2 seed 1",
+  "checkpoint_binding_device_audit": {
+    "status": "PASS for four fixed grids",
+    "tensors": 12,
+    "sha256_manifest": [
+      {
+        "name": "model.visual.blocks.0.norm1.weight",
+        "shape": [
+          1152
+        ],
+        "dtype": "BF16",
+        "shard": "model-00002-of-00026.safetensors",
+        "offset": 562910320,
+        "bytes": 2304,
+        "sha256": "894279929ac25881557367cf9c808df205cad45209808726ae08e13297c7c238"
+      },
+      {
+        "name": "model.visual.blocks.0.norm1.bias",
+        "shape": [
+          1152
+        ],
+        "dtype": "BF16",
+        "shard": "model-00002-of-00026.safetensors",
+        "offset": 562908016,
+        "bytes": 2304,
+        "sha256": "9c70e8f2dbb9a17b790889da3052f2e878d8d874da320f06f0e0dc042d7bed92"
+      },
+      {
+        "name": "model.visual.blocks.0.attn.qkv.weight",
+        "shape": [
+          3456,
+          1152
+        ],
+        "dtype": "BF16",
+        "shard": "model-00002-of-00026.safetensors",
+        "offset": 554934480,
+        "bytes": 7962624,
+        "sha256": "66478ef9acf7c78bf7b3ff52e9dd05db69037d8b2aea04b03f05839ae27e3a89"
+      },
+      {
+        "name": "model.visual.blocks.0.attn.qkv.bias",
+        "shape": [
+          3456
+        ],
+        "dtype": "BF16",
+        "shard": "model-00002-of-00026.safetensors",
+        "offset": 554927568,
+        "bytes": 6912,
+        "sha256": "d6859a851d371f06041acea584735967a452064e861f5fc43e1ca476167f2a82"
+      },
+      {
+        "name": "model.visual.blocks.0.attn.proj.weight",
+        "shape": [
+          1152,
+          1152
+        ],
+        "dtype": "BF16",
+        "shard": "model-00002-of-00026.safetensors",
+        "offset": 552273360,
+        "bytes": 2654208,
+        "sha256": "21c7280f09fedc4585370a9c2b769dccc761f58d3cf15a5583f6d701b622a5c7"
+      },
+      {
+        "name": "model.visual.blocks.0.attn.proj.bias",
+        "shape": [
+          1152
+        ],
+        "dtype": "BF16",
+        "shard": "model-00002-of-00026.safetensors",
+        "offset": 552271056,
+        "bytes": 2304,
+        "sha256": "654d66c97406d723cf1b64d3d8f2241f21ef5bf2baa33be1ae16924a1eb51afb"
+      },
+      {
+        "name": "model.visual.blocks.0.norm2.weight",
+        "shape": [
+          1152
+        ],
+        "dtype": "BF16",
+        "shard": "model-00002-of-00026.safetensors",
+        "offset": 562914928,
+        "bytes": 2304,
+        "sha256": "5bf7d4978d73660052b895dfaa132e8a7892861f6debabe175d2cf54ee5a626a"
+      },
+      {
+        "name": "model.visual.blocks.0.norm2.bias",
+        "shape": [
+          1152
+        ],
+        "dtype": "BF16",
+        "shard": "model-00002-of-00026.safetensors",
+        "offset": 562912624,
+        "bytes": 2304,
+        "sha256": "15a1efb7193013c3f989b9d6080e0c52f7eb7e7c82dad659418c31f113963e06"
+      },
+      {
+        "name": "model.visual.blocks.0.mlp.linear_fc1.weight",
+        "shape": [
+          4304,
+          1152
+        ],
+        "dtype": "BF16",
+        "shard": "model-00001-of-00026.safetensors",
+        "offset": 3835693856,
+        "bytes": 9916416,
+        "sha256": "26ed55e0f496f6951c50836840828edf3b12a7642de03132277dd61cf7a3e261"
+      },
+      {
+        "name": "model.visual.blocks.0.mlp.linear_fc1.bias",
+        "shape": [
+          4304
+        ],
+        "dtype": "BF16",
+        "shard": "model-00002-of-00026.safetensors",
+        "offset": 562897104,
+        "bytes": 8608,
+        "sha256": "c88ecf948ffec063f789124182450108b2060d15f04432866c3947479f19c677"
+      },
+      {
+        "name": "model.visual.blocks.0.mlp.linear_fc2.weight",
+        "shape": [
+          1152,
+          4304
+        ],
+        "dtype": "BF16",
+        "shard": "model-00001-of-00026.safetensors",
+        "offset": 3845610272,
+        "bytes": 9916416,
+        "sha256": "d5f5b5926f6269b86f0f3f966abdb0e06fe1bfa7ea268280d6b2f7ab4ff71348"
+      },
+      {
+        "name": "model.visual.blocks.0.mlp.linear_fc2.bias",
+        "shape": [
+          1152
+        ],
+        "dtype": "BF16",
+        "shard": "model-00002-of-00026.safetensors",
+        "offset": 562905712,
+        "bytes": 2304,
+        "sha256": "ad3113ab3bf20b525e92257c019da1498252e8ed8f34c12a139a4e7b4a2bce34"
+      }
+    ],
+    "device_mismatches": 0
+  },
+  "reference_c": "NOT VERIFIED: FP32 diagnostic chain implemented; stages and full precision contract not independently verified",
+  "text_regression": "NOT VERIFIED",
+  "observer_bitwise_equality": "PASS on four fixed grids",
+  "structural_screen": {
+    "detected": 7,
+    "total": 7,
+    "scope": "2x4 seed1, independent CPU reference, BF16 relative-L2 screening; formal numerical acceptance remains NOT VERIFIED"
+  },
+  "reference_c_validation": "NOT VERIFIED"
+}

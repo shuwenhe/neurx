@@ -1,0 +1,180 @@
+{
+  "measurements": [
+    {
+      "operator": "rope_bf16_reference",
+      "elements": 13824,
+      "max_abs_error": 0.0,
+      "rmse": 0.0,
+      "mean_abs_error": 0.0,
+      "max_relative_error": "0",
+      "nonfinite_count": 0
+    },
+    {
+      "operator": "rope_attention_chain",
+      "elements": 4608,
+      "max_abs_error": 0.0,
+      "rmse": 0.0,
+      "mean_abs_error": 0.0,
+      "max_relative_error": "0",
+      "nonfinite_count": 0
+    },
+    {
+      "operator": "rope_bf16_reference",
+      "elements": 27648,
+      "max_abs_error": 0.0,
+      "rmse": 0.0,
+      "mean_abs_error": 0.0,
+      "max_relative_error": "0",
+      "nonfinite_count": 0
+    },
+    {
+      "operator": "rope_attention_chain",
+      "elements": 9216,
+      "max_abs_error": 0.0,
+      "rmse": 0.0,
+      "mean_abs_error": 0.0,
+      "max_relative_error": "0",
+      "nonfinite_count": 0
+    },
+    {
+      "operator": "rope_bf16_reference",
+      "elements": 27648,
+      "max_abs_error": 0.0,
+      "rmse": 0.0,
+      "mean_abs_error": 0.0,
+      "max_relative_error": "0",
+      "nonfinite_count": 0
+    },
+    {
+      "operator": "rope_attention_chain",
+      "elements": 9216,
+      "max_abs_error": 0.0,
+      "rmse": 0.0,
+      "mean_abs_error": 0.0,
+      "max_relative_error": "0",
+      "nonfinite_count": 0
+    },
+    {
+      "operator": "rope_bf16_reference",
+      "elements": 55296,
+      "max_abs_error": 0.0,
+      "rmse": 0.0,
+      "mean_abs_error": 0.0,
+      "max_relative_error": "0",
+      "nonfinite_count": 0
+    },
+    {
+      "operator": "rope_attention_chain",
+      "elements": 18432,
+      "max_abs_error": 0.0,
+      "rmse": 0.0,
+      "mean_abs_error": 0.0,
+      "max_relative_error": "0",
+      "nonfinite_count": 0
+    },
+    {
+      "operator": "rope_bf16_reference",
+      "elements": 221184,
+      "max_abs_error": 0.0,
+      "rmse": 0.0,
+      "mean_abs_error": 0.0,
+      "max_relative_error": "0",
+      "nonfinite_count": 0
+    },
+    {
+      "operator": "rope_attention_chain",
+      "elements": 73728,
+      "max_abs_error": 6.10352e-05,
+      "rmse": 7.56037e-07,
+      "mean_abs_error": 1.24176e-08,
+      "max_relative_error": "0.00763359",
+      "nonfinite_count": 0
+    }
+  ],
+  "tests": [
+    {
+      "test_case": "five_grids_fixed_qkv",
+      "operator": "rope_attention_kernels",
+      "input_shape": "2x2,2x4,4x2,4x4,8x8;16 heads",
+      "reference_type": "independent_cpu_bf16_semantic",
+      "max_abs_error": 6.10352e-05,
+      "rmse": 7.56037e-07,
+      "nonfinite_count": 0,
+      "acceptance_status": "PASS",
+      "acceptance_scope": "fixed synthetic input and pre-projection kernels only"
+    },
+    {
+      "test_case": "full_independent_chain",
+      "operator": "attention_with_output_projection",
+      "input_shape": "five grids, two modes",
+      "reference_type": "cpu_bf16_semantic_vs_production_kernels",
+      "max_abs_error": 0.00390625,
+      "rmse": 1.51012e-05,
+      "nonfinite_count": 0,
+      "acceptance_status": "NOT VERIFIED",
+      "acceptance_scope": "real-weight output projection exercised; stage coverage and independent FP64 chain incomplete",
+      "mean_abs_error": 8.81628e-08,
+      "bound_violation_count": 0
+    },
+    {
+      "test_case": "public_entry",
+      "operator": "qwen35_vision_attention",
+      "input_shape": "five grids; identity QKV; real projection",
+      "reference_type": "separate_production_kernel_calls",
+      "max_abs_error": 0,
+      "rmse": 0,
+      "mean_abs_error": 0,
+      "nonfinite_count": 0,
+      "bound_violation_count": 0,
+      "acceptance_status": "PASS",
+      "acceptance_scope": "fixed identity QKV and two-by-two merge"
+    },
+    {
+      "test_case": "extreme_attention",
+      "operator": "attention",
+      "input_shape": "4 tokens;16 heads",
+      "reference_type": "hand_written",
+      "max_abs_error": 0,
+      "rmse": 0,
+      "mean_abs_error": 0,
+      "nonfinite_count": 0,
+      "bound_violation_count": 0,
+      "acceptance_status": "PASS",
+      "acceptance_scope": "dominant mixed and equal negative/positive scores"
+    },
+    {
+      "test_case": "analytical_attention",
+      "operator": "attention",
+      "input_shape": "1 and 4 tokens;16 heads",
+      "reference_type": "hand_written",
+      "max_abs_error": 0,
+      "rmse": 0,
+      "nonfinite_count": 0,
+      "acceptance_status": "PASS",
+      "acceptance_scope": "uniform,constant V,noncausal and head isolation"
+    },
+    {
+      "test_case": "real_projection_diagnostics",
+      "operator": "output_projection",
+      "input_shape": "five grids, two modes",
+      "reference_type": "cpu_fp64_conditional_bound",
+      "max_abs_error": 0.00390625,
+      "rmse": 1.51012e-05,
+      "mean_abs_error": 8.81628e-08,
+      "nonfinite_count": 0,
+      "bound_violation_count": 0,
+      "acceptance_status": "NOT VERIFIED",
+      "acceptance_scope": "projection executed with real weights; summary includes propagated full-chain error; conditional cuBLAS model unverified"
+    }
+  ],
+  "negative_controls": {
+    "position": true,
+    "transpose": true,
+    "scale": true,
+    "mask": true,
+    "head": true,
+    "proj_layout": true,
+    "proj_bias": true
+  },
+  "overall": "NOT VERIFIED"
+}

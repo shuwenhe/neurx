@@ -3809,3 +3809,51 @@ phase3-demo: build-s-ir-runner
 	@echo ""
 
 include build/mk/deploy.mk
+
+# Conservative partial gate: exit 2 means required evidence remains NOT VERIFIED.
+.PHONY: qwen36-vision-norm-qkv-acceptance
+qwen36-vision-norm-qkv-acceptance:
+	@python3 scripts/qwen36_vision_b5_gate.py
+
+# Partial isolated RoPE/attention gate; exit 2 means full chain not verified.
+.PHONY: qwen36-vision-attention-acceptance
+qwen36-vision-attention-acceptance:
+	@python3 scripts/qwen36_vision_1c_gate.py
+
+# Partial MLP diagnostic; nonzero until required acceptance evidence is complete.
+.PHONY: qwen36-vision-mlp-acceptance
+qwen36-vision-mlp-acceptance:
+	@python3 scripts/qwen36_vision_1d_gate.py
+
+# Real-weight Layer 0 integration diagnostics; unresolved acceptance exits nonzero.
+.PHONY: qwen36-vision-layer0-acceptance
+qwen36-vision-layer0-acceptance:
+	@python3 scripts/qwen36_vision_1e_gate.py
+
+.PHONY: qwen36-vision-multilayer-acceptance
+qwen36-vision-multilayer-acceptance:
+	@python3 scripts/qwen36_vision_multilayer_gate.py
+
+.PHONY: qwen36-vision-structural-negative-test
+qwen36-vision-structural-negative-test:
+	@python3 scripts/qwen36_vision_structural_negative.py
+
+.PHONY: qwen36-vision-encoder-acceptance
+qwen36-vision-encoder-acceptance:
+	@python3 scripts/qwen36_vision_encoder_gate.py
+
+.PHONY: qwen36-vision-preprocessing-acceptance
+qwen36-vision-preprocessing-acceptance:
+	@python3 scripts/qwen36_vision_preprocessing_acceptance.py
+
+.PHONY: qwen36-vision-merger-acceptance
+qwen36-vision-merger-acceptance:
+	@python3 scripts/qwen36_vision_merger_acceptance.py
+
+.PHONY: qwen36-multimodal-prefill-acceptance
+qwen36-multimodal-prefill-acceptance:
+	@python3 scripts/qwen36_multimodal_prefill_acceptance.py
+
+.PHONY: qwen36-image-qa-acceptance
+qwen36-image-qa-acceptance:
+	@python3 scripts/qwen36_image_qa_acceptance.py

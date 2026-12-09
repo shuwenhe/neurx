@@ -1,4 +1,5 @@
 #include "qwen35_vision_attention.h"
+#include "qwen35_vision_observer.h"
 #include "qwen35_vision_patch.h"
 #include <cuda_bf16.h>
 #include <cuda_runtime.h>
@@ -36,16 +37,19 @@ std::vector<float> qwen35_vision_attention(const std::vector<float>& input,
  if(gh<=0||gw<=0||merge<=0||heads<=0||hidden<=0||gh%merge||gw%merge||hidden%heads||
     (hidden/heads)%4||int64_t(gh)*gw>1024||input.size()!=uint64_t(gh)*gw*hidden||hidden>INT_MAX/3)
   throw std::invalid_argument("invalid single-image vision attention shape");
+ VisionObserverScope attention_scope(vision_observer_layer,"attention");
  int n=gh*gw,dim=hidden/heads;
- auto qkv=qwen35_vision_patch_embed(input,qw,qb,hidden,3*hidden);
+ std::vector<float> qkv; { VisionObserverScope scope(vision_observer_layer,"qkv");qkv=qwen35_vision_patch_embed(input,qw,qb,hidden,3*hidden); }
  size_t scores=size_t(n)*heads*n, out_size=size_t(n)*hidden;
  uint64_t bytes=(uint64_t(qkv.size())+scores+out_size)*sizeof(float);size_t free=0,total=0;check(cudaMemGetInfo(&free,&total));
  constexpr uint64_t headroom=512ULL<<20;if(free<headroom||bytes>free-headroom)throw std::runtime_error("vision attention GPU admission rejected");
  Buffer dq(qkv.size()),ds(scores),out(out_size);
  check(cudaMemcpy(dq.p,qkv.data(),qkv.size()*sizeof(float),cudaMemcpyHostToDevice));
  int work=n*heads*2*(dim/2);rotate<<<(work+255)/256,256>>>(dq.p,n,hidden,heads,dim,gh,gw,merge);check(cudaGetLastError());
+ observe_vision_device("rope_output",dq.p,n,3*hidden);
  attention<<<(n*heads+127)/128,128>>>(dq.p,ds.p,out.p,n,hidden,heads,dim);check(cudaGetLastError());
+ observe_vision_device("av_output",out.p,n,hidden);
  std::vector<float> attended(out_size);check(cudaMemcpy(attended.data(),out.p,out_size*sizeof(float),cudaMemcpyDeviceToHost));
- return qwen35_vision_patch_embed(attended,ow,ob,hidden,hidden);
+ { VisionObserverScope scope(vision_observer_layer,"projection");return qwen35_vision_patch_embed(attended,ow,ob,hidden,hidden); }
 }
 }

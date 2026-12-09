@@ -1,4 +1,5 @@
 #include "qwen35_vision_block.h"
+#include "qwen35_vision_observer.h"
 #include "qwen35_vision_attention.h"
 #include "qwen35_vision_mlp.h"
 #include "qwen35_vision_norm.h"
@@ -23,11 +24,12 @@ std::vector<float> qwen35_vision_block(const neurx::runtime::model::Qwen35Vision
      c.num_heads>INT32_MAX||c.spatial_merge_size>INT32_MAX)throw std::invalid_argument("invalid vision layer or dimension");
  const int h=int(c.hidden_size),m=int(c.intermediate_size);auto prefix="blocks."+std::to_string(layer)+".";
  auto get=[&](const std::string& name){return read(model.tensor(prefix+name));};
- auto normalized=qwen35_vision_layer_norm(input,get("norm1.weight"),get("norm1.bias"),h,1e-6f);
+ VisionObserverScope layer_scope(layer, "");
+ std::vector<float> normalized; { VisionObserverScope scope(layer,"norm1"); normalized=qwen35_vision_layer_norm(input,get("norm1.weight"),get("norm1.bias"),h,1e-6f); }
  auto mixed=qwen35_vision_attention(normalized,get("attn.qkv.weight"),get("attn.qkv.bias"),
      get("attn.proj.weight"),get("attn.proj.bias"),gh,gw,int(c.spatial_merge_size),int(c.num_heads),h);
  for(size_t i=0;i<mixed.size();++i)mixed[i]=bf(mixed[i]+input[i]);
- normalized=qwen35_vision_layer_norm(mixed,get("norm2.weight"),get("norm2.bias"),h,1e-6f);
+ { VisionObserverScope scope(layer,"norm2"); normalized=qwen35_vision_layer_norm(mixed,get("norm2.weight"),get("norm2.bias"),h,1e-6f); }
  auto out=qwen35_vision_mlp(normalized,get("mlp.linear_fc1.weight"),get("mlp.linear_fc1.bias"),
      get("mlp.linear_fc2.weight"),get("mlp.linear_fc2.bias"),h,m);
  for(size_t i=0;i<out.size();++i)out[i]=bf(out[i]+mixed[i]);return out;

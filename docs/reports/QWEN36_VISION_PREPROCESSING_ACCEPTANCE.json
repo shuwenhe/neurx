@@ -1,0 +1,114 @@
+{
+  "fixed_fixture_status": "PASS",
+  "official_fast_resize_parity": "NOT VERIFIED",
+  "full_acceptance": "NOT VERIFIED",
+  "official_reference": "https://github.com/huggingface/transformers/blob/v4.57.1/src/transformers/models/qwen2_vl/image_processing_qwen2_vl_fast.py",
+  "cases": [
+    {
+      "case": "solid32",
+      "source_size": [
+        32,
+        32
+      ],
+      "grid_thw": [
+        1,
+        16,
+        16
+      ],
+      "tokens": 64,
+      "shape": [
+        256,
+        1536
+      ],
+      "max_abs": 0.0,
+      "rmse": 0.0,
+      "threshold": 2.384185791015625e-07,
+      "status": "PASS"
+    },
+    {
+      "case": "pattern64",
+      "source_size": [
+        64,
+        64
+      ],
+      "grid_thw": [
+        1,
+        16,
+        16
+      ],
+      "tokens": 64,
+      "shape": [
+        256,
+        1536
+      ],
+      "max_abs": 0.0,
+      "rmse": 0.0,
+      "threshold": 2.384185791015625e-07,
+      "status": "PASS"
+    },
+    {
+      "case": "wide640",
+      "source_size": [
+        640,
+        320
+      ],
+      "grid_thw": [
+        1,
+        20,
+        40
+      ],
+      "tokens": 200,
+      "shape": [
+        800,
+        1536
+      ],
+      "max_abs": 0.0,
+      "rmse": 0.0,
+      "threshold": 2.384185791015625e-07,
+      "status": "PASS"
+    },
+    {
+      "case": "tall320",
+      "source_size": [
+        320,
+        640
+      ],
+      "grid_thw": [
+        1,
+        40,
+        20
+      ],
+      "tokens": 200,
+      "shape": [
+        800,
+        1536
+      ],
+      "max_abs": 0.0,
+      "rmse": 0.0,
+      "threshold": 2.384185791015625e-07,
+      "status": "PASS"
+    },
+    {
+      "case": "different_channels",
+      "source_size": [
+        256,
+        256
+      ],
+      "grid_thw": [
+        1,
+        16,
+        16
+      ],
+      "tokens": 64,
+      "shape": [
+        256,
+        1536
+      ],
+      "max_abs": 0.0,
+      "rmse": 0.0,
+      "threshold": 2.384185791015625e-07,
+      "status": "PASS"
+    }
+  ],
+  "checkpoint": "config sha256 93a4693fa9d8392fbfccd4b3c9873f4bfdcb14fdede978b123d07d19675efe99"
+}

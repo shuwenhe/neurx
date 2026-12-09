@@ -1,4 +1,5 @@
 #include "qwen35_vision_mlp.h"
+#include "qwen35_vision_observer.h"
 #include "qwen35_vision_patch.h"
 #include <cuda_bf16.h>
 #include <cuda_runtime.h>
@@ -18,7 +19,7 @@ __global__ void gelu(float* values,int n) {
 std::vector<float> qwen35_vision_mlp(const std::vector<float>& input,
     const std::vector<float>& w1,const std::vector<float>& b1,
     const std::vector<float>& w2,const std::vector<float>& b2,int hidden,int intermediate) {
-  auto result=qwen35_vision_patch_embed(input,w1,b1,hidden,intermediate);
+  std::vector<float> result; { VisionObserverScope scope(vision_observer_layer,"fc1");result=qwen35_vision_patch_embed(input,w1,b1,hidden,intermediate); }
   if(result.size()>size_t(INT_MAX))throw std::invalid_argument("vision MLP exceeds CUDA index limit");
   float* dev=nullptr;check(cudaMalloc(&dev,result.size()*sizeof(float)));
   try {
@@ -27,6 +28,6 @@ std::vector<float> qwen35_vision_mlp(const std::vector<float>& input,
     check(cudaMemcpy(result.data(),dev,result.size()*sizeof(float),cudaMemcpyDeviceToHost));
     check(cudaFree(dev));dev=nullptr;
   } catch (...) {if(dev)cudaFree(dev);throw;}
-  return qwen35_vision_patch_embed(result,w2,b2,intermediate,hidden);
+  { VisionObserverScope scope(vision_observer_layer,"fc2");return qwen35_vision_patch_embed(result,w2,b2,intermediate,hidden); }
 }
 }

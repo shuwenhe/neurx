@@ -1,0 +1,112 @@
+{
+  "scope": "20 explicit FP32-to-BF16 cases; NaN classification, not payload",
+  "tests": [
+    {
+      "test_case": "bf16_explicit_oracle",
+      "operator": "bf16_rne",
+      "input_shape": [
+        20
+      ],
+      "reference_type": "hand_authored_bits",
+      "max_abs_error": null,
+      "rmse": null,
+      "bound_violation_count": null,
+      "rounding_violation_count": 0,
+      "nonfinite_count": null,
+      "device_readback_mismatch": null,
+      "acceptance_status": "PASS"
+    },
+    {
+      "test_case": "norm1",
+      "operator": "norm1",
+      "input_shape": null,
+      "reference_type": null,
+      "max_abs_error": null,
+      "rmse": null,
+      "bound_violation_count": null,
+      "rounding_violation_count": null,
+      "nonfinite_count": null,
+      "device_readback_mismatch": null,
+      "acceptance_status": "NOT VERIFIED"
+    },
+    {
+      "test_case": "qkv",
+      "operator": "qkv",
+      "input_shape": null,
+      "reference_type": null,
+      "max_abs_error": null,
+      "rmse": null,
+      "bound_violation_count": null,
+      "rounding_violation_count": null,
+      "nonfinite_count": null,
+      "device_readback_mismatch": null,
+      "acceptance_status": "NOT VERIFIED"
+    },
+    {
+      "test_case": "production_device_readback",
+      "operator": "production_device_readback",
+      "input_shape": null,
+      "reference_type": null,
+      "max_abs_error": null,
+      "rmse": null,
+      "bound_violation_count": null,
+      "rounding_violation_count": null,
+      "nonfinite_count": null,
+      "device_readback_mismatch": null,
+      "acceptance_status": "NOT VERIFIED"
+    },
+    {
+      "test_case": "negative_controls_full",
+      "operator": "negative_controls_full",
+      "input_shape": null,
+      "reference_type": null,
+      "max_abs_error": null,
+      "rmse": null,
+      "bound_violation_count": null,
+      "rounding_violation_count": null,
+      "nonfinite_count": null,
+      "device_readback_mismatch": null,
+      "acceptance_status": "NOT VERIFIED"
+    },
+    {
+      "test_case": "cuda_memory_safety_full",
+      "operator": "cuda_memory_safety_full",
+      "input_shape": null,
+      "reference_type": null,
+      "max_abs_error": null,
+      "rmse": null,
+      "bound_violation_count": null,
+      "rounding_violation_count": null,
+      "nonfinite_count": null,
+      "device_readback_mismatch": null,
+      "acceptance_status": "NOT VERIFIED"
+    },
+    {
+      "test_case": "text_inference_regression",
+      "operator": "text_inference_regression",
+      "input_shape": null,
+      "reference_type": null,
+      "max_abs_error": null,
+      "rmse": null,
+      "bound_violation_count": null,
+      "rounding_violation_count": null,
+      "nonfinite_count": null,
+      "device_readback_mismatch": null,
+      "acceptance_status": "NOT VERIFIED"
+    },
+    {
+      "test_case": "full_layer0",
+      "operator": "full_layer0",
+      "input_shape": null,
+      "reference_type": null,
+      "max_abs_error": null,
+      "rmse": null,
+      "bound_violation_count": null,
+      "rounding_violation_count": null,
+      "nonfinite_count": null,
+      "device_readback_mismatch": null,
+      "acceptance_status": "NOT VERIFIED"
+    }
+  ],
+  "overall": "NOT VERIFIED"
+}
