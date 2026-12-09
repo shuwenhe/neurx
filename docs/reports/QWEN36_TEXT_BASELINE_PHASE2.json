@@ -1,0 +1,51 @@
+{
+  "baseline_type": "new versioned baseline; historical regression NOT VERIFIED",
+  "model": "/app/shuwen/model/Qwen3.6-35B-A3B",
+  "checkpoint_identity": {
+    "config.json": "93a4693fa9d8392fbfccd4b3c9873f4bfdcb14fdede978b123d07d19675efe99",
+    "model.safetensors.index.json": "41b9356101ebf8e7519e150dc811f80c4226e727301fbb032b890f006ed0be83",
+    "tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42"
+  },
+  "prompt": "Explain how a seed germinates.",
+  "configuration": "greedy; max_new_tokens=4",
+  "input_ids": [
+    "248045",
+    "846",
+    "198",
+    "814",
+    "20139",
+    "1204",
+    "264",
+    "10014",
+    "16731",
+    "1030",
+    "942",
+    "13",
+    "248046",
+    "198",
+    "248045",
+    "74455",
+    "198",
+    "248068",
+    "271",
+    "248069",
+    "271"
+  ],
+  "output_ids": [
+    "40098",
+    "16731",
+    "31039",
+    "369"
+  ],
+  "logit_statistics": [
+    "logits_nan=0 logits_inf=0 logits_min=-9.3125 logits_max=25.5 logits_mean=-0.655397 logits_rms=2.20077",
+    "logits_nan=0 logits_inf=0 logits_min=-13.25 logits_max=31.625 logits_mean=-2.50432 logits_rms=3.61121",
+    "logits_nan=0 logits_inf=0 logits_min=-10.375 logits_max=29.25 logits_mean=-1.48685 logits_rms=2.5654",
+    "logits_nan=0 logits_inf=0 logits_min=-10.875 logits_max=26.875 logits_mean=-1.11826 logits_rms=2.3326"
+  ],
+  "timing_line": "prompt_tokens=21 generated_tokens=4 prefill_s=18.3139 ttft_s=18.3147 decode_s=4.13214 tpot_s=1.37738 decode_tokens_per_s=0.726017 peak_rss_kib=359368",
+  "process_gpu_sampled_peak_mib": 11704,
+  "exit_code": 0,
+  "output": "Seed germination is\n",
+  "stderr_log": "/tmp/neurx_native_multimodal_phase2/text_baseline.stderr"
+}

@@ -1,0 +1,133 @@
+{
+  "process_exit": 0,
+  "metrics": [
+    "rmse=0.000645919 mae=0.0001654 rel_l2=0.000990036 cosine=1 nonfinite=0 worst=701 patches=4 output_tokens=1 output_hidden=2048 max_abs_error=0.0078125",
+    "rmse=0.000457427 mae=8.32795e-05 rel_l2=0.000783018 cosine=1 nonfinite=0 worst=701 patches=8 output_tokens=2 output_hidden=2048 max_abs_error=0.0078125",
+    "rmse=0.00032345 mae=4.16397e-05 rel_l2=0.000535537 cosine=1 nonfinite=0 worst=701 patches=16 output_tokens=4 output_hidden=2048 max_abs_error=0.0078125",
+    "rmse=0.000329555 mae=4.26263e-05 rel_l2=0.000566856 cosine=1 nonfinite=0 worst=701 patches=64 output_tokens=16 output_hidden=2048 max_abs_error=0.0078125"
+  ],
+  "full_acceptance": "NOT VERIFIED",
+  "scope": "same deterministic synthetic input; independent CPU staged BF16/FP64 vs production; device weight audit and five finite-fixture fault controls; independent real-image continuous CPU/GPU encoder chain; full merger acceptance remains incomplete",
+  "checkpoint_binding_device": {
+    "tensors": 6,
+    "mismatch": 0,
+    "manifest": [
+      {
+        "name": "model.visual.merger.norm.weight",
+        "shape": [
+          1152
+        ],
+        "dtype": "BF16",
+        "shard": "model-00002-of-00026.safetensors",
+        "offset": 1276055728,
+        "length": 2304,
+        "sha256": "1ffbb5f15f6abef176906210dca8717eff6ff011b2df64998f3b9ba3f6a46a74"
+      },
+      {
+        "name": "model.visual.merger.norm.bias",
+        "shape": [
+          1152
+        ],
+        "dtype": "BF16",
+        "shard": "model-00002-of-00026.safetensors",
+        "offset": 1276053424,
+        "length": 2304,
+        "sha256": "38ba62dfb874aaf0298f61b74d422bf7c54ca3cf48833c3f2b296a808b3ebe93"
+      },
+      {
+        "name": "model.visual.merger.linear_fc1.weight",
+        "shape": [
+          4608,
+          4608
+        ],
+        "dtype": "BF16",
+        "shard": "model-00001-of-00026.safetensors",
+        "offset": 3934858016,
+        "length": 42467328,
+        "sha256": "dd8201c432c833e31ebe6851974cb157ee9fd5e5210caa58fcfda26bcdf09b4a"
+      },
+      {
+        "name": "model.visual.merger.linear_fc1.bias",
+        "shape": [
+          4608
+        ],
+        "dtype": "BF16",
+        "shard": "model-00002-of-00026.safetensors",
+        "offset": 1276040112,
+        "length": 9216,
+        "sha256": "09af5ea70f91fc9457342c01878c02b974758f6782fcc6eab4ced5b9db3bc88b"
+      },
+      {
+        "name": "model.visual.merger.linear_fc2.weight",
+        "shape": [
+          2048,
+          4608
+        ],
+        "dtype": "BF16",
+        "shard": "model-00001-of-00026.safetensors",
+        "offset": 3977325344,
+        "length": 18874368,
+        "sha256": "9f67df858e941927bf180459ed5e42fcc6d409935983d5071210b5d7b3a4c87d"
+      },
+      {
+        "name": "model.visual.merger.linear_fc2.bias",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "shard": "model-00002-of-00026.safetensors",
+        "offset": 1276049328,
+        "length": 4096,
+        "sha256": "9bdc756ae5ac278a28cbcfe0170dcadffe563816a279f731bb2af4b090dc9d5d"
+      }
+    ]
+  },
+  "fault_screen": {
+    "tests": {
+      "baseline": {
+        "process_exit": 0,
+        "assertion_exit": 0,
+        "worst_relative_l2": 0.000990036,
+        "worst_max_abs": 0.0078125,
+        "detected": true
+      },
+      "merge_order": {
+        "process_exit": 0,
+        "assertion_exit": 1,
+        "worst_relative_l2": 0.372287,
+        "worst_max_abs": 2.04297,
+        "detected": true
+      },
+      "norm_after_group": {
+        "process_exit": 0,
+        "assertion_exit": 1,
+        "worst_relative_l2": 0.00357836,
+        "worst_max_abs": 0.015625,
+        "detected": true
+      },
+      "gelu_tanh": {
+        "process_exit": 0,
+        "assertion_exit": 1,
+        "worst_relative_l2": 0.00181976,
+        "worst_max_abs": 0.015625,
+        "detected": true
+      },
+      "weight_layout": {
+        "process_exit": 0,
+        "assertion_exit": 1,
+        "worst_relative_l2": 1.22691,
+        "worst_max_abs": 5.20312,
+        "detected": true
+      },
+      "missing_bias": {
+        "process_exit": 0,
+        "assertion_exit": 1,
+        "worst_relative_l2": 0.0243598,
+        "worst_max_abs": 0.46875,
+        "detected": true
+      }
+    },
+    "detected": 5,
+    "scope": "fixed synthetic inputs; CPU BF16-stage diagnostic; thresholds are structural screens, not proof of numerical acceptance"
+  }
+}

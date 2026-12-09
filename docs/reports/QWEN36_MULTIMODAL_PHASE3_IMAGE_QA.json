@@ -1,0 +1,195 @@
+{
+  "git_head": "2c8934d74bec41aed751599446b92def081d5322",
+  "model": "/app/shuwen/model/Qwen3.6-35B-A3B",
+  "checkpoint_identity": {
+    "config.json": "93a4693fa9d8392fbfccd4b3c9873f4bfdcb14fdede978b123d07d19675efe99",
+    "model.safetensors.index.json": "41b9356101ebf8e7519e150dc811f80c4226e727301fbb032b890f006ed0be83",
+    "tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42"
+  },
+  "experimental_image_qa": "COMPLETED",
+  "semantic_image_qa_acceptance": "NOT VERIFIED",
+  "production_readiness": "NOT VERIFIED",
+  "cases": [
+    {
+      "case": "red",
+      "image": "/tmp/neurx_native_multimodal_phase2/red.png",
+      "image_sha256": "ba7fc9794d3db90790d76cdf0b4faf0a1b66ff8acc685667ffb318c06e6d66b6",
+      "prompt": "What is the dominant color in this image? Answer with one word.",
+      "expected": "red",
+      "output": "red",
+      "exit_code": 0,
+      "stderr": "image_preprocess_s=0.006392\nvision_s=1.94158 weight_binding_s=11.3993 tracked_device_bytes=12143819552\ncpp_first_token_s=78.7467 prompt_tokens=92 generated_tokens=1 prefill_s=64.8757 ttft_s=64.8785 decode_s=1.71041 decode_tokens_per_s=0.584655 session_tokens=93\n",
+      "process_gpu_sampled_peak_mib": null
+    },
+    {
+      "case": "green",
+      "image": "/tmp/neurx_native_multimodal_phase2/green.png",
+      "image_sha256": "543a15673b2c8ef13c26a733fd92a07264535e2c7258d0b036b5444e896e341a",
+      "prompt": "What is the dominant color in this image? Answer with one word.",
+      "expected": "green",
+      "output": "green",
+      "semantic_match": true,
+      "exit_code": 0,
+      "process_gpu_sampled_peak_mib": 11704,
+      "wall_s": 74.889809504999,
+      "stderr": "image_preprocess_s=0.028252\nvision_s=1.91857 weight_binding_s=8.28227 tracked_device_bytes=12143819552\ncpp_first_token_s=71.857 prompt_tokens=92 generated_tokens=1 prefill_s=61.1056 ttft_s=61.1081 decode_s=1.80799 decode_tokens_per_s=0.553099 session_tokens=93\n"
+    },
+    {
+      "case": "blue",
+      "image": "/tmp/neurx_native_multimodal_phase2/blue.png",
+      "image_sha256": "3c5a92cecb3f7b408eac12b8c09edad458f89e6f4bbc548391830068bdf88505",
+      "prompt": "What is the dominant color in this image? Answer with one word.",
+      "expected": "blue",
+      "output": "blue",
+      "semantic_match": true,
+      "exit_code": 0,
+      "process_gpu_sampled_peak_mib": 11704,
+      "wall_s": 77.73925595000037,
+      "stderr": "image_preprocess_s=0.028728\nvision_s=1.90311 weight_binding_s=9.38334 tracked_device_bytes=12143819552\ncpp_first_token_s=74.9195 prompt_tokens=92 generated_tokens=1 prefill_s=63.2347 ttft_s=63.2354 decode_s=1.65848 decode_tokens_per_s=0.602963 session_tokens=93\n"
+    },
+    {
+      "case": "circle",
+      "image": "/tmp/neurx_native_multimodal_phase2/circle.png",
+      "image_sha256": "98a276ee9558eea05d04229e46286f77c5d53d59a48ec8b5174345483019b993",
+      "prompt": "What is the main black shape in this image? Answer with one word.",
+      "expected": "circle",
+      "output": "circle",
+      "semantic_match": true,
+      "exit_code": 0,
+      "process_gpu_sampled_peak_mib": 11704,
+      "wall_s": 79.89063274200089,
+      "stderr": "image_preprocess_s=0.010232\nvision_s=1.94453 weight_binding_s=9.82461 tracked_device_bytes=12143819552\ncpp_first_token_s=77.6081 prompt_tokens=93 generated_tokens=1 prefill_s=65.2503 ttft_s=65.2511 decode_s=1.50593 decode_tokens_per_s=0.664043 session_tokens=94\n"
+    },
+    {
+      "case": "square",
+      "image": "/tmp/neurx_native_multimodal_phase2/square.png",
+      "image_sha256": "cf07af478bd3ddfe67aaec0eb7e960922cedfede7a387cc487997f636752c6d1",
+      "prompt": "What is the main black shape in this image? Answer with one word.",
+      "expected": "square",
+      "output": "square",
+      "semantic_match": true,
+      "exit_code": 0,
+      "process_gpu_sampled_peak_mib": 11704,
+      "wall_s": 79.67001355499815,
+      "stderr": "image_preprocess_s=0.016283\nvision_s=1.8949 weight_binding_s=7.85356 tracked_device_bytes=12143819552\ncpp_first_token_s=77.3744 prompt_tokens=93 generated_tokens=1 prefill_s=67.0852 ttft_s=67.0859 decode_s=1.39527 decode_tokens_per_s=0.716709 session_tokens=94\n"
+    },
+    {
+      "case": "triangle",
+      "image": "/tmp/neurx_native_multimodal_phase2/triangle.png",
+      "image_sha256": "0bebb3048507c5f0a676f7f99354c98de08ea5d6d9be730e8a6237ad380a2741",
+      "prompt": "What is the main black shape in this image? Answer with one word.",
+      "expected": "triangle",
+      "output": "triangle",
+      "semantic_match": true,
+      "exit_code": 0,
+      "process_gpu_sampled_peak_mib": 11704,
+      "wall_s": 71.51863258799858,
+      "stderr": "image_preprocess_s=0.006584\nvision_s=1.8874 weight_binding_s=8.16003 tracked_device_bytes=12143819552\ncpp_first_token_s=69.478 prompt_tokens=93 generated_tokens=1 prefill_s=58.982 ttft_s=58.9829 decode_s=1.51261 decode_tokens_per_s=0.661107 session_tokens=94\n"
+    },
+    {
+      "case": "text",
+      "image": "/app/shuwen/neurx/artifact/acceptance/qwen35_vision/text_card.jpg",
+      "image_sha256": "05f6d0f407ce1485b7cb5258c54a0e7bbc00c37de62a824b6f615a60b619d434",
+      "prompt": "Read the text in this image.",
+      "expected": "BLUE 42",
+      "output": "blue42",
+      "semantic_match": false,
+      "exit_code": 0,
+      "process_gpu_sampled_peak_mib": 11704,
+      "wall_s": 66.78629761499906,
+      "stderr": "image_preprocess_s=0.012666\nvision_s=1.86459 weight_binding_s=7.95664 tracked_device_bytes=12143819552\ncpp_first_token_s=61.6079 prompt_tokens=76 generated_tokens=3 prefill_s=51.2662 ttft_s=51.2684 decode_s=4.13497 decode_tokens_per_s=0.72552 session_tokens=79\n"
+    },
+    {
+      "case": "scene",
+      "image": "/usr/share/backgrounds/Clouds_by_Tibor_Mokanszki.jpg",
+      "image_sha256": "745b1e5329d71dd79e4fcfae346922f0b3653b130da00590b7abe56349f264f5",
+      "prompt": "Describe the main objects in this image.",
+      "expected": null,
+      "output": "The main objects in this image are:\n\n1. **Two weathered wooden posts** – These",
+      "semantic_match": null,
+      "exit_code": 0,
+      "process_gpu_sampled_peak_mib": 11704,
+      "wall_s": 91.30328108800313,
+      "stderr": "image_preprocess_s=0.237629\nvision_s=1.83363 weight_binding_s=9.11933 tracked_device_bytes=12143819552\ncpp_first_token_s=73.1613 prompt_tokens=82 generated_tokens=20 prefill_s=61.6475 ttft_s=61.6503 decode_s=17.0283 decode_tokens_per_s=1.11579 session_tokens=101\n"
+    }
+  ],
+  "causality": {
+    "log": "/tmp/neurx_native_multimodal_phase2/causality.stdout",
+    "production_observation_log": "/tmp/neurx_native_multimodal_phase2/causality.stderr",
+    "red_blue_max_logit_difference": 10.5625,
+    "red_zero_max_logit_difference": 9.84375,
+    "red_permuted_max_logit_difference": 10.25,
+    "red_text_only_max_logit_difference": 17.6875,
+    "red_token": 2438,
+    "blue_token": 6105,
+    "zero_token": 5068,
+    "permuted_token": 3565,
+    "text_only_token": 18978,
+    "permutation": "reverse complete flattened visual embedding; token and channel order both change",
+    "text_only_caveat": "different sequence and positions"
+  },
+  "encoder_independent_cpu_gpu": {
+    "grid": [
+      1,
+      10,
+      22
+    ],
+    "shape": [
+      55,
+      2048
+    ],
+    "relative_l2": 0.02831313875,
+    "cosine": 0.9996148985,
+    "max_absolute_error": 0.10546875,
+    "layer26_max_absolute_error": 928,
+    "nonfinite": 0,
+    "log": "/tmp/neurx_native_multimodal_phase2/encoder_cpu_compare.log"
+  },
+  "notes": [
+    "OCR exact mismatch; whitespace/case normalized match",
+    "scene output truncated at 20 tokens; post material unconfirmed",
+    "CUDA memory is sampled process usage, not allocation peak",
+    "full QA memcheck interrupted after nearly six minutes, no final result",
+    "MRoPE official parity and complete decode state unverified"
+  ],
+  "sanitizer": {
+    "merger": {
+      "memcheck": "0 errors",
+      "initcheck": "0 errors"
+    },
+    "real_encoder": {
+      "memcheck": "0 errors",
+      "initcheck": "0 errors"
+    },
+    "multimodal_prefill": {
+      "memcheck": "0 errors",
+      "initcheck": "0 errors"
+    },
+    "full_image_qa": {
+      "memcheck": "INTERRUPTED after nearly six minutes; NOT VERIFIED",
+      "initcheck": "INTERRUPTED before completion; NOT VERIFIED"
+    },
+    "logs_directory": "/tmp/neurx_native_multimodal_phase2"
+  },
+  "acceptance": {
+    "preprocessing": "NOT VERIFIED",
+    "merger": "NOT VERIFIED",
+    "full_encoder_numerical": "NOT VERIFIED",
+    "multimodal_prefill": "NOT VERIFIED",
+    "experimental_image_qa": "COMPLETED",
+    "semantic_image_qa": "NOT VERIFIED",
+    "memory_safety": "NOT VERIFIED",
+    "historical_text_regression": "NOT VERIFIED",
+    "production_readiness": "NOT VERIFIED"
+  },
+  "automated_gate": {
+    "target": "make qwen36-image-qa-acceptance",
+    "tested_process_exit": 0,
+    "script_exit": 2,
+    "gnu_make_exit": 2,
+    "scoped_smoke": "PASS",
+    "full_acceptance": "NOT VERIFIED",
+    "log": "/tmp/neurx_native_multimodal_phase2/image_qa_make.log"
+  },
+  "text_baseline": "QWEN36_TEXT_BASELINE_PHASE2.json"
+}

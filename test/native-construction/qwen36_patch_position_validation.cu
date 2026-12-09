@@ -1,0 +1,15 @@
+#include "../../backend/platform/cuda/qwen35_vision_patch.h"
+#include "../../backend/platform/cuda/qwen35_vision_position.h"
+#include "../../src/runtime/model/qwen35_vision_binding.h"
+#include <algorithm>
+#include <cmath>
+#include <cstdint>
+#include <cstring>
+#include <iostream>
+#include <iomanip>
+#include <vector>
+using F=std::vector<float>;using neurx::runtime::model::TensorSlice;
+float bf(float x){uint32_t b;memcpy(&b,&x,4);b+=0x7fff+((b>>16)&1);b&=0xffff0000u;memcpy(&x,&b,4);return x;}
+F read(const TensorSlice&s){std::vector<uint16_t> a(s.size()/2);s.copy(0,a.data(),s.size());F r(a.size());for(size_t i=0;i<a.size();++i){uint32_t b=uint32_t(a[i])<<16;memcpy(&r[i],&b,4);}return r;}
+void metrics(const char*name,const F&a,const F&b){double max=0,sq=0,aa=0,bb=0,dot=0,ab=0;size_t bad=0,worst=0,bins[4]={};for(size_t i=0;i<a.size();++i){if(!std::isfinite(a[i])||!std::isfinite(b[i])){bad++;continue;}double d=std::abs(double(a[i])-b[i]);if(d>max){max=d;worst=i;}sq+=d*d;ab+=d;aa+=double(a[i])*a[i];bb+=double(b[i])*b[i];dot+=double(a[i])*b[i];uint32_t u,v;memcpy(&u,&a[i],4);memcpy(&v,&b[i],4);int x=u>>16,y=v>>16;x=x&32768?32768-(x&32767):32768+x;y=y&32768?32768-(y&32767):32768+y;bins[std::min(3,std::abs(x-y))]++;}std::cout<<std::setprecision(10)<<"stage="<<name<<" shape="<<a.size()<<" max_abs="<<max<<" rmse="<<sqrt(sq/a.size())<<" mae="<<ab/a.size()<<" rel_l2="<<sqrt(sq/aa)<<" cosine="<<dot/sqrt(aa*bb)<<" nonfinite="<<bad<<" worst="<<worst<<" ulp="<<bins[0]<<","<<bins[1]<<","<<bins[2]<<","<<bins[3]<<"\n";if(bad)throw std::runtime_error("nonfinite");}
+int main(int argc,char**argv){if(argc!=2)return 2;auto m=neurx::runtime::model::Qwen35VisionBinding::open(argv[1]);auto w=read(m.tensor("patch_embed.proj.weight")),b=read(m.tensor("patch_embed.proj.bias")),pos=read(m.tensor("pos_embed.weight"));int h=1152,width=1536,side=48;for(auto grid:std::vector<std::pair<int,int>>{{2,4},{4,2}}){int gh=grid.first,gw=grid.second,n=gh*gw;F x(size_t(n)*width);for(size_t i=0;i<x.size();++i)x[i]=bf(float(int((i*29+13)%255)-127)/128);auto gpu=neurx::cuda::hybrid::qwen35_vision_patch_embed(x,w,b,width,h);F cpu(size_t(n)*h);for(int t=0;t<n;t++)for(int j=0;j<h;j++){double sum=0;for(int i=0;i<width;i++)sum+=double(x[t*width+i])*w[size_t(j)*width+i];cpu[t*h+j]=bf(float(sum+b[j]));}std::cout<<"grid="<<gh<<"x"<<gw<<" ";metrics("patch",cpu,gpu);auto gp=neurx::cuda::hybrid::qwen35_vision_add_positions(m,gpu,gh,gw);F cp(cpu.size());for(int gy=0;gy<gh;gy+=2)for(int gx=0;gx<gw;gx+=2)for(int iy=0;iy<2;iy++)for(int ix=0;ix<2;ix++){int row=((gy/2)*(gw/2)+gx/2)*4+iy*2+ix;double py=double(gy+iy)*(side-1)/(gh-1),px=double(gx+ix)*(side-1)/(gw-1);int y0=int(py),x0=int(px),y1=std::min(y0+1,side-1),x1=std::min(x0+1,side-1);double dy=py-y0,dx=px-x0;for(int j=0;j<h;j++){double v=(1-dy)*(1-dx)*pos[(y0*side+x0)*h+j]+(1-dy)*dx*pos[(y0*side+x1)*h+j]+dy*(1-dx)*pos[(y1*side+x0)*h+j]+dy*dx*pos[(y1*side+x1)*h+j];cp[row*h+j]=bf(cpu[row*h+j]+bf(float(v)));}}std::cout<<"grid="<<gh<<"x"<<gw<<" ";metrics("position_chain",cp,gp);}return 0;}

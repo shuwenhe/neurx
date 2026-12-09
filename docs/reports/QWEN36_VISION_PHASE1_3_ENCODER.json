@@ -1,0 +1,56 @@
+{
+  "results": {
+    "synthetic": {
+      "image_sha256": "617f433a8f69e44127e3acc7fb530fa4c471dd137d4e530457785ef59d2c0e9b",
+      "grid": [
+        2,
+        2
+      ],
+      "preprocessing_min_max_pixels": 1024,
+      "process_exit": 0,
+      "output": "grid=2x2 patches=4 layers=27 tokens=1 hidden=2048 elements=2048 min=-0.306640625 max=1.1640625 mean=0.00143516575918 rms=0.0723017137604 nan=0 inf=0 host_ms=1688.658674 gpu_free_before=14548729856 gpu_free_after=14550695936"
+    },
+    "real": {
+      "image_sha256": "05f6d0f407ce1485b7cb5258c54a0e7bbc00c37de62a824b6f615a60b619d434",
+      "grid": [
+        2,
+        2
+      ],
+      "preprocessing_min_max_pixels": 1024,
+      "process_exit": 0,
+      "output": "grid=2x2 patches=4 layers=27 tokens=1 hidden=2048 elements=2048 min=-0.47265625 max=0.85546875 mean=0.00259320152691 rms=0.0742447775263 nan=0 inf=0 host_ms=1692.785696 gpu_free_before=14554955776 gpu_free_after=14731182080"
+    }
+  },
+  "experimental_execution": "COMPLETED",
+  "numerical_acceptance": "NOT VERIFIED",
+  "preprocessing": "experimental 32x32; official numerical parity not established",
+  "full_encoder_numerical_acceptance": "NOT VERIFIED",
+  "patch_merger": "executed as part of encoder; full numerical acceptance NOT VERIFIED",
+  "real_image_qa": "NOT RUN",
+  "source": "https://raw.githubusercontent.com/huggingface/transformers/main/src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py",
+  "sanitizer": {
+    "memcheck": "0 errors",
+    "initcheck": "0 errors"
+  },
+  "phase2_real_image_update": {
+    "grid": [
+      1,
+      10,
+      22
+    ],
+    "patches": 220,
+    "visual_tokens": 55,
+    "cpu_gpu_independent_from_original_input": true,
+    "layers": 27,
+    "merged_shape": [
+      55,
+      2048
+    ],
+    "merged_relative_l2": 0.02831313875,
+    "merged_cosine": 0.9996148985,
+    "layer26_max_absolute_error": 928,
+    "target_fc2_isolation_log": "/tmp/neurx_native_multimodal_phase2/encoder_real_fc2.log",
+    "numerical_acceptance": "NOT VERIFIED",
+    "qa_report": "QWEN36_MULTIMODAL_PHASE3_IMAGE_QA.md"
+  }
+}

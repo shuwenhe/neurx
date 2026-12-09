@@ -1,0 +1,10 @@
+#include "../../backend/platform/cuda/qwen35_vision_encoder.h"
+#include <cuda_runtime.h>
+#include <chrono>
+#include <cmath>
+#include <fstream>
+#include <iomanip>
+#include <iostream>
+#include <limits>
+#include <vector>
+int main(int argc,char**argv){if(argc!=3)return 2;try{std::ifstream f(argv[2],std::ios::binary);char magic[8];uint32_t gh,gw,w;f.read(magic,8);f.read((char*)&gh,4);f.read((char*)&gw,4);f.read((char*)&w,4);if(!f||std::string(magic,8)!="NQ35VIS1"||w!=1536||gh==0||gw==0||gh*gw>1024)throw std::runtime_error("invalid patch header");std::vector<float> x(size_t(gh)*gw*w);if(!f.read((char*)x.data(),x.size()*4))throw std::runtime_error("truncated input");neurx::cuda::hybrid::Qwen35VisionEncoder enc(argv[1]);auto c=enc.config();if(c.hidden_size!=1152||c.depth!=27||c.num_heads!=16||c.intermediate_size!=4304||c.patch_size!=16||c.temporal_patch_size!=2||c.spatial_merge_size!=2||c.out_hidden_size!=2048)throw std::runtime_error("unexpected config");size_t before,total;cudaMemGetInfo(&before,&total);int layers=0;auto t=std::chrono::steady_clock::now();auto y=enc.encode(x,gh,gw,[&](size_t i,const std::vector<float>&v){if(i!=size_t(layers++)||v.size()!=size_t(gh)*gw*1152)throw std::runtime_error("layer shape");for(float z:v)if(!std::isfinite(z))throw std::runtime_error("layer nonfinite");});double ms=std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-t).count(),sum=0,sq=0;float lo=INFINITY,hi=-INFINITY;size_t nan=0,inf=0;for(float v:y){nan+=std::isnan(v);inf+=std::isinf(v);lo=std::min(lo,v);hi=std::max(hi,v);sum+=v;sq+=double(v)*v;}size_t after;cudaMemGetInfo(&after,&total);std::cout<<std::setprecision(12)<<"grid="<<gh<<"x"<<gw<<" patches="<<gh*gw<<" layers="<<layers<<" tokens="<<y.size()/2048<<" hidden=2048 elements="<<y.size()<<" min="<<lo<<" max="<<hi<<" mean="<<sum/y.size()<<" rms="<<std::sqrt(sq/y.size())<<" nan="<<nan<<" inf="<<inf<<" host_ms="<<ms<<" gpu_free_before="<<before<<" gpu_free_after="<<after<<"\n";return layers==27&&y.size()==size_t(gh)*gw/4*2048&&!nan&&!inf?0:1;}catch(const std::exception&e){std::cerr<<e.what()<<'\n';return 1;}}

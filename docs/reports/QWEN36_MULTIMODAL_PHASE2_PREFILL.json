@@ -1,0 +1,16 @@
+{
+  "scoped_test": "PASS",
+  "full_acceptance": "NOT VERIFIED",
+  "process_exit": 0,
+  "output": "no_image rejected=1\nwrong_token rejected=1\ninvalid_grid rejected=1\nwrong_dimension rejected=1\nunbound_image_token rejected=1\nvalid_logits=248320 nonfinite=0 length=3 rejected=5\nreset_length=0\n",
+  "scope": "five invalid spans, one valid prefill and reset; full MRoPE/logit parity remains unverified",
+  "causality_lines": [
+    "case=red token=2438 text= red logit_max_abs=0 logit_rmse=0 logit_rel_l2=0 logit_cosine=1 vocab=248320 nonfinite=0 prefill_ms=60070.068162",
+    "case=blue token=6105 text= blue logit_max_abs=10.5625 logit_rmse=1.1328754482 logit_rel_l2=0.291529559755 logit_cosine=0.959238599507 vocab=248320 nonfinite=0 prefill_ms=55793.623989",
+    "case=zero token=5068 text= Black logit_max_abs=9.84375 logit_rmse=1.56555596446 logit_rel_l2=0.402873803836 logit_cosine=0.915258106887 vocab=248320 nonfinite=0 prefill_ms=47944.421196",
+    "case=permuted token=3565 text= black logit_max_abs=10.25 logit_rmse=1.75760589182 logit_rel_l2=0.452295150959 logit_cosine=0.894375408891 vocab=248320 nonfinite=0 prefill_ms=51182.934129",
+    "case=text_only token=18978 text=Green logit_max_abs=17.6875 logit_rmse=2.41281974115 logit_rel_l2=0.620905217797 logit_cosine=0.786239335034 vocab=248320 nonfinite=0 prefill_ms=20005.61353"
+  ],
+  "visual_embedding_mismatch": 0,
+  "position_numeric_acceptance": "NOT VERIFIED"
+}

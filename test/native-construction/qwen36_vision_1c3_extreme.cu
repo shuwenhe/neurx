@@ -1,0 +1,8 @@
+#include "../../backend/platform/cuda/qwen35_vision_attention.cu"
+#include <algorithm>
+#include <cmath>
+#include <iostream>
+#include <stdexcept>
+#include <vector>
+void ck(cudaError_t e){if(e!=cudaSuccess)throw std::runtime_error(cudaGetErrorString(e));}
+int main(){constexpr int n=4,heads=16,dim=72,h=heads*dim;bool ok=true;for(int t=0;t<3;++t){std::vector<float>x(size_t(n)*3*h,0);for(int r=0;r<n;++r)for(int hd=0;hd<heads;++hd)for(int j=0;j<dim;++j){x[size_t(r)*3*h+hd*dim+j]=1.f;float key=t==0?(r==0?32.f:r==1?-32.f:0.f):t==1?-32.f:(0.5f);x[size_t(r)*3*h+h+hd*dim+j]=key;x[size_t(r)*3*h+2*h+hd*dim+j]=float(r)/4.f;}float *dq,*ds,*do_;ck(cudaMalloc(&dq,x.size()*4));ck(cudaMalloc(&ds,size_t(n)*heads*n*4));ck(cudaMalloc(&do_,size_t(n)*h*4));ck(cudaMemcpy(dq,x.data(),x.size()*4,cudaMemcpyHostToDevice));neurx::cuda::hybrid::attention<<<1,128>>>(dq,ds,do_,n,h,heads,dim);ck(cudaGetLastError());std::vector<float> out(size_t(n)*h),scores(size_t(n)*heads*n);ck(cudaMemcpy(out.data(),do_,out.size()*4,cudaMemcpyDeviceToHost));ck(cudaMemcpy(scores.data(),ds,scores.size()*4,cudaMemcpyDeviceToHost));size_t bad=0;float expected=t==0?0.f:0.375f;for(float v:out)bad+=!std::isfinite(v)||std::abs(v-expected)>0.00001f;for(float s:scores)bad+=!std::isfinite(s);for(int r=0;r<n*heads;++r){auto start=scores.begin()+r*n;if(t==0)bad+=std::max_element(start,start+n)!=start;else for(int k=1;k<n;++k)bad+=start[k]!=start[0];}std::cout<<"case="<<(t==0?"dominant_mixed":t==1?"equal_large_negative":"equal_positive")<<" mismatch="<<bad<<'\n';ok&=bad==0;ck(cudaFree(dq));ck(cudaFree(ds));ck(cudaFree(do_));}return ok?0:1;}

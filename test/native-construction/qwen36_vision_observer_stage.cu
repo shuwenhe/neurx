@@ -1,0 +1,8 @@
+#include "../../backend/platform/cuda/qwen35_vision_observer.h"
+#include "../../backend/platform/cuda/qwen35_vision_block.h"
+#include <iostream>
+#include <iomanip>
+#include <cstring>
+#include <map>
+using namespace neurx::cuda::hybrid;
+int main(int argc,char**argv){if(argc!=2)return 2;auto m=neurx::runtime::model::Qwen35VisionBinding::open(argv[1]);std::vector<float>x(64*1152);for(size_t i=0;i<x.size();++i)x[i]=float(int((i*37+2*53)%257)-128)/128.f;std::map<std::string,float> target;VisionObserver o;o.select=[](size_t l,const char*op,const char*s,size_t){return l==0&&((std::string(op)=="attention"&&std::string(s)=="av_output")||(std::string(op)=="projection"&&(std::string(s)=="gemm_pre_bias"||std::string(s)=="output")));};o.capture=[&](size_t,const char*op,const char*s,const std::vector<float>&v,size_t rows,size_t cols){if(rows!=64||cols!=1152)throw std::runtime_error("unexpected shape");auto key=std::string(op)+"."+s;if(target.count(key))throw std::runtime_error("duplicate stage");target[key]=v[35725];};auto plain=qwen35_vision_block(m,0,x,8,8);{VisionObserverGuard g(&o);auto observed=qwen35_vision_block(m,0,x,8,8);if(plain.size()!=observed.size()||std::memcmp(plain.data(),observed.data(),plain.size()*sizeof(float)))throw std::runtime_error("bitwise output mismatch");}for(auto&v:target){uint32_t bits;memcpy(&bits,&v.second,4);std::cout<<v.first<<"="<<std::setprecision(12)<<v.second<<" bits=0x"<<std::hex<<bits<<std::dec<<"\n";}std::cout<<"stage_count="<<target.size()<<" output_bitwise_equal=1\n";return target.size()==3&&target.count("attention.av_output")&&target.count("projection.gemm_pre_bias")&&target.count("projection.output")?0:1;}

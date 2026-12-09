@@ -1,4 +1,5 @@
 #include "qwen35_vision_patch.h"
+#include "qwen35_vision_observer.h"
 #include <cublas_v2.h>
 #include <cuda_bf16.h>
 #include <cuda_runtime.h>
@@ -50,9 +51,12 @@ std::vector<float> qwen35_vision_patch_embed(const std::vector<float>& pixels,
   check(cudaMemcpy(db.ptr,bias.data(),bias.size()*sizeof(float),cudaMemcpyHostToDevice));
   round_bf16<<<(pixels.size()+255)/256,256>>>(dp.ptr,int(pixels.size()));
   round_bf16<<<(weights.size()+255)/256,256>>>(dw.ptr,int(weights.size()));check(cudaGetLastError());
+  observe_vision_device("input",dp.ptr,rows,width);observe_vision_device("weight",dw.ptr,hidden,width);observe_vision_device("bias",db.ptr,1,hidden);
   Blas blas;const float alpha=1.0f,beta=0.0f;
   check_blas(cublasSgemm(blas.handle,CUBLAS_OP_T,CUBLAS_OP_N,hidden,int(rows),width,&alpha,dw.ptr,width,dp.ptr,width,&beta,dout.ptr,hidden));
+  observe_vision_device("gemm_pre_bias",dout.ptr,rows,hidden);
   add_bias<<<(output_size+255)/256,256>>>(dout.ptr,db.ptr,int(output_size),hidden);check(cudaGetLastError());
+  observe_vision_device("output",dout.ptr,rows,hidden);
   std::vector<float> result(output_size);
   check(cudaMemcpy(result.data(),dout.ptr,output_size*sizeof(float),cudaMemcpyDeviceToHost));
   if(!std::all_of(result.begin(),result.end(),[](float x){return std::isfinite(x);}))throw std::runtime_error("nonfinite vision patch projection");

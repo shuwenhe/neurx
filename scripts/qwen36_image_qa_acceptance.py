@@ -1,0 +1,7 @@
+#!/usr/bin/env python3
+"""Rebuild and run one native image-QA smoke case; full acceptance remains open."""
+import json,pathlib,subprocess,sys
+from PIL import Image
+root=pathlib.Path(__file__).resolve().parents[1];out=pathlib.Path('/tmp/neurx_native_multimodal_phase2/image_qa_gate');out.mkdir(parents=True,exist_ok=True);binary=out/'qwen35_vision_chat';model='/app/shuwen/model/Qwen3.6-35B-A3B';r=subprocess.run(['make',str(binary),f'QWEN35_NATIVE_DIR={out}','QWEN35_CUDA_ARCH=sm_89'],cwd=root,text=True,capture_output=True);(out/'build.log').write_text(r.stdout+r.stderr)
+if r.returncode:print('FAIL build');sys.exit(1)
+image=out/'red.png';Image.new('RGB',(256,256),(255,0,0)).save(image);cmd=[sys.executable,'scripts/qwen35_image_chat.py',str(image),'--model',model,'--max-new-tokens','8','--max-pixels','65536','--binary',str(binary)];r=subprocess.run(cmd,cwd=root,input='What is the dominant color in this image? Answer with one word.\n',text=True,capture_output=True);(out/'run.stdout').write_text(r.stdout);(out/'run.stderr').write_text(r.stderr);ok=r.returncode==0 and 'red' in r.stdout.lower();result={'scoped_smoke':'PASS' if ok else 'FAIL','full_acceptance':'NOT VERIFIED' if ok else 'FAIL','process_exit':r.returncode,'output':r.stdout.strip(),'stderr':r.stderr,'scope':'single red image; broader semantic, causal and safety acceptance not covered by this target'};(out/'result.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result,indent=2));sys.exit(2 if ok else 1)

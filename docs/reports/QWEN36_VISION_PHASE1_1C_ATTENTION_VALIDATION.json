@@ -1,0 +1,126 @@
+{
+  "measurements": [
+    {
+      "operator": "rope_bf16_reference",
+      "elements": 13824,
+      "max_abs_error": 0.0,
+      "rmse": 0.0,
+      "mean_abs_error": 0.0,
+      "max_relative_error": "0",
+      "nonfinite_count": 0
+    },
+    {
+      "operator": "rope_attention_chain",
+      "elements": 4608,
+      "max_abs_error": 0.0,
+      "rmse": 0.0,
+      "mean_abs_error": 0.0,
+      "max_relative_error": "0",
+      "nonfinite_count": 0
+    },
+    {
+      "operator": "rope_bf16_reference",
+      "elements": 27648,
+      "max_abs_error": 0.0,
+      "rmse": 0.0,
+      "mean_abs_error": 0.0,
+      "max_relative_error": "0",
+      "nonfinite_count": 0
+    },
+    {
+      "operator": "rope_attention_chain",
+      "elements": 9216,
+      "max_abs_error": 0.0,
+      "rmse": 0.0,
+      "mean_abs_error": 0.0,
+      "max_relative_error": "0",
+      "nonfinite_count": 0
+    },
+    {
+      "operator": "rope_bf16_reference",
+      "elements": 27648,
+      "max_abs_error": 0.0,
+      "rmse": 0.0,
+      "mean_abs_error": 0.0,
+      "max_relative_error": "0",
+      "nonfinite_count": 0
+    },
+    {
+      "operator": "rope_attention_chain",
+      "elements": 9216,
+      "max_abs_error": 0.0,
+      "rmse": 0.0,
+      "mean_abs_error": 0.0,
+      "max_relative_error": "0",
+      "nonfinite_count": 0
+    },
+    {
+      "operator": "rope_bf16_reference",
+      "elements": 55296,
+      "max_abs_error": 0.0,
+      "rmse": 0.0,
+      "mean_abs_error": 0.0,
+      "max_relative_error": "0",
+      "nonfinite_count": 0
+    },
+    {
+      "operator": "rope_attention_chain",
+      "elements": 18432,
+      "max_abs_error": 0.0,
+      "rmse": 0.0,
+      "mean_abs_error": 0.0,
+      "max_relative_error": "0",
+      "nonfinite_count": 0
+    },
+    {
+      "operator": "rope_bf16_reference",
+      "elements": 221184,
+      "max_abs_error": 0.0,
+      "rmse": 0.0,
+      "mean_abs_error": 0.0,
+      "max_relative_error": "0",
+      "nonfinite_count": 0
+    },
+    {
+      "operator": "rope_attention_chain",
+      "elements": 73728,
+      "max_abs_error": 6.10352e-05,
+      "rmse": 7.56037e-07,
+      "mean_abs_error": 1.24176e-08,
+      "max_relative_error": "0.00763359",
+      "nonfinite_count": 0
+    }
+  ],
+  "tests": [
+    {
+      "test_case": "five_grids_fixed_qkv",
+      "operator": "rope_attention_kernels",
+      "input_shape": "2x2,2x4,4x2,4x4,8x8;16 heads",
+      "reference_type": "independent_cpu_bf16_semantic",
+      "max_abs_error": 6.10352e-05,
+      "rmse": 7.56037e-07,
+      "nonfinite_count": 0,
+      "acceptance_status": "PASS",
+      "acceptance_scope": "fixed synthetic input and pre-projection kernels only"
+    },
+    {
+      "test_case": "full_independent_chain",
+      "operator": "attention_with_output_projection",
+      "input_shape": null,
+      "reference_type": null,
+      "max_abs_error": null,
+      "rmse": null,
+      "nonfinite_count": null,
+      "acceptance_status": "NOT VERIFIED",
+      "acceptance_scope": "missing required coverage and real-weight output projection"
+    }
+  ],
+  "negative_controls": {
+    "position": true,
+    "transpose": true,
+    "scale": true,
+    "mask": true,
+    "head": true
+  },
+  "overall": "NOT VERIFIED"
+}
