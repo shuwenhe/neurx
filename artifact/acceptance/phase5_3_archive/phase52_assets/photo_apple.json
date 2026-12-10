@@ -1,0 +1,14 @@
+{
+  "image": "/tmp/neurx_phase52_assets/apple_fruit.jpg",
+  "category": "photograph",
+  "questions": [
+    "What is the main object and what does it look like? Answer briefly.",
+    "Describe the scene and where the main object is relative to its surroundings. Answer briefly.",
+    "How many main objects are visible? Answer briefly."
+  ],
+  "raw_stdout": "A shiny red apple with water droplets on its skin and a brown stem, set against a dark background.\nThe main object — a glossy red apple with water droplets — sits centered on a light-colored surface, casting a soft shadow to its right. It’s isolated against a deep black background, making it stand out dramatically. The lighting highlights its curves and texture, emphasizing its freshness and roundness.\nOne — a single red apple.\n",
+  "stderr": "image_preprocess_s=0.370828\nvision_s=1.60576 weight_binding_s=8.12804 tracked_device_bytes=12143819552\ncpp_first_token_s=71.0316 prompt_tokens=83 generated_tokens=22 prefill_s=60.8815 ttft_s=60.8835 decode_s=16.8068 decode_tokens_per_s=1.30899 session_tokens=105\ncpp_first_token_s=23.6872 prompt_tokens=31 generated_tokens=59 prefill_s=23.6844 ttft_s=23.6872 decode_s=50.8232 decode_tokens_per_s=1.16089 session_tokens=195\ncpp_first_token_s=18.2134 prompt_tokens=24 generated_tokens=7 prefill_s=18.211 ttft_s=18.2134 decode_s=6.98142 decode_tokens_per_s=1.00266 session_tokens=226\n",
+  "exit_code": 0,
+  "wall_s": 188.65025293500003,
+  "note": "Three turns share one image and a conversation; raw stdout retains model output and CLI framing."
+}

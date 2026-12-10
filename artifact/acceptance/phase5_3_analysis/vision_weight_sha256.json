@@ -1,0 +1,3114 @@
+[
+  {
+    "name": "model.visual.blocks.0.mlp.linear_fc1.weight",
+    "shape": [
+      4304,
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00001-of-00026.safetensors",
+    "sha256": "26ed55e0f496f6951c50836840828edf3b12a7642de03132277dd61cf7a3e261"
+  },
+  {
+    "name": "model.visual.blocks.0.mlp.linear_fc2.weight",
+    "shape": [
+      1152,
+      4304
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00001-of-00026.safetensors",
+    "sha256": "d5f5b5926f6269b86f0f3f966abdb0e06fe1bfa7ea268280d6b2f7ab4ff71348"
+  },
+  {
+    "name": "model.visual.blocks.1.mlp.linear_fc1.weight",
+    "shape": [
+      4304,
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00001-of-00026.safetensors",
+    "sha256": "6e56d28ea3c6a21d046b3cf97b9e35e0cf979732d69dc66c3d3ccaac89beef44"
+  },
+  {
+    "name": "model.visual.blocks.1.mlp.linear_fc2.weight",
+    "shape": [
+      1152,
+      4304
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00001-of-00026.safetensors",
+    "sha256": "eb5245d61114b87e1eacd597aa7f1f90719793ece6a95c8f0c08f0dab3abbce1"
+  },
+  {
+    "name": "model.visual.blocks.10.mlp.linear_fc1.weight",
+    "shape": [
+      4304,
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00001-of-00026.safetensors",
+    "sha256": "8a650f0e2b8813c1bc3ac7f71db0f62e06feebbafcb37a412613a9c55b2cba2d"
+  },
+  {
+    "name": "model.visual.blocks.10.mlp.linear_fc2.weight",
+    "shape": [
+      1152,
+      4304
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00001-of-00026.safetensors",
+    "sha256": "cfd181a41ac8ac550d330f638f7dcee47f1ff595c94e1a4aeb6f25c34a50950c"
+  },
+  {
+    "name": "model.visual.blocks.11.mlp.linear_fc1.weight",
+    "shape": [
+      4304,
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00001-of-00026.safetensors",
+    "sha256": "d9f6b09d27f1b57cd82b64b048d1662b27b3fb1123c0db28b0478f3183a50ea0"
+  },
+  {
+    "name": "model.visual.blocks.11.mlp.linear_fc2.weight",
+    "shape": [
+      1152,
+      4304
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00001-of-00026.safetensors",
+    "sha256": "c478ef89a6546d1d100e9269dbc0bb013b62350fab416a2d6b85fc2b49cea358"
+  },
+  {
+    "name": "model.visual.blocks.12.mlp.linear_fc1.weight",
+    "shape": [
+      4304,
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00001-of-00026.safetensors",
+    "sha256": "05fc2e6b79068565183fa20e9975be959e61bbdadb9ba2f89ec423b436f8666e"
+  },
+  {
+    "name": "model.visual.blocks.12.mlp.linear_fc2.weight",
+    "shape": [
+      1152,
+      4304
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00001-of-00026.safetensors",
+    "sha256": "7a7cd8f7113171a09a56db9b721f68265ee7da6efbbb3015e2a25092acd159c9"
+  },
+  {
+    "name": "model.visual.merger.linear_fc1.weight",
+    "shape": [
+      4608,
+      4608
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00001-of-00026.safetensors",
+    "sha256": "dd8201c432c833e31ebe6851974cb157ee9fd5e5210caa58fcfda26bcdf09b4a"
+  },
+  {
+    "name": "model.visual.merger.linear_fc2.weight",
+    "shape": [
+      2048,
+      4608
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00001-of-00026.safetensors",
+    "sha256": "9f67df858e941927bf180459ed5e42fcc6d409935983d5071210b5d7b3a4c87d"
+  },
+  {
+    "name": "model.visual.blocks.0.attn.proj.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "654d66c97406d723cf1b64d3d8f2241f21ef5bf2baa33be1ae16924a1eb51afb"
+  },
+  {
+    "name": "model.visual.blocks.0.attn.proj.weight",
+    "shape": [
+      1152,
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "21c7280f09fedc4585370a9c2b769dccc761f58d3cf15a5583f6d701b622a5c7"
+  },
+  {
+    "name": "model.visual.blocks.0.attn.qkv.bias",
+    "shape": [
+      3456
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "d6859a851d371f06041acea584735967a452064e861f5fc43e1ca476167f2a82"
+  },
+  {
+    "name": "model.visual.blocks.0.attn.qkv.weight",
+    "shape": [
+      3456,
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "66478ef9acf7c78bf7b3ff52e9dd05db69037d8b2aea04b03f05839ae27e3a89"
+  },
+  {
+    "name": "model.visual.blocks.0.mlp.linear_fc1.bias",
+    "shape": [
+      4304
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "c88ecf948ffec063f789124182450108b2060d15f04432866c3947479f19c677"
+  },
+  {
+    "name": "model.visual.blocks.0.mlp.linear_fc2.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "ad3113ab3bf20b525e92257c019da1498252e8ed8f34c12a139a4e7b4a2bce34"
+  },
+  {
+    "name": "model.visual.blocks.0.norm1.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "9c70e8f2dbb9a17b790889da3052f2e878d8d874da320f06f0e0dc042d7bed92"
+  },
+  {
+    "name": "model.visual.blocks.0.norm1.weight",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "894279929ac25881557367cf9c808df205cad45209808726ae08e13297c7c238"
+  },
+  {
+    "name": "model.visual.blocks.0.norm2.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "15a1efb7193013c3f989b9d6080e0c52f7eb7e7c82dad659418c31f113963e06"
+  },
+  {
+    "name": "model.visual.blocks.0.norm2.weight",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "5bf7d4978d73660052b895dfaa132e8a7892861f6debabe175d2cf54ee5a626a"
+  },
+  {
+    "name": "model.visual.blocks.1.attn.proj.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "c273599798a57dfd1947317cc86370402efaf6e8d6281cf9d77f1b31a324b9cc"
+  },
+  {
+    "name": "model.visual.blocks.1.attn.proj.weight",
+    "shape": [
+      1152,
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "9970a6ee772dc5903e686e3302e29654043e99bddf389744707b631f35355b40"
+  },
+  {
+    "name": "model.visual.blocks.1.attn.qkv.bias",
+    "shape": [
+      3456
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "d095bcce9539053558d05c99f8c0c48de034c87189f9302c30fbc651ec76a69f"
+  },
+  {
+    "name": "model.visual.blocks.1.attn.qkv.weight",
+    "shape": [
+      3456,
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "ab59ae3bf3ece34c98f66bb61ebfbadeeffc2dae3de59b2963e524c750d85523"
+  },
+  {
+    "name": "model.visual.blocks.1.mlp.linear_fc1.bias",
+    "shape": [
+      4304
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "778f1e38066d783b8f8532b850d1f081a54b180748af86de97dba3528926e573"
+  },
+  {
+    "name": "model.visual.blocks.1.mlp.linear_fc2.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "1a47e849a921024bc5aaec1e9d4f0e31f5372da6071e2932cac6fa2eb0b4d73c"
+  },
+  {
+    "name": "model.visual.blocks.1.norm1.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "938bc4895032dc5a8d4921a5ff03ea6271ec02671154f30cc0a1fe926fc71b35"
+  },
+  {
+    "name": "model.visual.blocks.1.norm1.weight",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "b605b92d7a7e939f5274322c372ae8ffa3be8e03c12471fa84f05988dd19845e"
+  },
+  {
+    "name": "model.visual.blocks.1.norm2.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "bae2ffca44be5ae078a6a713a2a7b947c619b844263ff73da66cf1f908e95473"
+  },
+  {
+    "name": "model.visual.blocks.1.norm2.weight",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "24e48c180db25df92350a6beeaf3fcdfc068db7820bbbdd3fab728d87c732b59"
+  },
+  {
+    "name": "model.visual.blocks.10.attn.proj.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "9b2bb9670c254c6a128e0279b8f238445a4820a73599c55e2da8853d87a51999"
+  },
+  {
+    "name": "model.visual.blocks.10.attn.proj.weight",
+    "shape": [
+      1152,
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "1829f3802154c597ba4d7914d1c46c7c67cf93e5e92ea8387e164127d03b3cc3"
+  },
+  {
+    "name": "model.visual.blocks.10.attn.qkv.bias",
+    "shape": [
+      3456
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "3f6615545f1d4ff6aa710dbc093747ce9a531b4c535c0992d7753a9ee2a832fe"
+  },
+  {
+    "name": "model.visual.blocks.10.attn.qkv.weight",
+    "shape": [
+      3456,
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "9521771095e358e65f45218d5c900fed7b79a5329d1c6b5d1dfbc1e245e3159c"
+  },
+  {
+    "name": "model.visual.blocks.10.mlp.linear_fc1.bias",
+    "shape": [
+      4304
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "590db4fdc9d8849d9ce5e855870308f38b866f045e581d8ba4eef92a2248ab7e"
+  },
+  {
+    "name": "model.visual.blocks.10.mlp.linear_fc2.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "7470c221f75704260bcf9ca73cc1c0c028c7da6b5a690744a2ee0bfb918b8d82"
+  },
+  {
+    "name": "model.visual.blocks.10.norm1.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "fcb03e040861f4c971070d75c061cb2dbb95caed0b765bd10710b962ed7f9c39"
+  },
+  {
+    "name": "model.visual.blocks.10.norm1.weight",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "94f3c83b95bed72e7f4ee4623b64b69cbf129d1d73d09c3c2f2c7917b799e453"
+  },
+  {
+    "name": "model.visual.blocks.10.norm2.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "d5427f7507611813287c0a82ca2eda4cc14c5c80cd610e7ff0a30e481a7c1ff3"
+  },
+  {
+    "name": "model.visual.blocks.10.norm2.weight",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "e44b17a8bf36372f5ffd91a8642fb40e5307a0d96cd5f0e3c71b95447f2728e0"
+  },
+  {
+    "name": "model.visual.blocks.11.attn.proj.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "061eee2763d7ed7a92110840f8b4590da83449085796c911c534aff159f3d591"
+  },
+  {
+    "name": "model.visual.blocks.11.attn.proj.weight",
+    "shape": [
+      1152,
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "9d564443ded3ac55ef69ffb7637c67a094e5ab4d0381cd8a6adbdcb13ca3b580"
+  },
+  {
+    "name": "model.visual.blocks.11.attn.qkv.bias",
+    "shape": [
+      3456
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "f3004794792d9cc680aac50d5bd12d88dc0c0b3e4b079b1c6780a617633193f6"
+  },
+  {
+    "name": "model.visual.blocks.11.attn.qkv.weight",
+    "shape": [
+      3456,
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "033fa938bc66d02b1bf04d88383b81bd04803b2f0c50ee8cc1aae3d030fe14f7"
+  },
+  {
+    "name": "model.visual.blocks.11.mlp.linear_fc1.bias",
+    "shape": [
+      4304
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "623a078eb64642f5f23dccad0a97838ae41b3140b855f1600371ce071a08b413"
+  },
+  {
+    "name": "model.visual.blocks.11.mlp.linear_fc2.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "f54be43fe2ec702561ea92a52f56a2afe1d179cffee7abb21178189fdff5eafb"
+  },
+  {
+    "name": "model.visual.blocks.11.norm1.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "982e9c212ac29c525d1b729665c332940f84a7a839e8336de3da761ea7fc38d2"
+  },
+  {
+    "name": "model.visual.blocks.11.norm1.weight",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "5d8a79210c894d792b32f76c39286a8319560166791327f987ffba5e0552e4a7"
+  },
+  {
+    "name": "model.visual.blocks.11.norm2.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "c0057a830a96dd86a9cfa8661dfc08ee4a316a1afa9d1c599132b1a45dd17651"
+  },
+  {
+    "name": "model.visual.blocks.11.norm2.weight",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "4bef3a9f9096113e3c2aa8f54fe15a8090ab0f45b000d18f6809cb1613bce0ca"
+  },
+  {
+    "name": "model.visual.blocks.12.attn.proj.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "203c8ba9217f32f41c0d01f563fe3d27eb39b33a1b1da66ae5abddef2c4b8d02"
+  },
+  {
+    "name": "model.visual.blocks.12.attn.proj.weight",
+    "shape": [
+      1152,
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "cc12684bf49ba12472aabd65445ad61cd6e92727cae8749b34b67cc91d25d7d1"
+  },
+  {
+    "name": "model.visual.blocks.12.attn.qkv.bias",
+    "shape": [
+      3456
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "a950ddd4e7202a89192628390b95fc045adf9c1bd9d357ac97665127a283b13a"
+  },
+  {
+    "name": "model.visual.blocks.12.attn.qkv.weight",
+    "shape": [
+      3456,
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "263ab854880b612599d7c77a3b95351aa56646e10e23ccc0a80a11ea54637230"
+  },
+  {
+    "name": "model.visual.blocks.12.mlp.linear_fc1.bias",
+    "shape": [
+      4304
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "dfa5266a0cbf961e86d92f34accca40469dc3ddff3d3d302919c9cb4794809cb"
+  },
+  {
+    "name": "model.visual.blocks.12.mlp.linear_fc2.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "46ac84fd3c772b10923f5985d5a4fb43e46bb4ec4005a712c4362eed7cefb2a4"
+  },
+  {
+    "name": "model.visual.blocks.12.norm1.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "383d9384601312fae3930ef6dd52530f45a08a712fead3fba569ea4837e7f653"
+  },
+  {
+    "name": "model.visual.blocks.12.norm1.weight",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "b7567555b18cb44393b475eb2e56c35fe6e7255d0197c78acacd310fd4876dc8"
+  },
+  {
+    "name": "model.visual.blocks.12.norm2.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "c5b2e519cab178a298974b90bec90a3cbc7597d8a0fbb373a3c4eb0adfb7fca2"
+  },
+  {
+    "name": "model.visual.blocks.12.norm2.weight",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "f3a337af47f2995feffb26b08d6d9b5ef039f97035fa4147b5c5e285f6053dcc"
+  },
+  {
+    "name": "model.visual.blocks.13.attn.proj.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "e15791655055e97d0fe3d6fce660a8ee4878b52c7b1ef3bdffba8d011a329529"
+  },
+  {
+    "name": "model.visual.blocks.13.attn.proj.weight",
+    "shape": [
+      1152,
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "f48327db4692aba7badc92b88e2402468db9d9342fc19889947735041b57da78"
+  },
+  {
+    "name": "model.visual.blocks.13.attn.qkv.bias",
+    "shape": [
+      3456
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "cb466d5f4f5a79625d839cd0a2cb5daf9f383ab287b6afb902cbd67ab5f88b9c"
+  },
+  {
+    "name": "model.visual.blocks.13.attn.qkv.weight",
+    "shape": [
+      3456,
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "b36421c63ff07b21bec31be3fabdc07ca3f8702ba348568272c3ebe27bce69ef"
+  },
+  {
+    "name": "model.visual.blocks.13.mlp.linear_fc1.bias",
+    "shape": [
+      4304
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "4d75a7760147982b3289eaa887ab614181570d1f4f27bc202b022ae7f5ad77cf"
+  },
+  {
+    "name": "model.visual.blocks.13.mlp.linear_fc1.weight",
+    "shape": [
+      4304,
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "acff84ee051620496adb71313b2171d78654c94f7384f014bea0a5ade553013e"
+  },
+  {
+    "name": "model.visual.blocks.13.mlp.linear_fc2.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "4347a9aa0ad02cecedd412d5cdf5f607fab7586629fc64ca667c9714cf32d304"
+  },
+  {
+    "name": "model.visual.blocks.13.mlp.linear_fc2.weight",
+    "shape": [
+      1152,
+      4304
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "ffedfdc26617c669f840d90830de73d062272462437fe9a3d1decf2e344d31d9"
+  },
+  {
+    "name": "model.visual.blocks.13.norm1.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "ef5ec0d0490ba5708765a54d715d69ce115b9aa3bffff83e11259dc70944da5f"
+  },
+  {
+    "name": "model.visual.blocks.13.norm1.weight",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "12076899a9fb7ac887ea062f9ad7bd0ef657cc46693767882b58ee745a40799e"
+  },
+  {
+    "name": "model.visual.blocks.13.norm2.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "bb3c2cab8db83a405dbeac4479ab2c5e914ee5146b344108b84cb314eb07775d"
+  },
+  {
+    "name": "model.visual.blocks.13.norm2.weight",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "8b07a046451cf51fef41d35e096888fd36f8e80ba83ac74abae7a58115e5e7e4"
+  },
+  {
+    "name": "model.visual.blocks.14.attn.proj.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "c03e1331b4bf06b1ec6247754bf49c2827042a63fd314fd5990886cef64177cd"
+  },
+  {
+    "name": "model.visual.blocks.14.attn.proj.weight",
+    "shape": [
+      1152,
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "3fa410dc54c1068ab7d621141376b6f62f9aaeb0c941a8721cbc2a7e874a6f98"
+  },
+  {
+    "name": "model.visual.blocks.14.attn.qkv.bias",
+    "shape": [
+      3456
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "1c14457cc66f60f08276649ce4a6e9f05cd32ac2a9777fdb55644b5d98365280"
+  },
+  {
+    "name": "model.visual.blocks.14.attn.qkv.weight",
+    "shape": [
+      3456,
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "0618f7dd80588476bba6000d1032b32948c78e2804959e98a202d5bf3db8109c"
+  },
+  {
+    "name": "model.visual.blocks.14.mlp.linear_fc1.bias",
+    "shape": [
+      4304
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "2a482257a4e27acfe29e22bb5406b0bc73701166018ab4600c57cf07d97c4003"
+  },
+  {
+    "name": "model.visual.blocks.14.mlp.linear_fc1.weight",
+    "shape": [
+      4304,
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "8f2ab6e74c302e690f0666adb02f03caed9bff31004738c040bded45cf7b0eed"
+  },
+  {
+    "name": "model.visual.blocks.14.mlp.linear_fc2.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "39ac3ec4bcb82543389b178490682e006dc5d33cb728b82738da9f72ffa7443f"
+  },
+  {
+    "name": "model.visual.blocks.14.mlp.linear_fc2.weight",
+    "shape": [
+      1152,
+      4304
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "9f0da987b2d2d300d1a2de9d6a89219ec350b53554ff176921618b6abb27e539"
+  },
+  {
+    "name": "model.visual.blocks.14.norm1.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "6ca81f6d60b6b167fdbf904fae5794f7dc1b678c62fc5eca64d149f43a29203d"
+  },
+  {
+    "name": "model.visual.blocks.14.norm1.weight",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "ce6c3dd5d672881344ff2d075947a34395a8cf0fa07ad1e726e077526a81968a"
+  },
+  {
+    "name": "model.visual.blocks.14.norm2.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "5e8b2af953360bcfb1f45397e06bcdb8793cb568a6bb713096d5114403b5e922"
+  },
+  {
+    "name": "model.visual.blocks.14.norm2.weight",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "eb6ffaa92ac2e4c6d0dd04d35f84e49779fcef01357a23b9f71c573f4593b5bc"
+  },
+  {
+    "name": "model.visual.blocks.15.attn.proj.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "9465b4d6a9f33ea68b322136d7b04be9175f98e80deae9a3335a8ce217e23c70"
+  },
+  {
+    "name": "model.visual.blocks.15.attn.proj.weight",
+    "shape": [
+      1152,
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "a5a2b21be0849b9328a7824370a94ccd0aeeb4f04f93566b7b5dd52817840bb1"
+  },
+  {
+    "name": "model.visual.blocks.15.attn.qkv.bias",
+    "shape": [
+      3456
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "4970af1f421a4534eb0d2bca3e55a2b15bb129aaaddc47dc468a2426f2278762"
+  },
+  {
+    "name": "model.visual.blocks.15.attn.qkv.weight",
+    "shape": [
+      3456,
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "3fbe63cadb4e6b0eec2aa944e47a523a525f5c3d7aafbc3abe9e4d95964de08c"
+  },
+  {
+    "name": "model.visual.blocks.15.mlp.linear_fc1.bias",
+    "shape": [
+      4304
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "3acf58d513dedc70a30350f0e877a82d2c7f622a418c4dd820b98c213864cd7c"
+  },
+  {
+    "name": "model.visual.blocks.15.mlp.linear_fc1.weight",
+    "shape": [
+      4304,
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "3102f7fda1a7f4c2103a9745e82e07228df63bea436b75ef6ea25fa8bbbcfd52"
+  },
+  {
+    "name": "model.visual.blocks.15.mlp.linear_fc2.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "7734e4ecc42d62d4b9eaec9b34c2cef2b5af4bf786bfe5c5f105cff58b8c68fb"
+  },
+  {
+    "name": "model.visual.blocks.15.mlp.linear_fc2.weight",
+    "shape": [
+      1152,
+      4304
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "aff23918d5927a04b0859fe4ea198e2417ede62bef12b254b494234340efa647"
+  },
+  {
+    "name": "model.visual.blocks.15.norm1.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "05dbbb9fc720d28293aeeaf702acc9c2583e895cfd084f1f63d1f803a84995c4"
+  },
+  {
+    "name": "model.visual.blocks.15.norm1.weight",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "97c74683f0b355b2fc0bb3354c4131896c1abccbf65c483c1b0b673d095d5c9f"
+  },
+  {
+    "name": "model.visual.blocks.15.norm2.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "66a2829b4487ec390d924e90d054bb523f78d896b88b3c62265fd4dbcce0cf98"
+  },
+  {
+    "name": "model.visual.blocks.15.norm2.weight",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "e8620ee5c8df2f600fe0835c868bae7a3e9b992bab8bd0f5dd38881b7f603088"
+  },
+  {
+    "name": "model.visual.blocks.16.attn.proj.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "4ca800218bd1bf131560f9d5721a803438c600b87de684f3220bd550e4db510a"
+  },
+  {
+    "name": "model.visual.blocks.16.attn.proj.weight",
+    "shape": [
+      1152,
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "b6434665bcd9e61e5cb221e36c58351ea19effe104d973fe3296dcc4ce18fab3"
+  },
+  {
+    "name": "model.visual.blocks.16.attn.qkv.bias",
+    "shape": [
+      3456
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "bf94cd984ab3e4e939cdeb02a7fca5be93db7774c8d6dd3565f2a570b6e849e3"
+  },
+  {
+    "name": "model.visual.blocks.16.attn.qkv.weight",
+    "shape": [
+      3456,
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "7e36bf2ac4d11ffd17fc437488b7e88cab933694918f9dfd60b50f6b71d21285"
+  },
+  {
+    "name": "model.visual.blocks.16.mlp.linear_fc1.bias",
+    "shape": [
+      4304
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "e5ddfc248f82dbb03e631833528aef0ec32d633f8cf12ead388c1946dab58488"
+  },
+  {
+    "name": "model.visual.blocks.16.mlp.linear_fc1.weight",
+    "shape": [
+      4304,
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "a0a331ff4ba086708ba0a50aed58ac03f195c3ce8d910d05261ad6e224fa84c7"
+  },
+  {
+    "name": "model.visual.blocks.16.mlp.linear_fc2.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "29800a6ffda89ca2e2828786c9a6d791e1a5b5e27b5f7b3a1379caee95b40d61"
+  },
+  {
+    "name": "model.visual.blocks.16.mlp.linear_fc2.weight",
+    "shape": [
+      1152,
+      4304
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "49069aea33bd127e5273186d9f9678704c09e8e6fa1d9160ea354ab441125f38"
+  },
+  {
+    "name": "model.visual.blocks.16.norm1.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "508449b69fc48f488e6e61defd57cda48462b23c012eedd75d2d9f71c2c77122"
+  },
+  {
+    "name": "model.visual.blocks.16.norm1.weight",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "7e0c64a944f8b116125248936be8219c871549c387a6e840f202d0bb5bc7b486"
+  },
+  {
+    "name": "model.visual.blocks.16.norm2.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "b1a11fde59d5284b034ac8ec58127c8a2c38c86e11d4f3487ea765f42cc1f7fb"
+  },
+  {
+    "name": "model.visual.blocks.16.norm2.weight",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "c8e6fd4713771ac8360b44ce00cf019200d01165197d67338640974a7add1b42"
+  },
+  {
+    "name": "model.visual.blocks.17.attn.proj.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "cda25d4751c3613ff21e87a67cc7aae8ce2e703466080f14edcca97b25432d5f"
+  },
+  {
+    "name": "model.visual.blocks.17.attn.proj.weight",
+    "shape": [
+      1152,
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "f6d386e9f9e2d09305282c7835d341866859e26f1f547f8d8f62b51a7977d2cd"
+  },
+  {
+    "name": "model.visual.blocks.17.attn.qkv.bias",
+    "shape": [
+      3456
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "44d266af8472bc9abfe60dd5e345c427443b11c04a9a9d0864b016b210fa5b46"
+  },
+  {
+    "name": "model.visual.blocks.17.attn.qkv.weight",
+    "shape": [
+      3456,
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "c239e527cab5f5dae2005825c10044e3de32f5be0b21cc340ac36d5ae9bebb31"
+  },
+  {
+    "name": "model.visual.blocks.17.mlp.linear_fc1.bias",
+    "shape": [
+      4304
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "db19d944e77b65609e4478d46c73acafa8b5f2d28d7be61b43adac48699c5603"
+  },
+  {
+    "name": "model.visual.blocks.17.mlp.linear_fc1.weight",
+    "shape": [
+      4304,
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "61e1afb06db0de926a9c4f4b16f7619f32921ed4cb4b124a63e99a6a065be83a"
+  },
+  {
+    "name": "model.visual.blocks.17.mlp.linear_fc2.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "4eb146af3e9c87d9a2e3b07a547b3b0dca5b8fe558a1b5539cac7eeedc2724b5"
+  },
+  {
+    "name": "model.visual.blocks.17.mlp.linear_fc2.weight",
+    "shape": [
+      1152,
+      4304
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "907b0ab79d632da9969073b4ea6da6e0b61c073fab1ce965cbf82e1e15c0705b"
+  },
+  {
+    "name": "model.visual.blocks.17.norm1.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "4bf60c9bee5ffa4e1644c8532e4aa20f180c3d1a878920180b66254cbdcf6ffb"
+  },
+  {
+    "name": "model.visual.blocks.17.norm1.weight",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "6be8f196decad319b5618e012c54843779406842729502575940b3a592580aa4"
+  },
+  {
+    "name": "model.visual.blocks.17.norm2.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "394a1510e7831d7e1be4bd3cdc9aef8d6864dc1a08d3814d8e8ca5fd5500cbf0"
+  },
+  {
+    "name": "model.visual.blocks.17.norm2.weight",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "d35d18c604a124b43cdcc4d983567b266316dcea8ec245fd99938638b64a6420"
+  },
+  {
+    "name": "model.visual.blocks.18.attn.proj.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "386c19bd6b42e523d0554caadb02144693e3b0b189635a7b9f131fb6956f5a88"
+  },
+  {
+    "name": "model.visual.blocks.18.attn.proj.weight",
+    "shape": [
+      1152,
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "18a38606da68d25de560579dfcbe4e5914582ebddd852e795e2173b3f7ca0599"
+  },
+  {
+    "name": "model.visual.blocks.18.attn.qkv.bias",
+    "shape": [
+      3456
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "0e2f9f8e220b81d4de432f138066ebc69778f126f497b20b456a2565f1cf8022"
+  },
+  {
+    "name": "model.visual.blocks.18.attn.qkv.weight",
+    "shape": [
+      3456,
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "4eec5c05bc68d592a977ac5ff72ce570e5452945f00a531aa6603a1816e50cfe"
+  },
+  {
+    "name": "model.visual.blocks.18.mlp.linear_fc1.bias",
+    "shape": [
+      4304
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "00a2b4fcbbafc444665e68abcd48480e07a77329fe81470f054665172c886431"
+  },
+  {
+    "name": "model.visual.blocks.18.mlp.linear_fc1.weight",
+    "shape": [
+      4304,
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "a505027abec44e0adf20cfba78e64bf432a05f63f77a25f6f909be7c87ad967e"
+  },
+  {
+    "name": "model.visual.blocks.18.mlp.linear_fc2.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "ea1363c50a7514c2d8f38a0a00763332f2e64eec56f7df54bf032d676e377400"
+  },
+  {
+    "name": "model.visual.blocks.18.mlp.linear_fc2.weight",
+    "shape": [
+      1152,
+      4304
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "2bf204d5bc20a64c5208d2e45971cf910bd46ae8cd20bce8eb1d9875b5361f0f"
+  },
+  {
+    "name": "model.visual.blocks.18.norm1.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "da2fc7940adeab4827e64b0f000c831aa3b1a3625f9ee2a3194cd0f1b700e8fd"
+  },
+  {
+    "name": "model.visual.blocks.18.norm1.weight",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "d4f9877bfba64d768e88b0b2348fc3cb6ab26ea986929a096d23f7ba9d8bd151"
+  },
+  {
+    "name": "model.visual.blocks.18.norm2.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "205b39c4f2dd4346b4017f1514ad72feabf98ceadf11ba8096f8e0a1a58e4813"
+  },
+  {
+    "name": "model.visual.blocks.18.norm2.weight",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "5252f72c6fedd5e7ae5797c4d5d24628a420a3b86fd044781cb330debad2281e"
+  },
+  {
+    "name": "model.visual.blocks.19.attn.proj.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "f14bc61f52c48fef1e79f9c645840e93efb5452b9ba63b2b6e33077150315972"
+  },
+  {
+    "name": "model.visual.blocks.19.attn.proj.weight",
+    "shape": [
+      1152,
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "5b5aad32637f09cef0674caf0379b2ead8c2c0857f0ff5873e965fa070ab9c4d"
+  },
+  {
+    "name": "model.visual.blocks.19.attn.qkv.bias",
+    "shape": [
+      3456
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "2d9baa9120b62e80acc0a8f48073961b87debd4d28b2fceef9cd1325e04128f6"
+  },
+  {
+    "name": "model.visual.blocks.19.attn.qkv.weight",
+    "shape": [
+      3456,
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "afdbd15f590ed21e82047d7a74521a070460fe05274e7fd4dbbcdea1218af776"
+  },
+  {
+    "name": "model.visual.blocks.19.mlp.linear_fc1.bias",
+    "shape": [
+      4304
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "724b7de5004a056216eea497e6b90dc57cd3916a3e4b245e1d24c40dae0ae57e"
+  },
+  {
+    "name": "model.visual.blocks.19.mlp.linear_fc1.weight",
+    "shape": [
+      4304,
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "76f8069a17660af71d3b3682f8f831bb76a301f1a2dedf103d12e401a73b3fba"
+  },
+  {
+    "name": "model.visual.blocks.19.mlp.linear_fc2.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "cd54f7449383ac48d75aa51a63b2edd26cdd5343ef4e39be3172aaf2d2b9b4a8"
+  },
+  {
+    "name": "model.visual.blocks.19.mlp.linear_fc2.weight",
+    "shape": [
+      1152,
+      4304
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "bbd185d33b7c61d8aed607a0c0490dbcad8c6389955425bb727f1292dd7c6c78"
+  },
+  {
+    "name": "model.visual.blocks.19.norm1.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "c01fe3dbd33d0058e088a0f48c0863c8644a3e04a90ee383edf14ec0f607095b"
+  },
+  {
+    "name": "model.visual.blocks.19.norm1.weight",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "525bba26222aaf3d45a6234fa2d92989f84fbe55455152cc2f85c42fa757e4ee"
+  },
+  {
+    "name": "model.visual.blocks.19.norm2.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "8ebccb99bd2ce9c895d8b8783620d5c61fb7c23ad1bd4908b3724a00e3a1e6f4"
+  },
+  {
+    "name": "model.visual.blocks.19.norm2.weight",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "28af2e1625d22e0e75e4351168c77f2c0e2b6c19c833f4a1a8b3e73f51147a63"
+  },
+  {
+    "name": "model.visual.blocks.2.attn.proj.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "b1a827ae645861c52f5c27be2ab21efa8380074e3253fcd260f5a04e5d3448ed"
+  },
+  {
+    "name": "model.visual.blocks.2.attn.proj.weight",
+    "shape": [
+      1152,
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "6ceea9a5f398cbee0e6edc4bd38b3af58f3dede474fba223f66febd113e72047"
+  },
+  {
+    "name": "model.visual.blocks.2.attn.qkv.bias",
+    "shape": [
+      3456
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "3d8a7371b9a55856f9be0e898ea1e5a78722d6ac3184f018fe8fd2e0a73fd24f"
+  },
+  {
+    "name": "model.visual.blocks.2.attn.qkv.weight",
+    "shape": [
+      3456,
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "641f13f7e630c045851e9ece3ee13187ed1cd7d4c0fb50d97f70c1e878f0d7fe"
+  },
+  {
+    "name": "model.visual.blocks.2.mlp.linear_fc1.bias",
+    "shape": [
+      4304
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "c6e091bab89ec7683bf1a567d0f9db8f447758a4087a3ebf6935fd697ca7f8d8"
+  },
+  {
+    "name": "model.visual.blocks.2.mlp.linear_fc1.weight",
+    "shape": [
+      4304,
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "aa71cdc3d77f2e380fa518b1db7987b935765f1c2f4284d84c3a794c1f2b9ff9"
+  },
+  {
+    "name": "model.visual.blocks.2.mlp.linear_fc2.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "3396b23fcf83b4b02aa27c41b728187203d45cb3e4f34a2acd6b6695847770e1"
+  },
+  {
+    "name": "model.visual.blocks.2.mlp.linear_fc2.weight",
+    "shape": [
+      1152,
+      4304
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "2078c8121cf8a4b538cf6da7ebf28fd67e884fd2433655e2ee256adfed52133a"
+  },
+  {
+    "name": "model.visual.blocks.2.norm1.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "83184e776bbff8642d9bf770566b6e1727b9d095496db98e0be22887bf4e586f"
+  },
+  {
+    "name": "model.visual.blocks.2.norm1.weight",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "be58ef925260d432774bf17023ecb81aa22931ec16f821e48c043cb224d277f2"
+  },
+  {
+    "name": "model.visual.blocks.2.norm2.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "dd177b8a87d5a04082c2d6738159a814fc6755bfa60af8cda72ba49946006c99"
+  },
+  {
+    "name": "model.visual.blocks.2.norm2.weight",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "05354f25bca3c9c6028b1670f672a88b1f6f6b5e162cfbb09350b5c56c318c25"
+  },
+  {
+    "name": "model.visual.blocks.20.attn.proj.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "718b8672ea1774c0130a3faeacc117664d05fb297ea77f7dc621ecfc5bc96cfa"
+  },
+  {
+    "name": "model.visual.blocks.20.attn.proj.weight",
+    "shape": [
+      1152,
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "1c68bf9b2d2e60c620114b4fc0c455c33eedd76842b27a2e94cc437467cb21b2"
+  },
+  {
+    "name": "model.visual.blocks.20.attn.qkv.bias",
+    "shape": [
+      3456
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "c0f26df8600d050e61403736e1f1a2040c0cc7f53ea4ae7cd702f2e469e8aed8"
+  },
+  {
+    "name": "model.visual.blocks.20.attn.qkv.weight",
+    "shape": [
+      3456,
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "7f67db8bab3be4a9633a5841556ae0bed11d0298a91c0cb1247902cd01416602"
+  },
+  {
+    "name": "model.visual.blocks.20.mlp.linear_fc1.bias",
+    "shape": [
+      4304
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "a806b714b6071c4fdff2acbbb2e736d7f083f12e4acdbf3ffaff41e8b4572b1b"
+  },
+  {
+    "name": "model.visual.blocks.20.mlp.linear_fc1.weight",
+    "shape": [
+      4304,
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "324ad92ccacde3117968972a97ff4f4489323c1ae3dad4e1861857ff12e6397a"
+  },
+  {
+    "name": "model.visual.blocks.20.mlp.linear_fc2.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "f51bb0baf4a9331464648af6fde9b41d2978c2b98f774997132625f5c7136fd1"
+  },
+  {
+    "name": "model.visual.blocks.20.mlp.linear_fc2.weight",
+    "shape": [
+      1152,
+      4304
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "707660b68992a2f970da94a3eb40b50b669e82eac3a79d4ff7a17bef39284132"
+  },
+  {
+    "name": "model.visual.blocks.20.norm1.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "77cdbffceed75763835b369fe82bf386fd3be388b543d155f097242a7e635b6e"
+  },
+  {
+    "name": "model.visual.blocks.20.norm1.weight",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "4cdf26f3a87bda909a5a8446c8b1bb2192d8307f3d7a465fa40158ba0c66d397"
+  },
+  {
+    "name": "model.visual.blocks.20.norm2.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "5dc9f90349a241424b1c8cf4724e92898a2ac947037954fcc5514d8733a02544"
+  },
+  {
+    "name": "model.visual.blocks.20.norm2.weight",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "989910e36e5e7f1643d7c2fa5816610f82344d17797f62c58278181d53bb7a8a"
+  },
+  {
+    "name": "model.visual.blocks.21.attn.proj.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "382ca903ccb45b9de3c93de7e10791bd035a16ebc3bfd88b33dd6dff3408156b"
+  },
+  {
+    "name": "model.visual.blocks.21.attn.proj.weight",
+    "shape": [
+      1152,
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "b244c4417cdc4dfc633eb0ed357cd984fe1387ea0b9ca3d3278e3afac2bd083b"
+  },
+  {
+    "name": "model.visual.blocks.21.attn.qkv.bias",
+    "shape": [
+      3456
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "31e70b1177d7bba47f4ba9f40a01c9c36881248a32200d1a8794b3f1f8ea2f4b"
+  },
+  {
+    "name": "model.visual.blocks.21.attn.qkv.weight",
+    "shape": [
+      3456,
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "bf64d58c7413c73e35089cbfc38cfb4258cf6b0d4beffb13ccb4bc258321e040"
+  },
+  {
+    "name": "model.visual.blocks.21.mlp.linear_fc1.bias",
+    "shape": [
+      4304
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "27ddd99de5807c5f09b7f570479b86c35fbe2167c6ae26231e03b02a0aa51e11"
+  },
+  {
+    "name": "model.visual.blocks.21.mlp.linear_fc1.weight",
+    "shape": [
+      4304,
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "17063772b8dd729d4c4b71661585a3374a59092637b1b6cb31ecbb382bfc85cf"
+  },
+  {
+    "name": "model.visual.blocks.21.mlp.linear_fc2.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "872d292bfc634f7c29fae047574203a1c824fc7ed1530e9fb838288824e3b51f"
+  },
+  {
+    "name": "model.visual.blocks.21.mlp.linear_fc2.weight",
+    "shape": [
+      1152,
+      4304
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "650b903cebb7b637156c7bac389f92a7b3bf58adcfd826e0d42e74acaf241484"
+  },
+  {
+    "name": "model.visual.blocks.21.norm1.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "24898fc895b9abf013b9691b611fe37125443ff0a8f036e819f7edfc454daa19"
+  },
+  {
+    "name": "model.visual.blocks.21.norm1.weight",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "1037d86bbd361cf33c9a7b568524dffcfa63d547459358ba9a049f6809594c33"
+  },
+  {
+    "name": "model.visual.blocks.21.norm2.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "3628c5f0eef0dc9e799e9b30dc3c2491fa31b61272e078e3caeaf75e8b6e4e91"
+  },
+  {
+    "name": "model.visual.blocks.21.norm2.weight",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "ea2d941cad231d743b008685333713d86bacbf7b16db89d7ce9a7f1de18e95a8"
+  },
+  {
+    "name": "model.visual.blocks.22.attn.proj.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "9cc8bac40ba7bfcdf7acf9e2341c3aae0b355b4358005ce10c34f02d22c7d294"
+  },
+  {
+    "name": "model.visual.blocks.22.attn.proj.weight",
+    "shape": [
+      1152,
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "8ee9e12805d93fb6c35f18895fa71029bdda9ec47c1cf6b0ad9450968941998d"
+  },
+  {
+    "name": "model.visual.blocks.22.attn.qkv.bias",
+    "shape": [
+      3456
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "d85330f43186707bf5e8579d5677e9b12779bf3eb80a20785d80bc0e1ed5f2a7"
+  },
+  {
+    "name": "model.visual.blocks.22.attn.qkv.weight",
+    "shape": [
+      3456,
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "52f6183280b05e7a26660119b02ed6e1675e2f82f46bafafe3b50551e50b9664"
+  },
+  {
+    "name": "model.visual.blocks.22.mlp.linear_fc1.bias",
+    "shape": [
+      4304
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "2122c7cb15554c6674702f63a5021857f23623bd8a6cd7c180cb7b23003308e2"
+  },
+  {
+    "name": "model.visual.blocks.22.mlp.linear_fc1.weight",
+    "shape": [
+      4304,
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "6d20dc0878d4803520ddebb1d6afb7d5abed66c3a83fb14b3d2c2bbf2bb51f59"
+  },
+  {
+    "name": "model.visual.blocks.22.mlp.linear_fc2.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "e668f3bb584892862f4d8f9bb204b80bfc1f6b6fc7339e309dbd438c0788cb3f"
+  },
+  {
+    "name": "model.visual.blocks.22.mlp.linear_fc2.weight",
+    "shape": [
+      1152,
+      4304
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "e3e4cf42e4096a9472ef8870d1bc7e91b64db85ec75ee163ad7ebfe287d0dd00"
+  },
+  {
+    "name": "model.visual.blocks.22.norm1.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "72a6e8dd0672ace07a7d329c221bee3a6456a6d3b5829c84f74b17c9825b5de6"
+  },
+  {
+    "name": "model.visual.blocks.22.norm1.weight",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "8fa3bc01c8d2b2951bcb74a556ad4d5aaf71da7dc77ce50933fcb76541d7aa55"
+  },
+  {
+    "name": "model.visual.blocks.22.norm2.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "034a4f4fe56e18435a3e43f83d52789d75f45b8057fa2f2cfb95dce003b79145"
+  },
+  {
+    "name": "model.visual.blocks.22.norm2.weight",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "2ae30a2c258a9f1db35d4dfe2d0f6e6a9b5f16a2b6d1e94d0898b920fe7668c6"
+  },
+  {
+    "name": "model.visual.blocks.23.attn.proj.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "d03393689f9198cbd224850cd0e9611e69d48acc03341e1e47c5591982b439ca"
+  },
+  {
+    "name": "model.visual.blocks.23.attn.proj.weight",
+    "shape": [
+      1152,
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "4b5cf0f35ffef24af27f2b48f834245b083c05d8aab170189fc4f7dd45c37907"
+  },
+  {
+    "name": "model.visual.blocks.23.attn.qkv.bias",
+    "shape": [
+      3456
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "fd9aec06ba63a203d6653e04bbeedfe760d8fcd576bf4a11ee15b15100b44302"
+  },
+  {
+    "name": "model.visual.blocks.23.attn.qkv.weight",
+    "shape": [
+      3456,
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "1465c82cd75e6b1e9352cfa6e84588e97c1fba13aaa3afd55ad3e5d40f74f7b5"
+  },
+  {
+    "name": "model.visual.blocks.23.mlp.linear_fc1.bias",
+    "shape": [
+      4304
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "b558a0eb4dcae88ff823f3af3cf4f41b959233da74160ff82dbd09547763b0a1"
+  },
+  {
+    "name": "model.visual.blocks.23.mlp.linear_fc1.weight",
+    "shape": [
+      4304,
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "4b9741bafda563150b44c2a360ca77a3452ac268992f8730c64db8565c37b418"
+  },
+  {
+    "name": "model.visual.blocks.23.mlp.linear_fc2.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "dcf26700436b45a88a2da60b45b0cc040315cdcbc36ec97db70a6de9650a6958"
+  },
+  {
+    "name": "model.visual.blocks.23.mlp.linear_fc2.weight",
+    "shape": [
+      1152,
+      4304
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "f014a9cc5cf4a10e886407591abbd71845e7b103fefcc7d846f91a116ef17b86"
+  },
+  {
+    "name": "model.visual.blocks.23.norm1.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "85530a90521c40bfc0c4adb8febb7ec6df72a9d044bf9c91088cf5c84827891d"
+  },
+  {
+    "name": "model.visual.blocks.23.norm1.weight",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "3aa9919a0b91a1c0282f08e68b383bd59c81f0cb9a58ea663710a525e237ea35"
+  },
+  {
+    "name": "model.visual.blocks.23.norm2.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "9ff776b893f1a679938b113ea72048449666c7f4c311a5ead44bf12d1c5d4641"
+  },
+  {
+    "name": "model.visual.blocks.23.norm2.weight",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "05343e2bdb7a37177e3ae278cfadf60ff7867940448f119b780c8a8f6413b27b"
+  },
+  {
+    "name": "model.visual.blocks.24.attn.proj.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "ee707d750f302ac1e31a6f27bb9161e3342ff19c144b53c85629ba4721458cef"
+  },
+  {
+    "name": "model.visual.blocks.24.attn.proj.weight",
+    "shape": [
+      1152,
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "8dbe99a43520823b9cdf49aa18ba12292aa6bf40083eba458b6aced8f1b7698e"
+  },
+  {
+    "name": "model.visual.blocks.24.attn.qkv.bias",
+    "shape": [
+      3456
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "5b33e2d2de771b1a49c6012de8c12ea5303a112c847d19b163b457fac2c2b9ec"
+  },
+  {
+    "name": "model.visual.blocks.24.attn.qkv.weight",
+    "shape": [
+      3456,
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "a1961c0a9078b9219a81a2ba4ac14264287b2a60e030b11f81b6e0055e2f7caa"
+  },
+  {
+    "name": "model.visual.blocks.24.mlp.linear_fc1.bias",
+    "shape": [
+      4304
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "dc7bcd994130a174dca4fc867175c2e4ce2ab014418c16f29789d86853a83c13"
+  },
+  {
+    "name": "model.visual.blocks.24.mlp.linear_fc1.weight",
+    "shape": [
+      4304,
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "38e5e2ac9baadd79449e9f0c4f97c65d7462341b8141fdbccfdf16fade2e625a"
+  },
+  {
+    "name": "model.visual.blocks.24.mlp.linear_fc2.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "8a27f830a0d5a7d3a9382ad8fe2969a7adef0100782649b2262c695379545060"
+  },
+  {
+    "name": "model.visual.blocks.24.mlp.linear_fc2.weight",
+    "shape": [
+      1152,
+      4304
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "6e19ccb7c562247aab3545992b1ad356188d83fded745cdce4f31d5e8219dc60"
+  },
+  {
+    "name": "model.visual.blocks.24.norm1.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "8a7cddf259ec385cd1012987ae2348325dfbcb3af84122330a243f352bc48787"
+  },
+  {
+    "name": "model.visual.blocks.24.norm1.weight",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "fa99618ecfb2339fb40496c8ea646daec9f386a3c3a60a08177659782d765f34"
+  },
+  {
+    "name": "model.visual.blocks.24.norm2.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "c1992d17177075adcd36e92caadda3f82168e29e4ad86aede181af1242d5fd97"
+  },
+  {
+    "name": "model.visual.blocks.24.norm2.weight",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "d91ec6fcd6613ed5e1e3e0831254c0c19f0b213d6f5780e40ebe579f243f3b47"
+  },
+  {
+    "name": "model.visual.blocks.25.attn.proj.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "fa976fb34f279f227f2ad68acb0eb4c9722a2db7a5300deefbc92040d459aba0"
+  },
+  {
+    "name": "model.visual.blocks.25.attn.proj.weight",
+    "shape": [
+      1152,
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "147257515dcc0e93be37d0b3b91ea43442bad35eafc006377678cb65dce13c7d"
+  },
+  {
+    "name": "model.visual.blocks.25.attn.qkv.bias",
+    "shape": [
+      3456
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "54236f004bb3fd5ceb5b61accedb1cde027b8cb62dd84764b2fa08c6bd855004"
+  },
+  {
+    "name": "model.visual.blocks.25.attn.qkv.weight",
+    "shape": [
+      3456,
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "eaaaa0fcfaf2a6fc15aa8f295959c05e280ea2f22b14c78931cf55d79895fec8"
+  },
+  {
+    "name": "model.visual.blocks.25.mlp.linear_fc1.bias",
+    "shape": [
+      4304
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "c1a4ba4972b62e4f2d773380bc1a07c31ea31ecc28c19715ea15293f2e9066b9"
+  },
+  {
+    "name": "model.visual.blocks.25.mlp.linear_fc1.weight",
+    "shape": [
+      4304,
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "42604c249463e057f6bf3b9d8b297853d19eb6910516a44401b604419b3821c6"
+  },
+  {
+    "name": "model.visual.blocks.25.mlp.linear_fc2.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "ec028af2909eb9435377ab88cefb5866d71556c82a906da51ece65a8708ac20e"
+  },
+  {
+    "name": "model.visual.blocks.25.mlp.linear_fc2.weight",
+    "shape": [
+      1152,
+      4304
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "e0acc2a601bba0ec8222a399209493da178675b82933a31304cbdb7a30d55d18"
+  },
+  {
+    "name": "model.visual.blocks.25.norm1.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "904344b0bb2fee6fb600a6d378fd63081383a10893d62a2c89640225d86f0eb3"
+  },
+  {
+    "name": "model.visual.blocks.25.norm1.weight",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "934e52237fa268942aa5ab25f72c3d5af94ca9d9472cbbc29d42ba9357745b42"
+  },
+  {
+    "name": "model.visual.blocks.25.norm2.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "8d6bcac0578fd5911dd17bba9f640958837c9c26cfa8eb6dbafa7317920c1cc9"
+  },
+  {
+    "name": "model.visual.blocks.25.norm2.weight",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "7e28ce97f4a3d53c0260252e8fc465d7c335f461fc868e7088c60feee5b3105b"
+  },
+  {
+    "name": "model.visual.blocks.26.attn.proj.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "3a41673471f4174c261042c42ccdd6b23872eaefb9537518d6f2f0f48900e15f"
+  },
+  {
+    "name": "model.visual.blocks.26.attn.proj.weight",
+    "shape": [
+      1152,
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "40c89489b56cadcf45d76f1bbd73629b19b7090e9dd711177284ff1977e282a2"
+  },
+  {
+    "name": "model.visual.blocks.26.attn.qkv.bias",
+    "shape": [
+      3456
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "553c1430fb7c3dbacd3ee6d423b95490b36b943ea0b82d1a5458ccb4841b6f26"
+  },
+  {
+    "name": "model.visual.blocks.26.attn.qkv.weight",
+    "shape": [
+      3456,
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "9b406b843d7b7428fda8ac2a68691c6ea25e727d0705688288f2535ac50e3b27"
+  },
+  {
+    "name": "model.visual.blocks.26.mlp.linear_fc1.bias",
+    "shape": [
+      4304
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "08fc71652dd2a4a4c890d279b50f8f3dbb392f7b0d2fe04e29eee754842c3851"
+  },
+  {
+    "name": "model.visual.blocks.26.mlp.linear_fc1.weight",
+    "shape": [
+      4304,
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "0de483dcbc53590090ea07f972605f457d61adeda2495cc4fd9f31e1b292a189"
+  },
+  {
+    "name": "model.visual.blocks.26.mlp.linear_fc2.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "081c2d22188edae93cea5194a500f92a88090634f6a7d08000b815c17bdc2d82"
+  },
+  {
+    "name": "model.visual.blocks.26.mlp.linear_fc2.weight",
+    "shape": [
+      1152,
+      4304
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "6291a9253bf586f68f5d20be87672fa22b150a5263ab36b44dfc4d557ca25842"
+  },
+  {
+    "name": "model.visual.blocks.26.norm1.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "d11bdcaf055d718e6ea6838a998dd4cab6f709e23ef9bf494c45d4d54efed184"
+  },
+  {
+    "name": "model.visual.blocks.26.norm1.weight",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "06a759d8bec8f644d72358a56be094c66d4a5dcd20f7b93bca71aac42f3cc15d"
+  },
+  {
+    "name": "model.visual.blocks.26.norm2.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "72fb754dbb7d1c0d27ba4798b4f46645c0b9a24ba9d3957598f2c864c03c03d6"
+  },
+  {
+    "name": "model.visual.blocks.26.norm2.weight",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "a76d24e8615c68333fb6ba0a672e30e6e82bbadede0618981b0f656d30845b31"
+  },
+  {
+    "name": "model.visual.blocks.3.attn.proj.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "675e7033b985ca9a082e45d8c72b428ce8195416a810e171f3ca251401e771da"
+  },
+  {
+    "name": "model.visual.blocks.3.attn.proj.weight",
+    "shape": [
+      1152,
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "264163b5895a689b4b10564546ebd9a76e108dda4a7ee3f143c9feede1734be6"
+  },
+  {
+    "name": "model.visual.blocks.3.attn.qkv.bias",
+    "shape": [
+      3456
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "9a5ad20a1678f50d26d3e50124649fe7ef9874b33dc65f63c15486035767e383"
+  },
+  {
+    "name": "model.visual.blocks.3.attn.qkv.weight",
+    "shape": [
+      3456,
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "5023f9b9a41656c11fe05f6ad5b370bd7fa656a5b93a6ec9f86a5a3ef56d69e4"
+  },
+  {
+    "name": "model.visual.blocks.3.mlp.linear_fc1.bias",
+    "shape": [
+      4304
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "d77d75169cd3165102b9043cfbfc60e93e423af05f712f45324cc235bbac9a0c"
+  },
+  {
+    "name": "model.visual.blocks.3.mlp.linear_fc1.weight",
+    "shape": [
+      4304,
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "2f383457a42ca1b86cccac39da78276b5ab5229951759dc6495951219e93a8a8"
+  },
+  {
+    "name": "model.visual.blocks.3.mlp.linear_fc2.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "dcab542eec06b88b8ba34cbd71c68b357530ce3a6d29b07943a301dcede69f66"
+  },
+  {
+    "name": "model.visual.blocks.3.mlp.linear_fc2.weight",
+    "shape": [
+      1152,
+      4304
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "7dbad1e4171542bec3cf0408d39cee88806ca342d0b69254d39455d4ee97246a"
+  },
+  {
+    "name": "model.visual.blocks.3.norm1.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "1fe328005a9b3de1bcd6eb36517113d54b9f1f249c8d9c4bb155e3e456e2532b"
+  },
+  {
+    "name": "model.visual.blocks.3.norm1.weight",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "a51061dca43791df1506cd0a2d9eb22aa1c3b832d5cf0ae66d1449dffac299e0"
+  },
+  {
+    "name": "model.visual.blocks.3.norm2.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "0381cff199ecd5d26e9175881eac766525aaf8483d58bf82c857d60b42547650"
+  },
+  {
+    "name": "model.visual.blocks.3.norm2.weight",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "7090178d209f9bac40a149cb8691eddb97208e657e883deb03a92ac91959da3b"
+  },
+  {
+    "name": "model.visual.blocks.4.attn.proj.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "633f7c231db2c45e10cdaa1e5567f35aed658fba727d05de03cc30268fa57e27"
+  },
+  {
+    "name": "model.visual.blocks.4.attn.proj.weight",
+    "shape": [
+      1152,
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "18401f251ea2f1732be2d65d42008ba9712b781fc2d379dcc774f26409def56f"
+  },
+  {
+    "name": "model.visual.blocks.4.attn.qkv.bias",
+    "shape": [
+      3456
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "b5c3fcbf5c9183b91032c647a428b9ed457fd024d7a486ea47f97243535d77cf"
+  },
+  {
+    "name": "model.visual.blocks.4.attn.qkv.weight",
+    "shape": [
+      3456,
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "911130013155b3f6f6133249861f2b963d3a31e72c74a4c34b67ce4dd66ba766"
+  },
+  {
+    "name": "model.visual.blocks.4.mlp.linear_fc1.bias",
+    "shape": [
+      4304
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "96aa66abb860151e35eeb31fb0cd282d8aa4459300f09225621b399171fc8e97"
+  },
+  {
+    "name": "model.visual.blocks.4.mlp.linear_fc1.weight",
+    "shape": [
+      4304,
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "6eb0c52c23c05e012e419f34af478437d92363ba963294075143ad40f732ec93"
+  },
+  {
+    "name": "model.visual.blocks.4.mlp.linear_fc2.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "aeaf486592e6a2262adaf749e1c5989a5c7bad40b7d7cc0b37ba9ca705b15248"
+  },
+  {
+    "name": "model.visual.blocks.4.mlp.linear_fc2.weight",
+    "shape": [
+      1152,
+      4304
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "2ab235b1e2ffeae653ea9c5934d0ad9ba5833a4b8b6c85ca32deac3382cce7d4"
+  },
+  {
+    "name": "model.visual.blocks.4.norm1.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "670ed7eb4324fe8c60ad78440d4b68c72e08812a7e739d440101d2c3a0f0386c"
+  },
+  {
+    "name": "model.visual.blocks.4.norm1.weight",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "ccd9b92ee8f753d0c77096407253d32cd441020cb686ca88d869b4657372b3dd"
+  },
+  {
+    "name": "model.visual.blocks.4.norm2.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "88ad99023acfb64064998a5e54ebff9bcfe24b5dd15f77ef6a77b13cf1323ec3"
+  },
+  {
+    "name": "model.visual.blocks.4.norm2.weight",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "31ea545c6c268329ae89f0a265f1e2c147e0459c4d4dfafc078b5e86d0120507"
+  },
+  {
+    "name": "model.visual.blocks.5.attn.proj.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "8052fbdeaaebaff8d10d6d7c3dcca6fa4a3c4f4c7a4d6d7bc9710311e538b394"
+  },
+  {
+    "name": "model.visual.blocks.5.attn.proj.weight",
+    "shape": [
+      1152,
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "eced744f38acbe56f1797447bb7450c18268cb46aec0b791098a789109f32b99"
+  },
+  {
+    "name": "model.visual.blocks.5.attn.qkv.bias",
+    "shape": [
+      3456
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "730d4e9124852f10dac87dcb9f5e67f1b26ec1c0797688e24a488a8a98c6b8ba"
+  },
+  {
+    "name": "model.visual.blocks.5.attn.qkv.weight",
+    "shape": [
+      3456,
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "1bf35ccbaf48ddfd21544bb1e1bd776bf2283ae12e2e820f140fb3262da35c90"
+  },
+  {
+    "name": "model.visual.blocks.5.mlp.linear_fc1.bias",
+    "shape": [
+      4304
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "e4f62cb13a89b9d1b69c6b628b1803d799c97cd1c10bd2e9b7ca7ccfd7661d5d"
+  },
+  {
+    "name": "model.visual.blocks.5.mlp.linear_fc1.weight",
+    "shape": [
+      4304,
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "bc88cc794d34a167978ee7eb38f5b72bcb497f5ebeae36b8cf3db62e4bab2ee5"
+  },
+  {
+    "name": "model.visual.blocks.5.mlp.linear_fc2.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "0cb356cb5e9bf563cf9dc8d3f24a0f5d0e720264f1501897ebedf447e9b0217d"
+  },
+  {
+    "name": "model.visual.blocks.5.mlp.linear_fc2.weight",
+    "shape": [
+      1152,
+      4304
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "90e2b6d8f754f0d82a0e0c3ab92b09fbcf2a58a61593e484058640b78ac48a66"
+  },
+  {
+    "name": "model.visual.blocks.5.norm1.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "01ada347cf1d8df610e3ab3dfb3e29cc2f488562c7d854535ebf1d9c9422d58f"
+  },
+  {
+    "name": "model.visual.blocks.5.norm1.weight",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "f67c16b1a0a6454d8eb110c797ea752f3cd794457aedf7b150346e93134e0d41"
+  },
+  {
+    "name": "model.visual.blocks.5.norm2.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "e8a57b67825780e33ca54d018ed28529f75c363144c811e996241efb5d01a1cd"
+  },
+  {
+    "name": "model.visual.blocks.5.norm2.weight",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "380aa7e80d9dc676c847a94054c6194d62b4ed716d68c713d1d0d574717629ce"
+  },
+  {
+    "name": "model.visual.blocks.6.attn.proj.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "946521b50cb9366f2abbad7848ebe3294a15883c2baf8313f151bdaf7de86543"
+  },
+  {
+    "name": "model.visual.blocks.6.attn.proj.weight",
+    "shape": [
+      1152,
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "2c136e5db0c21a6bf5692acbf5a219ee95e1f336c7e49adbe12d7c3aa347bb9d"
+  },
+  {
+    "name": "model.visual.blocks.6.attn.qkv.bias",
+    "shape": [
+      3456
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "be0f8fdb442b37371814b1155d70fb2e8711c6194c46518f5041b53c97817135"
+  },
+  {
+    "name": "model.visual.blocks.6.attn.qkv.weight",
+    "shape": [
+      3456,
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "451bbb43a6789342148ff8e76fa1b01804b0406738d70171f759466144c016cc"
+  },
+  {
+    "name": "model.visual.blocks.6.mlp.linear_fc1.bias",
+    "shape": [
+      4304
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "1a1c2a9681175c73745e72364f772495030e7ebcec07095f3289d26b663fdfca"
+  },
+  {
+    "name": "model.visual.blocks.6.mlp.linear_fc1.weight",
+    "shape": [
+      4304,
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "7e39936368bc8e9675d0dc43843e0f3cac6d3dc5f1d310a44af0a5b02ede5fb0"
+  },
+  {
+    "name": "model.visual.blocks.6.mlp.linear_fc2.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "f89779e01dfa8d79665edeb0db87e4158dff8c563cb94e7cdf97a94f1ce4842c"
+  },
+  {
+    "name": "model.visual.blocks.6.mlp.linear_fc2.weight",
+    "shape": [
+      1152,
+      4304
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "8ce4b56c3a9285a9c48121422feea083fa940e7133bb25b4f4b9aeb021cd72f0"
+  },
+  {
+    "name": "model.visual.blocks.6.norm1.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "5895333269455ccb04d5faa80363d3555b16819ce104d8cb1233aadcd92904ac"
+  },
+  {
+    "name": "model.visual.blocks.6.norm1.weight",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "737b3a24bcb8bfb2437f9f53041e37316db35a887a2b9c5888583d6f8d5dd4d1"
+  },
+  {
+    "name": "model.visual.blocks.6.norm2.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "2997c2ad90d608142a3cf097160e1c56cb19dcf388e73f104b3baacec6d0d363"
+  },
+  {
+    "name": "model.visual.blocks.6.norm2.weight",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "3a77fff30a0f2b10a30a9047fd755c770ea324b283dbcaef0d41c53540cd9371"
+  },
+  {
+    "name": "model.visual.blocks.7.attn.proj.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "16f1d2d51a7d079889ad7d8c397e309d8d2a105ee8dad574d03b4593fad5cd92"
+  },
+  {
+    "name": "model.visual.blocks.7.attn.proj.weight",
+    "shape": [
+      1152,
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "ed330907b8b22865ba6f8ef7c63305bc7c1c0f68f4b839fec95e5e0facd15846"
+  },
+  {
+    "name": "model.visual.blocks.7.attn.qkv.bias",
+    "shape": [
+      3456
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "eb399968597260cf1daeb89d0a51349edeb582015ad124338108371c77361984"
+  },
+  {
+    "name": "model.visual.blocks.7.attn.qkv.weight",
+    "shape": [
+      3456,
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "9c2d181dab82ed8e2facb2c1311abab8914ea3b78e2eedab61f0b6e8b1d8aee8"
+  },
+  {
+    "name": "model.visual.blocks.7.mlp.linear_fc1.bias",
+    "shape": [
+      4304
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "06d8983cfc2962dfd4238966ef03bdd10ccf88db0f18e8a7aa70ccf63097de56"
+  },
+  {
+    "name": "model.visual.blocks.7.mlp.linear_fc1.weight",
+    "shape": [
+      4304,
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "19062e883face2dcd36cb23e73a7a040c9267d5b9bad17ad7d98df672165e7cf"
+  },
+  {
+    "name": "model.visual.blocks.7.mlp.linear_fc2.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "dd2bd65e2b13975123ff282949f7a45e93d04d9e43bb6b2297080dbdb41b32b1"
+  },
+  {
+    "name": "model.visual.blocks.7.mlp.linear_fc2.weight",
+    "shape": [
+      1152,
+      4304
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "7a72461a56581a78d2c2557b0154b2dc9b7597a502c75955cc1ab89f0f2f4eff"
+  },
+  {
+    "name": "model.visual.blocks.7.norm1.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "8d43880532b569be2b3979db7c9c58b45ddd6a8985a3f99017feebc34fd2acc0"
+  },
+  {
+    "name": "model.visual.blocks.7.norm1.weight",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "982c1dd3fa3c7e58f9e9c168b6cbe77bb86f161572f7897085417c4ff1f63e84"
+  },
+  {
+    "name": "model.visual.blocks.7.norm2.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "c676dd42b2eec52954dbb26db2f7ac2f133ca15a11f148a182ce865abfbcaa35"
+  },
+  {
+    "name": "model.visual.blocks.7.norm2.weight",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "377ca7b1383d02990aa79b9d8a66001be17a36cc746e271220245b1f93312fe6"
+  },
+  {
+    "name": "model.visual.blocks.8.attn.proj.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "b91b93f4d3f268e00014a6bcd700ca5cf63a31b400830adb30833c8c213f6df1"
+  },
+  {
+    "name": "model.visual.blocks.8.attn.proj.weight",
+    "shape": [
+      1152,
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "2c25a60164f651408040fbeea599f7117d04b84932c32782c207c68743836804"
+  },
+  {
+    "name": "model.visual.blocks.8.attn.qkv.bias",
+    "shape": [
+      3456
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "2d035d4840b8e38535969b94129b7df64ce066e736aa14d4a6342a9d4fcd1cdc"
+  },
+  {
+    "name": "model.visual.blocks.8.attn.qkv.weight",
+    "shape": [
+      3456,
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "4245976647453eed128fbf5172080274be857053be0318b9d1b72c110098ec95"
+  },
+  {
+    "name": "model.visual.blocks.8.mlp.linear_fc1.bias",
+    "shape": [
+      4304
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "f3ff884de8579e4a3ad2f61817a426be3386d7ceec8ad0236d3038b27265c3b0"
+  },
+  {
+    "name": "model.visual.blocks.8.mlp.linear_fc1.weight",
+    "shape": [
+      4304,
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "e992ab59db29832b8f80c2d5aa9219a804a9cf2634459b0149c116e06745ae9f"
+  },
+  {
+    "name": "model.visual.blocks.8.mlp.linear_fc2.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "78cd1ceb5ece049c0bab2a3b2a5467d0bf4ab1ec4aedba05eb6a1d944979fbc1"
+  },
+  {
+    "name": "model.visual.blocks.8.mlp.linear_fc2.weight",
+    "shape": [
+      1152,
+      4304
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "1cca645f72a8dd07923fb99aad3cc547e90fcf25b199011ce4900786a4ca16c4"
+  },
+  {
+    "name": "model.visual.blocks.8.norm1.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "feeeb5185ba8d9e906b5eb0cd0ef16cb7920d8cef5af80e9418f8b5fef91842e"
+  },
+  {
+    "name": "model.visual.blocks.8.norm1.weight",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "2363efbbb98de5856db11d8365c3719dce79d3eb07fcd3599e62b24fad203843"
+  },
+  {
+    "name": "model.visual.blocks.8.norm2.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "13cb7a3289f0b439e000c8649386d3407ecc78092f099e8e0b5247b1f7d8d4fb"
+  },
+  {
+    "name": "model.visual.blocks.8.norm2.weight",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "1dc6fbf0ade3395098563e098aec63e36cb6858c315d1bc3d64994c8e97009f8"
+  },
+  {
+    "name": "model.visual.blocks.9.attn.proj.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "be8144466996eb192ce37a1eddb7764b85c950a29d973c8affabe34fb7b76514"
+  },
+  {
+    "name": "model.visual.blocks.9.attn.proj.weight",
+    "shape": [
+      1152,
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "2adf75bcef5e08eaa07f43c22df6d99ff039b659004a957b5a4a46e16a177b5f"
+  },
+  {
+    "name": "model.visual.blocks.9.attn.qkv.bias",
+    "shape": [
+      3456
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "56d98008699ca398b3f6c32660a826f0b82ad1960200b6c27cdeca48f11b00ca"
+  },
+  {
+    "name": "model.visual.blocks.9.attn.qkv.weight",
+    "shape": [
+      3456,
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "2f61b184cc37af3028c0fff1cd3a4b92704b2dc6475ce0850cfb4d42253066d7"
+  },
+  {
+    "name": "model.visual.blocks.9.mlp.linear_fc1.bias",
+    "shape": [
+      4304
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "fd5b08980324f5bd84a19093ab3863046d746a26897a4892b6259e96fc95a6c1"
+  },
+  {
+    "name": "model.visual.blocks.9.mlp.linear_fc1.weight",
+    "shape": [
+      4304,
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "ff7263acdf4b49f7014175fb3c668f02f9c7e8f621d0fab9f4b3413ecdf1982c"
+  },
+  {
+    "name": "model.visual.blocks.9.mlp.linear_fc2.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "8771a0542bf043f6e1a1bc7111626ddfabbab6fb250f1cdfe6d2fda6266c3f07"
+  },
+  {
+    "name": "model.visual.blocks.9.mlp.linear_fc2.weight",
+    "shape": [
+      1152,
+      4304
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "d40fbada7ce41ef7856495e63a2fc7f086d6283a664c4118078ca24bd2fcb447"
+  },
+  {
+    "name": "model.visual.blocks.9.norm1.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "50417976e6d20d625dc6d754a6abaa9c1b82708ddf9616775d11430c2941ad50"
+  },
+  {
+    "name": "model.visual.blocks.9.norm1.weight",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "77570f7ab4468bba836d886706144d68409b3857fd8adb48754f3d0996020f41"
+  },
+  {
+    "name": "model.visual.blocks.9.norm2.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "3d0bde65e0b1696205b85b9915a9a88639f2daac55339969b89c119c02f396da"
+  },
+  {
+    "name": "model.visual.blocks.9.norm2.weight",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "312a5f7756207a9193fe6b2ea71357c7679f9011bd05d371f5e24f7631ea6ff1"
+  },
+  {
+    "name": "model.visual.merger.linear_fc1.bias",
+    "shape": [
+      4608
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "09af5ea70f91fc9457342c01878c02b974758f6782fcc6eab4ced5b9db3bc88b"
+  },
+  {
+    "name": "model.visual.merger.linear_fc2.bias",
+    "shape": [
+      2048
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "9bdc756ae5ac278a28cbcfe0170dcadffe563816a279f731bb2af4b090dc9d5d"
+  },
+  {
+    "name": "model.visual.merger.norm.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "38ba62dfb874aaf0298f61b74d422bf7c54ca3cf48833c3f2b296a808b3ebe93"
+  },
+  {
+    "name": "model.visual.merger.norm.weight",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "1ffbb5f15f6abef176906210dca8717eff6ff011b2df64998f3b9ba3f6a46a74"
+  },
+  {
+    "name": "model.visual.patch_embed.proj.bias",
+    "shape": [
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "c8b0bbf15381435e258bf19533f21c8e4b286ba6ccab766b893718acc06dff45"
+  },
+  {
+    "name": "model.visual.patch_embed.proj.weight",
+    "shape": [
+      1152,
+      3,
+      2,
+      16,
+      16
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "537d31b436d2483973b1bc80f670ec9166a44a6a5ac17484245cb4b8c0c74003"
+  },
+  {
+    "name": "model.visual.pos_embed.weight",
+    "shape": [
+      2304,
+      1152
+    ],
+    "dtype": "torch.bfloat16",
+    "shard": "model-00002-of-00026.safetensors",
+    "sha256": "d8c31bfca543800fa9d759b46098816d26ebc49093c42b1a371577483d37acfa"
+  }
+]

@@ -1,0 +1,289 @@
+[
+  {
+    "kind": "color",
+    "image": "/tmp/qwen36_phase51/color_black.png",
+    "resolution": [
+      256,
+      256
+    ],
+    "prompt": "What is the dominant color in this image? Answer with one word.",
+    "expected": "black",
+    "exit_code": 0,
+    "wall_s": 77.56995831800032,
+    "stdout": "black",
+    "stderr": "image_preprocess_s=0.010127\nvision_s=3.87672 weight_binding_s=4.87762 tracked_device_bytes=12143819552\ncpp_first_token_s=75.7385 prompt_tokens=92 generated_tokens=1 prefill_s=66.5636 ttft_s=66.5664 decode_s=1.31406 decode_tokens_per_s=0.760998 session_tokens=93",
+    "peak_sampled_memory_mib": 13345,
+    "peak_sampled_util_pct": 95
+  },
+  {
+    "kind": "color",
+    "image": "/tmp/qwen36_phase51/color_blue.png",
+    "resolution": [
+      256,
+      256
+    ],
+    "prompt": "What is the dominant color in this image? Answer with one word.",
+    "expected": "blue",
+    "exit_code": 0,
+    "wall_s": 81.40231261500003,
+    "stdout": "blue",
+    "stderr": "image_preprocess_s=0.023385\nvision_s=3.30592 weight_binding_s=9.50507 tracked_device_bytes=12143819552\ncpp_first_token_s=79.1839 prompt_tokens=92 generated_tokens=1 prefill_s=65.9086 ttft_s=65.9111 decode_s=1.49254 decode_tokens_per_s=0.669999 session_tokens=93",
+    "peak_sampled_memory_mib": 13351,
+    "peak_sampled_util_pct": 94
+  },
+  {
+    "kind": "color",
+    "image": "/tmp/qwen36_phase51/color_green.png",
+    "resolution": [
+      256,
+      256
+    ],
+    "prompt": "What is the dominant color in this image? Answer with one word.",
+    "expected": "green",
+    "exit_code": 0,
+    "wall_s": 78.78341485100009,
+    "stdout": "green",
+    "stderr": "image_preprocess_s=0.022029\nvision_s=3.64411 weight_binding_s=8.63423 tracked_device_bytes=12143819552\ncpp_first_token_s=76.883 prompt_tokens=92 generated_tokens=1 prefill_s=64.1678 ttft_s=64.1701 decode_s=1.10551 decode_tokens_per_s=0.904564 session_tokens=93",
+    "peak_sampled_memory_mib": 13709,
+    "peak_sampled_util_pct": 96
+  },
+  {
+    "kind": "color",
+    "image": "/tmp/qwen36_phase51/color_red.png",
+    "resolution": [
+      256,
+      256
+    ],
+    "prompt": "What is the dominant color in this image? Answer with one word.",
+    "expected": "red",
+    "exit_code": 0,
+    "wall_s": 80.77558144400018,
+    "stdout": "red",
+    "stderr": "image_preprocess_s=0.023180\nvision_s=3.59136 weight_binding_s=9.5687 tracked_device_bytes=12143819552\ncpp_first_token_s=78.6542 prompt_tokens=92 generated_tokens=1 prefill_s=64.9436 ttft_s=64.946 decode_s=1.32602 decode_tokens_per_s=0.754135 session_tokens=93",
+    "peak_sampled_memory_mib": 15335,
+    "peak_sampled_util_pct": 96
+  },
+  {
+    "kind": "color",
+    "image": "/tmp/qwen36_phase51/color_white.png",
+    "resolution": [
+      256,
+      256
+    ],
+    "prompt": "What is the dominant color in this image? Answer with one word.",
+    "expected": "white",
+    "exit_code": 0,
+    "wall_s": 83.44491281599994,
+    "stdout": "white",
+    "stderr": "image_preprocess_s=0.022721\nvision_s=3.67355 weight_binding_s=11.7251 tracked_device_bytes=12143819552\ncpp_first_token_s=81.4075 prompt_tokens=92 generated_tokens=1 prefill_s=65.5412 ttft_s=65.5435 decode_s=1.25374 decode_tokens_per_s=0.797613 session_tokens=93",
+    "peak_sampled_memory_mib": 13448,
+    "peak_sampled_util_pct": 85
+  },
+  {
+    "kind": "color",
+    "image": "/tmp/qwen36_phase51/color_yellow.png",
+    "resolution": [
+      256,
+      256
+    ],
+    "prompt": "What is the dominant color in this image? Answer with one word.",
+    "expected": "yellow",
+    "exit_code": 0,
+    "wall_s": 69.7056839830002,
+    "stdout": "yellow",
+    "stderr": "image_preprocess_s=0.021543\nvision_s=3.52632 weight_binding_s=8.77846 tracked_device_bytes=12143819552\ncpp_first_token_s=68.0145 prompt_tokens=92 generated_tokens=1 prefill_s=55.3003 ttft_s=55.3014 decode_s=0.993757 decode_tokens_per_s=1.00628 session_tokens=93",
+    "peak_sampled_memory_mib": 13347,
+    "peak_sampled_util_pct": 96
+  },
+  {
+    "kind": "ocr",
+    "image": "/tmp/qwen36_phase51/ocr_1_BLUE_42.png",
+    "resolution": [
+      640,
+      240
+    ],
+    "prompt": "Read the text exactly as shown in the image.",
+    "expected": "BLUE 42",
+    "exit_code": 0,
+    "wall_s": 67.86076347000017,
+    "stdout": "BLUE 42",
+    "stderr": "image_preprocess_s=0.007520\nvision_s=2.50316 weight_binding_s=9.15165 tracked_device_bytes=12143819552\ncpp_first_token_s=62.7923 prompt_tokens=76 generated_tokens=4 prefill_s=50.5864 ttft_s=50.5881 decode_s=4.53833 decode_tokens_per_s=0.881381 session_tokens=80",
+    "peak_sampled_memory_mib": 14935,
+    "peak_sampled_util_pct": 94,
+    "exact_match": true,
+    "normalized_match": true,
+    "character_error_rate": 0.0
+  },
+  {
+    "kind": "ocr",
+    "image": "/tmp/qwen36_phase51/ocr_2_HELLO_WORLD.png",
+    "resolution": [
+      640,
+      240
+    ],
+    "prompt": "Read the text exactly as shown in the image.",
+    "expected": "HELLO WORLD",
+    "exit_code": 0,
+    "wall_s": 62.35178953899958,
+    "stdout": "HELLO WORLD",
+    "stderr": "image_preprocess_s=0.007789\nvision_s=1.74583 weight_binding_s=7.51722 tracked_device_bytes=12143819552\ncpp_first_token_s=58.2131 prompt_tokens=76 generated_tokens=3 prefill_s=48.5343 ttft_s=48.5351 decode_s=3.60106 decode_tokens_per_s=0.833089 session_tokens=79",
+    "peak_sampled_memory_mib": 13408,
+    "peak_sampled_util_pct": 89,
+    "exact_match": true,
+    "normalized_match": true,
+    "character_error_rate": 0.0
+  },
+  {
+    "kind": "ocr",
+    "image": "/tmp/qwen36_phase51/ocr_3_123456.png",
+    "resolution": [
+      640,
+      240
+    ],
+    "prompt": "Read the text exactly as shown in the image.",
+    "expected": "123456",
+    "exit_code": 0,
+    "wall_s": 64.72564675800004,
+    "stdout": "123456",
+    "stderr": "image_preprocess_s=0.026497\nvision_s=3.57766 weight_binding_s=9.04506 tracked_device_bytes=12143819552\ncpp_first_token_s=57.9628 prompt_tokens=76 generated_tokens=6 prefill_s=44.8882 ttft_s=44.8912 decode_s=5.99409 decode_tokens_per_s=1.00099 session_tokens=82",
+    "peak_sampled_memory_mib": 13418,
+    "peak_sampled_util_pct": 96,
+    "exact_match": true,
+    "normalized_match": true,
+    "character_error_rate": 0.0
+  },
+  {
+    "kind": "ocr",
+    "image": "/tmp/qwen36_phase51/ocr_4_NEURX_AI.png",
+    "resolution": [
+      640,
+      240
+    ],
+    "prompt": "Read the text exactly as shown in the image.",
+    "expected": "NEURX AI",
+    "exit_code": 0,
+    "wall_s": 83.29445971900077,
+    "stdout": "NEURX AI",
+    "stderr": "image_preprocess_s=0.026910\nvision_s=3.29361 weight_binding_s=7.97576 tracked_device_bytes=12143819552\ncpp_first_token_s=78.3157 prompt_tokens=76 generated_tokens=4 prefill_s=66.5909 ttft_s=66.5934 decode_s=4.2021 decode_tokens_per_s=0.951905 session_tokens=80",
+    "peak_sampled_memory_mib": 13281,
+    "peak_sampled_util_pct": 96,
+    "exact_match": true,
+    "normalized_match": true,
+    "character_error_rate": 0.0
+  },
+  {
+    "kind": "ocr",
+    "image": "/tmp/qwen36_phase51/ocr_5_QWEN_3.6.png",
+    "resolution": [
+      640,
+      240
+    ],
+    "prompt": "Read the text exactly as shown in the image.",
+    "expected": "QWEN 3.6",
+    "exit_code": 0,
+    "wall_s": 60.14455331799945,
+    "stdout": "QWEN 3.6",
+    "stderr": "image_preprocess_s=0.014645\nvision_s=3.18674 weight_binding_s=7.31685 tracked_device_bytes=12143819552\ncpp_first_token_s=54.2554 prompt_tokens=76 generated_tokens=7 prefill_s=43.2935 ttft_s=43.2942 decode_s=5.32846 decode_tokens_per_s=1.3137 session_tokens=83",
+    "peak_sampled_memory_mib": 13366,
+    "peak_sampled_util_pct": 88,
+    "exact_match": true,
+    "normalized_match": true,
+    "character_error_rate": 0.0
+  },
+  {
+    "kind": "photo",
+    "image": "/tmp/qwen36_phase51/photos/car.jpg",
+    "resolution": [
+      960,
+      640
+    ],
+    "prompt": "Describe the main vehicle in this photo and state how many vehicles are visible.",
+    "expected": "car",
+    "exit_code": 0,
+    "wall_s": 97.22914884900001,
+    "stdout": "The main vehicle in the photo is a **Lamborghini Murci\u00e9lago**, a high-performance supercar. It\u2019s shown in motion on what appears to",
+    "stderr": "image_preprocess_s=0.012367\nvision_s=3.39441 weight_binding_s=8.36926 tracked_device_bytes=12143819552\ncpp_first_token_s=71.6922 prompt_tokens=83 generated_tokens=32 prefill_s=59.4715 ttft_s=59.4743 decode_s=24.9728 decode_tokens_per_s=1.24135 session_tokens=114",
+    "peak_sampled_memory_mib": 13340,
+    "peak_sampled_util_pct": 79
+  },
+  {
+    "kind": "photo",
+    "image": "/tmp/qwen36_phase51/photos/cat.jpg",
+    "resolution": [
+      640,
+      480
+    ],
+    "prompt": "Describe the main animal in this photo and state how many animals are visible.",
+    "expected": "cat",
+    "exit_code": 0,
+    "wall_s": 91.649355216,
+    "stdout": "The main animal in this photo is a **cat** \u2014 specifically, a light-colored domestic cat with a fluffy coat, likely a breed such as a Ragdoll",
+    "stderr": "image_preprocess_s=0.032828\nvision_s=3.52675 weight_binding_s=8.0742 tracked_device_bytes=12143819552\ncpp_first_token_s=72.545 prompt_tokens=83 generated_tokens=32 prefill_s=60.383 ttft_s=60.3838 decode_s=18.3769 decode_tokens_per_s=1.6869 session_tokens=114",
+    "peak_sampled_memory_mib": 13626,
+    "peak_sampled_util_pct": 83
+  },
+  {
+    "kind": "photo",
+    "image": "/tmp/qwen36_phase51/photos/dog.jpg",
+    "resolution": [
+      640,
+      427
+    ],
+    "prompt": "Describe the main animal in this photo and state how many animals are visible.",
+    "expected": "dog",
+    "exit_code": 0,
+    "wall_s": 92.26862874100061,
+    "stdout": "The main animal in the photo is a **wolf** \u2014 specifically, it appears to be a gray wolf (Canis lupus) or a wolf-dog",
+    "stderr": "image_preprocess_s=0.011499\nvision_s=2.66207 weight_binding_s=7.16358 tracked_device_bytes=12143819552\ncpp_first_token_s=66.7525 prompt_tokens=83 generated_tokens=32 prefill_s=56.4672 ttft_s=56.468 decode_s=24.9419 decode_tokens_per_s=1.24289 session_tokens=114",
+    "peak_sampled_memory_mib": 13358,
+    "peak_sampled_util_pct": 98
+  },
+  {
+    "kind": "photo",
+    "image": "/tmp/qwen36_phase51/photos/fruit.jpg",
+    "resolution": [
+      750,
+      952
+    ],
+    "prompt": "Describe the fruits in this photo and state what scene is shown.",
+    "expected": "fruit",
+    "exit_code": 0,
+    "wall_s": 100.42492093700002,
+    "stdout": "This painting is a classic example of a **still life** \u2014 specifically, a **fruit still life** \u2014 rendered in a dramatic, baroque-inspired style with",
+    "stderr": "image_preprocess_s=0.048598\nvision_s=3.91769 weight_binding_s=8.35498 tracked_device_bytes=12143819552\ncpp_first_token_s=77.8633 prompt_tokens=90 generated_tokens=32 prefill_s=65.0709 ttft_s=65.0722 decode_s=21.7409 decode_tokens_per_s=1.42589 session_tokens=121",
+    "peak_sampled_memory_mib": 13324,
+    "peak_sampled_util_pct": 91
+  },
+  {
+    "kind": "photo",
+    "image": "/tmp/qwen36_phase51/photos/interior.jpg",
+    "resolution": [
+      640,
+      480
+    ],
+    "prompt": "Describe the indoor environment shown in this photo.",
+    "expected": "interior",
+    "exit_code": 0,
+    "wall_s": 86.43796805300008,
+    "stdout": "This photo captures the opulent interior of a grand, historic opera house or theater, likely from the late 19th or early 20th century",
+    "stderr": "image_preprocess_s=0.038684\nvision_s=3.85745 weight_binding_s=8.91526 tracked_device_bytes=12143819552\ncpp_first_token_s=61.3336 prompt_tokens=77 generated_tokens=32 prefill_s=48.1086 ttft_s=48.1095 decode_s=24.2617 decode_tokens_per_s=1.27773 session_tokens=108",
+    "peak_sampled_memory_mib": 13330,
+    "peak_sampled_util_pct": 97
+  },
+  {
+    "kind": "photo",
+    "image": "/tmp/qwen36_phase51/photos/outdoor.jpg",
+    "resolution": [
+      960,
+      720
+    ],
+    "prompt": "Describe the outdoor scene shown in this photo.",
+    "expected": "outdoor",
+    "exit_code": 0,
+    "wall_s": 85.34528228199997,
+    "stdout": "This photo captures a breathtaking desert landscape at either sunrise or sunset, likely in Monument Valley \u2014 a vast, iconic region straddling the Arizona-Utah border and",
+    "stderr": "image_preprocess_s=0.018690\nvision_s=3.38679 weight_binding_s=8.89562 tracked_device_bytes=12143819552\ncpp_first_token_s=61.3676 prompt_tokens=77 generated_tokens=32 prefill_s=48.6436 ttft_s=48.6443 decode_s=23.3241 decode_tokens_per_s=1.3291 session_tokens=108",
+    "peak_sampled_memory_mib": 13248,
+    "peak_sampled_util_pct": 95
+  }
+]

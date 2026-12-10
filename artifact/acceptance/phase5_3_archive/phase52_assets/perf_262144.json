@@ -1,0 +1,29 @@
+{
+  "image": "/tmp/neurx_phase52_assets/apple_fruit.jpg",
+  "max_pixels": 262144,
+  "command": [
+    "python3",
+    "scripts/qwen35_image_chat.py",
+    "/tmp/neurx_phase52_assets/apple_fruit.jpg",
+    "--model",
+    "/app/shuwen/model/Qwen3.6-35B-A3B",
+    "--max-pixels",
+    "262144",
+    "--max-new-tokens",
+    "8",
+    "--binary",
+    "artifact/build/qwen35_native/qwen35_vision_chat"
+  ],
+  "prompts": 3,
+  "start_baseline_used_free_mib": "1642, 14298",
+  "wall_s": 10.71293817500009,
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "image_preprocess_s=0.255549\nNeurX image inference: GPU memory admission rejected\n",
+  "peak_sampled": {
+    "gpu_total_mib": 15415,
+    "process_gpu_mib": 3176,
+    "cpu_rss_kib": 579952
+  },
+  "note": "first prompt is a new process with warm OS cache unknown; later prompts reuse the same session; sampling is approximate"
+}

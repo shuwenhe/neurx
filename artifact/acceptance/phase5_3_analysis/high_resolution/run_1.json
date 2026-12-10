@@ -1,0 +1,27 @@
+{
+  "run": 1,
+  "command": [
+    "python3",
+    "scripts/qwen35_image_chat.py",
+    "/tmp/neurx_phase52_assets/apple_fruit.jpg",
+    "--model",
+    "/app/shuwen/model/Qwen3.6-35B-A3B",
+    "--max-pixels",
+    "262144",
+    "--max-new-tokens",
+    "8",
+    "--binary",
+    "artifact/build/qwen35_native/qwen35_vision_chat"
+  ],
+  "baseline_total_used_free_mib": "16380, 2212, 13728",
+  "stdout": " red\n",
+  "stderr": "image_preprocess_s=0.244118\nvision_s=4.33453 weight_binding_s=4.76591 tracked_device_bytes=12143819552\ncpp_first_token_s=195.558 prompt_tokens=276 generated_tokens=1 prefill_s=186.057 ttft_s=186.057 decode_s=0.967779 decode_tokens_per_s=1.03329 session_tokens=277\n",
+  "exit_code": 0,
+  "wall_s": 197.6989910049997,
+  "sampled_peaks": {
+    "gpu_total_mib": 13926,
+    "process_mib": 11704,
+    "cpu_rss_kib": 597996
+  },
+  "cache_state": "OS page cache not cleared; each request a new process"
+}

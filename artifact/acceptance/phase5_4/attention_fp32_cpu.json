@@ -1,0 +1,14 @@
+{
+  "scope": "single fixed layer 26 input, CPU FP32 diagnostic, not a CUDA kernel or end-to-end test",
+  "native_vs_official": {
+    "max_abs": 0.0703125,
+    "mean_abs": 0.001876815098086184,
+    "relative_l2": 0.004460577956442379
+  },
+  "fp32_cpu_vs_official": {
+    "max_abs": 0.0625,
+    "mean_abs": 0.00022506341785004345,
+    "relative_l2": 0.0013349291688993727
+  },
+  "input_sha256": "30673cccbc9c7b0140f403d09b7cfd535e9d37256db08096bbd993ed96f228a2"
+}

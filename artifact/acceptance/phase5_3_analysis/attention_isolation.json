@@ -1,0 +1,16 @@
+{
+  "scope": "layer index 26, historical JPEG, grid 10x22, native layer25 output fixed",
+  "official_attention": "Transformers 5.15.0 CPU SDPA BF16",
+  "native_attention": "FP32 sequential dot; BF16 dot and scaled score; FP32 exponent/denominator; BF16 probabilities; FP32 AV accumulation; BF16 result",
+  "fixed_input_sha256": "18f426d47caa9b78d20acf7593ec1b31c35f68721e90888b5783cb3dd1b0d5d7",
+  "fixed_qkv_sha256": "1f6d73272d4b06639c716ae74c28b897eb175e860829cc76368b69efb844b41b",
+  "fixed_rope_sha256": "30673cccbc9c7b0140f403d09b7cfd535e9d37256db08096bbd993ed96f228a2",
+  "rope_same_qkv_relative_l2": 1.3845462732324675e-05,
+  "attention_same_rope_relative_l2": 0.004460577956442379,
+  "scores_same_input_relative_l2": 2.229363412856365e-05,
+  "softmax_same_scores_relative_l2": 1.6865494086621658e-06,
+  "av_same_native_probs_relative_l2": 3.077094965903678e-05,
+  "native_score_bf16_prob_reconstruction_vs_native_relative_l2": 1.2719e-06,
+  "native_score_bf16_prob_reconstruction_vs_sdpa_relative_l2": 0.0045,
+  "interpretation": "Fixed-input numerical cause is intermediate rounding in native attention versus official CPU SDPA; not a proof of all layer drift or OCR failure; CUDA probe reproduces scoring math separately."
+}

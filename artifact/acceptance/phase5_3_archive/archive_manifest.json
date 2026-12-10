@@ -1,0 +1,781 @@
+{
+  "files": [
+    {
+      "path": "environment.json",
+      "size": 3026,
+      "sha256": "71d78e2a74a00cd50288abcb87acf856be9a405414c1ea44b25b40ab70608650"
+    },
+    {
+      "path": "model_config/config.json",
+      "size": 3686,
+      "sha256": "93a4693fa9d8392fbfccd4b3c9873f4bfdcb14fdede978b123d07d19675efe99"
+    },
+    {
+      "path": "model_config/configuration.json",
+      "size": 58,
+      "sha256": "c1b09db419119513247e9b8b912c4b9897106c9b20c6cada7e107d993c5435eb"
+    },
+    {
+      "path": "model_config/generation_config.json",
+      "size": 202,
+      "sha256": "e70c136c1b78ddc1fb0905bac8e733a4dc448d4f852a5dd75143fffc70be550e"
+    },
+    {
+      "path": "model_config/preprocessor_config.json",
+      "size": 390,
+      "sha256": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516"
+    },
+    {
+      "path": "model_config/tokenizer_config.json",
+      "size": 9983,
+      "sha256": "a39230de929388c748904265340616449f3bdeeb324d99385c6243d0577f98ed"
+    },
+    {
+      "path": "model_config/video_preprocessor_config.json",
+      "size": 385,
+      "sha256": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13"
+    },
+    {
+      "path": "phase51_source/color_black.png",
+      "size": 270,
+      "sha256": "3b93f26267630963185ee67d8020972faee108a7bca80db725817e4680c9955c"
+    },
+    {
+      "path": "phase51_source/color_blue.png",
+      "size": 758,
+      "sha256": "3c5a92cecb3f7b408eac12b8c09edad458f89e6f4bbc548391830068bdf88505"
+    },
+    {
+      "path": "phase51_source/color_green.png",
+      "size": 757,
+      "sha256": "543a15673b2c8ef13c26a733fd92a07264535e2c7258d0b036b5444e896e341a"
+    },
+    {
+      "path": "phase51_source/color_red.png",
+      "size": 757,
+      "sha256": "ba7fc9794d3db90790d76cdf0b4faf0a1b66ff8acc685667ffb318c06e6d66b6"
+    },
+    {
+      "path": "phase51_source/color_white.png",
+      "size": 758,
+      "sha256": "13c0915d226521fb56bba264c92a227dbdebcf9a4add3a4957fd9c810582dbe8"
+    },
+    {
+      "path": "phase51_source/color_yellow.png",
+      "size": 757,
+      "sha256": "67c1fdce7532628549574dc2aa1e6f1c33e6a4b4dc455e0d64e44a31d907c996"
+    },
+    {
+      "path": "phase51_source/ocr_1_BLUE_42.png",
+      "size": 4632,
+      "sha256": "35c49985b418cd05170495aef77af89b091aad9540e03bf317e7cff45ed39e31"
+    },
+    {
+      "path": "phase51_source/ocr_2_HELLO_WORLD.png",
+      "size": 6619,
+      "sha256": "6368e672c54426bb68fa0404440b966190cd33700e78ebaf2b45a943043ad0a8"
+    },
+    {
+      "path": "phase51_source/ocr_3_123456.png",
+      "size": 6650,
+      "sha256": "f566a86982a6a3ffa1e589496d8626db8e243d4c55692a81723d9944f8a2deb5"
+    },
+    {
+      "path": "phase51_source/ocr_4_NEURX_AI.png",
+      "size": 6133,
+      "sha256": "90870d0d5091d37c5174217c0f39a3f148822b5dc979d3f17a8c5d444e701437"
+    },
+    {
+      "path": "phase51_source/ocr_5_QWEN_3.6.png",
+      "size": 7952,
+      "sha256": "9dd7c0d809d53caff8eca1b12231a8095cb21832c96a79796693c9b27311b020"
+    },
+    {
+      "path": "phase51_source/phase51_assets.json",
+      "size": 5660,
+      "sha256": "c3e5bb28de5a14a09bd8a98f28dde4795e289514e321d601836f28180519c30c"
+    },
+    {
+      "path": "phase51_source/phase51_results.json",
+      "size": 12501,
+      "sha256": "84c996f647a03ef4c246c40d2d962157595748af9a3c20e66d9d83852dab1568"
+    },
+    {
+      "path": "phase51_source/photos/car.jpg",
+      "size": 115130,
+      "sha256": "18e774be406f96cc9ca681ecc2a1af55e23708c4acf4e851c8a43418da84f41d"
+    },
+    {
+      "path": "phase51_source/photos/cat.jpg",
+      "size": 100571,
+      "sha256": "16d6a51892d394a0e466c0f368677aeac099016593873e02777359159bcf4ae8"
+    },
+    {
+      "path": "phase51_source/photos/dog.jpg",
+      "size": 62361,
+      "sha256": "792e7b103e390793cb412d6e3fa42ce39af3684dccc11ea0d4a79949eaec094c"
+    },
+    {
+      "path": "phase51_source/photos/fruit.jpg",
+      "size": 111041,
+      "sha256": "cd2ccafe8ee6da540df4df574f0b9bcc171188e8cc155a23cf1894a73d3ae043"
+    },
+    {
+      "path": "phase51_source/photos/interior.jpg",
+      "size": 87340,
+      "sha256": "83c6ff0793ad4e2085ecd3ea0ef47bafa083344c298cac2ecd4b29ff26154522"
+    },
+    {
+      "path": "phase51_source/photos/outdoor.jpg",
+      "size": 114038,
+      "sha256": "3cef8254b16bf11e3ce1f7d3698f847fec1498ebd4aeb5e70a958a2efead6cb0"
+    },
+    {
+      "path": "phase51_source/run_acceptance.py",
+      "size": 3597,
+      "sha256": "13a49805c9b0b8cd59956b8f8f861f1020f54450e887fe9569da93ac57b04bb4"
+    },
+    {
+      "path": "phase52_archive/qwen36_phase51/color_black.png",
+      "size": 270,
+      "sha256": "3b93f26267630963185ee67d8020972faee108a7bca80db725817e4680c9955c"
+    },
+    {
+      "path": "phase52_archive/qwen36_phase51/color_blue.png",
+      "size": 758,
+      "sha256": "3c5a92cecb3f7b408eac12b8c09edad458f89e6f4bbc548391830068bdf88505"
+    },
+    {
+      "path": "phase52_archive/qwen36_phase51/color_green.png",
+      "size": 757,
+      "sha256": "543a15673b2c8ef13c26a733fd92a07264535e2c7258d0b036b5444e896e341a"
+    },
+    {
+      "path": "phase52_archive/qwen36_phase51/color_red.png",
+      "size": 757,
+      "sha256": "ba7fc9794d3db90790d76cdf0b4faf0a1b66ff8acc685667ffb318c06e6d66b6"
+    },
+    {
+      "path": "phase52_archive/qwen36_phase51/color_white.png",
+      "size": 758,
+      "sha256": "13c0915d226521fb56bba264c92a227dbdebcf9a4add3a4957fd9c810582dbe8"
+    },
+    {
+      "path": "phase52_archive/qwen36_phase51/color_yellow.png",
+      "size": 757,
+      "sha256": "67c1fdce7532628549574dc2aa1e6f1c33e6a4b4dc455e0d64e44a31d907c996"
+    },
+    {
+      "path": "phase52_archive/qwen36_phase51/ocr_1_BLUE_42.png",
+      "size": 4632,
+      "sha256": "35c49985b418cd05170495aef77af89b091aad9540e03bf317e7cff45ed39e31"
+    },
+    {
+      "path": "phase52_archive/qwen36_phase51/ocr_2_HELLO_WORLD.png",
+      "size": 6619,
+      "sha256": "6368e672c54426bb68fa0404440b966190cd33700e78ebaf2b45a943043ad0a8"
+    },
+    {
+      "path": "phase52_archive/qwen36_phase51/ocr_3_123456.png",
+      "size": 6650,
+      "sha256": "f566a86982a6a3ffa1e589496d8626db8e243d4c55692a81723d9944f8a2deb5"
+    },
+    {
+      "path": "phase52_archive/qwen36_phase51/ocr_4_NEURX_AI.png",
+      "size": 6133,
+      "sha256": "90870d0d5091d37c5174217c0f39a3f148822b5dc979d3f17a8c5d444e701437"
+    },
+    {
+      "path": "phase52_archive/qwen36_phase51/ocr_5_QWEN_3.6.png",
+      "size": 7952,
+      "sha256": "9dd7c0d809d53caff8eca1b12231a8095cb21832c96a79796693c9b27311b020"
+    },
+    {
+      "path": "phase52_archive/qwen36_phase51/phase51_assets.json",
+      "size": 5660,
+      "sha256": "c3e5bb28de5a14a09bd8a98f28dde4795e289514e321d601836f28180519c30c"
+    },
+    {
+      "path": "phase52_archive/qwen36_phase51/phase51_results.json",
+      "size": 12501,
+      "sha256": "84c996f647a03ef4c246c40d2d962157595748af9a3c20e66d9d83852dab1568"
+    },
+    {
+      "path": "phase52_archive/qwen36_phase51/photos/car.jpg",
+      "size": 115130,
+      "sha256": "18e774be406f96cc9ca681ecc2a1af55e23708c4acf4e851c8a43418da84f41d"
+    },
+    {
+      "path": "phase52_archive/qwen36_phase51/photos/cat.jpg",
+      "size": 100571,
+      "sha256": "16d6a51892d394a0e466c0f368677aeac099016593873e02777359159bcf4ae8"
+    },
+    {
+      "path": "phase52_archive/qwen36_phase51/photos/dog.jpg",
+      "size": 62361,
+      "sha256": "792e7b103e390793cb412d6e3fa42ce39af3684dccc11ea0d4a79949eaec094c"
+    },
+    {
+      "path": "phase52_archive/qwen36_phase51/photos/fruit.jpg",
+      "size": 111041,
+      "sha256": "cd2ccafe8ee6da540df4df574f0b9bcc171188e8cc155a23cf1894a73d3ae043"
+    },
+    {
+      "path": "phase52_archive/qwen36_phase51/photos/interior.jpg",
+      "size": 87340,
+      "sha256": "83c6ff0793ad4e2085ecd3ea0ef47bafa083344c298cac2ecd4b29ff26154522"
+    },
+    {
+      "path": "phase52_archive/qwen36_phase51/photos/outdoor.jpg",
+      "size": 114038,
+      "sha256": "3cef8254b16bf11e3ce1f7d3698f847fec1498ebd4aeb5e70a958a2efead6cb0"
+    },
+    {
+      "path": "phase52_archive/qwen36_phase51/run_acceptance.py",
+      "size": 3597,
+      "sha256": "13a49805c9b0b8cd59956b8f8f861f1020f54450e887fe9569da93ac57b04bb4"
+    },
+    {
+      "path": "phase52_assets/alignment_summary.json",
+      "size": 892,
+      "sha256": "8c177db736c84e3cbc43b9c0532c4fad700aaaef89fe3a3242ffb496d5e0216c"
+    },
+    {
+      "path": "phase52_assets/apple_fruit.jpg",
+      "size": 9222928,
+      "sha256": "c0ee9dd9f0a7ca4647061819a315366479189c1d39517587d3189baa14e15410"
+    },
+    {
+      "path": "phase52_assets/audit.png",
+      "size": 293983,
+      "sha256": "b8c205baca7a2887f772fb98fe0cec82fae955267bbc6a94be2f416dc0b436ca"
+    },
+    {
+      "path": "phase52_assets/build/mrope_real_probe",
+      "size": 1421592,
+      "sha256": "0934f2cc4d200a33821ee5197202aa6cab2524738537c022c724af682eea7526"
+    },
+    {
+      "path": "phase52_assets/decode_probe",
+      "size": 171608,
+      "sha256": "918d60dd750438af9d676a1c5a268e12275b47c845c63885d7f5640e0808579b"
+    },
+    {
+      "path": "phase52_assets/decode_probe.cpp",
+      "size": 384,
+      "sha256": "2c0369398bd4d7a08a6bc36a1efc7157b1f2d01f27aa9480cc97a83ae24ba115"
+    },
+    {
+      "path": "phase52_assets/decoded_native.f32",
+      "size": 2457600,
+      "sha256": "2dcd12d645b62a5f5b2bdbd9c6207f5f99e4cb2ce5c1601c46d6fb1e4cf26d65"
+    },
+    {
+      "path": "phase52_assets/golden_retriever.jpg",
+      "size": 52805,
+      "sha256": "a5fae96a3c9fbf4f7683a2dc11e272afab9353c8d98b2baa4a355026ff1efeaf"
+    },
+    {
+      "path": "phase52_assets/golden_retriever.stderr",
+      "size": 1544,
+      "sha256": "e3849608249ce0038efd957e9253381d4babe4ac35385c8615d0a984239538af"
+    },
+    {
+      "path": "phase52_assets/golden_retriever.stdout",
+      "size": 890,
+      "sha256": "c5a0cc366406a4758a174f3b620283d701f81bf9e36119133e9917b74d90cb07"
+    },
+    {
+      "path": "phase52_assets/initcheck.log",
+      "size": 109,
+      "sha256": "e4997030beeba60c3daafcdec4550e3274570f4ef4cc222409f66c31d39cca81"
+    },
+    {
+      "path": "phase52_assets/initcheck.time",
+      "size": 1171,
+      "sha256": "a3fa98d594d4100af4822c1abfde4cc21b8af46ab96c0c81ac3fba2afb0e40c3"
+    },
+    {
+      "path": "phase52_assets/initcheck_baseline.txt",
+      "size": 20,
+      "sha256": "949c1513f656f04601f07fdb9b597f5bc23d88deee279a51b305f4337dcdcd2b"
+    },
+    {
+      "path": "phase52_assets/initcheck_memory.json",
+      "size": 105,
+      "sha256": "6135dae88a39983faada0e202528d072e16a0395009d0ee7b1c58f77c362bd29"
+    },
+    {
+      "path": "phase52_assets/isolate_layer26.py",
+      "size": 1822,
+      "sha256": "d18537eca03adc2b3602da72943982b18938315482320d732770fdb6b6a2b0d9"
+    },
+    {
+      "path": "phase52_assets/manifest.json",
+      "size": 846,
+      "sha256": "ce28b1ef3d4c1f8f1d45be995c5afc2d2ea06f06ee7bdf6e6dd8de35810cb2cb"
+    },
+    {
+      "path": "phase52_assets/memcheck.log",
+      "size": 67,
+      "sha256": "35e0fe9c1693a7da6185026329f0eb7b5e43eb09cf3ace73ea0981439dc773b3"
+    },
+    {
+      "path": "phase52_assets/memcheck.time",
+      "size": 1234,
+      "sha256": "47d0f42914383eb7f002ba1c080384adbb60c957ca830b9ac0de229a366b1a2c"
+    },
+    {
+      "path": "phase52_assets/memcheck_memory.json",
+      "size": 171,
+      "sha256": "7aff1b4934127196d856e55a8a8fba84ba3cdd754616a0b607411a3f334ee711"
+    },
+    {
+      "path": "phase52_assets/mrope_probe.log",
+      "size": 24,
+      "sha256": "948003549c6b51aa96301f5db771553eaa1218a1e0a93184e848bddd737f5c2a"
+    },
+    {
+      "path": "phase52_assets/mrope_probe.time",
+      "size": 805,
+      "sha256": "ce9db66447f3793bf66bb1325ed0e32d7605b7bb402db5d104cec1cc8e053298"
+    },
+    {
+      "path": "phase52_assets/native_pixels.f32",
+      "size": 1351680,
+      "sha256": "30d3783468fcfc02cfc8a24deeb0f9aab984421df49becbfa582fb5976fe7670"
+    },
+    {
+      "path": "phase52_assets/native_trace/layer_00.f32",
+      "size": 1013760,
+      "sha256": "676a24c6465e30f07162fa6fff949e1785accf328e7063522590ab16d535fb9a"
+    },
+    {
+      "path": "phase52_assets/native_trace/layer_01.f32",
+      "size": 1013760,
+      "sha256": "2dda240d97df08464833691a2c1cc87c8032a7fe3a74ebe77aed749d82334f23"
+    },
+    {
+      "path": "phase52_assets/native_trace/layer_02.f32",
+      "size": 1013760,
+      "sha256": "9ba35eb84e19fe8d7cbafa91d5a983cdc965ad71938b273c7659aefbe01f3729"
+    },
+    {
+      "path": "phase52_assets/native_trace/layer_03.f32",
+      "size": 1013760,
+      "sha256": "e7bd96d40369d32936eea3f8ec2c535a296c226a22541376f8a5b18c6fba7958"
+    },
+    {
+      "path": "phase52_assets/native_trace/layer_04.f32",
+      "size": 1013760,
+      "sha256": "3e3f307b5c4a38ff60167ab182cd571438e10f58069b5493196b2594dbb87af9"
+    },
+    {
+      "path": "phase52_assets/native_trace/layer_05.f32",
+      "size": 1013760,
+      "sha256": "108b36b11f128e96e2e187e5f2ecbb29cc1c70be9aefa360204c16bae4992093"
+    },
+    {
+      "path": "phase52_assets/native_trace/layer_06.f32",
+      "size": 1013760,
+      "sha256": "805619102f8858273a3b03a0b9f1f87c90480c6686c3d0886ddccd5b5714c706"
+    },
+    {
+      "path": "phase52_assets/native_trace/layer_07.f32",
+      "size": 1013760,
+      "sha256": "1dbe4e59d6e37fb75532e0d161491742e0178582feecbe5a21ccac0dbacd1e5e"
+    },
+    {
+      "path": "phase52_assets/native_trace/layer_08.f32",
+      "size": 1013760,
+      "sha256": "3ff2a69021755d81a7c4628c1859304f5e2f948d645fb3d5b4ceb05f69a6e7d8"
+    },
+    {
+      "path": "phase52_assets/native_trace/layer_09.f32",
+      "size": 1013760,
+      "sha256": "febce20e1067bc2a8dc7c17b4156622664ee733557dc01c6b7c26f98e550bdc0"
+    },
+    {
+      "path": "phase52_assets/native_trace/layer_10.f32",
+      "size": 1013760,
+      "sha256": "fa584671485d13033d63e8e93428b3fcb48c5cb31c8ea9709b9bb5f00c246545"
+    },
+    {
+      "path": "phase52_assets/native_trace/layer_11.f32",
+      "size": 1013760,
+      "sha256": "bc2bf5e558f20883cc2d0dd15044a12cdb598203863559eb818de8aecffcad30"
+    },
+    {
+      "path": "phase52_assets/native_trace/layer_12.f32",
+      "size": 1013760,
+      "sha256": "75d92e7e7c11e151490cb551c0277c359ec3e4f901c02594471c7d6a0da96835"
+    },
+    {
+      "path": "phase52_assets/native_trace/layer_13.f32",
+      "size": 1013760,
+      "sha256": "f518789dcd1d6ba128cab879342a5ff8c19a5d443533952a146a349df44ac2ae"
+    },
+    {
+      "path": "phase52_assets/native_trace/layer_14.f32",
+      "size": 1013760,
+      "sha256": "ee06fa532412a398d8cc0b53cd3e180e8556dbfde693676d1bb2ad302311d095"
+    },
+    {
+      "path": "phase52_assets/native_trace/layer_15.f32",
+      "size": 1013760,
+      "sha256": "577339a404f0180802f383b16a76253716934fd36b34d277337a556f74f79b6e"
+    },
+    {
+      "path": "phase52_assets/native_trace/layer_16.f32",
+      "size": 1013760,
+      "sha256": "a25101b0aa4224543d0490880928a50e632ee3efd4191c3271734ea18c2316be"
+    },
+    {
+      "path": "phase52_assets/native_trace/layer_17.f32",
+      "size": 1013760,
+      "sha256": "a472372fb21fce7b868d02b9c12889a8e3d711f0a550904680bda74c777b17cc"
+    },
+    {
+      "path": "phase52_assets/native_trace/layer_18.f32",
+      "size": 1013760,
+      "sha256": "e2a08303384cb4ef214f27780c5fafdc968b28c91b7b4aa276d26dd0977ca56f"
+    },
+    {
+      "path": "phase52_assets/native_trace/layer_19.f32",
+      "size": 1013760,
+      "sha256": "cd244b33e250510fe89a3f350e64b1e62449b533e06a0f41f18b02a7ce50c020"
+    },
+    {
+      "path": "phase52_assets/native_trace/layer_20.f32",
+      "size": 1013760,
+      "sha256": "27619069303a31addf39f2141f3b065ecc1b47baf386ddfa52b150a48f357595"
+    },
+    {
+      "path": "phase52_assets/native_trace/layer_21.f32",
+      "size": 1013760,
+      "sha256": "80c1041b07ac3c87b3550782af0781b83e97a435015284ef198306ce996943fe"
+    },
+    {
+      "path": "phase52_assets/native_trace/layer_22.f32",
+      "size": 1013760,
+      "sha256": "6be63dbebee29e96b02d29f02af21a030d6028a924989454d93ecf01c08216ce"
+    },
+    {
+      "path": "phase52_assets/native_trace/layer_23.f32",
+      "size": 1013760,
+      "sha256": "b332d899b5d30cc3edfd0a5dbff1cfc28a3a602475ccd7c3481fb79ece0de62f"
+    },
+    {
+      "path": "phase52_assets/native_trace/layer_24.f32",
+      "size": 1013760,
+      "sha256": "c08a9311aaa5da0c9cf67278883c53af08de24ecccaccdad50ea6b6013b24302"
+    },
+    {
+      "path": "phase52_assets/native_trace/layer_25.f32",
+      "size": 1013760,
+      "sha256": "18f426d47caa9b78d20acf7593ec1b31c35f68721e90888b5783cb3dd1b0d5d7"
+    },
+    {
+      "path": "phase52_assets/native_trace/layer_26.f32",
+      "size": 1013760,
+      "sha256": "6901b3826f346639c2fa2f9355225268968fad75e050020df8998a64fb870516"
+    },
+    {
+      "path": "phase52_assets/native_trace/merger.f32",
+      "size": 450560,
+      "sha256": "5e678f72930b988b05ea8d3d2802f3a490bdd8537046419b2684a4a49cff4719"
+    },
+    {
+      "path": "phase52_assets/native_trace/patch_embed.f32",
+      "size": 1013760,
+      "sha256": "f3ec8a2f2ae596d17b07601d3c0b90f90879153698fb3eee7c50b6f5bc5ddbc3"
+    },
+    {
+      "path": "phase52_assets/native_trace.cu",
+      "size": 1693,
+      "sha256": "72b0b20dc2e9f1bd1f42e51e48046f8282bc5288e0acd6a61ac6bcb83e0749c7"
+    },
+    {
+      "path": "phase52_assets/native_trace_probe",
+      "size": 1295760,
+      "sha256": "5148a36a2f788bba521f7c2a6fbde1f562487ebefb13c83c0eda3ec023066f8e"
+    },
+    {
+      "path": "phase52_assets/official_layer26_same_input.npy",
+      "size": 1013888,
+      "sha256": "08729f560db4e8649765f148ac390477582a72b22ca02b5a17c17bee5a23ca1a"
+    },
+    {
+      "path": "phase52_assets/official_pixels.f32",
+      "size": 1351680,
+      "sha256": "8635def9b10122efb4bdecf446a622e922848d402137c0aec8ad7532d77c2e3d"
+    },
+    {
+      "path": "phase52_assets/official_pixels.npy",
+      "size": 1351808,
+      "sha256": "10eaec3e124ef792da1a56b81ac870cd3655c61a2a96fec0bc3c7d7b50e7d483"
+    },
+    {
+      "path": "phase52_assets/official_trace/layer_00.npy",
+      "size": 1013888,
+      "sha256": "f740b346ca5e7e2a046949d602d59700d5835b24acab06539d10864221be5b32"
+    },
+    {
+      "path": "phase52_assets/official_trace/layer_01.npy",
+      "size": 1013888,
+      "sha256": "5fbe97eeb406d90057cadb59c831ecece9f6cc92de48d871f9272f06dbd4f547"
+    },
+    {
+      "path": "phase52_assets/official_trace/layer_02.npy",
+      "size": 1013888,
+      "sha256": "9f68400a47885f6b18251076a213d9d40e4d6a5c3c06fb046fe9ece4f2cd895a"
+    },
+    {
+      "path": "phase52_assets/official_trace/layer_03.npy",
+      "size": 1013888,
+      "sha256": "6b86be3c67bd5f94cbc959488906df29b16fc8d1a97b0466eb453925e59edcee"
+    },
+    {
+      "path": "phase52_assets/official_trace/layer_04.npy",
+      "size": 1013888,
+      "sha256": "e145eb4e4af50d107af1bedfcb079feaa8df6fefdce8a788773a9bc89c9bf5b8"
+    },
+    {
+      "path": "phase52_assets/official_trace/layer_05.npy",
+      "size": 1013888,
+      "sha256": "884261cb0179684fa617d5067d27a97dcef359b42ff4b764e51c9fc13bc23470"
+    },
+    {
+      "path": "phase52_assets/official_trace/layer_06.npy",
+      "size": 1013888,
+      "sha256": "7750556a23a3ae802762b0a81294987f5a18b9a0fd2df6747c00fc2b67fdeb3f"
+    },
+    {
+      "path": "phase52_assets/official_trace/layer_07.npy",
+      "size": 1013888,
+      "sha256": "d2c9add52789fc0e238074759ac3989adf9b96fd20acbdf504348e64c4508e18"
+    },
+    {
+      "path": "phase52_assets/official_trace/layer_08.npy",
+      "size": 1013888,
+      "sha256": "33739d8010e6baf0114b80ac9b9f99808dfa6176fab9463f0cc900c6e30dc836"
+    },
+    {
+      "path": "phase52_assets/official_trace/layer_09.npy",
+      "size": 1013888,
+      "sha256": "db8e9fff3d65b44c74c35a53c7e0f9fc37da7c62089b51b455cf074d14a09916"
+    },
+    {
+      "path": "phase52_assets/official_trace/layer_10.npy",
+      "size": 1013888,
+      "sha256": "2c16d7a8801cf86fdd81fcedb9717baa45d7494d810cea53803ba622d05e177e"
+    },
+    {
+      "path": "phase52_assets/official_trace/layer_11.npy",
+      "size": 1013888,
+      "sha256": "b5b5e9cb0c3bd6675192dfb23bab10b4356d8493e2298f101445dbbed36e7f5c"
+    },
+    {
+      "path": "phase52_assets/official_trace/layer_12.npy",
+      "size": 1013888,
+      "sha256": "fd8a9654e4259825f096949e3b728c6be03d45c85a8965f5dc52171100a5fd41"
+    },
+    {
+      "path": "phase52_assets/official_trace/layer_13.npy",
+      "size": 1013888,
+      "sha256": "827e2d322cbf7f52aec129215a99c84f53a14cc85c906485201b4685468f527b"
+    },
+    {
+      "path": "phase52_assets/official_trace/layer_14.npy",
+      "size": 1013888,
+      "sha256": "e442907310f6c638fd79894049cceef14d110b91d1b1bb304a9d106c4520c95f"
+    },
+    {
+      "path": "phase52_assets/official_trace/layer_15.npy",
+      "size": 1013888,
+      "sha256": "49e10c5470cc84efe021c25457e8b862a9b2f7bf7b6b92d68284ce82c6ccc008"
+    },
+    {
+      "path": "phase52_assets/official_trace/layer_16.npy",
+      "size": 1013888,
+      "sha256": "aba228cb7483a514dcedb44f15d9f23177de7e68bb2b91b9f890e89e9b54883c"
+    },
+    {
+      "path": "phase52_assets/official_trace/layer_17.npy",
+      "size": 1013888,
+      "sha256": "f8a10e79ad4b9250c6692d8faf1f0cb9049b4307aa20e9f98bcd04149bdc5cc1"
+    },
+    {
+      "path": "phase52_assets/official_trace/layer_18.npy",
+      "size": 1013888,
+      "sha256": "7f3da438a483a3c8c0fb65a78df79b2e18842fef5e8e8c649a86a677b9445a9e"
+    },
+    {
+      "path": "phase52_assets/official_trace/layer_19.npy",
+      "size": 1013888,
+      "sha256": "03bd655da32adeb87949a9849b058d1b7e909b3fdc8a6b17ba5b69f73e4ec6c5"
+    },
+    {
+      "path": "phase52_assets/official_trace/layer_20.npy",
+      "size": 1013888,
+      "sha256": "f0a00ebd647bf50bbeb9c6f812440cd3ae15d7d9ea296da35c310662185ed3d4"
+    },
+    {
+      "path": "phase52_assets/official_trace/layer_21.npy",
+      "size": 1013888,
+      "sha256": "2670b39a90effc1678c4a6d13a70517a001b1e88263911b6505658cdc0faf33b"
+    },
+    {
+      "path": "phase52_assets/official_trace/layer_22.npy",
+      "size": 1013888,
+      "sha256": "4d563a236e3d69eae6e851d0886f31470d23bd71d3a3ec81d4789153ca72a70a"
+    },
+    {
+      "path": "phase52_assets/official_trace/layer_23.npy",
+      "size": 1013888,
+      "sha256": "9301b658afa0c8cbd3f2f5566a0b6a090433d9d985327c3985dab481211b196b"
+    },
+    {
+      "path": "phase52_assets/official_trace/layer_24.npy",
+      "size": 1013888,
+      "sha256": "0ced74662ee450ba83e4ecd64b338e033ab5297b7b5f5595eedcae9693f33209"
+    },
+    {
+      "path": "phase52_assets/official_trace/layer_25.npy",
+      "size": 1013888,
+      "sha256": "51f9548d7d5bc20aa1d9246e86279d7855d7bf94b9e0d039fb0913be659cf61f"
+    },
+    {
+      "path": "phase52_assets/official_trace/layer_26.npy",
+      "size": 1013888,
+      "sha256": "889e5fa4956560752f0d5585888eba8c69b8aa8be93d47ee08095cd72524b4d6"
+    },
+    {
+      "path": "phase52_assets/official_trace/merger.npy",
+      "size": 450688,
+      "sha256": "305042736dcca4d46d9130f4d264c4526060a69a119ac86c5c86adc915dd15e5"
+    },
+    {
+      "path": "phase52_assets/official_trace/patch_embed.npy",
+      "size": 1013888,
+      "sha256": "444bb76e3499e83e6519856a6f34501e1b79b3a0c6e213091c9b5ca8cc65e2ff"
+    },
+    {
+      "path": "phase52_assets/official_vision_trace.py",
+      "size": 1883,
+      "sha256": "c880163355553364edf86e28cd2ab8d67a9547627683e8f9274d36eef7dcff51"
+    },
+    {
+      "path": "phase52_assets/perf_131072.json",
+      "size": 1390,
+      "sha256": "db21d9520b0924e9857c281b1661f40e2932ad08277eb54bbc79fa977d5a8ba5"
+    },
+    {
+      "path": "phase52_assets/perf_262144.json",
+      "size": 866,
+      "sha256": "f3cbae2c37b3f22c4cb1e5221c229414a0b2925fdd2f398ab1292b70132c8fd5"
+    },
+    {
+      "path": "phase52_assets/perf_262144_retry.json",
+      "size": 1389,
+      "sha256": "6983ecfbb6c1243247bf34c3e1669082978cdac2da00a970c021642988b3dfdf"
+    },
+    {
+      "path": "phase52_assets/perf_65536.json",
+      "size": 1380,
+      "sha256": "b720b35bfa9f1c6938fa1d130045cc94c85d9efe4541a9dff1d6f232a28558af"
+    },
+    {
+      "path": "phase52_assets/performance.py",
+      "size": 2557,
+      "sha256": "48efec844535c78aca0a8f5ef78f2209a20e94fee54c0ffb1521d2d8771d8587"
+    },
+    {
+      "path": "phase52_assets/performance_high_retry.py",
+      "size": 2551,
+      "sha256": "233ee43b774d7e7a8164fd08a7aff30f3220fb24a6d029e08eab5082e85df6bf"
+    },
+    {
+      "path": "phase52_assets/photo_apple.json",
+      "size": 1567,
+      "sha256": "64dc991245c1953e45b5c39258287ef3167aad905ddaab947d792c19fda80126"
+    },
+    {
+      "path": "phase52_assets/photo_artwork.json",
+      "size": 1253,
+      "sha256": "6f1842540218ae55b630c5e8e8a2d5b1e57f2980c57c3381d67ce9e1d432a4e0"
+    },
+    {
+      "path": "phase52_assets/photo_car.json",
+      "size": 1140,
+      "sha256": "08d311209c8caf5ad2000aa9469736c644b92712e349d19042f9ce79b5bb0453"
+    },
+    {
+      "path": "phase52_assets/photo_cases.py",
+      "size": 1477,
+      "sha256": "4ed5513972f9922a93480a73e1c3783a793cf3eeb3256db5fb582f39bfe1a3bd"
+    },
+    {
+      "path": "phase52_assets/photo_cat.json",
+      "size": 1186,
+      "sha256": "2a7026732d8a54483dcd441ce3dce8c5fff181b47e2124bc0d0e5d2a2706487d"
+    },
+    {
+      "path": "phase52_assets/photo_outdoor.json",
+      "size": 1139,
+      "sha256": "0de2d31dea5011a3b22c64d22ee6a79829c3448f93a962537ec31fa5c4d22d33"
+    },
+    {
+      "path": "phase52_assets/photo_theater.json",
+      "size": 1145,
+      "sha256": "daf787b1e174477dbb290749f10acd8460b9c1a5558ab79ad6782c3fe0500ff3"
+    },
+    {
+      "path": "phase52_assets/position_probe",
+      "size": 18032,
+      "sha256": "0ea42ed17082f2a85934bd01c22c385b8a77bcaf4491e920c410f0e5a9ee3d06"
+    },
+    {
+      "path": "phase52_assets/position_probe.cpp",
+      "size": 302,
+      "sha256": "386219583d4d1f03455010f15d97a236b59d46a046ffbbcce36b4adb44534fc2"
+    },
+    {
+      "path": "phase52_assets/position_probe_many",
+      "size": 18088,
+      "sha256": "3cd2dfe33c927238d64231b74c4b8e33d3eb90ea829849b7d7bafb048ac7e634"
+    },
+    {
+      "path": "phase52_assets/position_probe_many.cpp",
+      "size": 404,
+      "sha256": "addb880b8d59017e9477a69faa16b54c3dbc97b06ff9811edb44b8867cefba4a"
+    },
+    {
+      "path": "phase52_assets/reference_requirements.txt",
+      "size": 2796,
+      "sha256": "c55ddf35419ac850402c27841a7d2bb298ebdf61819caa078cd20e5b9953070f"
+    },
+    {
+      "path": "phase52_assets/report.md",
+      "size": 2993,
+      "sha256": "45d8f2f650bd82a23b7ceeb5c708a65cb13924d65884da99b6f0e772038d1a42"
+    },
+    {
+      "path": "phase52_assets/vision_stage_comparison.json",
+      "size": 6707,
+      "sha256": "4dc0339a8bf997201fac9fb7b35a5a6928e0a7bf725d9108797529cb21401061"
+    },
+    {
+      "path": "phase5_2_report.md",
+      "size": 12516,
+      "sha256": "a64286b9e832043781db8ed758fd43ef1fdffcca052cf26a8f21d16e3b2331e3"
+    }
+  ],
+  "source_directories": [
+    "/tmp/neurx_phase52_assets",
+    "/tmp/neurx_phase52_archive",
+    "/tmp/qwen36_phase51"
+  ],
+  "excluded": "Python environment itself; see requirements",
+  "count": 154
+}
