@@ -1,0 +1,5 @@
+ld: /tmp/neurx_phase55_extern/.s-native-12916ecc0d540f65/program.o: in function `s_native_fn_1':
+(.text+0x3e): undefined reference to `labs'
+ld: (.text+0xb1): undefined reference to `labs'
+ld: (.text+0x12a): undefined reference to `labs'
+native compiler: linker failed
