@@ -1,0 +1,6 @@
+production_inputs.f32: OK
+production_visual.f32: OK
+production_logits.f32: OK
+cache8_inputs.f32: OK
+cache8_visual.f32: OK
+cache8_logits.f32: OK
