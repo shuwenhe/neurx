@@ -1627,6 +1627,12 @@ qwen36-native-preprocessing-diagnostics:
 	$(CXX) -std=c++17 -O2 test/native-construction/qwen36_native_image_probe.cpp src/runtime/model/qwen35_native_image.cpp -lpng -ljpeg -o /tmp/neurx_native_multimodal_phase4/native_image_probe
 	@python3 scripts/qwen36_native_preprocess_diagnostics.py
 
+.PHONY: qwen35-vision-preprocess-test
+qwen35-vision-preprocess-test:
+	@mkdir -p /tmp/neurx_native_multimodal_phase4
+	$(CXX) -std=c++17 -O2 test/native-construction/qwen36_native_image_probe.cpp src/runtime/model/qwen35_native_image.cpp -lpng -ljpeg -o /tmp/neurx_native_multimodal_phase4/native_image_probe
+	PYTHONDONTWRITEBYTECODE=1 $(CURDIR)/artifact/reference-env/bin/python scripts/qwen36_phase5_preprocess_acceptance.py
+
 $(QWEN35_NATIVE_DIR)/multi_image_session_probe: test/native-construction/qwen35_multi_image_session_checkpoint_test.cu $(QWEN35_NATIVE_SRCS) $(QWEN35_VISION_SRCS) $(QWEN35_NATIVE_HEADERS)
 	@mkdir -p '$(@D)'
 	$(CUDA_NVCC) $(QWEN35_NATIVE_FLAGS) $(filter %.cpp %.cu,$^) -lcrypto -lcublas -o '$@'
