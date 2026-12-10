@@ -1,0 +1,17 @@
+{
+  "fp32_cuda_vs_official_cpu": {
+    "max_abs": 0.0625,
+    "mean_abs": 0.00022512659315264435,
+    "relative_l2": 0.0013350366760508017,
+    "nan": 0,
+    "inf": 0
+  },
+  "production_bf16_cuda_vs_official_cpu": {
+    "max_abs": 0.0703125,
+    "mean_abs": 0.001876815098086184,
+    "relative_l2": 0.004460577956442379,
+    "nan": 0,
+    "inf": 0
+  },
+  "scope": "fixed native RoPE output, layer 26 only; official CPU SDPA reference; excludes attention projection and remaining layers"
+}

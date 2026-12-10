@@ -1,0 +1,8 @@
+#include "/app/shuwen/neurx/src/runtime/model/bpe_tokenizer.h"
+#include "/app/shuwen/neurx/src/runtime/model/qwen35_checkpoint_binding.h"
+#include "/app/shuwen/neurx/src/runtime/model/qwen35_weight_reader.h"
+#include <fstream>
+#include <iostream>
+#include <vector>
+using namespace neurx::runtime::model;
+int main(){try{std::string d="/app/shuwen/model/Qwen3.6-35B-A3B",p="Read the text exactly as shown in the image.";auto t=bpe_tokenizer::from_directory(d);auto cp=Qwen35CheckpointBinding::open(d);auto tok=t.encode("<|im_start|>user\n");auto insert=[&](const std::vector<int32_t>&v){tok.insert(tok.end(),v.begin(),v.end());};insert(t.encode("<|vision_start|>"));size_t off=tok.size();tok.insert(tok.end(),55,t.token_id("<|image_pad|>"));insert(t.encode("<|vision_end|>"));insert(t.encode(p,false));insert(t.encode("<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"));std::vector<float>visual(55*2048);std::ifstream f("/tmp/neurx_phase53/common_visual.f32",std::ios::binary);if(!f.read((char*)visual.data(),visual.size()*4))return 2;std::vector<float>x;for(size_t i=0;i<tok.size();i++){if(i>=off&&i<off+55){auto a=visual.begin()+(i-off)*2048;x.insert(x.end(),a,a+2048);}else{auto row=read_bf16_f32(cp.embedding_row(tok[i]),2048*4);x.insert(x.end(),row.begin(),row.end());}}std::ofstream o("/tmp/neurx_phase53/native_inputs.f32",std::ios::binary);o.write((char*)x.data(),x.size()*4);std::ofstream ids("/tmp/neurx_phase53/native_ids.txt");for(auto v:tok)ids<<v<<' ';std::cout<<"tokens="<<tok.size()<<" image_offset="<<off<<" visual=55 hidden=2048\n";return o&&ids?0:3;}catch(const std::exception&e){std::cerr<<e.what()<<'\n';return 1;}}

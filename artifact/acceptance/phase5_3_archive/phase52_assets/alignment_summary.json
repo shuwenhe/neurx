@@ -1,0 +1,39 @@
+{
+  "image": "/app/shuwen/neurx/artifact/acceptance/qwen35_vision/text_card.jpg",
+  "sha256": "05f6d0f407ce1485b7cb5258c54a0e7bbc00c37de62a824b6f615a60b619d434",
+  "rgb_shape": [
+    320,
+    640,
+    3
+  ],
+  "decode_max_abs": 0,
+  "preprocess_shape": [
+    220,
+    1536
+  ],
+  "grid": [
+    1,
+    10,
+    22
+  ],
+  "preprocess_max_abs": 0.00784313678741455,
+  "preprocess_mean_abs": 1.2537373798047405e-06,
+  "preprocess_relative_l2": 9.988938845783233e-05,
+  "preprocess_first_difference": [
+    51,
+    79
+  ],
+  "layer26_same_input_max_abs": 64.0,
+  "layer26_same_input_mean_abs": 0.02489542310888117,
+  "layer26_same_input_relative_l2": 0.0018321299801292259,
+  "position_ids": {
+    "shape": [
+      3,
+      72
+    ],
+    "max_abs": 0,
+    "mean_abs": 0,
+    "next": 28
+  },
+  "scope": "fixed one JPEG and fixed synthetic token layout; no full-model logits or multi-image parity"
+}

@@ -1,0 +1,70 @@
+{
+  "logits": {
+    "shape": [
+      248320
+    ],
+    "max_abs": 0.0,
+    "mean_abs": 0.0,
+    "relative_l2": 0.0,
+    "top5_a": [
+      54018,
+      62158,
+      8432,
+      6105,
+      10025
+    ],
+    "top5_b": [
+      54018,
+      62158,
+      8432,
+      6105,
+      10025
+    ]
+  },
+  "inputs": {
+    "shape": [
+      161792
+    ],
+    "max_abs": 0.0,
+    "mean_abs": 0.0,
+    "relative_l2": 0.0,
+    "top5_a": [
+      72949,
+      54517,
+      101621,
+      31989,
+      89333
+    ],
+    "top5_b": [
+      72949,
+      54517,
+      101621,
+      31989,
+      89333
+    ]
+  },
+  "visual": {
+    "shape": [
+      112640
+    ],
+    "max_abs": 0.0,
+    "mean_abs": 0.0,
+    "relative_l2": 0.0,
+    "top5_a": [
+      64757,
+      46325,
+      93429,
+      23797,
+      81141
+    ],
+    "top5_b": [
+      64757,
+      46325,
+      93429,
+      23797,
+      81141
+    ]
+  },
+  "stdout_equal": true,
+  "limitations": "Expert selections, per-expert hashes and layer execution counts were not captured; full equivalence is not established."
+}

@@ -1,0 +1,12 @@
+{
+  "golden_retriever.jpg": {
+    "source": "https://commons.wikimedia.org/wiki/File:Golden-retriever-dog-1362597631o6g.jpg",
+    "author": "Karen Arnold", "license": "CC0", "sha256": "a5fae96a3c9fbf4f7683a2dc11e272afab9353c8d98b2baa4a355026ff1efeaf", "ground_truth": "one golden retriever dog; green grass background", "resolution": [410,615]
+  },
+  "apple_fruit.jpg": {
+    "source": "https://commons.wikimedia.org/wiki/File:Apple_fruit.jpg",
+    "author": "Uptoblue", "license": "copyright holder released rights", "sha256": "c0ee9dd9f0a7ca4647061819a315366479189c1d39517587d3189baa14e15410", "ground_truth": "one red apple with water droplets, black background", "resolution": [5184,3456]
+  },
+  "legacy_dog": "ambiguous canine; excluded from exact species accuracy",
+  "legacy_fruit": "fruit still-life artwork; separate from photographs"
+}

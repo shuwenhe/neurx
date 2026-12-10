@@ -1,0 +1,14 @@
+{
+  "image": "/tmp/qwen36_phase51/photos/interior.jpg",
+  "category": "photograph",
+  "questions": [
+    "What is the main object and what does it look like? Answer briefly.",
+    "Describe the scene and where the main object is relative to its surroundings. Answer briefly.",
+    "How many main objects are visible? Answer briefly."
+  ],
+  "raw_stdout": " theater\n theater\n1\n",
+  "stderr": "image_preprocess_s=0.041349\nvision_s=1.61806 weight_binding_s=8.2471 tracked_device_bytes=12143819552\ncpp_first_token_s=69.2182 prompt_tokens=83 generated_tokens=1 prefill_s=58.8147 ttft_s=58.8175 decode_s=1.14011 decode_tokens_per_s=0.877112 session_tokens=84\ncpp_first_token_s=24.4629 prompt_tokens=31 generated_tokens=1 prefill_s=24.4606 ttft_s=24.4629 decode_s=0.583353 decode_tokens_per_s=1.71423 session_tokens=116\ncpp_first_token_s=19.9095 prompt_tokens=24 generated_tokens=1 prefill_s=19.9071 ttft_s=19.9095 decode_s=1.74509 decode_tokens_per_s=0.573036 session_tokens=141\n",
+  "exit_code": 0,
+  "wall_s": 117.88333693299955,
+  "note": "Three turns share one image and a conversation; raw stdout retains model output and CLI framing."
+}

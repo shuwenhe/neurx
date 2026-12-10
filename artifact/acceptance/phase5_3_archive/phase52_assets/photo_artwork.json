@@ -1,0 +1,14 @@
+{
+  "image": "/tmp/qwen36_phase51/photos/fruit.jpg",
+  "category": "artwork",
+  "questions": [
+    "What is the main object and what does it look like? Answer briefly.",
+    "Describe the scene and where the main object is relative to its surroundings. Answer briefly.",
+    "How many main objects are visible? Answer briefly."
+  ],
+  "raw_stdout": " grapes\nThe main object is a bunch of grapes, and it is located in the center of the image, surrounded by other fruits and foliage.\n1\n",
+  "stderr": "image_preprocess_s=0.015631\nvision_s=1.65235 weight_binding_s=7.93931 tracked_device_bytes=12143819552\ncpp_first_token_s=68.5568 prompt_tokens=92 generated_tokens=1 prefill_s=58.4203 ttft_s=58.4231 decode_s=1.11044 decode_tokens_per_s=0.900547 session_tokens=93\ncpp_first_token_s=23.3956 prompt_tokens=31 generated_tokens=27 prefill_s=23.3933 ttft_s=23.3956 decode_s=20.113 decode_tokens_per_s=1.34241 session_tokens=151\ncpp_first_token_s=17.8663 prompt_tokens=24 generated_tokens=1 prefill_s=17.8637 ttft_s=17.8663 decode_s=1.30766 decode_tokens_per_s=0.764727 session_tokens=176\n",
+  "exit_code": 0,
+  "wall_s": 132.99694210100006,
+  "note": "Three turns share one image and a conversation; raw stdout retains model output and CLI framing."
+}

@@ -1,0 +1,14 @@
+{
+  "image": "/tmp/qwen36_phase51/photos/car.jpg",
+  "category": "photograph",
+  "questions": [
+    "What is the main object and what does it look like? Answer briefly.",
+    "Describe the scene and where the main object is relative to its surroundings. Answer briefly.",
+    "How many main objects are visible? Answer briefly."
+  ],
+  "raw_stdout": " car\n car on road\n1\n",
+  "stderr": "image_preprocess_s=0.041116\nvision_s=1.71987 weight_binding_s=8.30308 tracked_device_bytes=12143819552\ncpp_first_token_s=73.7091 prompt_tokens=83 generated_tokens=1 prefill_s=63.1135 ttft_s=63.1162 decode_s=0.893796 decode_tokens_per_s=1.11882 session_tokens=84\ncpp_first_token_s=25.3095 prompt_tokens=31 generated_tokens=3 prefill_s=25.3065 ttft_s=25.3095 decode_s=2.40934 decode_tokens_per_s=1.24515 session_tokens=118\ncpp_first_token_s=20.2835 prompt_tokens=24 generated_tokens=1 prefill_s=20.2807 ttft_s=20.2835 decode_s=1.28306 decode_tokens_per_s=0.779389 session_tokens=143\n",
+  "exit_code": 0,
+  "wall_s": 124.70587767500001,
+  "note": "Three turns share one image and a conversation; raw stdout retains model output and CLI framing."
+}

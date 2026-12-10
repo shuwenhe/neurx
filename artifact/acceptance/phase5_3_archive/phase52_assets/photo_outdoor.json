@@ -1,0 +1,14 @@
+{
+  "image": "/tmp/qwen36_phase51/photos/outdoor.jpg",
+  "category": "photograph",
+  "questions": [
+    "What is the main object and what does it look like? Answer briefly.",
+    "Describe the scene and where the main object is relative to its surroundings. Answer briefly.",
+    "How many main objects are visible? Answer briefly."
+  ],
+  "raw_stdout": " rock\n desert\n2\n",
+  "stderr": "image_preprocess_s=0.043570\nvision_s=1.6596 weight_binding_s=8.76238 tracked_device_bytes=12143819552\ncpp_first_token_s=69.191 prompt_tokens=83 generated_tokens=1 prefill_s=58.2199 ttft_s=58.2223 decode_s=0.811924 decode_tokens_per_s=1.23164 session_tokens=84\ncpp_first_token_s=23.6449 prompt_tokens=31 generated_tokens=1 prefill_s=23.6441 ttft_s=23.6449 decode_s=0.632531 decode_tokens_per_s=1.58095 session_tokens=116\ncpp_first_token_s=19.9313 prompt_tokens=24 generated_tokens=1 prefill_s=19.9285 ttft_s=19.9313 decode_s=1.17411 decode_tokens_per_s=0.851707 session_tokens=141\n",
+  "exit_code": 0,
+  "wall_s": 116.20016199899965,
+  "note": "Three turns share one image and a conversation; raw stdout retains model output and CLI framing."
+}

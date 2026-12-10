@@ -1,0 +1,308 @@
+[
+  {
+    "path": "/tmp/qwen36_phase51/color_black.png",
+    "sha256": "3b93f26267630963185ee67d8020972faee108a7bca80db725817e4680c9955c",
+    "resolution": [
+      256,
+      256
+    ],
+    "resized_grid": [
+      16,
+      16
+    ],
+    "patches": 256,
+    "visual_tokens": 64,
+    "patch_shape": [
+      256,
+      1536
+    ]
+  },
+  {
+    "path": "/tmp/qwen36_phase51/color_blue.png",
+    "sha256": "3c5a92cecb3f7b408eac12b8c09edad458f89e6f4bbc548391830068bdf88505",
+    "resolution": [
+      256,
+      256
+    ],
+    "resized_grid": [
+      16,
+      16
+    ],
+    "patches": 256,
+    "visual_tokens": 64,
+    "patch_shape": [
+      256,
+      1536
+    ]
+  },
+  {
+    "path": "/tmp/qwen36_phase51/color_green.png",
+    "sha256": "543a15673b2c8ef13c26a733fd92a07264535e2c7258d0b036b5444e896e341a",
+    "resolution": [
+      256,
+      256
+    ],
+    "resized_grid": [
+      16,
+      16
+    ],
+    "patches": 256,
+    "visual_tokens": 64,
+    "patch_shape": [
+      256,
+      1536
+    ]
+  },
+  {
+    "path": "/tmp/qwen36_phase51/color_red.png",
+    "sha256": "ba7fc9794d3db90790d76cdf0b4faf0a1b66ff8acc685667ffb318c06e6d66b6",
+    "resolution": [
+      256,
+      256
+    ],
+    "resized_grid": [
+      16,
+      16
+    ],
+    "patches": 256,
+    "visual_tokens": 64,
+    "patch_shape": [
+      256,
+      1536
+    ]
+  },
+  {
+    "path": "/tmp/qwen36_phase51/color_white.png",
+    "sha256": "13c0915d226521fb56bba264c92a227dbdebcf9a4add3a4957fd9c810582dbe8",
+    "resolution": [
+      256,
+      256
+    ],
+    "resized_grid": [
+      16,
+      16
+    ],
+    "patches": 256,
+    "visual_tokens": 64,
+    "patch_shape": [
+      256,
+      1536
+    ]
+  },
+  {
+    "path": "/tmp/qwen36_phase51/color_yellow.png",
+    "sha256": "67c1fdce7532628549574dc2aa1e6f1c33e6a4b4dc455e0d64e44a31d907c996",
+    "resolution": [
+      256,
+      256
+    ],
+    "resized_grid": [
+      16,
+      16
+    ],
+    "patches": 256,
+    "visual_tokens": 64,
+    "patch_shape": [
+      256,
+      1536
+    ]
+  },
+  {
+    "path": "/tmp/qwen36_phase51/ocr_1_BLUE_42.png",
+    "sha256": "35c49985b418cd05170495aef77af89b091aad9540e03bf317e7cff45ed39e31",
+    "resolution": [
+      640,
+      240
+    ],
+    "resized_grid": [
+      8,
+      26
+    ],
+    "patches": 208,
+    "visual_tokens": 52,
+    "patch_shape": [
+      208,
+      1536
+    ]
+  },
+  {
+    "path": "/tmp/qwen36_phase51/ocr_2_HELLO_WORLD.png",
+    "sha256": "6368e672c54426bb68fa0404440b966190cd33700e78ebaf2b45a943043ad0a8",
+    "resolution": [
+      640,
+      240
+    ],
+    "resized_grid": [
+      8,
+      26
+    ],
+    "patches": 208,
+    "visual_tokens": 52,
+    "patch_shape": [
+      208,
+      1536
+    ]
+  },
+  {
+    "path": "/tmp/qwen36_phase51/ocr_3_123456.png",
+    "sha256": "f566a86982a6a3ffa1e589496d8626db8e243d4c55692a81723d9944f8a2deb5",
+    "resolution": [
+      640,
+      240
+    ],
+    "resized_grid": [
+      8,
+      26
+    ],
+    "patches": 208,
+    "visual_tokens": 52,
+    "patch_shape": [
+      208,
+      1536
+    ]
+  },
+  {
+    "path": "/tmp/qwen36_phase51/ocr_4_NEURX_AI.png",
+    "sha256": "90870d0d5091d37c5174217c0f39a3f148822b5dc979d3f17a8c5d444e701437",
+    "resolution": [
+      640,
+      240
+    ],
+    "resized_grid": [
+      8,
+      26
+    ],
+    "patches": 208,
+    "visual_tokens": 52,
+    "patch_shape": [
+      208,
+      1536
+    ]
+  },
+  {
+    "path": "/tmp/qwen36_phase51/ocr_5_QWEN_3.6.png",
+    "sha256": "9dd7c0d809d53caff8eca1b12231a8095cb21832c96a79796693c9b27311b020",
+    "resolution": [
+      640,
+      240
+    ],
+    "resized_grid": [
+      8,
+      26
+    ],
+    "patches": 208,
+    "visual_tokens": 52,
+    "patch_shape": [
+      208,
+      1536
+    ]
+  },
+  {
+    "path": "/tmp/qwen36_phase51/photos/car.jpg",
+    "sha256": "18e774be406f96cc9ca681ecc2a1af55e23708c4acf4e851c8a43418da84f41d",
+    "resolution": [
+      960,
+      640
+    ],
+    "resized_grid": [
+      12,
+      18
+    ],
+    "patches": 216,
+    "visual_tokens": 54,
+    "patch_shape": [
+      216,
+      1536
+    ]
+  },
+  {
+    "path": "/tmp/qwen36_phase51/photos/cat.jpg",
+    "sha256": "16d6a51892d394a0e466c0f368677aeac099016593873e02777359159bcf4ae8",
+    "resolution": [
+      640,
+      480
+    ],
+    "resized_grid": [
+      12,
+      18
+    ],
+    "patches": 216,
+    "visual_tokens": 54,
+    "patch_shape": [
+      216,
+      1536
+    ]
+  },
+  {
+    "path": "/tmp/qwen36_phase51/photos/dog.jpg",
+    "sha256": "792e7b103e390793cb412d6e3fa42ce39af3684dccc11ea0d4a79949eaec094c",
+    "resolution": [
+      640,
+      427
+    ],
+    "resized_grid": [
+      12,
+      18
+    ],
+    "patches": 216,
+    "visual_tokens": 54,
+    "patch_shape": [
+      216,
+      1536
+    ]
+  },
+  {
+    "path": "/tmp/qwen36_phase51/photos/fruit.jpg",
+    "sha256": "cd2ccafe8ee6da540df4df574f0b9bcc171188e8cc155a23cf1894a73d3ae043",
+    "resolution": [
+      750,
+      952
+    ],
+    "resized_grid": [
+      18,
+      14
+    ],
+    "patches": 252,
+    "visual_tokens": 63,
+    "patch_shape": [
+      252,
+      1536
+    ]
+  },
+  {
+    "path": "/tmp/qwen36_phase51/photos/interior.jpg",
+    "sha256": "83c6ff0793ad4e2085ecd3ea0ef47bafa083344c298cac2ecd4b29ff26154522",
+    "resolution": [
+      640,
+      480
+    ],
+    "resized_grid": [
+      12,
+      18
+    ],
+    "patches": 216,
+    "visual_tokens": 54,
+    "patch_shape": [
+      216,
+      1536
+    ]
+  },
+  {
+    "path": "/tmp/qwen36_phase51/photos/outdoor.jpg",
+    "sha256": "3cef8254b16bf11e3ce1f7d3698f847fec1498ebd4aeb5e70a958a2efead6cb0",
+    "resolution": [
+      960,
+      720
+    ],
+    "resized_grid": [
+      12,
+      18
+    ],
+    "patches": 216,
+    "visual_tokens": 54,
+    "patch_shape": [
+      216,
+      1536
+    ]
+  }
+]

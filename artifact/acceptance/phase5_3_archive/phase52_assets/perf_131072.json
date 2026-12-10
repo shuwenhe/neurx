@@ -1,0 +1,29 @@
+{
+  "image": "/tmp/neurx_phase52_assets/apple_fruit.jpg",
+  "max_pixels": 131072,
+  "command": [
+    "python3",
+    "scripts/qwen35_image_chat.py",
+    "/tmp/neurx_phase52_assets/apple_fruit.jpg",
+    "--model",
+    "/app/shuwen/model/Qwen3.6-35B-A3B",
+    "--max-pixels",
+    "131072",
+    "--max-new-tokens",
+    "8",
+    "--binary",
+    "artifact/build/qwen35_native/qwen35_vision_chat"
+  ],
+  "prompts": 3,
+  "start_baseline_used_free_mib": "1604, 14337",
+  "wall_s": 152.5871404009995,
+  "exit_code": 0,
+  "stdout": " red\n Red\nRed\n",
+  "stderr": "image_preprocess_s=0.326595\nvision_s=2.01781 weight_binding_s=7.96933 tracked_device_bytes=12143819552\ncpp_first_token_s=109.986 prompt_tokens=146 generated_tokens=1 prefill_s=99.4492 ttft_s=99.4517 decode_s=1.11888 decode_tokens_per_s=0.893747 session_tokens=147\ncpp_first_token_s=20.0065 prompt_tokens=29 generated_tokens=1 prefill_s=20.0041 ttft_s=20.0065 decode_s=0.806587 decode_tokens_per_s=1.23979 session_tokens=177\ncpp_first_token_s=18.9516 prompt_tokens=29 generated_tokens=1 prefill_s=18.9504 ttft_s=18.9516 decode_s=0.509942 decode_tokens_per_s=1.96101 session_tokens=207\n",
+  "peak_sampled": {
+    "gpu_total_mib": 13576,
+    "process_gpu_mib": 11704,
+    "cpu_rss_kib": 590480
+  },
+  "note": "first prompt is a new process with warm OS cache unknown; later prompts reuse the same session; sampling is approximate"
+}
