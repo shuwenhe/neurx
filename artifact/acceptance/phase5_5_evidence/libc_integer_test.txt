@@ -1,0 +1,2 @@
+unresolved external function: main.c_abs
+FAIL test/native-external-abi/libc_integer_regression_test.s (compilation)
