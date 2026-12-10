@@ -1,0 +1,5 @@
+driver-dispatch=production-build
+production-compiler-entry=bin/s_compiler
+native-codegen-authority=function-mir-ssa
+implicit-legacy-fallback=NO
+unresolved external function: main.foreign_labs
