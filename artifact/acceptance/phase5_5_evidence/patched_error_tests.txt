@@ -1,0 +1,10 @@
+
+run_overload_scope.sh
+PASS cross-package ambiguity, distinct signatures, local duplicate rejection
+exit=0
+
+run_e1003_repro.sh
+IDTRACE boundary=B source_join files=1 bytes=295 package_decls=3
+canonical semantic:2:25: e1003: ambiguous overload [anchor=runtime_env_get]
+PASS e1003 duplicate intrinsic reproduced (not a fix)
+exit=0

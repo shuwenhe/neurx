@@ -1,0 +1,9 @@
+patched libc ELF: exit=0
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+static control: exit=42
+/tmp/neurx_phase55_extern/static_control: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, not stripped
+64-bit long regression: exit=7
+S current source bootstrap stage1; direct libc labs dynamic call; static control; 64-bit return regression.
+close(-1) returned -1; labs(-1099511627776) failed with exit 7.
+双参数 dup2(-1,-1) 返回 -1；连接器错误路径退出 1 且保留原输出。
+MIR type support accepts float/string/int/()/bool and rejects i64 despite front-end numeric classification.

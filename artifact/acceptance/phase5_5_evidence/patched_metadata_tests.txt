@@ -1,0 +1,16 @@
+
+run_signature_metadata.sh
+PASS isolated AST to MIR signature metadata
+exit=0
+
+run_metadata_lowering.sh
+PASS MIR to SSA external metadata preservation
+exit=0
+
+run_call_metadata.sh
+PASS isolated MIR and SSA call metadata
+exit=0
+
+run_libc_labs.sh
+PASS libc labs external symbol, argument and result
+exit=0
