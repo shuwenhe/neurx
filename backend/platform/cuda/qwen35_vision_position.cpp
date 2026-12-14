@@ -17,7 +17,16 @@ std::vector<float> qwen35_vision_add_positions(const neurx::runtime::model::Qwen
  for(int row=0;row<gh*gw;++row){int group=row/(merge*merge),local=row%(merge*merge),y=(group/(gw/merge))*merge+local/merge,x=(group%(gw/merge))*merge+local%merge;
   float fy=gh==1?0.0f:float(y)*float(side-1)/float(gh-1),fx=gw==1?0.0f:float(x)*float(side-1)/float(gw-1);
   int y0=int(fy),x0=int(fx),y1=std::min(y0+1,side-1),x1=std::min(x0+1,side-1);float dy=fy-y0,dx=fx-x0;
-  for(int d=0;d<h;++d){float pos=(1-dy)*(1-dx)*at(y0,x0,d)+(1-dy)*dx*at(y0,x1,d)+dy*(1-dx)*at(y1,x0,d)+dy*dx*at(y1,x1,d);out[size_t(row)*h+d]=bf(input[size_t(row)*h+d]+bf(pos));}
+  // The official BF16 path rounds interpolation weights, products and each
+  // addition separately before adding the position to the patch embedding.
+  for(int d=0;d<h;++d){
+   float p0=bf(bf((1-dy)*(1-dx))*at(y0,x0,d));
+   float p1=bf(bf((1-dy)*dx)*at(y0,x1,d));
+   float p2=bf(bf(dy*(1-dx))*at(y1,x0,d));
+   float p3=bf(bf(dy*dx)*at(y1,x1,d));
+   float pos=bf(bf(bf(p0+p1)+p2)+p3);
+   out[size_t(row)*h+d]=bf(input[size_t(row)*h+d]+pos);
+  }
  }
  return out;
 }

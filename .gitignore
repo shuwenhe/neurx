@@ -33,6 +33,15 @@ obj/
 __pycache__/
 *.cache
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.coverage
+.coverage.*
+coverage/
+htmlcov/
+junit.xml
+test-results/
 
 # IDE 和编辑器
 .vscode/
@@ -48,8 +57,10 @@ __pycache__/
 # 环境文件
 .env
 .env.local
+.env.*.local
 venv/
 env/
+.venv/
 node_modules/
 
 # 日志和临时文件
@@ -57,6 +68,24 @@ node_modules/
 *.tmp
 *.pid
 *.sock
+core
+core.*
+compile_commands.json
+compile_flags.txt
+
+# C/CUDA 构建产物
+*.gcda
+*.gcno
+*.gcov
+*.dwo
+*.nsys-rep
+*.qdrep
+*.nvvp
+*.profraw
+*.onnx
+*.plan
+*.engine
+*.safetensors
 
 # 系统文件
 .DS_Store
@@ -66,6 +95,7 @@ Thumbs.db
 /artifact/local-inference/
 /artifact/reference-cache/
 /artifact/reference-env/
+/artifact/build/
 
 # Acceptance test captures
 /artifact/acceptance/**/capture.err
@@ -78,3 +108,26 @@ Thumbs.db
 /artifact/acceptance/**/*.jpg
 /artifact/acceptance/**/*.jpeg
 /artifact/acceptance/**/*.gz
+/artifact/acceptance/**/*.i32
+/artifact/acceptance/**/*capture*.txt
+/artifact/acceptance/**/capture/
+/artifact/acceptance/**/capture_full/
+/artifact/acceptance/**/baseline/exit.txt
+/artifact/acceptance/**/baseline/stderr.txt
+/artifact/acceptance/**/baseline/stdout.txt
+/artifact/acceptance/**/initcheck/exit.txt
+/artifact/acceptance/**/initcheck/stderr.txt
+/artifact/acceptance/**/initcheck/stdout.txt
+/artifact/acceptance/**/*.txt
+/artifact/acceptance/**/*.json
+/artifact/acceptance/**/*.csv
+/artifact/acceptance/**/*_run/
+/artifact/acceptance/**/official_full/
+/artifact/acceptance/**/official_full_trace/
+/artifact/acceptance/**/official_injected/
+/artifact/acceptance/**/official_native_vision/
+/artifact/acceptance/**/official_ops/
+/artifact/acceptance/**/official_vision/
+/artifact/acceptance/**/cross_native
+/artifact/acceptance/**/layer0_inject
+/artifact/acceptance/**/layer0_ops

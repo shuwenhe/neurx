@@ -1,5 +1,6 @@
 #include "qwen35_model_session.h"
 #include "qwen35_cache_capacity.h"
+#include "qwen35_diagnostic_capture.h"
 #include "hybrid_complete_stack.h"
 #include "hybrid_layer_ops.cuh"
 #include "qwen35_real_layer.h"
@@ -207,6 +208,18 @@ struct Qwen35ModelSession::Impl {
       throw std::invalid_argument("multimodal position overflow");
 
     usable = false;
+    DiagnosticCapture capture;
+    const bool capture_image = image && capture.enabled();
+    if (capture_image) {
+      std::vector<int32_t> mask(tokens.size(),0), axes;
+      for (const auto& span:image->spans)
+        for (size_t i=0;i<span.embeddings.size()/size_t(hidden);++i) mask[span.offset+i]=1;
+      capture.write("image_token_mask",mask,{mask.size()});
+      for (const auto* axis : {&image->positions.time,&image->positions.height,&image->positions.width})
+        axes.insert(axes.end(),axis->begin(),axis->end());
+      capture.write("position_ids",axes,{3,tokens.size()});
+      capture.write("mrope_delta",std::vector<int32_t>{image->positions.next_position-int(tokens.size())},{1});
+    }
     CompleteStackTrace state;
     for (size_t first = 0; first < tokens.size();) {
       const size_t rows = std::min(size_t(chunk), tokens.size() - first);
@@ -235,13 +248,17 @@ struct Qwen35ModelSession::Impl {
       }
       const auto* positions=(image||multimodal_positioning)?&axis:nullptr;
       const bool trace_chunk = trace && first + rows == tokens.size();
-      state = decode ? stack->decode(embedded,false,positions) : stack->prefill(embedded,trace_chunk,positions);
+      if(capture_image) capture.write("inputs_embeds_chunk_"+std::to_string(first),embedded,{rows,size_t(hidden)});
+      state = decode ? stack->decode(embedded,false,positions) : stack->prefill(embedded,trace_chunk||capture_image,positions);
+      if(capture_image) for(size_t i=0;i<state.layer_outputs.size();++i)
+        capture.write("language_layer_"+std::to_string(i)+"_chunk_"+std::to_string(first),state.layer_outputs[i],{rows,size_t(hidden)});
       first += rows;
     }
     check(cudaMemcpy(input, state.output.data() + state.output.size() - hidden,
                      size_t(hidden) * sizeof(float), cudaMemcpyHostToDevice));
     layer_ops::rms_norm<<<1, 1>>>(input, scale, normalized, 1, hidden, checkpoint.config().rms_epsilon);
     check(cudaGetLastError());
+    if(capture_image){std::vector<float> values(hidden);check(cudaMemcpy(values.data(),normalized,size_t(hidden)*sizeof(float),cudaMemcpyDeviceToHost));capture.write("final_rms_norm",values,{size_t(hidden)});}
     cast_hidden<<<layer_ops::blocks(hidden), 256>>>(normalized, activation, hidden);
     check(cudaGetLastError());
     launch_router_bf16(activation, head, logits, 1, hidden, vocab, nullptr);

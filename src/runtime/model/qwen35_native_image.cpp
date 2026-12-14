@@ -52,12 +52,12 @@ Image resize(const Image& in,int w,int h){
 }
 }
 NativeImageConfig read_image_config(const std::string& dir){std::ifstream f(dir+"/preprocessor_config.json");if(!f)throw std::runtime_error("missing preprocessor_config.json");auto j=nlohmann::json::parse(f);NativeImageConfig c{};c.min_pixels=j.at("size").at("shortest_edge").get<int>();c.max_pixels=j.at("size").at("longest_edge").get<int>();c.patch_size=j.at("patch_size").get<int>();c.temporal_patch_size=j.at("temporal_patch_size").get<int>();c.merge_size=j.at("merge_size").get<int>();for(int i=0;i<3;++i){c.mean[i]=j.at("image_mean").at(i).get<float>();c.stddev[i]=j.at("image_std").at(i).get<float>();if(c.stddev[i]<=0)throw std::invalid_argument("invalid image std");}if(c.min_pixels<=0||c.max_pixels<c.min_pixels||c.patch_size<=0||c.temporal_patch_size<=0||c.merge_size<=0||c.patch_size>128||c.merge_size>16||c.temporal_patch_size>16)throw std::invalid_argument("invalid image config");return c;}
-NativeImagePatches preprocess_image_file(const std::string& path,const NativeImageConfig& c){
+NativeImagePatches preprocess_image_file(const std::string& path,const NativeImageConfig& c,const NativeImageObserver& observer){
  auto in=load(path);int factor=c.patch_size*c.merge_size;if(in.w<=0||in.h<=0||double(std::max(in.w,in.h))/std::min(in.w,in.h)>200)throw std::invalid_argument("invalid image dimensions or aspect ratio");
  int h=int(std::nearbyint(double(in.h)/factor))*factor,w=int(std::nearbyint(double(in.w)/factor))*factor;double area=double(in.w)*in.h;
  if(double(h)*w>c.max_pixels){double s=std::sqrt(area/c.max_pixels);h=std::max(factor,int(std::floor(in.h/s/factor))*factor);w=std::max(factor,int(std::floor(in.w/s/factor))*factor);}else if(double(h)*w<c.min_pixels){double s=std::sqrt(double(c.min_pixels)/area);h=int(std::ceil(in.h*s/factor))*factor;w=int(std::ceil(in.w*s/factor))*factor;}
  if(h<=0||w<=0||int64_t(h/c.patch_size)*(w/c.patch_size)>1024)throw std::invalid_argument("image exceeds 1024-patch encoder limit; choose explicit max_pixels");
- auto image=resize(in,w,h);int gh=h/c.patch_size,gw=w/c.patch_size,pw=3*c.temporal_patch_size*c.patch_size*c.patch_size;NativeImagePatches out{w,h,gh,gw,pw,std::vector<float>(size_t(gh)*gw*pw)};size_t i=0;
+ auto image=resize(in,w,h);if(observer)observer(in.w,in.h,w,h,image.rgb);int gh=h/c.patch_size,gw=w/c.patch_size,pw=3*c.temporal_patch_size*c.patch_size*c.patch_size;NativeImagePatches out{w,h,gh,gw,pw,std::vector<float>(size_t(gh)*gw*pw)};size_t i=0;
  for(int by=0;by<gh/c.merge_size;++by)for(int bx=0;bx<gw/c.merge_size;++bx)for(int dy=0;dy<c.merge_size;++dy)for(int dx=0;dx<c.merge_size;++dx)for(int ch=0;ch<3;++ch)for(int t=0;t<c.temporal_patch_size;++t)for(int py=0;py<c.patch_size;++py)for(int px=0;px<c.patch_size;++px){int y=(by*c.merge_size+dy)*c.patch_size+py,x=(bx*c.merge_size+dx)*c.patch_size+px; out.pixels[i++]=(image.rgb[(size_t(y)*w+x)*3+ch]/255.f-c.mean[ch])/c.stddev[ch];}
  return out;
 }

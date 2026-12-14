@@ -1,6 +1,7 @@
 #include "qwen35_model_session.h"
 #include "qwen35_vision_encoder.h"
 #include "qwen35_conversation.h"
+#include "qwen35_diagnostic_capture.h"
 #include "../../../src/runtime/model/bpe_tokenizer.h"
 #include "../../../src/runtime/model/qwen35_native_image.h"
 #include <nlohmann/json.hpp>
@@ -24,9 +25,10 @@ int main(int argc,char** argv){try{
  const bool native=argc>1 && std::string(argv[1])=="--native-image";
  if((native&&(argc<5||argc>6))||(!native&&(argc<4||argc>11)))throw std::invalid_argument("usage: qwen35_vision_chat --native-image MODEL_DIR IMAGE MAX_NEW_TOKENS [MAX_PIXELS] | MODEL_DIR PATCH_FILE MAX_NEW_TOKENS [PATCH_FILE ...]");
  const std::string dir=argv[native?2:1];int max_tokens=positive(argv[native?4:3]);auto start=Clock::now();
+ DiagnosticCapture capture;
  struct EncodedImage{int gh,gw;std::vector<float> visual;};std::vector<EncodedImage> images;
  {Qwen35VisionEncoder encoder(dir);
-  if(native){auto config=neurx::runtime::model::read_image_config(dir);if(argc==6){config.max_pixels=positive(argv[5]);if(config.max_pixels<config.min_pixels)throw std::invalid_argument("max pixels below checkpoint minimum");}auto image=neurx::runtime::model::preprocess_image_file(argv[3],config);if(image.patch_width!=1536)throw std::invalid_argument("unsupported checkpoint patch dimensions");std::cerr<<"native_resize="<<image.width<<"x"<<image.height<<" grid="<<image.grid_h<<"x"<<image.grid_w<<" max_pixels="<<config.max_pixels<<'\n';images.push_back({image.grid_h,image.grid_w,encoder.encode(image.pixels,image.grid_h,image.grid_w)});}
+  if(native){auto config=neurx::runtime::model::read_image_config(dir);if(argc==6){config.max_pixels=positive(argv[5]);if(config.max_pixels<config.min_pixels)throw std::invalid_argument("max pixels below checkpoint minimum");}neurx::runtime::model::NativeImageObserver observer;if(capture.enabled())observer=[&](int ow,int oh,int w,int h,const std::vector<float>& rgb){capture.write("original_size_wh",std::vector<int32_t>{ow,oh},{2});capture.write("resize_rgb",rgb,{size_t(h),size_t(w),3});};auto image=neurx::runtime::model::preprocess_image_file(argv[3],config,observer);if(image.patch_width!=1536)throw std::invalid_argument("unsupported checkpoint patch dimensions");std::cerr<<"native_resize="<<image.width<<"x"<<image.height<<" grid="<<image.grid_h<<"x"<<image.grid_w<<" max_pixels="<<config.max_pixels<<'\n';capture.write("pixel_values",image.pixels,{size_t(image.grid_h*image.grid_w),size_t(image.patch_width)});capture.write("image_grid_thw",std::vector<int32_t>{1,image.grid_h,image.grid_w},{3});auto trace=[&](size_t layer,const std::vector<float>& state){capture.write("vision_layer_"+std::to_string(layer),state,{size_t(image.grid_h*image.grid_w),state.size()/size_t(image.grid_h*image.grid_w)});};auto visual=encoder.encode(image.pixels,image.grid_h,image.grid_w,capture.enabled()?trace:std::function<void(size_t,const std::vector<float>&)>{});capture.write("vision_merger",visual,{visual.size()/2048,2048});images.push_back({image.grid_h,image.grid_w,std::move(visual)});}
   else for(int arg=2;arg<argc;++arg){if(arg==3)continue;
    std::ifstream f(argv[arg],std::ios::binary);char magic[8];uint32_t gh=0,gw=0,width=0;
    f.read(magic,8);f.read(reinterpret_cast<char*>(&gh),4);f.read(reinterpret_cast<char*>(&gw),4);f.read(reinterpret_cast<char*>(&width),4);
@@ -49,7 +51,7 @@ int main(int argc,char** argv){try{
    auto text=tokenizer.encode(prompt,false);tokens.insert(tokens.end(),text.begin(),text.end());auto tail=tokenizer.encode("<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n");tokens.insert(tokens.end(),tail.begin(),tail.end());}
   else tokens=conversation.begin_turn(prompt);
   if(tokens.size()+max_tokens>size_t(2048-model.length()+1))throw std::invalid_argument("prompt and response exceed context");
-  bool initial_turn=first;auto begin=Clock::now();auto logits=first?model.prefill_images(tokens,spans):model.prefill(tokens);double prefill=elapsed(begin);first=false;
+  bool initial_turn=first;if(initial_turn)capture.write("input_ids",tokens,{tokens.size()});auto begin=Clock::now();auto logits=first?model.prefill_images(tokens,spans):model.prefill(tokens);double prefill=elapsed(begin);if(initial_turn)capture.write("first_token_logits",logits,{logits.size()});first=false;
   auto greedy=[&](const std::vector<float>& values){int32_t best=-1;for(size_t i=0;i<values.size();++i)if(tokenizer.has_token_id(i)&&(best<0||values[i]>values[best]))best=int32_t(i);if(best<0)throw std::runtime_error("empty vocabulary");return best;};
   int32_t token=greedy(logits);double ttft=elapsed(begin),cpp_first_token=initial_turn?elapsed(start):ttft,decode_s=0;int generated=0,steps=0;std::optional<int32_t> pending;
   for(int i=0;i<max_tokens;++i){if(std::find(eos.begin(),eos.end(),token)!=eos.end())break;++generated;std::cout<<tokenizer.decode({token},true)<<std::flush;if(i+1==max_tokens){pending=token;break;}auto t=Clock::now();logits=model.decode(token);token=greedy(logits);decode_s+=elapsed(t);++steps;}

@@ -3,6 +3,7 @@
 #include "qwen35_vision_merger.h"
 #include "qwen35_vision_patch.h"
 #include "qwen35_vision_position.h"
+#include "qwen35_diagnostic_capture.h"
 #include <cstdint>
 #include <cstring>
 #include <limits>
@@ -21,7 +22,10 @@ std::vector<float> Qwen35VisionEncoder::encode(const std::vector<float>& pixels,
   throw std::invalid_argument("invalid vision image grid or patch payload");
  auto state=qwen35_vision_patch_embed(pixels,read(model_.tensor("patch_embed.proj.weight")),
      read(model_.tensor("patch_embed.proj.bias")),int(width),int(c.hidden_size));
+ DiagnosticCapture capture;
+ capture.write("patch_embedding",state,{size_t(gh*gw),size_t(c.hidden_size)});
  state=qwen35_vision_add_positions(model_,state,gh,gw);
+ capture.write("vision_after_position",state,{size_t(gh*gw),size_t(c.hidden_size)});
  for(size_t i=0;i<c.depth;++i){state=qwen35_vision_block(model_,i,state,gh,gw);if(trace)trace(i,state);}
  return qwen35_vision_merger(model_,state);
 }
