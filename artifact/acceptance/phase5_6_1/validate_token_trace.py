@@ -1,0 +1,7 @@
+import os,subprocess,time,json,numpy as np
+from pathlib import Path
+p=Path(__file__).resolve().parent;root=p.parents[2];img=root/'artifact/acceptance/phase5_6/qa/photos/cat.jpg';model='/app/shuwen/model/Qwen3.6-35B-A3B';rows=[]
+for name,binary in [('production',root/'artifact/build/qwen35_native/qwen35_vision_chat'),('token_trace',p/'token_trace_chat')]:
+ d=p/('token_equivalence_'+name);d.mkdir(exist_ok=False);env=os.environ.copy();env['NEURX_QWEN35_CAPTURE_DIR']=str(d);r=subprocess.run([str(binary),'--native-image',model,str(img),'4','65536'],cwd=root,env=env,input='What is the main subject in the image? Answer with one word.\n',capture_output=True,text=True);(d/'stdout.txt').write_text(r.stdout);(d/'stderr.txt').write_text(r.stderr);rows.append(dict(name=name,exit=r.returncode,stdout=r.stdout))
+a=np.fromfile(p/'token_equivalence_production/first_token_logits.f32',dtype='<f4');b=np.fromfile(p/'token_equivalence_token_trace/first_token_logits.f32',dtype='<f4');res={'runs':rows,'logits_elementwise_equal':bool(np.array_equal(a,b)),'max_abs':float(np.max(abs(a-b))),'stdout_equal':rows[0]['stdout']==rows[1]['stdout'],'scope':'cat image single prompt, first token logits and decoded output'};(p/'token_equivalence.json').write_text(json.dumps(res,indent=2)+'\n');print(json.dumps(res),flush=True)
+if not res['logits_elementwise_equal'] or not res['stdout_equal'] or any(x['exit'] for x in rows):raise SystemExit(1)

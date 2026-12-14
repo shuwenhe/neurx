@@ -76,3 +76,7 @@ python3 -m unittest discover -s test/native-construction -p test_qwen35_image_pr
 - 完成 RoPE、attention score、softmax、AV 和投影的同输入逐算子对照；定位可复现的根因后才修复并做修复前后验证。
 - 记录 router、专家选择/权重/执行次数/缓存命中和 KV 位置；验证 8-slot 与默认配置及 prefill/decode。
 - 完成全部真实语义样本、默认和 800-patch 路径、最终二进制 sanitizer；将未运行项保留为 NOT VERIFIED。
+
+### Phase 5.6.1 后续勘误（保留历史原文）
+
+最终二进制的完整 `initcheck` 已结束，退出 0、报告 0 errors；与 `final_code_sha256.txt` 中记录的二进制及源文件哈希一致，证据在 `final_initcheck/`。历史文字和部分实验 JSON 中关于当前原生专家使用 Q4 的描述未获代码支持：当前 `read_qwen35_expert` 验证并原样复制 BF16 权重位模式，`upload_expert` 直接上传这些 BF16 位模式；新结果及边界详见 `phase5_6_1_native_vision_precision.md`。历史数值数据保持不变。
