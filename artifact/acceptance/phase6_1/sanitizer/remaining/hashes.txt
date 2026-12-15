@@ -1,0 +1,2 @@
+9015ec050861a7d18d6c6680e8f9bff740f2069f06abb1fcb78f2f5fa86928bb  artifact/build/qwen35_phase61_final/qwen35_vision_chat
+869281633443d17042a91baef38c9c03267d81eaa9f3ddc17328a9a23d7901e0  artifact/acceptance/qwen35_vision/red_card.jpg

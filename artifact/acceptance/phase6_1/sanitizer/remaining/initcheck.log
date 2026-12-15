@@ -1,0 +1,6 @@
+========= COMPUTE-SANITIZER
+native_resize=288x192 grid=12x18 max_pixels=65536
+vision_s=5.53331 weight_binding_s=8.85808 tracked_device_bytes=12143819552
+ Red
+cpp_first_token_s=653 prompt_tokens=79 generated_tokens=1 prefill_s=638.201 ttft_s=638.201 decode_s=11.2969 decode_tokens_per_s=0.0885197 session_tokens=80
+========= ERROR SUMMARY: 0 errors
