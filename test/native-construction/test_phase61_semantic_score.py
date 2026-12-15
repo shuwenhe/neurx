@@ -31,4 +31,9 @@ class SemanticScoreTest(unittest.TestCase):
         self.assertEqual(result['missing'],1);self.assertEqual(result['rows'][1]['status'],'MISSING')
         with self.assertRaises(ValueError):mod.score(self.samples(),[{'id':'ocr'},{'id':'ocr'}])
         with self.assertRaises(ValueError):mod.score(self.samples(),[{'id':'unknown'}])
+    def test_empty_and_runtime_error_are_counted(self):
+        result=self.load().score(self.samples(),[{'id':'ocr','text':'','finish_reason':'eos','exit':0},{'id':'color','text':'','finish_reason':'error','exit':1}])
+        self.assertEqual(result['empty_output'],2)
+        self.assertEqual(result['runtime_errors'],1)
+        self.assertEqual(result['scored_correct'],0)
 if __name__=='__main__':unittest.main()
