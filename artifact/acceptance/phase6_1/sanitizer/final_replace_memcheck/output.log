@@ -1,0 +1,6 @@
+========= COMPUTE-SANITIZER
+native_resize=256x256 grid=16x16 max_pixels=65536
+NeurX image inference: GPU memory admission rejected
+========= Target application returned an error
+========= LEAK SUMMARY: 0 bytes leaked in 0 allocations
+========= ERROR SUMMARY: 0 errors
