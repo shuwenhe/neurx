@@ -35,8 +35,16 @@ class ResizeReferenceTest(unittest.TestCase):
     def test_known_red_jpeg(self):
         self.compare(ROOT / 'artifact/acceptance/qwen35_vision/red_card.jpg')
 
+    def test_known_ocr_jpeg(self):
+        self.compare(ROOT / 'artifact/acceptance/qwen35_vision/text_card.jpg')
+
+    def test_real_photo_when_available(self):
+        photo = ROOT / 'artifact/acceptance/phase5_6/qa/photos/cat.jpg'
+        if not photo.exists(): self.skipTest('local photograph fixture unavailable')
+        self.compare(photo)
+
     def test_synthetic_patterns(self):
-        for name, width, height in [('gradient', 351, 259), ('checker', 513, 287), ('pulse', 73, 99), ('solid', 300, 500), ('identity_axis', 256, 320)]:
+        for name, width, height in [('gradient', 351, 259), ('checker', 513, 287), ('pulse', 73, 99), ('solid', 300, 500), ('identity_axis', 256, 320), ('gradient', 67, 71), ('checker', 997, 121)]:
             y, x = np.indices((height, width))
             if name == 'gradient': a = np.stack((x % 256, y % 256, (x + y) % 256), axis=-1).astype(np.uint8)
             elif name == 'checker': a = np.repeat(((x + y) % 2 * 255).astype(np.uint8)[..., None], 3, axis=-1)
