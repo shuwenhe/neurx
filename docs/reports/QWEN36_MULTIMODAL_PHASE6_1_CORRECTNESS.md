@@ -34,7 +34,7 @@ The comparison expects existing Phase 5.6.1 OCR fixtures; source, font and refer
 
 ## Session audit and remaining matrix
 
-Code audit: `Qwen35ModelSession::reset` calls every layer reset and clears multimodal position flags; full attention sets valid cache length to zero, while DeltaNet reset clears state/history. This is not an isolation test. Image CLI currently has no `/image`, `/reset`, `/status`, `/help`, or `/exit`; the requested transactional replacement, text-after-reset, resource diagnostics and five-group comparisons remain unimplemented or unverified. The installed `/home/shuwen/.venv` cannot load torchvision and `use_fast=True` falls back to slow; the system Python has no torch. No fast comparison has been claimed.
+Code audit: `Qwen35ModelSession::reset` calls every layer reset and clears multimodal position flags; full attention sets valid cache length to zero, while DeltaNet reset clears state/history. This is not an isolation test. At the start of this phase the image CLI had no `/image`, `/reset`, `/status`, `/help`, or `/exit`; the requested transactional replacement, text-after-reset, resource diagnostics and five-group comparisons remain unimplemented or unverified. The installed `/home/shuwen/.venv` cannot load torchvision and `use_fast=True` falls back to slow; the system Python has no torch. No fast comparison has been claimed.
 
 | Acceptance dimension | Status | Scope or missing evidence |
 |---|---|---|
@@ -46,7 +46,7 @@ Code audit: `Qwen35ModelSession::reset` calls every layer reset and clears multi
 | OCR Accuracy | NOT VERIFIED | Two smoke samples do not establish benchmark accuracy. |
 | 60-Sample Benchmark | NOT COVERED | Dataset and run not completed. |
 | Image Replacement | NOT COVERED | CLI command absent. |
-| Session Reset | NOT COVERED | CLI command absent. |
+| Session Reset | PASS (limited) / NOT VERIFIED (full isolation) | `/reset` added; three scoped GPU tests passed, state comparisons remain open. |
 | KV Cache Isolation | NOT VERIFIED | No required fresh-versus-replacement comparison. |
 | Recurrent State Isolation | NOT VERIFIED | No required state comparison. |
 | Vision Embedding Reuse | NOT VERIFIED | Earlier ten same-image turns did not directly measure required counters. |
@@ -70,3 +70,12 @@ Additional CPU `-fsanitize=address,undefined` runs with `ASAN_OPTIONS=detect_lea
 Session audit continuation: existing `test/native-construction/qwen36_conversation_framing_test.cpp` was built with `c++ -std=c++17 -O2` and exited 0; it covers conversation token framing and `Qwen35Conversation::reset` with a small fake encoder only. It does not instantiate the model, reset KV/recurrent GPU state, implement CLI commands or establish cross-image isolation. `session/conversation_cpu.exit` records the result.
 
 Final-binary red image sanitizer continuation: `initcheck` exit 0 / 0 errors, `racecheck` exit 0 / 0 hazards and warnings, and `synccheck` exit 0 / 0 errors. Full commands, PID, timestamps, hashes and logs are under `artifact/acceptance/phase6_1/sanitizer/remaining/`. Together with the red memcheck these cover only the one red image and generation configuration; they do not cover replacement/reset, other inputs or allocation failure. The optional current-source CPU official-position regression was not run: automatic permission review timed out twice. Historical Phase 5.6 position evidence retains its original scope.
+
+
+## Partial session reset implementation
+
+`backend/platform/cuda/qwen35_vision_chat.cpp` now accepts `/reset`: it invokes model and conversation resets, discards visual embeddings, and uses text-only prefill for the next question. It emits `session_reset` on stderr. Reset after a generated turn reports that turn's TTFT instead of process-start elapsed time. With capture enabled, reset emits `capture_disabled_after_reset` and does not write later sessions into the same capture directory; multi-session capture remains unsupported. `/image`, `/status`, `/help`, `/exit`, transactional replacement and complete instrumentation remain unimplemented.
+
+The old binary failed the new test because `/reset` was treated as text. Final reset binary `artifact/build/qwen35_phase61_reset_capture/qwen35_vision_chat`, SHA256 `5e623a888228cdfc755a7da3417bb04706670ee1432f0c448a8206923e4c0ce3`, was built by `make QWEN35_NATIVE_DIR=artifact/build/qwen35_phase61_reset_capture artifact/build/qwen35_phase61_reset_capture/qwen35_vision_chat`. Three GPU tests passed in 240.556 s: reset before text; image question followed by reset compared with a fresh text output; and reset with capture enabled without overwriting the first session. Reproduce with `NEURX_PHASE61_BINARY=/app/shuwen/neurx/artifact/build/qwen35_phase61_reset_capture/qwen35_vision_chat /home/shuwen/.venv/bin/python -m unittest discover -s test/native-construction -p test_phase61_session_reset.py`. Results are in `artifact/acceptance/phase6_1/session/reset_capture_test.*`. The earlier candidate transcript `Red`, reset, `4` used a different binary.
+
+These tests compare text output only, not full logits, image masks, KV contents, recurrent/conv state or cross-image replacement. Earlier four CUDA sanitizer passes used binary `9015ec...28bb`, not this reset binary, and do not establish reset-path safety. Production readiness remains **NOT VERIFIED**.

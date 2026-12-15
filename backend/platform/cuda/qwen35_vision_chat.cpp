@@ -44,16 +44,16 @@ int main(int argc,char** argv){try{
  for(const auto& image:images)if(image.visual.size()%2048)throw std::runtime_error("invalid visual embeddings");
  Qwen35Conversation conversation([&](const std::string& s,bool special){return tokenizer.encode(s,special);});
  Qwen35ModelSession model(dir,2048,64,12ULL<<30,512ULL<<20);std::cerr<<"vision_s="<<vision_s<<" weight_binding_s="<<model.binding_seconds()<<" tracked_device_bytes="<<model.allocated_bytes()<<'\n';
- std::string prompt;bool first=true;
- while(std::getline(std::cin,prompt)){if(prompt.empty())continue;std::vector<int32_t> tokens;std::vector<Qwen35ImageSpan> spans;
+ std::string prompt;bool first=true,ever_generated=false,capture_session_active=true;
+ while(std::getline(std::cin,prompt)){if(prompt.empty())continue;if(prompt=="/reset"){model.reset();conversation.reset();images.clear();first=true;capture_session_active=false;std::cerr<<"session_reset\n";if(capture.enabled())std::cerr<<"capture_disabled_after_reset\n";continue;}std::vector<int32_t> tokens;std::vector<Qwen35ImageSpan> spans;
   if(first){tokens=tokenizer.encode("<|im_start|>user\n");
    for(const auto& image:images){auto marker=tokenizer.encode("<|vision_start|>");tokens.insert(tokens.end(),marker.begin(),marker.end());size_t offset=tokens.size();tokens.insert(tokens.end(),image.visual.size()/2048,image_id);spans.push_back({offset,image.visual,image.gh,image.gw});marker=tokenizer.encode("<|vision_end|>");tokens.insert(tokens.end(),marker.begin(),marker.end());}
    auto text=tokenizer.encode(prompt,false);tokens.insert(tokens.end(),text.begin(),text.end());auto tail=tokenizer.encode("<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n");tokens.insert(tokens.end(),tail.begin(),tail.end());}
   else tokens=conversation.begin_turn(prompt);
   if(tokens.size()+max_tokens>size_t(2048-model.length()+1))throw std::invalid_argument("prompt and response exceed context");
-  bool initial_turn=first;if(initial_turn)capture.write("input_ids",tokens,{tokens.size()});auto begin=Clock::now();auto logits=first?model.prefill_images(tokens,spans):model.prefill(tokens);double prefill=elapsed(begin);if(initial_turn)capture.write("first_token_logits",logits,{logits.size()});first=false;
+  bool initial_turn=first;if(initial_turn&&capture_session_active)capture.write("input_ids",tokens,{tokens.size()});auto begin=Clock::now();auto logits=(first&&!spans.empty())?model.prefill_images(tokens,spans):model.prefill(tokens);double prefill=elapsed(begin);if(initial_turn&&capture_session_active)capture.write("first_token_logits",logits,{logits.size()});first=false;
   auto greedy=[&](const std::vector<float>& values){int32_t best=-1;for(size_t i=0;i<values.size();++i)if(tokenizer.has_token_id(i)&&(best<0||values[i]>values[best]))best=int32_t(i);if(best<0)throw std::runtime_error("empty vocabulary");return best;};
-  int32_t token=greedy(logits);double ttft=elapsed(begin),cpp_first_token=initial_turn?elapsed(start):ttft,decode_s=0;int generated=0,steps=0;std::optional<int32_t> pending;
+  int32_t token=greedy(logits);double ttft=elapsed(begin),cpp_first_token=(initial_turn&&!ever_generated)?elapsed(start):ttft,decode_s=0;ever_generated=true;int generated=0,steps=0;std::optional<int32_t> pending;
   for(int i=0;i<max_tokens;++i){if(std::find(eos.begin(),eos.end(),token)!=eos.end())break;++generated;std::cout<<tokenizer.decode({token},true)<<std::flush;if(i+1==max_tokens){pending=token;break;}auto t=Clock::now();logits=model.decode(token);token=greedy(logits);decode_s+=elapsed(t);++steps;}
   conversation.finish_turn(pending);std::cout<<std::endl;std::cerr<<"cpp_first_token_s="<<cpp_first_token<<" prompt_tokens="<<tokens.size()<<" generated_tokens="<<generated<<" prefill_s="<<prefill<<" ttft_s="<<ttft<<" decode_s="<<decode_s<<" decode_tokens_per_s="<<(decode_s>0?steps/decode_s:0)<<" session_tokens="<<model.length()<<'\n';
  }
