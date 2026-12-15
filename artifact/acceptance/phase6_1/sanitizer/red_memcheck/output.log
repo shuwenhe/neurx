@@ -1,0 +1,7 @@
+========= COMPUTE-SANITIZER
+native_resize=288x192 grid=12x18 max_pixels=65536
+vision_s=6.45068 weight_binding_s=7.73684 tracked_device_bytes=12143819552
+ Red
+cpp_first_token_s=643.62 prompt_tokens=79 generated_tokens=1 prefill_s=629.025 ttft_s=629.025 decode_s=11.756 decode_tokens_per_s=0.0850632 session_tokens=80
+========= LEAK SUMMARY: 0 bytes leaked in 0 allocations
+========= ERROR SUMMARY: 0 errors
