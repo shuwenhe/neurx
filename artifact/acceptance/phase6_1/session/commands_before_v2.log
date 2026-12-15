@@ -1,0 +1,13 @@
+F
+======================================================================
+FAIL: test_help_and_exit_are_not_prompts (test_phase61_chat_commands.ChatCommandsTest.test_help_and_exit_are_not_prompts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/app/shuwen/neurx/test/native-construction/test_phase61_chat_commands.py", line 15, in test_help_and_exit_are_not_prompts
+    self.assertIn('Available commands:',run.stderr)
+AssertionError: 'Available commands:' not found in 'native_resize=288x192 grid=12x18 max_pixels=65536\nvision_s=3.30613 weight_binding_s=7.90933 tracked_device_bytes=12143819552\ncpp_first_token_s=55.6396 prompt_tokens=69 generated_tokens=4 prefill_s=43.9565 ttft_s=43.959 decode_s=2.75691 decode_tokens_per_s=1.08817 session_tokens=72\ncpp_first_token_s=11.3246 prompt_tokens=17 generated_tokens=4 prefill_s=11.3216 ttft_s=11.3246 decode_s=2.20396 decode_tokens_per_s=1.36119 session_tokens=92\ncpp_first_token_s=13.5383 prompt_tokens=21 generated_tokens=4 prefill_s=13.5356 ttft_s=13.5383 decode_s=1.85756 decode_tokens_per_s=1.61502 session_tokens=116\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 87.698s
+
+FAILED (failures=1)

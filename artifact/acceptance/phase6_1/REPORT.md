@@ -45,7 +45,7 @@ Code audit: `Qwen35ModelSession::reset` calls every layer reset and clears multi
 | Language Numerical Accuracy | NOT VERIFIED | Full current-binary multimodal logits/decode gates missing. |
 | OCR Accuracy | NOT VERIFIED | Two smoke samples do not establish benchmark accuracy. |
 | 60-Sample Benchmark | NOT COVERED | Dataset and run not completed. |
-| Image Replacement | NOT COVERED | CLI command absent. |
+| Image Replacement | PASS (limited) / NOT VERIFIED (full isolation) | Red-to-blue and failed-file preservation passed; state-level and fault-injection gates remain open. |
 | Session Reset | PASS (limited) / NOT VERIFIED (full isolation) | `/reset` added; three scoped GPU tests passed, state comparisons remain open. |
 | KV Cache Isolation | NOT VERIFIED | No required fresh-versus-replacement comparison. |
 | Recurrent State Isolation | NOT VERIFIED | No required state comparison. |
@@ -99,3 +99,10 @@ Replacement binary `artifact/build/qwen35_phase61_replace/qwen35_vision_chat`, S
 These are limited semantic and error-path samples, not the required fresh-vs-replacement logits, KV/recurrent state or five-group comparisons. The missing-file test does not validate all decode, encoder, CUDA-allocation or reset failures; diagnostic-enabled replacement is not implemented. None of the previous sanitizer results applies to this new binary. Production readiness remains **NOT VERIFIED**.
 
 Historical resize trace reproduction: `python3 artifact/acceptance/phase6_1/resize/old_trace/reproduce.py /tmp/neurx61_trace_reproduce` requires a new output directory and the referenced fixtures and Git object. A rerun produced byte-identical red, digits and Chinese C++ trace logs on this machine.
+
+
+## CLI control commands and current candidate
+
+`/help` and `/exit` now act as control commands. Unknown slash commands, including the not-yet-instrumented `/status`, emit `unsupported_command` rather than silently invoking the model. `/help` lists only implemented commands. Runtime metrics required for `/status` are still **NOT COVERED**, and no estimates are presented as measurements. Replacement under diagnostic capture remains explicitly unavailable.
+
+Candidate `artifact/build/qwen35_phase61_cli/qwen35_vision_chat` SHA256 `e3676c1bed0793d9bcb64ed0302055f1a8d5d1a4dce9ae273d8b33061fc51374`, built with `make QWEN35_NATIVE_DIR=artifact/build/qwen35_phase61_cli artifact/build/qwen35_phase61_cli/qwen35_vision_chat`. On this exact binary: command tests 2/2, red-to-blue/missing-image tests 2/2 and reset tests 3/3 passed. Logs and exit codes: `session/cli_{chat_commands,image_replace,session_reset}.*`. Before command implementation the test failed because `/help` was treated as a prompt; after `/help` and `/exit` were added, `/status` still failed its explicit-unsupported test before the guard was added. This does not constitute state-level isolation, complete CLI status, allocation-failure recovery or production readiness.

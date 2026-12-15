@@ -46,6 +46,8 @@ int main(int argc,char** argv){try{
  Qwen35ModelSession model(dir,2048,64,12ULL<<30,512ULL<<20);std::cerr<<"vision_s="<<vision_s<<" weight_binding_s="<<model.binding_seconds()<<" tracked_device_bytes="<<model.allocated_bytes()<<'\n';
  std::string prompt;bool first=true,ever_generated=false,capture_session_active=true;
  while(std::getline(std::cin,prompt)){if(prompt.empty())continue;
+  if(prompt=="/exit")break;
+  if(prompt=="/help"){std::cerr<<"Available commands: /image PATH, /reset, /help, /exit\n";continue;}
   if(prompt=="/image" || prompt.rfind("/image ",0)==0){
    if(capture.enabled()){std::cerr<<"image_load_error: replacement unavailable while diagnostic capture is enabled\n";continue;}
    std::vector<EncodedImage> replacement;
@@ -64,7 +66,7 @@ int main(int argc,char** argv){try{
    model.reset();conversation.reset();images.swap(replacement);first=true;capture_session_active=false;
    std::cerr<<"image_replaced\n";continue;
   }
-  if(prompt=="/reset"){model.reset();conversation.reset();images.clear();first=true;capture_session_active=false;std::cerr<<"session_reset\n";if(capture.enabled())std::cerr<<"capture_disabled_after_reset\n";continue;}std::vector<int32_t> tokens;std::vector<Qwen35ImageSpan> spans;
+  if(prompt=="/reset"){model.reset();conversation.reset();images.clear();first=true;capture_session_active=false;std::cerr<<"session_reset\n";if(capture.enabled())std::cerr<<"capture_disabled_after_reset\n";continue;}if(prompt[0]=='/'){std::cerr<<"unsupported_command: "<<prompt.substr(0,prompt.find(' '))<<'\n';continue;}std::vector<int32_t> tokens;std::vector<Qwen35ImageSpan> spans;
   if(first){tokens=tokenizer.encode("<|im_start|>user\n");
    for(const auto& image:images){auto marker=tokenizer.encode("<|vision_start|>");tokens.insert(tokens.end(),marker.begin(),marker.end());size_t offset=tokens.size();tokens.insert(tokens.end(),image.visual.size()/2048,image_id);spans.push_back({offset,image.visual,image.gh,image.gw});marker=tokenizer.encode("<|vision_end|>");tokens.insert(tokens.end(),marker.begin(),marker.end());}
    auto text=tokenizer.encode(prompt,false);tokens.insert(tokens.end(),text.begin(),text.end());auto tail=tokenizer.encode("<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n");tokens.insert(tokens.end(),tail.begin(),tail.end());}
