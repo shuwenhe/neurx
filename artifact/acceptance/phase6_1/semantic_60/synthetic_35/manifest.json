@@ -1,0 +1,678 @@
+{
+  "status": "INCOMPLETE",
+  "missing_categories": {
+    "real_objects": 15,
+    "complex_scenes": 10
+  },
+  "pillow_version": "12.1.1",
+  "font_path": "/usr/share/fonts/opentype/noto/NotoSansCJK-Medium.ttc",
+  "font_sha256": "197d5e1e019faca33a4d55931c7d68b8056f3b97cb862049f5cb8de9efdfb8ce",
+  "scoring": "Exact raw output and normalized output must be reported separately; truncated generations are not complete successes.",
+  "samples": [
+    {
+      "id": "color_red",
+      "category": "geometry",
+      "image": "color_red.png",
+      "sha256": "ba7fc9794d3db90790d76cdf0b4faf0a1b66ff8acc685667ffb318c06e6d66b6",
+      "dimensions": [
+        256,
+        256
+      ],
+      "prompt": "What is the dominant color? Answer with one word.",
+      "expected": "red",
+      "acceptable_answers": [
+        "red"
+      ],
+      "normalization": "strip and casefold",
+      "max_pixels": 65536,
+      "max_new_tokens": 64,
+      "decoding": "greedy"
+    },
+    {
+      "id": "color_green",
+      "category": "geometry",
+      "image": "color_green.png",
+      "sha256": "798367b862dccc63ef08b8df8ef69034a538bbcc895d55a8e247b38c273a399a",
+      "dimensions": [
+        256,
+        256
+      ],
+      "prompt": "What is the dominant color? Answer with one word.",
+      "expected": "green",
+      "acceptable_answers": [
+        "green"
+      ],
+      "normalization": "strip and casefold",
+      "max_pixels": 65536,
+      "max_new_tokens": 64,
+      "decoding": "greedy"
+    },
+    {
+      "id": "color_blue",
+      "category": "geometry",
+      "image": "color_blue.png",
+      "sha256": "3c5a92cecb3f7b408eac12b8c09edad458f89e6f4bbc548391830068bdf88505",
+      "dimensions": [
+        256,
+        256
+      ],
+      "prompt": "What is the dominant color? Answer with one word.",
+      "expected": "blue",
+      "acceptable_answers": [
+        "blue"
+      ],
+      "normalization": "strip and casefold",
+      "max_pixels": 65536,
+      "max_new_tokens": 64,
+      "decoding": "greedy"
+    },
+    {
+      "id": "color_yellow",
+      "category": "geometry",
+      "image": "color_yellow.png",
+      "sha256": "67c1fdce7532628549574dc2aa1e6f1c33e6a4b4dc455e0d64e44a31d907c996",
+      "dimensions": [
+        256,
+        256
+      ],
+      "prompt": "What is the dominant color? Answer with one word.",
+      "expected": "yellow",
+      "acceptable_answers": [
+        "yellow"
+      ],
+      "normalization": "strip and casefold",
+      "max_pixels": 65536,
+      "max_new_tokens": 64,
+      "decoding": "greedy"
+    },
+    {
+      "id": "color_black",
+      "category": "geometry",
+      "image": "color_black.png",
+      "sha256": "3b93f26267630963185ee67d8020972faee108a7bca80db725817e4680c9955c",
+      "dimensions": [
+        256,
+        256
+      ],
+      "prompt": "What is the dominant color? Answer with one word.",
+      "expected": "black",
+      "acceptable_answers": [
+        "black"
+      ],
+      "normalization": "strip and casefold",
+      "max_pixels": 65536,
+      "max_new_tokens": 64,
+      "decoding": "greedy"
+    },
+    {
+      "id": "color_white",
+      "category": "geometry",
+      "image": "color_white.png",
+      "sha256": "13c0915d226521fb56bba264c92a227dbdebcf9a4add3a4957fd9c810582dbe8",
+      "dimensions": [
+        256,
+        256
+      ],
+      "prompt": "What is the dominant color? Answer with one word.",
+      "expected": "white",
+      "acceptable_answers": [
+        "white"
+      ],
+      "normalization": "strip and casefold",
+      "max_pixels": 65536,
+      "max_new_tokens": 64,
+      "decoding": "greedy"
+    },
+    {
+      "id": "color_orange",
+      "category": "geometry",
+      "image": "color_orange.png",
+      "sha256": "00863d5d4b81051539c6d118c4608c7f6d05e0b570e531174df554115b53142b",
+      "dimensions": [
+        256,
+        256
+      ],
+      "prompt": "What is the dominant color? Answer with one word.",
+      "expected": "orange",
+      "acceptable_answers": [
+        "orange"
+      ],
+      "normalization": "strip and casefold",
+      "max_pixels": 65536,
+      "max_new_tokens": 64,
+      "decoding": "greedy"
+    },
+    {
+      "id": "color_purple",
+      "category": "geometry",
+      "image": "color_purple.png",
+      "sha256": "0bb340f12f50c230a2f800ed864a21094b7d8fb8740e334366a28068906ee482",
+      "dimensions": [
+        256,
+        256
+      ],
+      "prompt": "What is the dominant color? Answer with one word.",
+      "expected": "purple",
+      "acceptable_answers": [
+        "purple"
+      ],
+      "normalization": "strip and casefold",
+      "max_pixels": 65536,
+      "max_new_tokens": 64,
+      "decoding": "greedy"
+    },
+    {
+      "id": "shape_circle",
+      "category": "geometry",
+      "image": "shape_circle.png",
+      "sha256": "0f6f0df7c6e5f5e4702b5055731585debe46724ef92475c2af7e36e086b2780f",
+      "dimensions": [
+        256,
+        256
+      ],
+      "prompt": "What is the black shape? Answer with one word.",
+      "expected": "circle",
+      "acceptable_answers": [
+        "circle"
+      ],
+      "normalization": "strip and casefold",
+      "max_pixels": 65536,
+      "max_new_tokens": 64,
+      "decoding": "greedy"
+    },
+    {
+      "id": "shape_square",
+      "category": "geometry",
+      "image": "shape_square.png",
+      "sha256": "035d13e00e5c1d129236a997c026119317e065a2a23a90f3749350224a8fa40d",
+      "dimensions": [
+        256,
+        256
+      ],
+      "prompt": "What is the black shape? Answer with one word.",
+      "expected": "square",
+      "acceptable_answers": [
+        "square"
+      ],
+      "normalization": "strip and casefold",
+      "max_pixels": 65536,
+      "max_new_tokens": 64,
+      "decoding": "greedy"
+    },
+    {
+      "id": "ocr_00",
+      "category": "ocr",
+      "image": "ocr_00.png",
+      "sha256": "cbdaf20bb0cdc7a11b7dedd5fa25778e9cdb55f545f73fb05544c1f78a5df534",
+      "dimensions": [
+        512,
+        192
+      ],
+      "prompt": "Read the text exactly as shown. Output only the text.",
+      "expected": "HELLO",
+      "acceptable_answers": [
+        "HELLO"
+      ],
+      "normalization": "strip and casefold; report exact match separately",
+      "max_pixels": 65536,
+      "max_new_tokens": 64,
+      "decoding": "greedy"
+    },
+    {
+      "id": "ocr_01",
+      "category": "ocr",
+      "image": "ocr_01.png",
+      "sha256": "94b7ca83235165a7e966e0f149763fe32a20f2480cf07b382ad7c6be1174ea65",
+      "dimensions": [
+        512,
+        192
+      ],
+      "prompt": "Read the text exactly as shown. Output only the text.",
+      "expected": "WORLD",
+      "acceptable_answers": [
+        "WORLD"
+      ],
+      "normalization": "strip and casefold; report exact match separately",
+      "max_pixels": 65536,
+      "max_new_tokens": 64,
+      "decoding": "greedy"
+    },
+    {
+      "id": "ocr_02",
+      "category": "ocr",
+      "image": "ocr_02.png",
+      "sha256": "024c2ed72be05100d0654aaf9cbe7cc3eb7758c3df4dd5f4de6cb786721edaff",
+      "dimensions": [
+        512,
+        192
+      ],
+      "prompt": "Read the text exactly as shown. Output only the text.",
+      "expected": "NEURX",
+      "acceptable_answers": [
+        "NEURX"
+      ],
+      "normalization": "strip and casefold; report exact match separately",
+      "max_pixels": 65536,
+      "max_new_tokens": 64,
+      "decoding": "greedy"
+    },
+    {
+      "id": "ocr_03",
+      "category": "ocr",
+      "image": "ocr_03.png",
+      "sha256": "dc406fa2a3be6313b382d3024ceabd4650781ecfdb011494d12deafc4c82d3bb",
+      "dimensions": [
+        512,
+        192
+      ],
+      "prompt": "Read the text exactly as shown. Output only the text.",
+      "expected": "QWEN",
+      "acceptable_answers": [
+        "QWEN"
+      ],
+      "normalization": "strip and casefold; report exact match separately",
+      "max_pixels": 65536,
+      "max_new_tokens": 64,
+      "decoding": "greedy"
+    },
+    {
+      "id": "ocr_04",
+      "category": "ocr",
+      "image": "ocr_04.png",
+      "sha256": "8507e008cf07d2ee6e1cb1e0b410981317b9fa1e08b863f4d8097badb349ffca",
+      "dimensions": [
+        512,
+        192
+      ],
+      "prompt": "Read the text exactly as shown. Output only the text.",
+      "expected": "STOP",
+      "acceptable_answers": [
+        "STOP"
+      ],
+      "normalization": "strip and casefold; report exact match separately",
+      "max_pixels": 65536,
+      "max_new_tokens": 64,
+      "decoding": "greedy"
+    },
+    {
+      "id": "ocr_05",
+      "category": "ocr",
+      "image": "ocr_05.png",
+      "sha256": "c6e75a1e2e7698641cf593720ec3ef78c4bdcb12a1717f85c6fd6aebf434aa53",
+      "dimensions": [
+        512,
+        192
+      ],
+      "prompt": "Read the text exactly as shown. Output only the text.",
+      "expected": "12345",
+      "acceptable_answers": [
+        "12345"
+      ],
+      "normalization": "strip and casefold; report exact match separately",
+      "max_pixels": 65536,
+      "max_new_tokens": 64,
+      "decoding": "greedy"
+    },
+    {
+      "id": "ocr_06",
+      "category": "ocr",
+      "image": "ocr_06.png",
+      "sha256": "c76ac40c82020c9355249d9502376122338b7db47c675971dafe754f9a7cc9f6",
+      "dimensions": [
+        512,
+        192
+      ],
+      "prompt": "Read the text exactly as shown. Output only the text.",
+      "expected": "67890",
+      "acceptable_answers": [
+        "67890"
+      ],
+      "normalization": "strip and casefold; report exact match separately",
+      "max_pixels": 65536,
+      "max_new_tokens": 64,
+      "decoding": "greedy"
+    },
+    {
+      "id": "ocr_07",
+      "category": "ocr",
+      "image": "ocr_07.png",
+      "sha256": "1292e7b598a28a47486fd13c039db3699ac2232108225cad8c48f7e3ad4c78e0",
+      "dimensions": [
+        512,
+        192
+      ],
+      "prompt": "Read the text exactly as shown. Output only the text.",
+      "expected": "314159",
+      "acceptable_answers": [
+        "314159"
+      ],
+      "normalization": "strip and casefold; report exact match separately",
+      "max_pixels": 65536,
+      "max_new_tokens": 64,
+      "decoding": "greedy"
+    },
+    {
+      "id": "ocr_08",
+      "category": "ocr",
+      "image": "ocr_08.png",
+      "sha256": "fcac27ee7c1294250c9b76a0e45f4cfe46d31ff3c2e6f706110424bc721799da",
+      "dimensions": [
+        512,
+        192
+      ],
+      "prompt": "Read the text exactly as shown. Output only the text.",
+      "expected": "20261215",
+      "acceptable_answers": [
+        "20261215"
+      ],
+      "normalization": "strip and casefold; report exact match separately",
+      "max_pixels": 65536,
+      "max_new_tokens": 64,
+      "decoding": "greedy"
+    },
+    {
+      "id": "ocr_09",
+      "category": "ocr",
+      "image": "ocr_09.png",
+      "sha256": "3d6859c848e1d7260fb9d088a9444656640ffe4da752580a8062f44eb32b1dbd",
+      "dimensions": [
+        512,
+        192
+      ],
+      "prompt": "Read the text exactly as shown. Output only the text.",
+      "expected": "987654",
+      "acceptable_answers": [
+        "987654"
+      ],
+      "normalization": "strip and casefold; report exact match separately",
+      "max_pixels": 65536,
+      "max_new_tokens": 64,
+      "decoding": "greedy"
+    },
+    {
+      "id": "ocr_10",
+      "category": "ocr",
+      "image": "ocr_10.png",
+      "sha256": "c8452768d003bd936c5100ab7e5f2dd438e0058d4f7aac6cfa6efa4bf5935a6a",
+      "dimensions": [
+        512,
+        192
+      ],
+      "prompt": "Read the text exactly as shown. Output only the text.",
+      "expected": "你好",
+      "acceptable_answers": [
+        "你好"
+      ],
+      "normalization": "strip and casefold; report exact match separately",
+      "max_pixels": 65536,
+      "max_new_tokens": 64,
+      "decoding": "greedy"
+    },
+    {
+      "id": "ocr_11",
+      "category": "ocr",
+      "image": "ocr_11.png",
+      "sha256": "e67279b4404594a535458cb0897683a3535ac2bdd50a224b31061fc162e805d8",
+      "dimensions": [
+        512,
+        192
+      ],
+      "prompt": "Read the text exactly as shown. Output only the text.",
+      "expected": "世界",
+      "acceptable_answers": [
+        "世界"
+      ],
+      "normalization": "strip and casefold; report exact match separately",
+      "max_pixels": 65536,
+      "max_new_tokens": 64,
+      "decoding": "greedy"
+    },
+    {
+      "id": "ocr_12",
+      "category": "ocr",
+      "image": "ocr_12.png",
+      "sha256": "5746058804be9b6532bb381e88721ce4390507ba27fc96c5976b34d17d48964a",
+      "dimensions": [
+        512,
+        192
+      ],
+      "prompt": "Read the text exactly as shown. Output only the text.",
+      "expected": "中文",
+      "acceptable_answers": [
+        "中文"
+      ],
+      "normalization": "strip and casefold; report exact match separately",
+      "max_pixels": 65536,
+      "max_new_tokens": 64,
+      "decoding": "greedy"
+    },
+    {
+      "id": "ocr_13",
+      "category": "ocr",
+      "image": "ocr_13.png",
+      "sha256": "60b8954a160e7df64da5bcc0f7cd469a2053d4093249e7e07925a789778438fb",
+      "dimensions": [
+        512,
+        192
+      ],
+      "prompt": "Read the text exactly as shown. Output only the text.",
+      "expected": "北京",
+      "acceptable_answers": [
+        "北京"
+      ],
+      "normalization": "strip and casefold; report exact match separately",
+      "max_pixels": 65536,
+      "max_new_tokens": 64,
+      "decoding": "greedy"
+    },
+    {
+      "id": "ocr_14",
+      "category": "ocr",
+      "image": "ocr_14.png",
+      "sha256": "56f32be0389a3695a48f9a54c022410d487ac7f313d4a96ea084e58ce57b10b3",
+      "dimensions": [
+        512,
+        192
+      ],
+      "prompt": "Read the text exactly as shown. Output only the text.",
+      "expected": "测试",
+      "acceptable_answers": [
+        "测试"
+      ],
+      "normalization": "strip and casefold; report exact match separately",
+      "max_pixels": 65536,
+      "max_new_tokens": 64,
+      "decoding": "greedy"
+    },
+    {
+      "id": "size_00",
+      "category": "special_size",
+      "image": "size_00.png",
+      "sha256": "cb7fcc2dcb372dfc2b90d198267105be10a80504947987791553c631a3d4d51d",
+      "dimensions": [
+        64,
+        1024
+      ],
+      "prompt": "What is the dominant color? Answer with one word.",
+      "expected": "red",
+      "acceptable_answers": [
+        "red"
+      ],
+      "normalization": "strip and casefold",
+      "max_pixels": 65536,
+      "max_new_tokens": 64,
+      "decoding": "greedy"
+    },
+    {
+      "id": "size_01",
+      "category": "special_size",
+      "image": "size_01.png",
+      "sha256": "16781405ee4378b199cca88c70aeaf3aedc4c2c68b6338d46ea8bbc09a83d9e7",
+      "dimensions": [
+        1024,
+        64
+      ],
+      "prompt": "What is the dominant color? Answer with one word.",
+      "expected": "green",
+      "acceptable_answers": [
+        "green"
+      ],
+      "normalization": "strip and casefold",
+      "max_pixels": 65536,
+      "max_new_tokens": 64,
+      "decoding": "greedy"
+    },
+    {
+      "id": "size_02",
+      "category": "special_size",
+      "image": "size_02.png",
+      "sha256": "10546415fc21ef263b13ff4b3d2a25991a489a76db0470e32539fbe6a874b2c5",
+      "dimensions": [
+        97,
+        503
+      ],
+      "prompt": "What is the dominant color? Answer with one word.",
+      "expected": "blue",
+      "acceptable_answers": [
+        "blue"
+      ],
+      "normalization": "strip and casefold",
+      "max_pixels": 65536,
+      "max_new_tokens": 64,
+      "decoding": "greedy"
+    },
+    {
+      "id": "size_03",
+      "category": "special_size",
+      "image": "size_03.png",
+      "sha256": "510e423bbf32f02c7a8ec4fd26f4fbb484710309a250176a2c90e93c3d469f5d",
+      "dimensions": [
+        503,
+        97
+      ],
+      "prompt": "What is the dominant color? Answer with one word.",
+      "expected": "yellow",
+      "acceptable_answers": [
+        "yellow"
+      ],
+      "normalization": "strip and casefold",
+      "max_pixels": 65536,
+      "max_new_tokens": 64,
+      "decoding": "greedy"
+    },
+    {
+      "id": "size_04",
+      "category": "special_size",
+      "image": "size_04.png",
+      "sha256": "a0883992a744927f1fd797e2535bf0a73482b38ec778dc28a3429b18aaf94208",
+      "dimensions": [
+        127,
+        383
+      ],
+      "prompt": "What is the dominant color? Answer with one word.",
+      "expected": "black",
+      "acceptable_answers": [
+        "black"
+      ],
+      "normalization": "strip and casefold",
+      "max_pixels": 65536,
+      "max_new_tokens": 64,
+      "decoding": "greedy"
+    },
+    {
+      "id": "size_05",
+      "category": "special_size",
+      "image": "size_05.png",
+      "sha256": "6e449c391dd58a51bfb93ea1d53b6af89548b25703c1daabbe9d31ef6e6e4b49",
+      "dimensions": [
+        383,
+        127
+      ],
+      "prompt": "What is the dominant color? Answer with one word.",
+      "expected": "white",
+      "acceptable_answers": [
+        "white"
+      ],
+      "normalization": "strip and casefold",
+      "max_pixels": 65536,
+      "max_new_tokens": 64,
+      "decoding": "greedy"
+    },
+    {
+      "id": "size_06",
+      "category": "special_size",
+      "image": "size_06.png",
+      "sha256": "26eefb1823bd20d2582e5c45774c1305858e3c468528a1aad8e41987dabe8891",
+      "dimensions": [
+        191,
+        319
+      ],
+      "prompt": "What is the dominant color? Answer with one word.",
+      "expected": "orange",
+      "acceptable_answers": [
+        "orange"
+      ],
+      "normalization": "strip and casefold",
+      "max_pixels": 65536,
+      "max_new_tokens": 64,
+      "decoding": "greedy"
+    },
+    {
+      "id": "size_07",
+      "category": "special_size",
+      "image": "size_07.png",
+      "sha256": "37fed66237c9aa77689b7faff3862e44a74e7920a9e2346d7645c6aa2a28c2e8",
+      "dimensions": [
+        319,
+        191
+      ],
+      "prompt": "What is the dominant color? Answer with one word.",
+      "expected": "purple",
+      "acceptable_answers": [
+        "purple"
+      ],
+      "normalization": "strip and casefold",
+      "max_pixels": 65536,
+      "max_new_tokens": 64,
+      "decoding": "greedy"
+    },
+    {
+      "id": "size_08",
+      "category": "special_size",
+      "image": "size_08.png",
+      "sha256": "31b5ad241528d10f0a0e340c9cadf909c15c9b9ef125a9a2535ecb66bb9cef15",
+      "dimensions": [
+        257,
+        257
+      ],
+      "prompt": "What is the dominant color? Answer with one word.",
+      "expected": "red",
+      "acceptable_answers": [
+        "red"
+      ],
+      "normalization": "strip and casefold",
+      "max_pixels": 65536,
+      "max_new_tokens": 64,
+      "decoding": "greedy"
+    },
+    {
+      "id": "size_09",
+      "category": "special_size",
+      "image": "size_09.png",
+      "sha256": "7a32dbbd8dc1700e96027b7168e334dc2808641ff3f33055622d7ec23f187f90",
+      "dimensions": [
+        511,
+        255
+      ],
+      "prompt": "What is the dominant color? Answer with one word.",
+      "expected": "green",
+      "acceptable_answers": [
+        "green"
+      ],
+      "normalization": "strip and casefold",
+      "max_pixels": 65536,
+      "max_new_tokens": 64,
+      "decoding": "greedy"
+    }
+  ]
+}
