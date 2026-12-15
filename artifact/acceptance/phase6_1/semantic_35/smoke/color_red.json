@@ -1,0 +1,34 @@
+{
+  "id": "color_red",
+  "image": "/app/shuwen/neurx/artifact/acceptance/phase6_1/semantic_60/synthetic_35/color_red.png",
+  "image_sha256": "ba7fc9794d3db90790d76cdf0b4faf0a1b66ff8acc685667ffb318c06e6d66b6",
+  "image_dimensions": [
+    256,
+    256
+  ],
+  "prompt": "What is the dominant color? Answer with one word.",
+  "command": [
+    "/app/shuwen/neurx/artifact/build/qwen35_phase61_finish/qwen35_vision_chat",
+    "--native-image",
+    "/app/shuwen/model/Qwen3.6-35B-A3B",
+    "/app/shuwen/neurx/artifact/acceptance/phase6_1/semantic_60/synthetic_35/color_red.png",
+    "64",
+    "65536"
+  ],
+  "pid": 511648,
+  "start": "2026-12-15T17:04:50.233418+08:00",
+  "end": "2026-12-15T17:06:01.585270+08:00",
+  "wall_seconds": 71.35187850500006,
+  "exit": 0,
+  "stdout_raw": " red\n",
+  "stdout_hex_on_decode_error": null,
+  "stderr": "native_resize=256x256 grid=16x16 max_pixels=65536\nvision_s=2.90689 weight_binding_s=7.95303 tracked_device_bytes=12143819552\ncpp_first_token_s=68.5654 prompt_tokens=89 generated_tokens=1 prefill_s=57.2847 ttft_s=57.2873 decode_s=1.63849 decode_tokens_per_s=0.610317 session_tokens=90 finish_reason=eos\n",
+  "text": " red",
+  "finish_reason": "eos",
+  "generated_tokens": 1,
+  "ttft_s": 57.2873,
+  "decode_tokens_per_s": 0.610317,
+  "sampled_peak_process_gpu_mib": 11704,
+  "sampled_peak_device_gpu_mib": 13044,
+  "sampled_peak_rss_kib": 474864
+}

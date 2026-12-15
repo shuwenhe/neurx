@@ -1,0 +1,10 @@
+========= COMPUTE-SANITIZER
+native_resize=256x256 grid=16x16 max_pixels=65536
+vision_s=6.68866 weight_binding_s=8.04086 tracked_device_bytes=12143819552
+ red
+cpp_first_token_s=731.119 prompt_tokens=92 generated_tokens=1 prefill_s=715.987 ttft_s=715.988 decode_s=12.1354 decode_tokens_per_s=0.0824034 session_tokens=93 finish_reason=eos
+image_replaced
+ blue
+cpp_first_token_s=722.111 prompt_tokens=92 generated_tokens=1 prefill_s=722.11 ttft_s=722.111 decode_s=11.6252 decode_tokens_per_s=0.0860203 session_tokens=93 finish_reason=eos
+========= LEAK SUMMARY: 0 bytes leaked in 0 allocations
+========= ERROR SUMMARY: 0 errors

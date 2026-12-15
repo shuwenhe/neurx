@@ -1,0 +1,91 @@
+{
+  "dataset": "full_60",
+  "status": "INCOMPLETE_DATASET",
+  "total": 3,
+  "missing": 0,
+  "truncated": 0,
+  "empty_output": 0,
+  "runtime_errors": 0,
+  "scored_correct": 3,
+  "strict_correct": 0,
+  "overall_accuracy": null,
+  "strict_accuracy": null,
+  "ocr": {
+    "completed": 1,
+    "raw_exact": 0,
+    "normalized_exact": 1,
+    "cer": 0.0,
+    "wer": 0.0,
+    "wer_completed": 1
+  },
+  "categories": {
+    "geometry": {
+      "total": 1,
+      "complete": 1,
+      "success": 1,
+      "strict_success": 0,
+      "accuracy": 1.0,
+      "strict_accuracy": 0.0
+    },
+    "ocr": {
+      "total": 1,
+      "complete": 1,
+      "success": 1,
+      "strict_success": 0,
+      "accuracy": 1.0,
+      "strict_accuracy": 0.0
+    },
+    "special_size": {
+      "total": 1,
+      "complete": 1,
+      "success": 1,
+      "strict_success": 0,
+      "accuracy": 1.0,
+      "strict_accuracy": 0.0
+    }
+  },
+  "rows": [
+    {
+      "id": "color_red",
+      "category": "geometry",
+      "expected": "red",
+      "status": "COMPLETE",
+      "finish_reason": "eos",
+      "exit": 0,
+      "text": " red",
+      "success": true,
+      "raw_exact": false,
+      "normalized_match": true,
+      "cer": null,
+      "wer": null
+    },
+    {
+      "id": "ocr_00",
+      "category": "ocr",
+      "expected": "HELLO",
+      "status": "COMPLETE",
+      "finish_reason": "eos",
+      "exit": 0,
+      "text": " HELLO",
+      "success": true,
+      "raw_exact": false,
+      "normalized_match": true,
+      "cer": 0.0,
+      "wer": 0.0
+    },
+    {
+      "id": "size_00",
+      "category": "special_size",
+      "expected": "red",
+      "status": "COMPLETE",
+      "finish_reason": "eos",
+      "exit": 0,
+      "text": " Red",
+      "success": true,
+      "raw_exact": false,
+      "normalized_match": true,
+      "cer": null,
+      "wer": null
+    }
+  ]
+}
