@@ -5,6 +5,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
+#include <cstdint>
 #include <fstream>
 #include <limits>
 #include <setjmp.h>
@@ -35,19 +36,21 @@ Image load(const std::string& path) {
  throw std::runtime_error("only PNG and JPEG images are supported");
 }
 double cubic(double x){x=std::abs(x);if(x<1)return ((-0.5+2.0)*x-( -0.5+3.0))*x*x+1.0;if(x<2){return (((x-5)*x+8)*x-4)*-0.5;}return 0.0;}
-struct ResampleAxis {std::vector<int> xmin,xmax;std::vector<std::vector<double>> weights;};
+// Pillow-compatible 8-bit bicubic coefficients use 22 fractional bits.
+constexpr int kResizeFractionBits = 22;
+struct ResampleAxis {std::vector<int> xmin,xmax;std::vector<std::vector<int32_t>> weights;};
 ResampleAxis make_axis(int input_size,int output_size){
- ResampleAxis a;double scale=double(input_size)/output_size,filterscale=std::max(1.0,scale),support=2.0*filterscale;int ksize=int(std::ceil(support))*2+1;a.xmin.resize(output_size);a.xmax.resize(output_size);a.weights.resize(output_size,std::vector<double>(ksize));
- for(int xx=0;xx<output_size;++xx){double center=(xx+0.5)*scale;int xmin=int(center-support+0.5);if(xmin<0)xmin=0;int xmax=int(center+support+0.5);if(xmax>input_size)xmax=input_size;int count=xmax-xmin;double sum=0;for(int x=0;x<count;++x){double w=cubic((x+xmin-center+0.5)/filterscale);a.weights[xx][x]=w;sum+=w;}for(int x=0;x<count;++x)if(sum!=0)a.weights[xx][x]/=sum;for(int x=count;x<ksize;++x)a.weights[xx][x]=0;a.xmin[xx]=xmin;a.xmax[xx]=count;}
+ ResampleAxis a;double scale=double(input_size)/output_size,filterscale=std::max(1.0,scale),support=2.0*filterscale;int ksize=int(std::ceil(support))*2+1;a.xmin.resize(output_size);a.xmax.resize(output_size);a.weights.resize(output_size,std::vector<int32_t>(ksize));
+ for(int xx=0;xx<output_size;++xx){double center=(xx+0.5)*scale;int xmin=int(center-support+0.5);if(xmin<0)xmin=0;int xmax=int(center+support+0.5);if(xmax>input_size)xmax=input_size;int count=xmax-xmin;double sum=0;std::vector<double> weights(count);for(int x=0;x<count;++x){double w=cubic((x+xmin-center+0.5)*(1.0/filterscale));weights[x]=w;sum+=w;}for(int x=0;x<count;++x){double w=sum!=0?weights[x]/sum:weights[x];a.weights[xx][x]=static_cast<int32_t>(w*(1<<kResizeFractionBits)+(w<0?-0.5:0.5));}a.xmin[xx]=xmin;a.xmax[xx]=count;}
  return a;
 }
-unsigned char round_pixel(double v){return static_cast<unsigned char>(std::clamp(std::floor(v+0.5),0.0,255.0));}
+unsigned char round_pixel(int64_t v){return static_cast<unsigned char>(std::clamp<int64_t>(v <= 0 ? 0 : v >> kResizeFractionBits, 0, 255));}
 Image resize(const Image& in,int w,int h){
  if(w==in.w&&h==in.h)return in;
  auto xaxis=make_axis(in.w,w),yaxis=make_axis(in.h,h);std::vector<unsigned char> tmp(size_t(w)*in.h*3);
- for(int y=0;y<in.h;++y)for(int xx=0;xx<w;++xx)for(int c=0;c<3;++c){double v=0;for(int x=0;x<xaxis.xmax[xx];++x)v+=std::clamp(in.rgb[(size_t(y)*in.w+xaxis.xmin[xx]+x)*3+c],0.f,255.f)*xaxis.weights[xx][x];tmp[(size_t(y)*w+xx)*3+c]=round_pixel(v);}
+ for(int y=0;y<in.h;++y)for(int xx=0;xx<w;++xx)for(int c=0;c<3;++c){int64_t v=1<<(kResizeFractionBits-1);for(int x=0;x<xaxis.xmax[xx];++x)v+=int64_t(std::clamp(in.rgb[(size_t(y)*in.w+xaxis.xmin[xx]+x)*3+c],0.f,255.f))*xaxis.weights[xx][x];tmp[(size_t(y)*w+xx)*3+c]=round_pixel(v);}
  Image out{w,h,std::vector<float>(size_t(w)*h*3)};
- for(int yy=0;yy<h;++yy)for(int x=0;x<w;++x)for(int c=0;c<3;++c){double v=0;for(int y=0;y<yaxis.xmax[yy];++y)v+=tmp[(size_t(yaxis.xmin[yy]+y)*w+x)*3+c]*yaxis.weights[yy][y];out.rgb[(size_t(yy)*w+x)*3+c]=float(round_pixel(v));}
+ for(int yy=0;yy<h;++yy)for(int x=0;x<w;++x)for(int c=0;c<3;++c){int64_t v=1<<(kResizeFractionBits-1);for(int y=0;y<yaxis.xmax[yy];++y)v+=int64_t(tmp[(size_t(yaxis.xmin[yy]+y)*w+x)*3+c])*yaxis.weights[yy][y];out.rgb[(size_t(yy)*w+x)*3+c]=float(round_pixel(v));}
  return out;
 }
 }

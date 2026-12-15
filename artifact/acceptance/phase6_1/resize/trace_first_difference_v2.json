@@ -1,0 +1,554 @@
+[
+  {
+    "image": "artifact/acceptance/qwen35_vision/red_card.jpg",
+    "output_index_yxc": [
+      33,
+      58,
+      1
+    ],
+    "horizontal_weights": [
+      -0.02332870058400736,
+      -0.02149665880503145,
+      0.1447699067834682,
+      0.40005545260557057,
+      0.40005545260557057,
+      0.1447699067834682,
+      -0.02149665880503145,
+      -0.02332870058400736
+    ],
+    "old_horizontal_weights": [
+      -0.02332870058400736,
+      -0.02149665880503145,
+      0.1447699067834682,
+      0.40005545260557057,
+      0.40005545260557057,
+      0.1447699067834682,
+      -0.02149665880503145,
+      -0.02332870058400736
+    ],
+    "horizontal_fixed_weights": [
+      -97848,
+      -90164,
+      607209,
+      1677954,
+      1677954,
+      607209,
+      -90164,
+      -97848
+    ],
+    "vertical_source_y_start": 79,
+    "vertical_weights": [
+      -0.012599999999999946,
+      -0.029399999999999878,
+      0.027400000000000008,
+      0.22500000000000003,
+      0.39060000000000006,
+      0.32620000000000005,
+      0.11579999999999997,
+      -0.016200000000000082,
+      -0.025000000000000005,
+      -0.001800000000000246
+    ],
+    "old_vertical_weights": [
+      -0.012600000000000125,
+      -0.029399999999999878,
+      0.027400000000000008,
+      0.22500000000000003,
+      0.39060000000000006,
+      0.32620000000000005,
+      0.11580000000000001,
+      -0.016200000000000082,
+      -0.025000000000000005,
+      -0.0018000000000000685
+    ],
+    "vertical_fixed_weights": [
+      -52848,
+      -123313,
+      114924,
+      943718,
+      1638295,
+      1368182,
+      485700,
+      -67948,
+      -104858,
+      -7550
+    ],
+    "horizontal_stages": [
+      {
+        "source_y": 79,
+        "source_x_start": 126,
+        "source_pixels": [
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255
+        ],
+        "float_accumulation": 255.0,
+        "float_rounded_clipped": 255,
+        "fixed_accumulation_with_rounding_bias": 1071644162,
+        "fixed_rounded_clipped": 255
+      },
+      {
+        "source_y": 80,
+        "source_x_start": 126,
+        "source_pixels": [
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255
+        ],
+        "float_accumulation": 255.0,
+        "float_rounded_clipped": 255,
+        "fixed_accumulation_with_rounding_bias": 1071644162,
+        "fixed_rounded_clipped": 255
+      },
+      {
+        "source_y": 81,
+        "source_x_start": 126,
+        "source_pixels": [
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255
+        ],
+        "float_accumulation": 255.0,
+        "float_rounded_clipped": 255,
+        "fixed_accumulation_with_rounding_bias": 1071644162,
+        "fixed_rounded_clipped": 255
+      },
+      {
+        "source_y": 82,
+        "source_x_start": 126,
+        "source_pixels": [
+          254,
+          255,
+          254,
+          255,
+          254,
+          255,
+          254,
+          255
+        ],
+        "float_accumulation": 254.49999999999997,
+        "float_rounded_clipped": 254,
+        "fixed_accumulation_with_rounding_bias": 1069547011,
+        "fixed_rounded_clipped": 254
+      },
+      {
+        "source_y": 83,
+        "source_x_start": 126,
+        "source_pixels": [
+          254,
+          255,
+          254,
+          255,
+          254,
+          255,
+          254,
+          255
+        ],
+        "float_accumulation": 254.49999999999997,
+        "float_rounded_clipped": 254,
+        "fixed_accumulation_with_rounding_bias": 1069547011,
+        "fixed_rounded_clipped": 254
+      },
+      {
+        "source_y": 84,
+        "source_x_start": 126,
+        "source_pixels": [
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255
+        ],
+        "float_accumulation": 255.0,
+        "float_rounded_clipped": 255,
+        "fixed_accumulation_with_rounding_bias": 1071644162,
+        "fixed_rounded_clipped": 255
+      },
+      {
+        "source_y": 85,
+        "source_x_start": 126,
+        "source_pixels": [
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255
+        ],
+        "float_accumulation": 255.0,
+        "float_rounded_clipped": 255,
+        "fixed_accumulation_with_rounding_bias": 1071644162,
+        "fixed_rounded_clipped": 255
+      },
+      {
+        "source_y": 86,
+        "source_x_start": 126,
+        "source_pixels": [
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255
+        ],
+        "float_accumulation": 255.0,
+        "float_rounded_clipped": 255,
+        "fixed_accumulation_with_rounding_bias": 1071644162,
+        "fixed_rounded_clipped": 255
+      },
+      {
+        "source_y": 87,
+        "source_x_start": 126,
+        "source_pixels": [
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255
+        ],
+        "float_accumulation": 255.0,
+        "float_rounded_clipped": 255,
+        "fixed_accumulation_with_rounding_bias": 1071644162,
+        "fixed_rounded_clipped": 255
+      },
+      {
+        "source_y": 88,
+        "source_x_start": 126,
+        "source_pixels": [
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255
+        ],
+        "float_accumulation": 255.0,
+        "float_rounded_clipped": 255,
+        "fixed_accumulation_with_rounding_bias": 1071644162,
+        "fixed_rounded_clipped": 255
+      }
+    ],
+    "vertical_float_accumulation": 254.3844,
+    "old_result": 254,
+    "vertical_fixed_accumulation_with_rounding_bias": 1069062149,
+    "fixed_result": 254,
+    "pillow_result": 254,
+    "max_abs_rgb_error_before": 1
+  },
+  {
+    "image": "artifact/acceptance/phase5_6_1/ocr_cases/digits_png.png",
+    "output_index_yxc": [
+      83,
+      267,
+      0
+    ],
+    "horizontal_weights": [
+      -0.02960357874374299,
+      0.2746465350478037,
+      0.8279792045971689,
+      -0.07302216090122962
+    ],
+    "old_horizontal_weights": [
+      -0.02960357874374299,
+      0.2746465350478037,
+      0.8279792045971689,
+      -0.07302216090122962
+    ],
+    "horizontal_fixed_weights": [
+      -124166,
+      1151951,
+      3472796,
+      -306277
+    ],
+    "vertical_source_y_start": 68,
+    "vertical_weights": [
+      -0.03501157407407754,
+      0.9835069444444415,
+      0.05468750000000759,
+      -0.0031828703703715737
+    ],
+    "old_vertical_weights": [
+      -0.03501157407407754,
+      0.9835069444444415,
+      0.05468750000000759,
+      -0.0031828703703715737
+    ],
+    "vertical_fixed_weights": [
+      -146849,
+      4125127,
+      229376,
+      -13350
+    ],
+    "horizontal_stages": [
+      {
+        "source_y": 68,
+        "source_x_start": 255,
+        "source_pixels": [
+          0,
+          15,
+          255,
+          255
+        ],
+        "float_accumulation": 196.63374416818158,
+        "float_rounded_clipped": 197,
+        "fixed_accumulation_with_rounding_bias": 826838762,
+        "fixed_rounded_clipped": 197
+      },
+      {
+        "source_y": 69,
+        "source_x_start": 255,
+        "source_pixels": [
+          0,
+          38,
+          255,
+          255
+        ],
+        "float_accumulation": 202.95061447428105,
+        "float_rounded_clipped": 203,
+        "fixed_accumulation_with_rounding_bias": 853333635,
+        "fixed_rounded_clipped": 203
+      },
+      {
+        "source_y": 70,
+        "source_x_start": 255,
+        "source_pixels": [
+          0,
+          60,
+          255,
+          255
+        ],
+        "float_accumulation": 208.99283824533273,
+        "float_rounded_clipped": 209,
+        "fixed_accumulation_with_rounding_bias": 878676557,
+        "fixed_rounded_clipped": 209
+      },
+      {
+        "source_y": 71,
+        "source_x_start": 255,
+        "source_pixels": [
+          0,
+          82,
+          255,
+          255
+        ],
+        "float_accumulation": 215.03506201638442,
+        "float_rounded_clipped": 215,
+        "fixed_accumulation_with_rounding_bias": 904019479,
+        "fixed_rounded_clipped": 215
+      }
+    ],
+    "vertical_float_accumulation": 203.50000000000006,
+    "old_result": 204,
+    "vertical_fixed_accumulation_with_rounding_bias": 855638014,
+    "fixed_result": 203,
+    "pillow_result": 203,
+    "max_abs_rgb_error_before": 1
+  },
+  {
+    "image": "artifact/acceptance/phase5_6_1/ocr_cases/zh_jpg.jpg",
+    "output_index_yxc": [
+      76,
+      206,
+      0
+    ],
+    "horizontal_weights": [
+      -0.04544260174433163,
+      0.12720189188367662,
+      0.623427220083065,
+      0.34150420923912966,
+      -0.0385198435557675,
+      -0.008170875905772057
+    ],
+    "old_horizontal_weights": [
+      -0.04544260174433163,
+      0.12720189188367662,
+      0.623427220083065,
+      0.3415042092391295,
+      -0.0385198435557675,
+      -0.008170875905772057
+    ],
+    "horizontal_fixed_weights": [
+      -190600,
+      533523,
+      2614843,
+      1432372,
+      -161564,
+      -34271
+    ],
+    "vertical_source_y_start": 140,
+    "vertical_weights": [
+      -0.028328583965212657,
+      -0.008292495341017716,
+      0.2995059999802794,
+      0.5310056499403452,
+      0.25034264472425727,
+      -0.02156443199858022,
+      -0.0226687833400712
+    ],
+    "old_vertical_weights": [
+      -0.028328583965212657,
+      -0.008292495341017716,
+      0.2995059999802794,
+      0.5310056499403452,
+      0.25034264472425727,
+      -0.02156443199858022,
+      -0.0226687833400712
+    ],
+    "vertical_fixed_weights": [
+      -118819,
+      -34781,
+      1256219,
+      2227199,
+      1050013,
+      -90448,
+      -95080
+    ],
+    "horizontal_stages": [
+      {
+        "source_y": 140,
+        "source_x_start": 315,
+        "source_pixels": [
+          255,
+          253,
+          255,
+          254,
+          253,
+          255
+        ],
+        "float_accumulation": 254.48113169410502,
+        "float_rounded_clipped": 254,
+        "fixed_accumulation_with_rounding_bias": 1069468127,
+        "fixed_rounded_clipped": 254
+      },
+      {
+        "source_y": 141,
+        "source_x_start": 315,
+        "source_pixels": [
+          255,
+          254,
+          255,
+          255,
+          255,
+          255
+        ],
+        "float_accumulation": 254.87279810811629,
+        "float_rounded_clipped": 255,
+        "fixed_accumulation_with_rounding_bias": 1071110894,
+        "fixed_rounded_clipped": 255
+      },
+      {
+        "source_y": 142,
+        "source_x_start": 315,
+        "source_pixels": [
+          255,
+          255,
+          254,
+          255,
+          255,
+          255
+        ],
+        "float_accumulation": 254.3765727799169,
+        "float_rounded_clipped": 254,
+        "fixed_accumulation_with_rounding_bias": 1069029574,
+        "fixed_rounded_clipped": 254
+      },
+      {
+        "source_y": 143,
+        "source_x_start": 315,
+        "source_pixels": [
+          255,
+          254,
+          255,
+          255,
+          255,
+          255
+        ],
+        "float_accumulation": 254.87279810811629,
+        "float_rounded_clipped": 255,
+        "fixed_accumulation_with_rounding_bias": 1071110894,
+        "fixed_rounded_clipped": 255
+      },
+      {
+        "source_y": 144,
+        "source_x_start": 315,
+        "source_pixels": [
+          255,
+          253,
+          254,
+          255,
+          255,
+          255
+        ],
+        "float_accumulation": 254.12216899614955,
+        "float_rounded_clipped": 254,
+        "fixed_accumulation_with_rounding_bias": 1067962528,
+        "fixed_rounded_clipped": 254
+      },
+      {
+        "source_y": 145,
+        "source_x_start": 315,
+        "source_pixels": [
+          254,
+          255,
+          254,
+          254,
+          253,
+          255
+        ],
+        "float_accumulation": 254.15755085953364,
+        "float_rounded_clipped": 254,
+        "fixed_accumulation_with_rounding_bias": 1068110930,
+        "fixed_rounded_clipped": 254
+      },
+      {
+        "source_y": 146,
+        "source_x_start": 315,
+        "source_pixels": [
+          254,
+          255,
+          255,
+          255,
+          255,
+          253
+        ],
+        "float_accumulation": 255.06178435355582,
+        "float_rounded_clipped": 255,
+        "fixed_accumulation_with_rounding_bias": 1071903559,
+        "fixed_rounded_clipped": 255
+      }
+    ],
+    "vertical_float_accumulation": 254.50004437125926,
+    "old_result": 255,
+    "vertical_fixed_accumulation_with_rounding_bias": 1069547452,
+    "fixed_result": 254,
+    "pillow_result": 254,
+    "max_abs_rgb_error_before": 1
+  }
+]

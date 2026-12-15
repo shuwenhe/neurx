@@ -1,0 +1,60 @@
+# Qwen3.6 Multimodal Phase 6.1 — correctness and runtime reliability
+
+Status: **NOT VERIFIED** for production. This report records scoped work and outstanding acceptance, not completion of Phase 6.1.
+
+## Baseline
+
+2026-12-15, branch `main`, initial HEAD `ee879882`; initial working tree clean. GPU RTX 4060 Ti 16380 MiB, driver 580.196.07 (driver-reported CUDA 13.0), nvcc 12.0.140. No prior model or sanitizer process was running; desktop GPU processes remained active. `/app` had 363 GiB free. Previous image binary SHA256 `39a3e73af99b33dbf573b234d4fae3e1ce8c20a829f01d8bc31e3740973282bf`; model `config.json` SHA256 `93a4693fa9d8392fbfccd4b3c9873f4bfdcb14fdede978b123d07d19675efe99`. Hashing configuration is not a full checkpoint integrity test. Phase 6 evidence remains in [the previous report](QWEN36_MULTIMODAL_PHASE6_PRODUCTION_VALIDATION.md) and applies only to its binaries and workloads.
+
+## Native resize
+
+Changed `src/runtime/model/qwen35_native_image.cpp`: bicubic weights use 22-bit fixed-point quantization, integer accumulation with half-unit bias and saturation after each axis; coefficient coordinate calculation uses reciprocal multiplication. This follows the reference 8-bit processing sequence in [Pillow 12.1.1 Resample.c](https://github.com/python-pillow/Pillow/blob/12.1.1/src/libImaging/Resample.c). It does not invoke Pillow in the production path. The two arithmetic changes were made together; their separate causal contributions have not been isolated.
+
+Added `test/native-construction/test_phase61_resize_reference.py` comparing actual native resized RGB against Pillow on a real JPEG and deterministic solid, gradient, checkerboard, pulse, and odd-sized PNG inputs. Before the fix, the red image had 102 differing channels and the checkerboard 12420; after the fix both test cases passed, including all five synthetic subcases. Existing `test_qwen35_image_preprocess.py` (3 tests) and `test_phase56_image_observer.py` (1 test) passed. One red image CPU run with ASan, UBSan and `detect_leaks=1` exited 0 without diagnostics; this does not cover all image/error paths.
+
+Fourteen Phase 6 JPEG/PNG inputs were re-compared with the official slow processor (Transformers 5.3.0, Pillow 12.1.1, NumPy 1.26.4), at the original 65536-pixel configuration. **PASS (14 fixed inputs only):** all grids and patch tensors matched exactly, max absolute and relative L2 error zero; before the fix 11 were exact and three had max absolute error 0.0078431368. Per-image shape, dtype, hashes, error metrics and indices: `artifact/acceptance/phase6_1/resize/comparison_final.json`. First-difference reconstructed weight/pixel traces: `trace_first_difference_v2.json`; its float replay matches the old observed result for two cases, but for red it reports 254 while the recorded old binary produced 255, so it is not an actual old-operator trace and does not establish the precise first red divergence. The 14-image result does not prove full input-domain equivalence or fast-processor equivalence.
+
+Build from final source:
+
+```bash
+make QWEN35_NATIVE_DIR=artifact/build/qwen35_phase61_final artifact/build/qwen35_phase61_final/qwen35_vision_chat
+```
+
+Full command/output in `artifact/acceptance/phase6_1/resize/build_final.log`; executable SHA256 `9015ec050861a7d18d6c6680e8f9bff740f2069f06abb1fcb78f2f5fa86928bb`. The historical binary was not overwritten. Earlier new-source binary `ba38ad8611fff6cf74e8be7e40c83569f7b30d01a8dfe5521f0cf7f1bd6ca93f` executed red and OCR questions with outputs ` Red` and `BLUE 42`; OCR used all four allowed tokens, so EOS is not established. Final-binary tests are recorded separately under `resize/final_gpu/`.
+
+Reference comparison reproduction:
+
+```bash
+c++ -std=c++17 -O2 test/native-construction/qwen36_native_image_probe.cpp src/runtime/model/qwen35_native_image.cpp -lpng -ljpeg -o artifact/acceptance/phase6_continuation/preprocess/native_image_probe
+OPENBLAS_NUM_THREADS=1 /home/shuwen/.venv/bin/python artifact/acceptance/phase6_continuation/preprocess/compare.py --output /tmp/phase61-new-comparison.json
+OPENBLAS_NUM_THREADS=1 /home/shuwen/.venv/bin/python -m unittest discover -s test/native-construction -p test_phase61_resize_reference.py
+```
+
+The comparison expects existing Phase 5.6.1 OCR fixtures; source, font and reference versions must match recorded image hashes. Output must not already exist.
+
+## Session audit and remaining matrix
+
+Code audit: `Qwen35ModelSession::reset` calls every layer reset and clears multimodal position flags; full attention sets valid cache length to zero, while DeltaNet reset clears state/history. This is not an isolation test. Image CLI currently has no `/image`, `/reset`, `/status`, `/help`, or `/exit`; the requested transactional replacement, text-after-reset, resource diagnostics and five-group comparisons remain unimplemented or unverified. The installed `/home/shuwen/.venv` cannot load torchvision and `use_fast=True` falls back to slow; the system Python has no torch. No fast comparison has been claimed.
+
+| Acceptance dimension | Status | Scope or missing evidence |
+|---|---|---|
+| Native Preprocessing | NOT VERIFIED | 14 fixed slow-reference cases match; transparency and full domain untested. |
+| Official Fast Alignment | BLOCKED | No working fast reference in inspected environments. |
+| Official Slow Alignment | PASS (limited) | 14 specified patch arrays match exactly. |
+| Vision Numerical Accuracy | NOT VERIFIED | Phase 5.6.1 has limited layer experiments; no final acceptance for current binary. |
+| Language Numerical Accuracy | NOT VERIFIED | Full current-binary multimodal logits/decode gates missing. |
+| OCR Accuracy | NOT VERIFIED | Two smoke samples do not establish benchmark accuracy. |
+| 60-Sample Benchmark | NOT COVERED | Dataset and run not completed. |
+| Image Replacement | NOT COVERED | CLI command absent. |
+| Session Reset | NOT COVERED | CLI command absent. |
+| KV Cache Isolation | NOT VERIFIED | No required fresh-versus-replacement comparison. |
+| Recurrent State Isolation | NOT VERIFIED | No required state comparison. |
+| Vision Embedding Reuse | NOT VERIFIED | Earlier ten same-image turns did not directly measure required counters. |
+| CUDA Memory Safety | NOT VERIFIED | Phase 6 sanitizer evidence belongs to old binary; final binary not yet covered. |
+| CPU Memory Safety | NOT VERIFIED | ASan/UBSan/leak check covered one normal red image only. |
+| Allocation Failure Recovery | NOT COVERED | Required fault injection not implemented. |
+| Resource Lifecycle | NOT VERIFIED | 20 replacement/reset cycles and resource telemetry absent. |
+| Performance Benchmark | NOT COVERED | Required controlled repetitions not run. |
+| Production Readiness | NOT VERIFIED | Required correctness, session, safety and benchmark gates remain open. |
+
+Final binary `9015ec...28bb` GPU smoke: red returned ` Red`, exit 0; OCR returned `BLUE 42`, exit 0, four generated tokens at limit. `resize/final_gpu/` records actual output, stderr and exit codes. Neither result establishes formal semantic accuracy. Final-binary memcheck with `--leak-check full` is a separate run; its result must be read from its completed log before classification.
