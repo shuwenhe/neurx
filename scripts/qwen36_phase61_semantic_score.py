@@ -24,6 +24,8 @@ def normalize(value):
 def score(manifest, results):
     samples=manifest['samples']; ids=[x['id'] for x in samples]
     if len(ids)!=len(set(ids)):raise ValueError('duplicate sample id')
+    allowed_rules={'strip and casefold','strip and casefold; report exact match separately'}
+    if any(row.get('normalization') not in allowed_rules for row in samples):raise ValueError('unsupported normalization rule')
     index={}
     for r in results:
         key=r['id']

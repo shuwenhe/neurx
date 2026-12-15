@@ -10,7 +10,7 @@ class SemanticScoreTest(unittest.TestCase):
         self.assertTrue(path.is_file(),'semantic scorer is missing')
         spec=importlib.util.spec_from_file_location('semantic_score',path);mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod);return mod
     def samples(self):
-        return {'status':'INCOMPLETE','samples':[{'id':'ocr','category':'ocr','expected':'HELLO','acceptable_answers':['HELLO']},{'id':'color','category':'geometry','expected':'red','acceptable_answers':['red']}]}
+        return {'status':'INCOMPLETE','samples':[{'id':'ocr','category':'ocr','expected':'HELLO','acceptable_answers':['HELLO'],'normalization':'strip and casefold'},{'id':'color','category':'geometry','expected':'red','acceptable_answers':['red'],'normalization':'strip and casefold'}]}
     def test_truncated_correct_text_is_not_success(self):
         result=self.load().score(self.samples(),[{'id':'ocr','text':' hello ','finish_reason':'eos','exit':0},{'id':'color','text':'red','finish_reason':'truncated','exit':0}])
         self.assertEqual(result['status'],'INCOMPLETE_DATASET')
@@ -31,6 +31,9 @@ class SemanticScoreTest(unittest.TestCase):
         self.assertEqual(result['missing'],1);self.assertEqual(result['rows'][1]['status'],'MISSING')
         with self.assertRaises(ValueError):mod.score(self.samples(),[{'id':'ocr'},{'id':'ocr'}])
         with self.assertRaises(ValueError):mod.score(self.samples(),[{'id':'unknown'}])
+    def test_unknown_normalization_is_rejected(self):
+        manifest=self.samples();manifest['samples'][0]['normalization']='remove punctuation'
+        with self.assertRaises(ValueError):self.load().score(manifest,[])
     def test_empty_and_runtime_error_are_counted(self):
         result=self.load().score(self.samples(),[{'id':'ocr','text':'','finish_reason':'eos','exit':0},{'id':'color','text':'','finish_reason':'error','exit':1}])
         self.assertEqual(result['empty_output'],2)

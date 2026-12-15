@@ -80,6 +80,7 @@ def validate_manifest(manifest):
         if not image or Path(image).name!=image:raise ValueError('image path must be a filename')
         if len(dimensions)!=2 or any(not isinstance(x,int) or x<=0 for x in dimensions):raise ValueError('invalid image dimensions')
         if not row.get('prompt') or not row.get('expected') or not row.get('acceptable_answers') or not row.get('normalization'):raise ValueError('missing frozen scoring fields')
+        if row['normalization'] not in {'strip and casefold','strip and casefold; report exact match separately'}:raise ValueError('unsupported normalization rule')
         if row.get('decoding')!='greedy' or not isinstance(row.get('max_pixels'),int) or row['max_pixels']<=0 or not isinstance(row.get('max_new_tokens'),int) or row['max_new_tokens']<=0:raise ValueError('invalid generation parameters')
     return samples
 

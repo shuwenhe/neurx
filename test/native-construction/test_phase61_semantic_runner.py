@@ -39,6 +39,9 @@ class SemanticRunnerTest(unittest.TestCase):
             for _ in range(count):
                 i=len(rows);rows.append({'id':f's{i}','category':category,'image':f'{i}.png','sha256':f'{i:064x}','dimensions':[256,256],'prompt':'q','expected':'x','acceptable_answers':['x'],'normalization':'strip and casefold','max_pixels':65536,'max_new_tokens':64,'decoding':'greedy'})
         mod.validate_manifest({'status':'COMPLETE','samples':rows})
+        rows[0]['normalization']='unknown'
+        with self.assertRaises(ValueError):mod.validate_manifest({'status':'COMPLETE','samples':rows})
+        rows[0]['normalization']='strip and casefold'
         rows[-1]['sha256']=rows[0]['sha256']
         with self.assertRaises(ValueError):mod.validate_manifest({'status':'COMPLETE','samples':rows})
     def test_manifest_dimensions_are_checked_before_run(self):
