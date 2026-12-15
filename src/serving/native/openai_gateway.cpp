@@ -1,6 +1,8 @@
 #include "serving_socket.h"
 #include "../../../backend/platform/cuda/qwen35_model_session.h"
+#include "../../../backend/platform/cuda/qwen35_vision_encoder.h"
 #include "../../../src/runtime/model/bpe_tokenizer.h"
+#include "../../../src/runtime/model/qwen35_native_image.h"
 #include <nlohmann/json.hpp>
 
 #include <atomic>
@@ -17,6 +19,8 @@
 #include <string>
 #include <thread>
 #include <vector>
+#include <cstdio>
+#include <unistd.h>
 
 using json = nlohmann::json;
 using neurx::cuda::hybrid::Qwen35ModelSession;
@@ -235,6 +239,125 @@ struct Runtime {
     return tokens;
   }
 
+  static std::vector<unsigned char> decode_base64(const std::string& input) {
+    static const char* alphabet =
+        "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    std::vector<unsigned char> output;
+    int value = 0;
+    int bits = -8;
+    for (unsigned char c : input) {
+      if (c == '=') break;
+      const char* pos = std::strchr(alphabet, c);
+      if (!pos) continue;
+      value = (value << 6) + static_cast<int>(pos - alphabet);
+      bits += 6;
+      if (bits >= 0) {
+        output.push_back(static_cast<unsigned char>((value >> bits) & 0xff));
+        value &= (1 << bits) - 1;
+        bits -= 8;
+      }
+    }
+    if (output.size() > 10 * 1024 * 1024)
+      throw std::invalid_argument("decoded image exceeds 10 MiB");
+    return output;
+  }
+
+  std::vector<int32_t> build_prompt_and_images(
+      const json& body,
+      std::vector<neurx::cuda::hybrid::Qwen35ImageSpan>& spans) {
+    spans.clear();
+    std::vector<int32_t> tokens;
+    bool saw_image = false;
+    for (const auto& message : body.at("messages")) {
+      std::string role = message.value("role", "");
+      if (role != "system" && role != "user" && role != "assistant")
+        throw std::invalid_argument("unsupported message role");
+      if (!message.contains("content"))
+        throw std::invalid_argument("messages content is required");
+
+      auto start_ids = tokenizer->encode("<|im_start|>" + role + "\n", true);
+      tokens.insert(tokens.end(), start_ids.begin(), start_ids.end());
+
+      if (message["content"].is_string()) {
+        auto text = tokenizer->encode(message["content"].get<std::string>(), false);
+        tokens.insert(tokens.end(), text.begin(), text.end());
+      } else if (message["content"].is_array()) {
+        if (role != "user")
+          throw std::invalid_argument("image content is supported only on user messages");
+        std::string text;
+        for (const auto& part : message["content"]) {
+          if (!part.is_object() || !part.contains("type"))
+            throw std::invalid_argument("invalid multimodal content part");
+          std::string type = part["type"].get<std::string>();
+          if (type == "text") {
+            if (!part.contains("text") || !part["text"].is_string())
+              throw std::invalid_argument("invalid text content");
+            text += part["text"].get<std::string>();
+          } else if (type == "image_url") {
+            if (saw_image)
+              throw std::invalid_argument("multiple images are not supported");
+            saw_image = true;
+            if (!part.contains("image_url") || !part["image_url"].is_object() ||
+                !part["image_url"].contains("url"))
+              throw std::invalid_argument("invalid image_url");
+            std::string url = part["image_url"]["url"].get<std::string>();
+            if (url.rfind("data:image/png;base64,", 0) != 0 &&
+                url.rfind("data:image/jpeg;base64,", 0) != 0)
+              throw std::invalid_argument("only base64 PNG/JPEG data URLs are supported");
+            size_t comma = url.find(',');
+            if (comma == std::string::npos)
+              throw std::invalid_argument("invalid base64 image URL");
+            auto bytes = decode_base64(url.substr(comma + 1));
+            char path_template[] = "/tmp/neurx_openai_imageXXXXXX";
+            int fd = mkstemp(path_template);
+            if (fd < 0) throw std::runtime_error("cannot allocate temporary image path");
+            for (size_t pos = 0; pos < bytes.size();) {
+              ssize_t n = write(fd, bytes.data() + pos, bytes.size() - pos);
+              if (n <= 0) { close(fd); std::remove(path_template); throw std::runtime_error("cannot write temporary image"); }
+              pos += static_cast<size_t>(n);
+            }
+            close(fd);
+            try {
+              neurx::runtime::model::NativeImageConfig native_config =
+                  neurx::runtime::model::read_image_config(config.model);
+              native_config.max_pixels = 65536;
+              neurx::runtime::model::NativeImagePatches image =
+                  neurx::runtime::model::preprocess_image_file(path_template, native_config);
+              if (image.patch_width != 1536)
+                throw std::runtime_error("unsupported checkpoint patch dimensions");
+              neurx::cuda::hybrid::Qwen35VisionEncoder encoder(config.model);
+              auto visual = encoder.encode(image.pixels, image.grid_h, image.grid_w);
+              int32_t image_id = tokenizer->token_id("<|image_pad|>");
+              if (image_id < 0) throw std::runtime_error("checkpoint is missing image_pad token");
+              auto marker = tokenizer->encode("<|vision_start|>", true);
+              tokens.insert(tokens.end(), marker.begin(), marker.end());
+              size_t offset = tokens.size();
+              tokens.insert(tokens.end(), visual.size() / 2048, image_id);
+              spans.push_back({offset, std::move(visual), image.grid_h, image.grid_w});
+              marker = tokenizer->encode("<|vision_end|>", true);
+              tokens.insert(tokens.end(), marker.begin(), marker.end());
+              std::remove(path_template);
+            } catch (...) {
+              std::remove(path_template);
+              throw;
+            }
+          } else {
+            throw std::invalid_argument("unsupported content part: " + type);
+          }
+        }
+        auto text_ids = tokenizer->encode(text, false);
+        tokens.insert(tokens.end(), text_ids.begin(), text_ids.end());
+      } else {
+        throw std::invalid_argument("messages content must be a string or array");
+      }
+      auto end_ids = tokenizer->encode("<|im_end|>\n", true);
+      tokens.insert(tokens.end(), end_ids.begin(), end_ids.end());
+    }
+    auto assistant = tokenizer->encode("<|im_start|>assistant\n<think>\n\n</think>\n\n", true);
+    tokens.insert(tokens.end(), assistant.begin(), assistant.end());
+    return tokens;
+  }
+
   int32_t greedy(const std::vector<float>& logits) const {
     int32_t best = -1;
     for (size_t i = 0; i < logits.size(); ++i)
@@ -330,7 +453,16 @@ void handle_client(int fd, Runtime& runtime) {
       } else {
         std::lock_guard<std::mutex> model_lock(runtime.model_mutex);
         runtime.model->reset();
-        auto prompt = runtime.build_prompt(request);
+        std::vector<neurx::cuda::hybrid::Qwen35ImageSpan> images;
+        bool multimodal = false;
+        for (const auto& message : request.at("messages")) {
+          if (message.contains("content") && message["content"].is_array()) {
+            multimodal = true;
+            break;
+          }
+        }
+        auto prompt = multimodal ? runtime.build_prompt_and_images(request, images)
+                                 : runtime.build_prompt(request);
         int max_tokens = request.value("max_tokens", request.value("max_completion_tokens", 32));
         if (max_tokens < 1 || max_tokens > runtime.config.max_tokens_limit)
           throw std::invalid_argument("max_tokens must be between 1 and " + std::to_string(runtime.config.max_tokens_limit));
@@ -343,7 +475,9 @@ void handle_client(int fd, Runtime& runtime) {
           else if (request["stop"].is_array()) stop = request["stop"].get<std::vector<std::string>>();
           else throw std::invalid_argument("stop must be a string or array");
         }
-        auto logits = runtime.model->prefill(prompt);
+        auto logits = images.empty()
+            ? runtime.model->prefill(prompt)
+            : runtime.model->prefill_images(prompt, images);
         bool stream = request.value("stream", false);
         std::vector<int32_t> generated;
         std::string generated_text;

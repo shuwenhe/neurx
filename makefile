@@ -2865,9 +2865,10 @@ build-openai-gateway:
 	@$(CUDA_NVCC) -O2 -std=c++17 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0 --fmad=false \
 		src/serving/native/openai_gateway.cpp \
 		src/runtime/model/json.cpp src/runtime/model/bpe_tokenizer.cpp \
-		$(filter %.cpp %.cu,$(QWEN35_NATIVE_SRCS)) \
+		src/runtime/model/qwen35_native_image.cpp \
+		$(filter %.cpp %.cu,$(QWEN35_NATIVE_SRCS) $(QWEN35_VISION_SRCS)) \
 		artifact/build/serving_native/serving_socket.o \
-		-lcublas -lcrypto -licui18n -licuuc -licudata \
+		-lcublas -lcrypto -licui18n -licuuc -licudata -lpng -ljpeg \
 		-o artifact/build/serving_native/neurx_serve
 	@$(CXX) -O2 -std=c++17 -Wall -Wextra -Werror \
 		test/openai_gateway_fake_backend.cpp \
