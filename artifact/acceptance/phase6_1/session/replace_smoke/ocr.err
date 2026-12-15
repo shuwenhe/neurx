@@ -1,0 +1,3 @@
+native_resize=352x160 grid=10x22 max_pixels=65536
+vision_s=3.36565 weight_binding_s=7.9091 tracked_device_bytes=12143819552
+cpp_first_token_s=65.0496 prompt_tokens=79 generated_tokens=4 prefill_s=53.3698 ttft_s=53.3722 decode_s=3.87167 decode_tokens_per_s=0.774858 session_tokens=82

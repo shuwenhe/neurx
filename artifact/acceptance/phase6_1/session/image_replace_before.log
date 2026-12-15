@@ -1,0 +1,21 @@
+FF
+======================================================================
+FAIL: test_failed_image_preserves_active_session (test_phase61_image_replace.ImageReplacementTest.test_failed_image_preserves_active_session)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/app/shuwen/neurx/test/native-construction/test_phase61_image_replace.py", line 32, in test_failed_image_preserves_active_session
+    self.assertIn('image_load_error', run.stderr)
+AssertionError: 'image_load_error' not found in 'native_resize=256x256 grid=16x16 max_pixels=65536\nvision_s=3.17944 weight_binding_s=7.30896 tracked_device_bytes=9123920672\ncpp_first_token_s=68.6288 prompt_tokens=92 generated_tokens=1 prefill_s=57.7075 ttft_s=57.7098 decode_s=1.41724 decode_tokens_per_s=0.705598 session_tokens=93\ncpp_first_token_s=22.3151 prompt_tokens=31 generated_tokens=4 prefill_s=22.3126 ttft_s=22.3151 decode_s=3.82755 decode_tokens_per_s=0.783792 session_tokens=127\ncpp_first_token_s=22.5131 prompt_tokens=29 generated_tokens=1 prefill_s=22.5123 ttft_s=22.5131 decode_s=1.55176 decode_tokens_per_s=0.644432 session_tokens=157\n'
+
+======================================================================
+FAIL: test_replacement_starts_new_image_session (test_phase61_image_replace.ImageReplacementTest.test_replacement_starts_new_image_session)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/app/shuwen/neurx/test/native-construction/test_phase61_image_replace.py", line 38, in test_replacement_starts_new_image_session
+    self.assertIn('image_replaced', run.stderr)
+AssertionError: 'image_replaced' not found in 'native_resize=256x256 grid=16x16 max_pixels=65536\nvision_s=3.25167 weight_binding_s=8.21489 tracked_device_bytes=12143819552\ncpp_first_token_s=72.7971 prompt_tokens=92 generated_tokens=1 prefill_s=60.9095 ttft_s=60.9122 decode_s=1.38835 decode_tokens_per_s=0.720279 session_tokens=93\ncpp_first_token_s=21.8484 prompt_tokens=29 generated_tokens=4 prefill_s=21.8458 ttft_s=21.8484 decode_s=3.88943 decode_tokens_per_s=0.771321 session_tokens=125\ncpp_first_token_s=21.0202 prompt_tokens=29 generated_tokens=1 prefill_s=21.0167 ttft_s=21.0202 decode_s=1.06966 decode_tokens_per_s=0.934875 session_tokens=155\n'
+
+----------------------------------------------------------------------
+Ran 2 tests in 243.075s
+
+FAILED (failures=2)
