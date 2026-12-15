@@ -1,0 +1,23 @@
+FF
+======================================================================
+FAIL: test_observed_eos_is_reported (test_phase61_finish_reason.FinishReasonTest.test_observed_eos_is_reported)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/app/shuwen/neurx/test/native-construction/test_phase61_finish_reason.py", line 17, in test_observed_eos_is_reported
+    result=self.run_case(4);self.assertEqual(result.returncode,0,result.stderr);self.assertIn('finish_reason=eos',result.stderr)
+                                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'finish_reason=eos' not found in 'native_resize=288x192 grid=12x18 max_pixels=65536\nvision_s=2.96889 weight_binding_s=7.83454 tracked_device_bytes=12143819552\ncpp_first_token_s=65.8309 prompt_tokens=79 generated_tokens=1 prefill_s=54.6213 ttft_s=54.6247 decode_s=1.09937 decode_tokens_per_s=0.909611 session_tokens=80\n'
+
+======================================================================
+FAIL: test_token_limit_is_truncated (test_phase61_finish_reason.FinishReasonTest.test_token_limit_is_truncated)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/app/shuwen/neurx/test/native-construction/test_phase61_finish_reason.py", line 15, in test_token_limit_is_truncated
+    result=self.run_case(1);self.assertEqual(result.returncode,0,result.stderr);self.assertIn('finish_reason=truncated',result.stderr)
+                                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'finish_reason=truncated' not found in 'native_resize=288x192 grid=12x18 max_pixels=65536\nvision_s=2.96876 weight_binding_s=7.54685 tracked_device_bytes=12143819552\ncpp_first_token_s=65.432 prompt_tokens=79 generated_tokens=1 prefill_s=54.5165 ttft_s=54.5193 decode_s=0 decode_tokens_per_s=0 session_tokens=79\n'
+
+----------------------------------------------------------------------
+Ran 2 tests in 133.170s
+
+FAILED (failures=2)

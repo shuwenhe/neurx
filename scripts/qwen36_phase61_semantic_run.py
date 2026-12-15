@@ -1,0 +1,103 @@
+#!/usr/bin/env python3
+"""Run a frozen manifest through native image CLI; never overwrite prior results."""
+import argparse
+from collections import Counter
+import datetime
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import tempfile
+import time
+from PIL import Image
+
+def sha(path):
+    h=hashlib.sha256()
+    with Path(path).open('rb') as f:
+        for chunk in iter(lambda:f.read(1024*1024),b''):h.update(chunk)
+    return h.hexdigest()
+
+def run_sample(binary,model,image,sample,telemetry=True):
+    image=Path(image)
+    if sha(image)!=sample['sha256']:raise ValueError('fixture SHA256 mismatch: '+str(image))
+    command=[str(binary),'--native-image',str(model),str(image),str(sample['max_new_tokens']),str(sample['max_pixels'])]
+    begin=time.monotonic();start=datetime.datetime.now().astimezone().isoformat();peak_gpu=None;peak_device=None;peak_rss=None
+    with tempfile.TemporaryFile() as stdout,tempfile.TemporaryFile() as stderr:
+        process=subprocess.Popen(command,stdin=subprocess.PIPE,stdout=stdout,stderr=stderr)
+        try:
+            process.stdin.write((sample['prompt']+'\n').encode('utf-8'));process.stdin.close()
+        except BrokenPipeError:pass
+        while process.poll() is None:
+            if telemetry:
+                try:
+                    info=Path(f'/proc/{process.pid}/status').read_text()
+                    match=re.search(r'^VmRSS:\s+(\d+)',info,re.M)
+                    if match:peak_rss=max(peak_rss or 0,int(match.group(1)))
+                except OSError:pass
+                try:
+                    q=subprocess.run(['nvidia-smi','--query-compute-apps=pid,used_gpu_memory','--format=csv,noheader,nounits'],capture_output=True,text=True)
+                    for line in q.stdout.splitlines():
+                        try:
+                            pid,mem=map(int,line.split(','))
+                            if pid==process.pid:peak_gpu=max(peak_gpu or 0,mem)
+                        except ValueError:pass
+                    q=subprocess.run(['nvidia-smi','--query-gpu=memory.used','--format=csv,noheader,nounits'],capture_output=True,text=True)
+                    try:peak_device=max(peak_device or 0,int(q.stdout.splitlines()[0]))
+                    except (IndexError,ValueError):pass
+                except OSError:
+                    pass  # Telemetry may be unavailable; still wait for the child.
+            time.sleep(1 if telemetry else 0.01)
+        stdout.seek(0);raw=stdout.read();stderr.seek(0);err=stderr.read().decode('utf-8','replace')
+    decoded=True
+    try:out=raw.decode('utf-8')
+    except UnicodeDecodeError:decoded=False;out=''
+    text=out[:-1] if out.endswith('\n') else out
+    def field(name,pattern):
+        found=re.findall(r'\b'+re.escape(name)+r'=('+pattern+r')',err)
+        return found[-1] if len(found)==1 else None
+    reason=field('finish_reason',r'eos|truncated');tokens=field('generated_tokens',r'\d+');ttft=field('ttft_s',r'[0-9.eE+-]+');tps=field('decode_tokens_per_s',r'[0-9.eE+-]+')
+    return {'id':sample['id'],'image':str(image),'image_sha256':sample['sha256'],'image_dimensions':sample.get('dimensions'),'prompt':sample['prompt'],'command':command,'pid':process.pid,'start':start,'end':datetime.datetime.now().astimezone().isoformat(),'wall_seconds':time.monotonic()-begin,'exit':process.returncode,'stdout_raw':out if decoded else None,'stdout_hex_on_decode_error':None if decoded else raw.hex(),'stderr':err,'text':text,'finish_reason':reason if decoded else None,'generated_tokens':int(tokens) if tokens is not None else None,'ttft_s':float(ttft) if ttft is not None else None,'decode_tokens_per_s':float(tps) if tps is not None else None,'sampled_peak_process_gpu_mib':peak_gpu,'sampled_peak_device_gpu_mib':peak_device,'sampled_peak_rss_kib':peak_rss}
+
+def command_output(command):
+    try:
+        run=subprocess.run(command,capture_output=True,text=True,check=True)
+        return run.stdout.strip()
+    except (OSError,subprocess.CalledProcessError):
+        return None
+
+def validate_manifest(manifest):
+    samples=manifest.get('samples',[])
+    counts={'geometry':10,'ocr':15,'real_objects':15,'complex_scenes':10,'special_size':10}
+    if manifest.get('status')!='COMPLETE' or len(samples)!=60 or Counter(row.get('category') for row in samples)!=counts:
+        raise ValueError('requires complete 60-sample manifest with all required categories')
+    ids=[row.get('id','') for row in samples]; hashes=[row.get('sha256','') for row in samples]
+    if len(set(ids))!=60 or any(not re.fullmatch(r'[A-Za-z0-9_-]+',x) for x in ids):raise ValueError('invalid or duplicate sample IDs')
+    if len(set(hashes))!=60 or any(not re.fullmatch(r'[0-9a-f]{64}',x) for x in hashes):raise ValueError('invalid or duplicate image hashes')
+    for row in samples:
+        image=row.get('image','');dimensions=row.get('dimensions',[])
+        if not image or Path(image).name!=image:raise ValueError('image path must be a filename')
+        if len(dimensions)!=2 or any(not isinstance(x,int) or x<=0 for x in dimensions):raise ValueError('invalid image dimensions')
+        if not row.get('prompt') or not row.get('expected') or not row.get('acceptable_answers') or not row.get('normalization'):raise ValueError('missing frozen scoring fields')
+        if row.get('decoding')!='greedy' or not isinstance(row.get('max_pixels'),int) or row['max_pixels']<=0 or not isinstance(row.get('max_new_tokens'),int) or row['max_new_tokens']<=0:raise ValueError('invalid generation parameters')
+    return samples
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('manifest',type=Path);parser.add_argument('binary',type=Path);parser.add_argument('model',type=Path);parser.add_argument('output',type=Path);args=parser.parse_args()
+    manifest=json.loads(args.manifest.read_text());samples=validate_manifest(manifest)
+    for row in samples:
+        if Path(row['image']).name!=row['image']:raise ValueError('image path must be a filename')
+        if sha(args.manifest.parent/row['image'])!=row['sha256']:raise ValueError('fixture hash mismatch: '+row['id'])
+        with Image.open(args.manifest.parent/row['image']) as image:
+            if list(image.size)!=row['dimensions']:raise ValueError('fixture dimensions mismatch: '+row['id'])
+    args.output.mkdir(parents=True,exist_ok=False)
+    metadata={'manifest_sha256':sha(args.manifest),'binary_sha256':sha(args.binary),'model_config_sha256':sha(args.model/'config.json'),'git_head':command_output(['git','rev-parse','HEAD']),'git_status':command_output(['git','status','--short']),'nvcc_version':command_output(['nvcc','--version']),'gpu_driver':command_output(['nvidia-smi','--query-gpu=name,driver_version,memory.total','--format=csv,noheader']),'manifest_status':manifest.get('status'),'official_reference':'NOT RUN','build_command':'NOT RECORDED BY RUNNER'}
+    (args.output/'run_metadata.json').write_text(json.dumps(metadata,indent=2)+'\n')
+    results=[]
+    for row in samples:
+        try:result=run_sample(args.binary,args.model,args.manifest.parent/row['image'],row)
+        except Exception as error:result={'id':row['id'],'exit':-1,'text':'','finish_reason':None,'runner_error':repr(error)}
+        results.append(result);(args.output/(row['id']+'.json')).write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n');print(row['id'],result['exit'],result.get('finish_reason'),flush=True)
+    (args.output/'results.json').write_text(json.dumps(results,ensure_ascii=False,indent=2)+'\n')
+if __name__=='__main__':main()
