@@ -1621,9 +1621,13 @@ $(QWEN35_NATIVE_DIR)/vision_block_probe: test/native-construction/qwen35_vision_
 	@mkdir -p '$(@D)'
 	$(CUDA_NVCC) $(QWEN35_NATIVE_FLAGS) $(filter %.cpp %.cu,$^) -lcrypto -lcublas -o '$@'
 
-$(QWEN35_NATIVE_DIR)/qwen35_vision_chat: $(QWEN35_CUDA_DIR)/qwen35_vision_chat.cpp $(addprefix $(QWEN35_MODEL_DIR)/,bpe_tokenizer.cpp json.cpp qwen35_native_image.cpp) $(QWEN35_NATIVE_SRCS) $(QWEN35_VISION_SRCS) $(QWEN35_NATIVE_HEADERS)
+$(QWEN35_NATIVE_DIR)/qwen35_status_control.o: $(QWEN35_MODEL_DIR)/qwen35_status_control.s
 	@mkdir -p '$(@D)'
-	$(CUDA_NVCC) $(QWEN35_NATIVE_FLAGS) $(filter %.cpp %.cu,$^) -lcrypto -lcublas -licui18n -licuuc -lpng -ljpeg -o '$@'
+	$(S_COMPILER) --emit-native-object '$<' '$@'
+
+$(QWEN35_NATIVE_DIR)/qwen35_vision_chat: $(QWEN35_CUDA_DIR)/qwen35_vision_chat.cpp $(addprefix $(QWEN35_MODEL_DIR)/,bpe_tokenizer.cpp json.cpp qwen35_native_image.cpp) $(QWEN35_NATIVE_SRCS) $(QWEN35_VISION_SRCS) $(QWEN35_NATIVE_HEADERS) $(QWEN35_CUDA_DIR)/qwen35_status.h $(QWEN35_NATIVE_DIR)/qwen35_status_control.o
+	@mkdir -p '$(@D)'
+	$(CUDA_NVCC) $(QWEN35_NATIVE_FLAGS) $(filter %.cpp %.cu %.o,$^) -lcrypto -lcublas -licui18n -licuuc -lpng -ljpeg -o '$@'
 
 .PHONY: qwen36-native-preprocessing-diagnostics
 qwen36-native-preprocessing-diagnostics:
