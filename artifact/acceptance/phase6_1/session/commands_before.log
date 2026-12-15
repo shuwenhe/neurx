@@ -1,0 +1,26 @@
+E
+======================================================================
+ERROR: test_help_and_exit_are_not_prompts (test_phase61_chat_commands.ChatCommandsTest.test_help_and_exit_are_not_prompts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/app/shuwen/neurx/test/native-construction/test_phase61_chat_commands.py", line 13, in test_help_and_exit_are_not_prompts
+    run=subprocess.run([str(binary),'--native-image',model,str(image),'4','65536'],input='/help\n/exit\nThis line must not run.\n',capture_output=True,text=True,timeout=900)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 550, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1209, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 2153, in _communicate
+    stdout = self._translate_newlines(stdout,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1086, in _translate_newlines
+    data = data.decode(encoding, errors)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeDecodeError: 'utf-8' codec can't decode bytes in position 24-26: invalid continuation byte
+
+----------------------------------------------------------------------
+Ran 1 test in 87.259s
+
+FAILED (errors=1)
