@@ -287,7 +287,15 @@ make inference CHAT_MODEL_PATH=/path/to/Qwen3.6-35B-A3B
 
 The default prefill chunk is 64 tokens. Add `QWEN35_PREFILL_CHUNK=32` to use less GPU workspace. When calling `qwen35_chat` directly, set `NEURX_QWEN_PREFILL_CHUNK`.
 
-Image inference is not yet available. The in-progress native vision components can be checked without PyTorch using `make qwen35-vision-components-test CHAT_MODEL_PATH=/path/to/Qwen3.6-35B-A3B`. This checks image preprocessing (Pillow and NumPy), visual checkpoint metadata, image position indices, CUDA multi-axis RoPE, and CUDA patch projection; it does not run the vision Transformer or answer image questions.
+Experimental native image question answering is available for a single image using the C++/CUDA executable (libpng and libjpeg are required):
+
+```bash
+make -B artifact/build/qwen35_native/qwen35_vision_chat
+printf 'Describe this image.\n' | artifact/build/qwen35_native/qwen35_vision_chat \
+  --native-image /path/to/Qwen3.6-35B-A3B /path/to/image.jpg 32 65536
+```
+
+Enter further questions on subsequent lines to continue the same image conversation. This interface does not provide session reset or image replacement. The implementation remains experimental: end-to-end numerical equivalence, broad semantic accuracy and production readiness are not verified. See [Phase 5.6.1 validation](reports/phase5_6_1_native_vision_precision.md) for measured results and limitations. The older `make qwen35-vision-components-test` target checks individual components, not complete image question answering.
 
 ### Development Build
 ```bash
