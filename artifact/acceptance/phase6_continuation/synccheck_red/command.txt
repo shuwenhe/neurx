@@ -1,0 +1,1 @@
+compute-sanitizer --injection-path artifact/build/cuda_sanitizer_bundle --target-processes all --tool synccheck --error-exitcode 99 artifact/build/qwen35_native/qwen35_vision_chat --native-image /app/shuwen/model/Qwen3.6-35B-A3B artifact/acceptance/qwen35_vision/red_card.jpg 4 65536

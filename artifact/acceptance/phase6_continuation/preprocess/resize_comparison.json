@@ -1,0 +1,56 @@
+[
+  {
+    "image": "artifact/acceptance/qwen35_vision/red_card.jpg",
+    "original_wh": [
+      640,
+      480
+    ],
+    "resize_wh": [
+      288,
+      192
+    ],
+    "differing_channels": 102,
+    "max_abs_rgb_8bit": 1.0,
+    "first_divergent": [
+      33,
+      58,
+      1
+    ]
+  },
+  {
+    "image": "artifact/acceptance/phase5_6_1/ocr_cases/digits_png.png",
+    "original_wh": [
+      400,
+      160
+    ],
+    "resize_wh": [
+      416,
+      192
+    ],
+    "differing_channels": 3,
+    "max_abs_rgb_8bit": 1.0,
+    "first_divergent": [
+      83,
+      267,
+      0
+    ]
+  },
+  {
+    "image": "artifact/acceptance/phase5_6_1/ocr_cases/zh_jpg.jpg",
+    "original_wh": [
+      640,
+      240
+    ],
+    "resize_wh": [
+      416,
+      128
+    ],
+    "differing_channels": 3,
+    "max_abs_rgb_8bit": 1.0,
+    "first_divergent": [
+      76,
+      206,
+      0
+    ]
+  }
+]

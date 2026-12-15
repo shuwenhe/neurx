@@ -1,0 +1,35 @@
+[
+  {
+    "image": "artifact/acceptance/qwen35_vision/red_card.jpg",
+    "shape": [
+      480,
+      640,
+      3
+    ],
+    "mismatched_channels": 0,
+    "max_abs": 0.0,
+    "first_divergent": null
+  },
+  {
+    "image": "artifact/acceptance/phase5_6_1/ocr_cases/digits_png.png",
+    "shape": [
+      160,
+      400,
+      3
+    ],
+    "mismatched_channels": 0,
+    "max_abs": 0.0,
+    "first_divergent": null
+  },
+  {
+    "image": "artifact/acceptance/phase5_6_1/ocr_cases/zh_jpg.jpg",
+    "shape": [
+      240,
+      640,
+      3
+    ],
+    "mismatched_channels": 0,
+    "max_abs": 0.0,
+    "first_divergent": null
+  }
+]

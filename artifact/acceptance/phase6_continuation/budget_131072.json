@@ -1,0 +1,23 @@
+{
+  "budget": 131072,
+  "command": [
+    "/app/shuwen/neurx/artifact/build/qwen35_native/qwen35_vision_chat",
+    "--native-image",
+    "/app/shuwen/model/Qwen3.6-35B-A3B",
+    "/app/shuwen/neurx/artifact/acceptance/qwen35_vision/red_card.jpg",
+    "4",
+    "131072"
+  ],
+  "start": "2026-12-15T11:02:35.389713+08:00",
+  "end": "2026-12-15T11:04:54.483626+08:00",
+  "pid": 124087,
+  "exit": 0,
+  "elapsed_s": 139.09397079500013,
+  "stdout": " Red\n",
+  "stderr": "native_resize=416x288 grid=18x26 max_pixels=131072\nvision_s=3.51612 weight_binding_s=8.10901 tracked_device_bytes=12143819552\ncpp_first_token_s=137.147 prompt_tokens=142 generated_tokens=1 prefill_s=125.125 ttft_s=125.128 decode_s=0.861763 decode_tokens_per_s=1.16041 session_tokens=143\n",
+  "sampled_process_peak_mib": 11704,
+  "sampled_device_peak_mib": 13245,
+  "sampled_rss_kib": 475560,
+  "binary_sha256": "39a3e73af99b33dbf573b234d4fae3e1ce8c20a829f01d8bc31e3740973282bf",
+  "image_sha256": "869281633443d17042a91baef38c9c03267d81eaa9f3ddc17328a9a23d7901e0"
+}

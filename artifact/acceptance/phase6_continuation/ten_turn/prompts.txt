@@ -1,0 +1,10 @@
+What is the dominant color? Answer with one word.
+What color did you see in the image? Answer with one word.
+Is the image mostly red or blue? Answer with one word.
+What color is the background? Answer with one word.
+Name the dominant color again in English.
+What color is shown? Answer in Chinese.
+What is 2 plus 2? Answer with one digit.
+Return to the image. What is its dominant color?
+Is the dominant color red? Answer yes or no.
+What color was in the original image? Answer with one word.

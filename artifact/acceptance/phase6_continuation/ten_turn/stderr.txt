@@ -1,0 +1,12 @@
+native_resize=288x192 grid=12x18 max_pixels=65536
+vision_s=3.03916 weight_binding_s=7.822 tracked_device_bytes=12143819552
+cpp_first_token_s=61.265 prompt_tokens=79 generated_tokens=1 prefill_s=49.955 ttft_s=49.9572 decode_s=0.947052 decode_tokens_per_s=1.05591 session_tokens=80
+cpp_first_token_s=19.3534 prompt_tokens=28 generated_tokens=1 prefill_s=19.3504 ttft_s=19.3534 decode_s=0.709401 decode_tokens_per_s=1.40964 session_tokens=109
+cpp_first_token_s=17.8909 prompt_tokens=27 generated_tokens=1 prefill_s=17.8902 ttft_s=17.8909 decode_s=0.579643 decode_tokens_per_s=1.7252 session_tokens=137
+cpp_first_token_s=16.88 prompt_tokens=25 generated_tokens=1 prefill_s=16.8776 ttft_s=16.88 decode_s=0.640658 decode_tokens_per_s=1.5609 session_tokens=163
+cpp_first_token_s=15.7347 prompt_tokens=22 generated_tokens=1 prefill_s=15.7323 ttft_s=15.7347 decode_s=0.512884 decode_tokens_per_s=1.94976 session_tokens=186
+cpp_first_token_s=13.2567 prompt_tokens=23 generated_tokens=1 prefill_s=13.2544 ttft_s=13.2567 decode_s=0.767648 decode_tokens_per_s=1.30268 session_tokens=210
+cpp_first_token_s=15.6709 prompt_tokens=27 generated_tokens=1 prefill_s=15.6684 ttft_s=15.6709 decode_s=0.715634 decode_tokens_per_s=1.39736 session_tokens=238
+cpp_first_token_s=16.735 prompt_tokens=25 generated_tokens=4 prefill_s=16.7329 ttft_s=16.735 decode_s=3.0099 decode_tokens_per_s=0.996711 session_tokens=266
+cpp_first_token_s=18.0953 prompt_tokens=26 generated_tokens=1 prefill_s=18.0921 ttft_s=18.0953 decode_s=0.831567 decode_tokens_per_s=1.20255 session_tokens=293
+cpp_first_token_s=18.8613 prompt_tokens=27 generated_tokens=1 prefill_s=18.8585 ttft_s=18.8613 decode_s=0.977236 decode_tokens_per_s=1.02329 session_tokens=321
