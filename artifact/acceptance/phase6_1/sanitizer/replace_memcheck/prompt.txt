@@ -1,0 +1,4 @@
+What is the dominant color in the image? Answer with one word.
+/image /app/shuwen/neurx/artifact/acceptance/phase6_1/sanitizer/replace_memcheck/blue.png
+What is the dominant color in the image? Answer with one word.
+/exit

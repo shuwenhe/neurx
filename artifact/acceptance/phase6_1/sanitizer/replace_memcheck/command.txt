@@ -1,0 +1,1 @@
+compute-sanitizer --injection-path artifact/build/cuda_sanitizer_bundle --target-processes all --tool memcheck --leak-check full --error-exitcode 99 artifact/build/qwen35_phase61_cli/qwen35_vision_chat --native-image /app/shuwen/model/Qwen3.6-35B-A3B artifact/acceptance/phase6_1/sanitizer/replace_memcheck/red.png 4 65536
