@@ -67,6 +67,15 @@ def command_output(command):
     except (OSError,subprocess.CalledProcessError):
         return None
 
+def prepare_output(output, metadata, resume):
+    if not resume:
+        output.mkdir(parents=True,exist_ok=False)
+        (output/'run_metadata.json').write_text(json.dumps(metadata,indent=2)+'\n')
+        return
+    original=json.loads((output/'run_metadata.json').read_text())
+    for key in ('dataset','manifest_sha256','binary_sha256','model_config_sha256','model_path','model_index_sha256'):
+        if original.get(key)!=metadata.get(key):raise ValueError('resume metadata mismatch: '+key)
+
 def validate_manifest(manifest, dataset='full_60'):
     samples=manifest.get('samples',[])
     profiles={'full_60':({'geometry':10,'ocr':15,'real_objects':15,'complex_scenes':10,'special_size':10},'COMPLETE'),
@@ -89,20 +98,27 @@ def validate_manifest(manifest, dataset='full_60'):
     return samples
 
 def main():
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('manifest',type=Path);parser.add_argument('binary',type=Path);parser.add_argument('model',type=Path);parser.add_argument('output',type=Path);parser.add_argument('--dataset',choices=['full_60','synthetic_35','real_25'],default='full_60');args=parser.parse_args()
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('manifest',type=Path);parser.add_argument('binary',type=Path);parser.add_argument('model',type=Path);parser.add_argument('output',type=Path);parser.add_argument('--dataset',choices=['full_60','synthetic_35','real_25'],default='full_60');parser.add_argument('--resume',action='store_true');args=parser.parse_args()
     manifest=json.loads(args.manifest.read_text());samples=validate_manifest(manifest,args.dataset)
     for row in samples:
         if Path(row['image']).name!=row['image']:raise ValueError('image path must be a filename')
         if sha(args.manifest.parent/row['image'])!=row['sha256']:raise ValueError('fixture hash mismatch: '+row['id'])
         with Image.open(args.manifest.parent/row['image']) as image:
             if list(image.size)!=row['dimensions']:raise ValueError('fixture dimensions mismatch: '+row['id'])
-    args.output.mkdir(parents=True,exist_ok=False)
-    metadata={'dataset':args.dataset,'manifest_sha256':sha(args.manifest),'binary_sha256':sha(args.binary),'model_config_sha256':sha(args.model/'config.json'),'git_head':command_output(['git','rev-parse','HEAD']),'git_status':command_output(['git','status','--short']),'nvcc_version':command_output(['nvcc','--version']),'gpu_driver':command_output(['nvidia-smi','--query-gpu=name,driver_version,memory.total','--format=csv,noheader']),'manifest_status':manifest.get('status'),'official_reference':'NOT RUN','build_command':'NOT RECORDED BY RUNNER'}
-    (args.output/'run_metadata.json').write_text(json.dumps(metadata,indent=2)+'\n')
+    index=args.model/'model.safetensors.index.json'
+    metadata={'dataset':args.dataset,'manifest_sha256':sha(args.manifest),'binary_sha256':sha(args.binary),'model_config_sha256':sha(args.model/'config.json'),'model_index_sha256':sha(index) if index.exists() else None,'model_path':str(args.model.resolve()),'git_head':command_output(['git','rev-parse','HEAD']),'git_status':command_output(['git','status','--short']),'nvcc_version':command_output(['nvcc','--version']),'gpu_driver':command_output(['nvidia-smi','--query-gpu=name,driver_version,memory.total','--format=csv,noheader']),'manifest_status':manifest.get('status'),'official_reference':'NOT RUN','build_command':'NOT RECORDED BY RUNNER'}
+    prepare_output(args.output,metadata,args.resume)
     results=[]
     for row in samples:
-        try:result=run_sample(args.binary,args.model,args.manifest.parent/row['image'],row)
-        except Exception as error:result={'id':row['id'],'exit':-1,'text':'','finish_reason':None,'runner_error':repr(error)}
-        results.append(result);(args.output/(row['id']+'.json')).write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n');print(row['id'],result['exit'],result.get('finish_reason'),flush=True)
+        path=args.output/(row['id']+'.json')
+        if path.exists():
+            if not args.resume:raise FileExistsError(path)
+            result=json.loads(path.read_text())
+            if result.get('id')!=row['id'] or result.get('image_sha256')!=row['sha256']:raise ValueError('resume result mismatch: '+row['id'])
+        else:
+            try:result=run_sample(args.binary,args.model,args.manifest.parent/row['image'],row)
+            except Exception as error:result={'id':row['id'],'image_sha256':row['sha256'],'exit':-1,'text':'','finish_reason':None,'runner_error':repr(error)}
+            temp=args.output/(row['id']+'.json.tmp');temp.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n');temp.replace(path)
+        results.append(result);print(row['id'],result['exit'],result.get('finish_reason'),flush=True)
     (args.output/'results.json').write_text(json.dumps(results,ensure_ascii=False,indent=2)+'\n')
 if __name__=='__main__':main()

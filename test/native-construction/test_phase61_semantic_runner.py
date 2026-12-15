@@ -12,6 +12,14 @@ from PIL import Image
 
 ROOT=Path(__file__).resolve().parents[2]
 class SemanticRunnerTest(unittest.TestCase):
+    def test_resume_requires_same_manifest_binary_and_model(self):
+        mod=self.load()
+        with tempfile.TemporaryDirectory() as td:
+            out=Path(td)/'run';meta={'manifest_sha256':'a','binary_sha256':'b','model_config_sha256':'c','dataset':'synthetic_35'}
+            mod.prepare_output(out,meta,False)
+            mod.prepare_output(out,meta,True)
+            with self.assertRaises(ValueError):mod.prepare_output(out,{**meta,'binary_sha256':'changed'},True)
+            with self.assertRaises(FileExistsError):mod.prepare_output(out,meta,False)
     def test_synthetic35_validation_is_separate_from_full60(self):
         mod=self.load();manifest=json.loads((ROOT/'artifact/acceptance/phase6_1/semantic_60/synthetic_35/manifest.json').read_text())
         self.assertEqual(len(mod.validate_manifest(manifest, 'synthetic_35')),35)

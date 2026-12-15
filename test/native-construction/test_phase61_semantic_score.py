@@ -5,6 +5,14 @@ import unittest
 
 ROOT=Path(__file__).resolve().parents[2]
 class SemanticScoreTest(unittest.TestCase):
+    def test_synthetic35_is_scored_separately(self):
+        import json
+        manifest=json.loads((ROOT/'artifact/acceptance/phase6_1/semantic_60/synthetic_35/manifest.json').read_text())
+        results=[{'id':s['id'],'text':s['expected'],'finish_reason':'eos','exit':0} for s in manifest['samples']]
+        result=self.load().score(manifest,results,dataset='synthetic_35')
+        self.assertEqual(result['status'],'SCORED');self.assertEqual(result['overall_accuracy'],1.0)
+        self.assertEqual(result['dataset'],'synthetic_35')
+        self.assertEqual(self.load().score(manifest,results)['status'],'INCOMPLETE_DATASET')
     def load(self):
         path=ROOT/'scripts/qwen36_phase61_semantic_score.py'
         self.assertTrue(path.is_file(),'semantic scorer is missing')

@@ -1,0 +1,6 @@
+test_real_weights_match_official_bf16_at_multiple_grids (test_phase56_position_official.OfficialPositionTest.test_real_weights_match_official_bf16_at_multiple_grids) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 5.691s
+
+OK
