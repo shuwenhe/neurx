@@ -53,7 +53,7 @@ def score(manifest, results, dataset='full_60'):
         else:
             text=result.get('text',''); reason=result.get('finish_reason'); code=result.get('exit')
             if not isinstance(text,str):raise ValueError('text must be a string')
-            status='ERROR' if code!=0 else 'COMPLETE' if reason=='eos' else 'TRUNCATED' if reason=='truncated' else 'NOT_VERIFIED'
+            status='ERROR' if code!=0 or result.get('stdout_hex_on_decode_error') is not None else 'COMPLETE' if reason=='eos' else 'TRUNCATED' if reason=='truncated' else 'NOT_VERIFIED'
             accepted=sample.get('acceptable_answers',[expected]);raw=text in accepted;norm=normalize(text) in [normalize(a) for a in accepted];success=status=='COMPLETE' and norm
             cer=wer=None
             if category=='ocr' and expected:

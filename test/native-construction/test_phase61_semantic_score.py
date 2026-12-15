@@ -53,4 +53,8 @@ class SemanticScoreTest(unittest.TestCase):
         self.assertEqual(result['empty_output'],2)
         self.assertEqual(result['runtime_errors'],1)
         self.assertEqual(result['scored_correct'],0)
+    def test_invalid_utf8_counts_as_failure(self):
+        result=self.load().score(self.samples(),[{'id':'ocr','text':'','finish_reason':None,'exit':0,'stdout_hex_on_decode_error':'ff'}])
+        self.assertEqual(result['rows'][0]['status'],'ERROR')
+        self.assertEqual(result['runtime_errors'],1)
 if __name__=='__main__':unittest.main()
