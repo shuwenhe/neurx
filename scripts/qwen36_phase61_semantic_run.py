@@ -119,6 +119,10 @@ def main():
             try:result=run_sample(args.binary,args.model,args.manifest.parent/row['image'],row)
             except Exception as error:result={'id':row['id'],'image_sha256':row['sha256'],'exit':-1,'text':'','finish_reason':None,'runner_error':repr(error)}
             temp=args.output/(row['id']+'.json.tmp');temp.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n');temp.replace(path)
-        results.append(result);print(row['id'],result['exit'],result.get('finish_reason'),flush=True)
+        results.append(result)
+        partial=args.output/'results.jsonl.tmp'
+        partial.write_text(''.join(json.dumps(item,ensure_ascii=False)+'\n' for item in results));partial.replace(args.output/'results.jsonl')
+        print(row['id'],result['exit'],result.get('finish_reason'),flush=True)
+        if len(results)%5==0:print('progress',len(results),'/',len(samples),flush=True)
     (args.output/'results.json').write_text(json.dumps(results,ensure_ascii=False,indent=2)+'\n')
 if __name__=='__main__':main()
