@@ -2862,16 +2862,31 @@ build-openai-gateway:
 	@$(CC) -O2 -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Werror -c \
 		src/serving/native/serving_socket.c \
 		-o artifact/build/serving_native/serving_socket.o
-	@$(CXX) -O2 -std=c++17 -Wall -Wextra -Werror \
+	@$(CUDA_NVCC) -O2 -std=c++17 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0 --fmad=false \
 		src/serving/native/openai_gateway.cpp \
 		src/runtime/model/json.cpp src/runtime/model/bpe_tokenizer.cpp \
+		$(filter %.cpp %.cu,$(QWEN35_NATIVE_SRCS)) \
 		artifact/build/serving_native/serving_socket.o \
-		-licui18n -licuuc -licudata \
-		-o artifact/build/serving_native/neurx_openai_gateway
+		-lcublas -lcrypto -licui18n -licuuc -licudata \
+		-o artifact/build/serving_native/neurx_serve
 	@$(CXX) -O2 -std=c++17 -Wall -Wextra -Werror \
 		test/openai_gateway_fake_backend.cpp \
 		artifact/build/serving_native/serving_socket.o \
 		-o artifact/build/serving_native/openai_gateway_fake_backend
+
+.PHONY: neurx-serve openai-sdk-test openai-gateway-test
+neurx-serve: build-openai-gateway
+	@./artifact/build/serving_native/neurx_serve --model "$(CHAT_MODEL_PATH)" --served-model-name "$(notdir $(CHAT_MODEL_PATH))" --host 127.0.0.1 --port 8000 --max-concurrency 1
+
+openai-gateway-test: build-openai-gateway
+	@python3 test/openai_sse_streaming_test.py \
+		artifact/build/serving_native/neurx_serve \
+		artifact/build/serving_native/openai_gateway_fake_backend
+
+openai-sdk-test: openai-gateway-test
+	@python3 test/openai_sdk_test.py \
+		--base-url http://127.0.0.1:8000/v1 \
+		--model "$(notdir $(CHAT_MODEL_PATH))"
 openai-sse-streaming-test: build-openai-gateway
 	@PYTORCH_PYTHON="$${PYTORCH_PYTHON:-/home/shuwen/venv/bin/python}"; \
 		"$$PYTORCH_PYTHON" test/openai_sse_streaming_test.py \
