@@ -45,7 +45,26 @@ int main(int argc,char** argv){try{
  Qwen35Conversation conversation([&](const std::string& s,bool special){return tokenizer.encode(s,special);});
  Qwen35ModelSession model(dir,2048,64,12ULL<<30,512ULL<<20);std::cerr<<"vision_s="<<vision_s<<" weight_binding_s="<<model.binding_seconds()<<" tracked_device_bytes="<<model.allocated_bytes()<<'\n';
  std::string prompt;bool first=true,ever_generated=false,capture_session_active=true;
- while(std::getline(std::cin,prompt)){if(prompt.empty())continue;if(prompt=="/reset"){model.reset();conversation.reset();images.clear();first=true;capture_session_active=false;std::cerr<<"session_reset\n";if(capture.enabled())std::cerr<<"capture_disabled_after_reset\n";continue;}std::vector<int32_t> tokens;std::vector<Qwen35ImageSpan> spans;
+ while(std::getline(std::cin,prompt)){if(prompt.empty())continue;
+  if(prompt=="/image" || prompt.rfind("/image ",0)==0){
+   if(capture.enabled()){std::cerr<<"image_load_error: replacement unavailable while diagnostic capture is enabled\n";continue;}
+   std::vector<EncodedImage> replacement;
+   try{
+    const std::string path=prompt.size()>7?prompt.substr(7):std::string{};
+    if(path.empty())throw std::invalid_argument("image path is required");
+    auto config=neurx::runtime::model::read_image_config(dir);
+    if(native&&argc==6){config.max_pixels=positive(argv[5]);if(config.max_pixels<config.min_pixels)throw std::invalid_argument("max pixels below checkpoint minimum");}
+    auto image=neurx::runtime::model::preprocess_image_file(path,config);
+    if(image.patch_width!=1536)throw std::invalid_argument("unsupported checkpoint patch dimensions");
+    Qwen35VisionEncoder encoder(dir);
+    auto visual=encoder.encode(image.pixels,image.grid_h,image.grid_w);
+    if(visual.empty()||visual.size()%2048)throw std::runtime_error("invalid visual embeddings");
+    replacement.push_back({image.grid_h,image.grid_w,std::move(visual)});
+   }catch(const std::exception& error){std::cerr<<"image_load_error: "<<error.what()<<'\n';continue;}
+   model.reset();conversation.reset();images.swap(replacement);first=true;capture_session_active=false;
+   std::cerr<<"image_replaced\n";continue;
+  }
+  if(prompt=="/reset"){model.reset();conversation.reset();images.clear();first=true;capture_session_active=false;std::cerr<<"session_reset\n";if(capture.enabled())std::cerr<<"capture_disabled_after_reset\n";continue;}std::vector<int32_t> tokens;std::vector<Qwen35ImageSpan> spans;
   if(first){tokens=tokenizer.encode("<|im_start|>user\n");
    for(const auto& image:images){auto marker=tokenizer.encode("<|vision_start|>");tokens.insert(tokens.end(),marker.begin(),marker.end());size_t offset=tokens.size();tokens.insert(tokens.end(),image.visual.size()/2048,image_id);spans.push_back({offset,image.visual,image.gh,image.gw});marker=tokenizer.encode("<|vision_end|>");tokens.insert(tokens.end(),marker.begin(),marker.end());}
    auto text=tokenizer.encode(prompt,false);tokens.insert(tokens.end(),text.begin(),text.end());auto tail=tokenizer.encode("<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n");tokens.insert(tokens.end(),tail.begin(),tail.end());}

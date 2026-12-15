@@ -177,12 +177,16 @@ S_NATIVE_COMPILER ?= $(firstword $(wildcard $(S_REPO_ROOT)/.bootstrap/neurx-exte
 NATIVE_COMMANDS ?= train benchmark worker controller serve
 NATIVE_OUTPUT_DIR ?= $(CURDIR_UNIX)/artifact/build/native-stage4
 
-.PHONY: native-stage4 native-stage4-test
+.PHONY: native-stage4 native-stage4-test language-architecture-audit
 native-stage4:
 	@python3 tool/build_native.py --s-root '$(S_REPO_ROOT)' --compiler '$(S_NATIVE_COMPILER)' --output-dir '$(NATIVE_OUTPUT_DIR)' --commands $(NATIVE_COMMANDS)
 
 native-stage4-test:
 	@S_NATIVE_COMPILER='$(S_NATIVE_COMPILER)' S_REPO_ROOT='$(S_REPO_ROOT)' python3 -m unittest discover -s test/native-stage4 -v
+
+language-architecture-audit:
+	@test -f reports/neurx_language_architecture_audit.md
+	@python3 -c 'import subprocess,collections; files=subprocess.check_output(["git","ls-files"],text=True).splitlines(); excluded=("artifact/","build/","test/","tests/","benchmark/","benchmarks/","scripts/","script/","tool/","tools/","example/","examples/","docs/","doc/","3rdparty/"); core=("src/","backend/","cmd/","app/","boot/","kernel/","lib/","init/","mm/","net/","fs/","io/","ipc/","crypto/","sys/","hal/","driver/","block/","workflow/","arch/","config/","deploy/","dataset/"); counts=collections.Counter(); [(counts.update({("production",p.rsplit(".",1)[-1]):1}) if p.startswith(core) and not p.startswith(excluded) else counts.update({("test_or_support",p.rsplit(".",1)[-1]):1})) for p in files if "." in p and p.rsplit(".",1)[-1] in ("s","cpp","cu","py","c")]; [print(kind+": "+" ".join(f"{ext}={counts[(kind,ext)]}" for ext in ("s","cpp","cu","c","py"))) for kind in ("production","test_or_support")]'
 
 # Native S source-level checks; checkpoint audit requires the local model.
 .PHONY: qwen35-s-runtime-test

@@ -7,6 +7,7 @@ import tempfile
 import unittest
 
 ROOT=Path(__file__).resolve().parents[2]
+@unittest.skipUnless(os.environ.get('NEURX_PHASE61_BINARY'), 'requires explicit GPU test binary')
 class SessionResetTest(unittest.TestCase):
     def test_reset_then_text(self):
         binary=Path(os.environ['NEURX_PHASE61_BINARY'])

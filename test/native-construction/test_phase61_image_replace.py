@@ -9,6 +9,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[2]
 PROMPT = 'What is the dominant color in the image? Answer with one word.'
 
+@unittest.skipUnless(os.environ.get('NEURX_PHASE61_BINARY'), 'requires explicit GPU test binary')
 class ImageReplacementTest(unittest.TestCase):
     def setUp(self):
         self.binary = Path(os.environ['NEURX_PHASE61_BINARY'])
