@@ -30,7 +30,7 @@ def score(manifest, results, dataset='full_60'):
         spec=importlib.util.spec_from_file_location('semantic_run',Path(__file__).with_name('qwen36_phase61_semantic_run.py'))
         runner=importlib.util.module_from_spec(spec);spec.loader.exec_module(runner);runner.validate_manifest(manifest,dataset)
     if len(ids)!=len(set(ids)):raise ValueError('duplicate sample id')
-    if manifest.get('status')=='COMPLETE':
+    if dataset=='full_60' and manifest.get('status')=='COMPLETE':
         counts={'geometry':10,'ocr':15,'real_objects':15,'complex_scenes':10,'special_size':10}
         hashes=[row.get('sha256') for row in samples]
         if Counter(row.get('category') for row in samples)!=counts:raise ValueError('invalid complete dataset categories')

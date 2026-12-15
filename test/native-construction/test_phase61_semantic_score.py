@@ -13,6 +13,13 @@ class SemanticScoreTest(unittest.TestCase):
         self.assertEqual(result['status'],'SCORED');self.assertEqual(result['overall_accuracy'],1.0)
         self.assertEqual(result['dataset'],'synthetic_35')
         self.assertEqual(self.load().score(manifest,results)['status'],'INCOMPLETE_DATASET')
+    def test_real25_profile_does_not_require_full60_categories(self):
+        rows=[]
+        for category,count in {'real_objects':15,'complex_scenes':10}.items():
+            for _ in range(count):
+                i=len(rows);rows.append({'id':f's{i}','category':category,'image':f'{i}.png','sha256':f'{i:064x}','dimensions':[1,1],'prompt':'q','expected':'x','acceptable_answers':['x'],'normalization':'strip and casefold','max_pixels':65536,'max_new_tokens':64,'decoding':'greedy'})
+        result=self.load().score({'status':'COMPLETE','samples':rows},[],dataset='real_25')
+        self.assertEqual(result['status'],'INCOMPLETE_RESULTS')
     def load(self):
         path=ROOT/'scripts/qwen36_phase61_semantic_score.py'
         self.assertTrue(path.is_file(),'semantic scorer is missing')
