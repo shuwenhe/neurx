@@ -1,0 +1,2 @@
+39a3e73af99b33dbf573b234d4fae3e1ce8c20a829f01d8bc31e3740973282bf  artifact/build/qwen35_native/qwen35_vision_chat
+a34ee05fe8cb1badd2d7ffbeec2257c79f3683bd3ea0aef2b4ec709e42878734  artifact/acceptance/phase5_6/qa/photos/cat.jpg

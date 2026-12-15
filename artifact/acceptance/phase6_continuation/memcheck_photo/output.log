@@ -1,0 +1,6 @@
+native_resize=288x192 grid=12x18 max_pixels=65536
+vision_s=6.45802 weight_binding_s=7.74146 tracked_device_bytes=12143819552
+cpp_first_token_s=627.637 prompt_tokens=78 generated_tokens=1 prefill_s=613.014 ttft_s=613.015 decode_s=11.4684 decode_tokens_per_s=0.0871963 session_tokens=79
+========= COMPUTE-SANITIZER
+ cat
+========= ERROR SUMMARY: 0 errors

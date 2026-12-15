@@ -108,3 +108,26 @@ Output paths must be absent; compare scripts refuse to overwrite them. Fixture/f
 ### OCR memcheck
 
 The current binary executed `text_card.jpg` with prompt `Read the text exactly as shown in the image.`, 65536 pixels, four-token limit. Full memcheck exited 0 and reported `ERROR SUMMARY: 0 errors`; output was `BLUE 42`, with four generated tokens reaching the limit, so normal EOS is not established. Command, fixture and binary hashes, PID, start/end times and full output are under `artifact/acceptance/phase6_continuation/memcheck_ocr/`. This expands memcheck to one OCR sample only; it does not extend the other sanitizer tools or establish broad OCR accuracy.
+
+### Current readiness matrix
+
+| Dimension | Status | Evidence or outstanding work |
+|---|---|---|
+| Native build and text | PASS (limited) | Fresh image binary and one text smoke test documented above. |
+| Preprocessing | FAIL (bitwise equivalence) / NOT VERIFIED (formal tolerance and fast processor) | 3/14 slow-reference inputs differ at resize; no justified acceptance tolerance. |
+| Vision and language numerics | NOT VERIFIED | Phase 5.6.1 provides scoped 27-layer and cross-injection studies, but full operator contracts, final logits and decode equivalence remain open; binary hashes differ from the historical study. |
+| Semantic benchmark | NOT VERIFIED | No 60-sample benchmark or official-vs-native acceptance run. |
+| Multiturn | NOT VERIFIED | Ten same-image turns ran, one truncated; replacement, reset, isolation and requested diverse scene sequence remain open. |
+| Pixel budgets and errors | NOT VERIFIED | Three accepted budgets and a low-budget rejection have limited single-image evidence; allocation failures, concurrency, peak workspace and cleanup remain open. |
+| CUDA safety | NOT VERIFIED (overall) | Four tools passed one red-image workload; OCR memcheck passed one workload, other modalities and error paths still need coverage. |
+| Performance | NOT VERIFIED | Single-run timings only; warm/cold repetitions and component-level accounting absent. |
+| Documentation | PASS (scope-limited) | README labels the image path experimental; this report preserves gaps. |
+| Production readiness | NOT VERIFIED | Mandatory numerical, semantic, memory, session and performance gates are incomplete. |
+
+### Photograph and error-path sanitizer checks
+
+A real cat photograph (`cat.jpg`, SHA256 `a34ee05fe8cb1badd2d7ffbeec2257c79f3683bd3ea0aef2b4ec709e42878734`) was run with the current binary, 65536 pixel limit, prompt `What animal is shown? Answer with one word.`, four-token cap. The wrapper PID was 153026; 11:27:51–11:38:31 +08; exit 0, output ` cat`, `ERROR SUMMARY: 0 errors`. Full command, hashes, output and time are under `artifact/acceptance/phase6_continuation/memcheck_photo/`. **PASS (one photograph and memcheck only)**.
+
+For missing and truncated PNG inputs, instrumented commands returned 255 with `Target application terminated before first instrumented API call`. Both programs emitted the expected image errors, but no CUDA instrumentation occurred. **NOT VERIFIED** as sanitizer coverage; their uninstrumented rejection results remain as above. Logs under `artifact/acceptance/phase6_continuation/memcheck_errors/`. Memory-allocation and cleanup error paths were not exercised. Racecheck/synccheck and initcheck have not been expanded to OCR or photographs.
+
+The error-path wrapper PIDs were not captured; their start/end times and exact commands were recorded. The corrupted fixture consists of the PNG signature followed by ASCII `truncated`, and can be reproduced with `printf '\211PNG\r\n\032\ntruncated' > artifact/acceptance/phase6_continuation/corrupt.png` in a fresh evidence directory.

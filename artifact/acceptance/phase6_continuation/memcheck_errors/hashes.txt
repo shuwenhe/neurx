@@ -1,0 +1,2 @@
+39a3e73af99b33dbf573b234d4fae3e1ce8c20a829f01d8bc31e3740973282bf  artifact/build/qwen35_native/qwen35_vision_chat
+29b978c62617c817f5b0c06542f3e4dc7fcfef1aae90aa2736c674b4f5171c9b  artifact/acceptance/phase6_continuation/corrupt.png
