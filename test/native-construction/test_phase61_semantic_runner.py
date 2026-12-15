@@ -12,6 +12,12 @@ from PIL import Image
 
 ROOT=Path(__file__).resolve().parents[2]
 class SemanticRunnerTest(unittest.TestCase):
+    def test_synthetic35_validation_is_separate_from_full60(self):
+        mod=self.load();manifest=json.loads((ROOT/'artifact/acceptance/phase6_1/semantic_60/synthetic_35/manifest.json').read_text())
+        self.assertEqual(len(mod.validate_manifest(manifest, 'synthetic_35')),35)
+        with self.assertRaises(ValueError):mod.validate_manifest(manifest, 'full_60')
+        manifest['samples'][-1]['sha256']=manifest['samples'][0]['sha256']
+        with self.assertRaises(ValueError):mod.validate_manifest(manifest, 'synthetic_35')
     def load(self):
         path=ROOT/'scripts/qwen36_phase61_semantic_run.py';self.assertTrue(path.is_file(),'semantic runner is missing')
         spec=importlib.util.spec_from_file_location('semantic_run',path);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);return m

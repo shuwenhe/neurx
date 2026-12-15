@@ -67,14 +67,18 @@ def command_output(command):
     except (OSError,subprocess.CalledProcessError):
         return None
 
-def validate_manifest(manifest):
+def validate_manifest(manifest, dataset='full_60'):
     samples=manifest.get('samples',[])
-    counts={'geometry':10,'ocr':15,'real_objects':15,'complex_scenes':10,'special_size':10}
-    if manifest.get('status')!='COMPLETE' or len(samples)!=60 or Counter(row.get('category') for row in samples)!=counts:
-        raise ValueError('requires complete 60-sample manifest with all required categories')
+    profiles={'full_60':({'geometry':10,'ocr':15,'real_objects':15,'complex_scenes':10,'special_size':10},'COMPLETE'),
+              'synthetic_35':({'geometry':10,'ocr':15,'special_size':10},'INCOMPLETE'),
+              'real_25':({'real_objects':15,'complex_scenes':10},'COMPLETE')}
+    if dataset not in profiles:raise ValueError('unknown dataset profile')
+    counts,status=profiles[dataset];size=sum(counts.values())
+    if manifest.get('status')!=status or len(samples)!=size or Counter(row.get('category') for row in samples)!=counts:
+        raise ValueError('requires complete 60-sample manifest with all required categories' if dataset=='full_60' else 'invalid '+dataset+' manifest')
     ids=[row.get('id','') for row in samples]; hashes=[row.get('sha256','') for row in samples]
-    if len(set(ids))!=60 or any(not re.fullmatch(r'[A-Za-z0-9_-]+',x) for x in ids):raise ValueError('invalid or duplicate sample IDs')
-    if len(set(hashes))!=60 or any(not re.fullmatch(r'[0-9a-f]{64}',x) for x in hashes):raise ValueError('invalid or duplicate image hashes')
+    if len(set(ids))!=size or any(not re.fullmatch(r'[A-Za-z0-9_-]+',x) for x in ids):raise ValueError('invalid or duplicate sample IDs')
+    if len(set(hashes))!=size or any(not re.fullmatch(r'[0-9a-f]{64}',x) for x in hashes):raise ValueError('invalid or duplicate image hashes')
     for row in samples:
         image=row.get('image','');dimensions=row.get('dimensions',[])
         if not image or Path(image).name!=image:raise ValueError('image path must be a filename')
@@ -85,15 +89,15 @@ def validate_manifest(manifest):
     return samples
 
 def main():
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('manifest',type=Path);parser.add_argument('binary',type=Path);parser.add_argument('model',type=Path);parser.add_argument('output',type=Path);args=parser.parse_args()
-    manifest=json.loads(args.manifest.read_text());samples=validate_manifest(manifest)
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('manifest',type=Path);parser.add_argument('binary',type=Path);parser.add_argument('model',type=Path);parser.add_argument('output',type=Path);parser.add_argument('--dataset',choices=['full_60','synthetic_35','real_25'],default='full_60');args=parser.parse_args()
+    manifest=json.loads(args.manifest.read_text());samples=validate_manifest(manifest,args.dataset)
     for row in samples:
         if Path(row['image']).name!=row['image']:raise ValueError('image path must be a filename')
         if sha(args.manifest.parent/row['image'])!=row['sha256']:raise ValueError('fixture hash mismatch: '+row['id'])
         with Image.open(args.manifest.parent/row['image']) as image:
             if list(image.size)!=row['dimensions']:raise ValueError('fixture dimensions mismatch: '+row['id'])
     args.output.mkdir(parents=True,exist_ok=False)
-    metadata={'manifest_sha256':sha(args.manifest),'binary_sha256':sha(args.binary),'model_config_sha256':sha(args.model/'config.json'),'git_head':command_output(['git','rev-parse','HEAD']),'git_status':command_output(['git','status','--short']),'nvcc_version':command_output(['nvcc','--version']),'gpu_driver':command_output(['nvidia-smi','--query-gpu=name,driver_version,memory.total','--format=csv,noheader']),'manifest_status':manifest.get('status'),'official_reference':'NOT RUN','build_command':'NOT RECORDED BY RUNNER'}
+    metadata={'dataset':args.dataset,'manifest_sha256':sha(args.manifest),'binary_sha256':sha(args.binary),'model_config_sha256':sha(args.model/'config.json'),'git_head':command_output(['git','rev-parse','HEAD']),'git_status':command_output(['git','status','--short']),'nvcc_version':command_output(['nvcc','--version']),'gpu_driver':command_output(['nvidia-smi','--query-gpu=name,driver_version,memory.total','--format=csv,noheader']),'manifest_status':manifest.get('status'),'official_reference':'NOT RUN','build_command':'NOT RECORDED BY RUNNER'}
     (args.output/'run_metadata.json').write_text(json.dumps(metadata,indent=2)+'\n')
     results=[]
     for row in samples:
