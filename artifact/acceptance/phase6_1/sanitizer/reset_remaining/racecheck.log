@@ -1,0 +1,9 @@
+========= COMPUTE-SANITIZER
+native_resize=288x192 grid=12x18 max_pixels=65536
+vision_s=230.621 weight_binding_s=8.62041 tracked_device_bytes=12143819552
+ Red
+cpp_first_token_s=312.624 prompt_tokens=79 generated_tokens=1 prefill_s=72.906 ttft_s=72.9083 decode_s=1.43327 decode_tokens_per_s=0.697707 session_tokens=80
+session_reset
+4
+cpp_first_token_s=22.279 prompt_tokens=24 generated_tokens=1 prefill_s=22.2771 ttft_s=22.279 decode_s=1.38262 decode_tokens_per_s=0.723262 session_tokens=25
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
