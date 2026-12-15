@@ -31,6 +31,12 @@ class SemanticScoreTest(unittest.TestCase):
         self.assertEqual(result['missing'],1);self.assertEqual(result['rows'][1]['status'],'MISSING')
         with self.assertRaises(ValueError):mod.score(self.samples(),[{'id':'ocr'},{'id':'ocr'}])
         with self.assertRaises(ValueError):mod.score(self.samples(),[{'id':'unknown'}])
+    def test_complete_dataset_rejects_duplicate_images(self):
+        rows=[]
+        for category,count in {'geometry':10,'ocr':15,'real_objects':15,'complex_scenes':10,'special_size':10}.items():
+            for _ in range(count):
+                i=len(rows);rows.append({'id':f's{i}','category':category,'expected':'x','acceptable_answers':['x'],'normalization':'strip and casefold','sha256':'0'*64})
+        with self.assertRaises(ValueError):self.load().score({'status':'COMPLETE','samples':rows},[])
     def test_unknown_normalization_is_rejected(self):
         manifest=self.samples();manifest['samples'][0]['normalization']='remove punctuation'
         with self.assertRaises(ValueError):self.load().score(manifest,[])

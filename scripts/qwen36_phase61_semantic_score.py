@@ -7,6 +7,7 @@ EOS is a completed successful generation; truncated/missing/errors remain visibl
 import argparse
 from collections import Counter
 import json
+import re
 from pathlib import Path
 
 def distance(a,b):
@@ -24,6 +25,11 @@ def normalize(value):
 def score(manifest, results):
     samples=manifest['samples']; ids=[x['id'] for x in samples]
     if len(ids)!=len(set(ids)):raise ValueError('duplicate sample id')
+    if manifest.get('status')=='COMPLETE':
+        counts={'geometry':10,'ocr':15,'real_objects':15,'complex_scenes':10,'special_size':10}
+        hashes=[row.get('sha256') for row in samples]
+        if Counter(row.get('category') for row in samples)!=counts:raise ValueError('invalid complete dataset categories')
+        if any(not isinstance(h,str) or not re.fullmatch(r'[0-9a-f]{64}',h) for h in hashes) or len(set(hashes))!=60:raise ValueError('invalid or duplicate image hashes')
     allowed_rules={'strip and casefold','strip and casefold; report exact match separately'}
     if any(row.get('normalization') not in allowed_rules for row in samples):raise ValueError('unsupported normalization rule')
     index={}
