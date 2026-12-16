@@ -1,0 +1,11 @@
+pid 457177 exe /tmp/neurx-v1-task2-1-r6-tsan/neurx_serve
+queued_before_disconnect 1.0
+queued_three_seconds_after_disconnect 0.0
+queued_cancel_observation candidate PASS
+active_error RemoteDisconnected('Remote end closed connection without response') 
+server_exit -9
+Traceback (most recent call last):
+  File "/app/shuwen/neurx/tests/inference_server/cancellation/queued_rst.py", line 42, in <module>
+    assert outcomes and outcomes[0][0] == 200, 'active real-model request failed'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: active real-model request failed

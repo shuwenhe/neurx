@@ -1,0 +1,10 @@
+pid 451481 exe /tmp/neurx-v1-task2-1-r6/neurx_serve
+invalid_bytes 990117
+attempts 20 outcomes {(404, 400): 1, (202, 409): 19} mismatch 0
+attempts 40 outcomes {(404, 400): 1, (202, 409): 39} mismatch 0
+attempts 60 outcomes {(404, 400): 1, (202, 409): 59} mismatch 0
+attempts 80 outcomes {(404, 400): 1, (202, 409): 79} mismatch 0
+attempts 100 outcomes {(404, 400): 1, (202, 409): 99} mismatch 0
+mismatch []
+PASS cancel versus validation terminal race
+server_exit 0

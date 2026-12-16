@@ -1,0 +1,6 @@
+backend/platform/cuda/hybrid_moe_bf16.cu(32): warning #177-D: function "neurx::cuda::hybrid::<unnamed>::cast_bf16" was declared but never referenced
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+backend/platform/cuda/hybrid_moe_bf16.cu(48): warning #177-D: function "neurx::cuda::hybrid::<unnamed>::clear_bf16" was declared but never referenced
+

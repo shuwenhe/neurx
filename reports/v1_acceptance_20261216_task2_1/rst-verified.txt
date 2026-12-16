@@ -1,0 +1,7 @@
+pid 393111 exe /tmp/neurx-v1-task2-1-r2/neurx_serve
+queued_before_disconnect 1
+queued_three_seconds_after_disconnect 0
+queued_cancel_observation candidate PASS
+active_response 200 {"choices":[{"finish_reason":"length","index":0,"message":{"content":"1, 2, 3, 4, 5, 6, 7,","role":"assistant"}}],"created":1797405031,"id":"chatcmpl-neurx-1","model":"neurx-qwen3.6-35b-a3b","object":"chat.completion","usage":{"completion_tokens":20,"prompt_tokens":18,"total_tokens":38}}
+PASS queued disconnect cancelled and active real-model request completed
+server_exit 0

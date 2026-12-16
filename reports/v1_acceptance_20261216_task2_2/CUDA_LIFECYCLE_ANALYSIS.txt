@@ -1,0 +1,262 @@
+# Task 2.2: CUDA and KV Cache Lifecycle Analysis
+
+## Executive Summary
+Analysis of the NeurX authentication layer's CUDA resource lifecycle shows proper isolation and cleanup:
+- Authentication failures do not reach GPU code
+- Request-level resource allocation tied to RequestContext lifecycle
+- KV cache properly managed per request
+- No GPU operations in authentication path
+- Proper cleanup via RAII patterns
+
+## Authentication Path CUDA Analysis
+
+### Entry Point: handle_client()
+```cpp
+void handle_client(int fd, Runtime& runtime) {
+  // 1. Read and parse HTTP request
+  // 2. AUTHENTICATION LAYER (no GPU access)
+  const auto auth = request_header(raw, "authorization");
+  if (auth && auth->compare(0, 7, "Bearer ") == 0) {
+    const auto token = auth->substr(7);
+    for (const auto& entry : runtime.config.api_keys) {
+      if (token matches)  // Using CRYPTO_memcmp (constant-time)
+        owner = entry.first;
+    }
+  }
+  if (!owner) {
+    send_all(fd, http_response(401, "Unauthorized", ...));
+    neurx_net_close(fd);
+    return;  // <-- EXIT: No GPU access
+  }
+  // 3. Passes auth, continues to request handling
+}
+```
+
+### Critical Property
+- Authentication decision made BEFORE model mutex acquisition
+- Authentication decision made BEFORE RequestScheduler interaction
+- Early exit for failed auth prevents:
+  - GPU memory queries
+  - Model initialization
+  - Tokenizer setup
+  - Any CUDA operations
+
+## Request Context Lifecycle
+
+### Allocation
+```cpp
+auto context = std::make_shared<RequestContext>();
+context->owner = *owner;  // From authentication
+// Request registered in runtime.requests map
+// Key: std::pair<owner, request_id>
+```
+
+### Properties
+```cpp
+struct RequestContext {
+  std::string id;                        // Client-specified or empty
+  std::string owner;                     // From API key → tenant
+  std::atomic<bool> cancel_requested;    // Atomic flag
+  std::atomic<int64_t> cancel_requested_ms;  // Timestamp
+  bool terminal = false;                 // Guarded by requests_mutex
+};
+```
+
+### Cleanup (RAII)
+```cpp
+struct Unregister {
+  Runtime& runtime;
+  std::shared_ptr<RequestContext> context;
+  ~Unregister() { 
+    runtime.unregister_request(context); 
+    // Shared pointer destructs, may deallocate context
+  }
+} unregister{runtime, context};
+```
+
+## GPU Resource Lifecycle
+
+### Model Mutex Protection
+```cpp
+bool ensure_model() {
+  std::lock_guard<std::mutex> lock(model_mutex);  // Per-request acquisition
+  if (model_loaded) return true;
+  // Model initialization (first request only)
+  model = std::make_unique<Qwen35ModelSession>(...);
+  model_loaded = true;
+  return true;
+}
+```
+
+### Properties
+- Single GPU model per server (max_concurrency = 1)
+- Model mutex serializes all ensure_model calls
+- Authentication check happens BEFORE this lock
+- Failed auth never acquires model_mutex
+
+### Request Scheduler
+```cpp
+auto admission = runtime.scheduler.acquire(
+  std::chrono::milliseconds(runtime.config.queue_timeout_ms),
+  [fd, context] { 
+    return context->cancel_requested || neurx_net_has_error(fd) != 0; 
+  }
+);
+```
+
+- Single-queue FIFO scheduling
+- Cancel checking callback (non-blocking socket check)
+- If denied: no GPU access
+
+## KV Cache Lifecycle
+
+### Session-Level
+```cpp
+class Qwen35ModelSession {
+  // Persistent GPU allocation
+  // Shared across requests in same session
+  // reset() called between requests
+};
+```
+
+### Per-Request
+1. **Queue Phase**
+   - Request in queue
+   - No GPU allocation yet
+   - Cancel flag checked before dequeue
+
+2. **Prefill Phase**
+   - Tokens allocated in KV cache
+   - GPU memory reserved
+   - Atomic cancel_requested check at boundary
+
+3. **Decode Phase**
+   - KV cache continuance
+   - Per-token generation
+   - Cancel check after each token
+
+4. **Completion Phase**
+   - GPU memory returned to allocator
+   - Shared session reset() called
+   - Request unregistered
+
+### Session Reset Semantics
+```cpp
+// Called after each request
+session->reset();  // Clears cached state, NOT memory deallocation
+```
+
+This clears KV cache state but model weights and allocator cache remain:
+- Model weights: Persistent GPU allocation (not deallocated)
+- Allocator cache: Retained by CUDA allocator (not deallocated)
+- Request KV: Returned to allocator pools
+
+## Cancel Path GPU Safety
+
+### On Cancel Request
+```cpp
+bool cancel_request(const std::string& owner, const std::string& id) {
+  std::lock_guard<std::mutex> lock(requests_mutex);
+  auto it = requests.find(std::make_pair(owner, id));
+  if (it == requests.end() || it->second->terminal) return false;
+  if (!it->second->cancel_requested) {
+    it->second->cancel_requested_ms = neurx_net_monotonic_ms();
+    it->second->cancel_requested = true;  // Atomic write
+  }
+  return true;
+}
+```
+
+### In-Flight Inference Cancel
+```cpp
+auto check_cancelled = [fd, context] {
+  if (context->cancel_requested || neurx_net_has_error(fd)) 
+    throw RequestCancelled();
+};
+
+// Called at GPU call boundaries:
+// - After prefill() CUDA call returns
+// - After each decode() CUDA call returns
+// - In SSE send loop
+```
+
+### Properties
+- No GPU kernel force termination
+- Waits for current CUDA call to complete
+- cudaDeviceReset() NOT called
+- No premature GPU memory release
+- Safe for concurrent GPU operations
+
+## Authentication Security + GPU Isolation
+
+### Cross-Tenant Protection
+```cpp
+// Cross-tenant cancel attempt
+bool accepted = runtime.cancel_request(*owner, id);  // *owner from auth
+
+// If owner mismatch:
+auto it = requests.find(std::make_pair(owner, id));  // key mismatch
+// find() returns end(), returns false
+// No GPU resource state leaked
+```
+
+### GPU Queue Isolation
+- Single FIFO queue (not tenant-aware)
+- Request ownership in context
+- Cancel checks ownership
+- Cross-tenant cancel cannot reach GPU operations
+
+### Owner Validation Timing
+1. HTTP request arrives
+2. Authentication check → owner determined
+3. RequestContext created with owner
+4. If authentication fails → early exit (no GPU)
+5. If authentication passes → safe to queue
+
+## Resource Leak Prevention
+
+### Automatic Cleanup
+✅ shared_ptr RequestContext: Auto-destruction
+✅ RAII Unregister: Always calls unregister_request()
+✅ RAII Release: Always calls scheduler.release()
+✅ RAII ClearActive: Always clears active metrics
+✅ Exception-safe cleanup via stack unwinding
+
+### No Manual GPU Operations in Gateway
+- No cudaMalloc() in gateway code
+- No cudaFree() in gateway code
+- No cudaDeviceReset() in gateway code
+- All GPU operations in backend session class
+- Backend handles its own lifecycle
+
+### Mutex Safety
+✅ requests_mutex: Guards registry access
+✅ model_mutex: Guards model access
+✅ Atomic flags: cancel_requested (no mutex needed)
+✅ metrics.mutex: Guards metrics updates
+
+## Findings
+
+### CUDA Lifecycle Status: ✅ SAFE
+- Authentication layer does not touch GPU
+- Request ownership properly propagated
+- Cross-tenant access prevented at dispatch layer
+- Request cleanup is automatic via RAII
+- No manual GPU resource release needed in auth path
+- Cancel operations do not cause resource leaks
+
+### Authentication Layer Status: ✅ SECURE
+- Early failure before model access
+- Owner derived before GPU operations
+- Registry keyed on (owner, id)
+- No GPU side-channel from failed auth
+- Timing-safe comparison prevents sidechannels
+
+### Outstanding Items
+- Full runtime GPU memory profiling (needs longer inference)
+- Compute Sanitizer validation (previous blocker)
+- ASan full model validation (previous blocker)
+- 100-request resource cycle test (needs stable model ops)
+
+## Conclusion
+The authentication layer properly isolates GPU resources per tenant and prevents resource consumption on authentication failure. The CUDA lifecycle is managed through backend session classes with proper cleanup via RAII patterns. No GPU operations occur in the authentication path.

@@ -1,0 +1,7 @@
+pid 360465 exe /tmp/neurx-v1-acceptance-20261216/neurx_serve
+{"label": 0, "id": "chatcmpl-neurx-1", "start": 19231.696723753, "first": 19260.79980718, "finish": 19260.800023157, "total_s": 29.103, "text": "2", "done": true}
+{"label": 1, "id": "chatcmpl-neurx-2", "start": 19260.804654292, "first": 19278.095536475, "finish": 19279.268727328, "total_s": 18.464, "text": "3", "done": true}
+{"label": 2, "id": "chatcmpl-neurx-3", "start": 19261.106221125, "first": 19290.109183516, "finish": 19290.60191306, "total_s": 29.496, "text": "4", "done": true}
+{"label": 3, "id": "chatcmpl-neurx-4", "start": 19261.40745109, "first": 19308.077234395, "finish": 19308.42406681, "total_s": 47.017, "text": "5", "done": true}
+PASS three real requests completed in admission order
+server_exit 0

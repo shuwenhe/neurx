@@ -1,0 +1,10 @@
+pid 362295 exe /tmp/neurx-v1-acceptance-20261216/neurx_serve
+HTTP/1.1 200 OK
+Content-Type: application/json
+Content-Length: 286
+Connection: close
+Cache-Control: no-store
+
+{"choices":[{"finish_reason":"length","index":0,"message":{"content":"2 + 2 equals **4**.","role":"assistant"}}],"created":1797403374,"id":"chatcmpl-neurx-1","model":"neurx-qwen3.6-35b-a3b","object":"chat.completion","usage":{"completion_tokens":8,"prompt_tokens":20,"total_tokens":28}}
+PASS half-closed client received real-model response
+server_exit 0

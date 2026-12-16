@@ -1,0 +1,6 @@
+missing key: 200 (expected 401)
+Traceback (most recent call last):
+  File "/app/shuwen/neurx/tests/inference_server/security/auth_smoke.py", line 15, in <module>
+    assert status == 401
+           ^^^^^^^^^^^^^
+AssertionError

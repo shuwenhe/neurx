@@ -1,0 +1,9 @@
+pid 411754 exe /tmp/neurx-v1-task2-1-r3/neurx_serve
+attempts 20 outcomes {(202, 409): 16, (404, 408): 4} mismatches 0
+attempts 40 outcomes {(202, 409): 32, (404, 408): 8} mismatches 0
+attempts 60 outcomes {(202, 409): 48, (404, 408): 12} mismatches 0
+attempts 80 outcomes {(202, 409): 64, (404, 408): 16} mismatches 0
+attempts 100 outcomes {(202, 409): 80, (404, 408): 20} mismatches 0
+mismatches []
+PASS cancel versus timeout race
+server_exit 0

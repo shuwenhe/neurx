@@ -1,0 +1,9 @@
+pid 375641 exe /tmp/neurx-v1-acceptance-20261216/neurx_serve
+http 200 {"choices":[{"finish_reason":"length","index":0,"message":{"content":"4","role":"assistant"}}],"created":1797404137,"id":"chatcmpl-neurx-1","model":"neurx-qwen3.6-35b-a3b","object":"chat.completion","usage":{"completion_tokens":1,"prompt_tokens":19,"total_tokens":20}}
+active_after_reset 1 seconds 30.05
+server_exit 0
+Traceback (most recent call last):
+  File "/app/shuwen/neurx/tests/inference_server/cancellation/running_rst.py", line 24, in <module>
+    if active: raise AssertionError('running request not cancelled within 30 seconds')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: running request not cancelled within 30 seconds

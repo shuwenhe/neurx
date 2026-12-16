@@ -1,0 +1,14 @@
+pid 447681 exe /tmp/neurx-v1-task2-1-r5/neurx_serve
+attempts 100 outcomes {(202, 409): 80, (404, 408): 20} mismatches 0
+attempts 200 outcomes {(202, 409): 160, (404, 408): 40} mismatches 0
+attempts 300 outcomes {(202, 409): 240, (404, 408): 60} mismatches 0
+attempts 400 outcomes {(202, 409): 320, (404, 408): 80} mismatches 0
+attempts 500 outcomes {(202, 409): 397, (404, 408): 103} mismatches 0
+attempts 600 outcomes {(202, 409): 477, (404, 408): 123} mismatches 0
+attempts 700 outcomes {(202, 409): 557, (404, 408): 143} mismatches 0
+attempts 800 outcomes {(202, 409): 637, (404, 408): 163} mismatches 0
+attempts 900 outcomes {(202, 409): 716, (404, 408): 184} mismatches 0
+attempts 1000 outcomes {(202, 409): 796, (404, 408): 204} mismatches 0
+mismatches []
+PASS 1000 cancel versus timeout edge races
+server_exit 0

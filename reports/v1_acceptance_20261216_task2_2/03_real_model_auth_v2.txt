@@ -1,0 +1,36 @@
+WARNING: OpenAI SDK not available, skipping SDK tests
+[Setup] Starting server with two tenants for model inference
+✅ Server started, waiting for model loading...
+
+[Test 1] Unauthenticated Request Rejection
+  Unauthenticated rejection: OK (401)
+
+[Test 2] Invalid API Key Rejection
+  HTTP rejection: OK (status 401)
+
+[Test 3] Tenant-A Valid Inference
+  HTTP inference: FAILED - timed out
+  FAILED: timed out
+
+❌ TEST FAILED: timed out
+Traceback (most recent call last):
+  File "/app/shuwen/neurx/tests/inference_server/task2_2/03_real_model_auth.py", line 292, in <module>
+    success = main()
+              ^^^^^^
+  File "/app/shuwen/neurx/tests/inference_server/task2_2/03_real_model_auth.py", line 229, in main
+    test_http_inference(host, port, key_a, should_succeed=True)
+  File "/app/shuwen/neurx/tests/inference_server/task2_2/03_real_model_auth.py", line 64, in test_http_inference
+    resp = conn.getresponse()
+           ^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/http/client.py", line 1457, in getresponse
+    response.begin()
+  File "/usr/lib/python3.12/http/client.py", line 336, in begin
+    version, status, reason = self._read_status()
+                              ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/http/client.py", line 297, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/socket.py", line 707, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+TimeoutError: timed out

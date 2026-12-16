@@ -9,6 +9,7 @@ int neurx_net_connect(const char* host, int port, int timeout_ms);
 int neurx_net_accept(int listener_fd);
 int neurx_net_local_port(int fd);
 int neurx_net_poll(int fd, int events, int timeout_ms);
+int neurx_net_has_error(int fd);
 long long neurx_net_read(int fd, void* buffer, size_t capacity);
 long long neurx_net_write(int fd, const void* buffer, size_t size);
 int neurx_net_close(int fd);

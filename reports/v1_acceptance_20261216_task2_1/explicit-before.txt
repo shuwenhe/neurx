@@ -1,0 +1,8 @@
+pid 395793 exe /tmp/neurx-v1-task2-1-r2/neurx_serve
+cancel_response 404 {"error":{"code":"not_found","message":"route not found","param":null,"type":"not_found"}}
+server_exit 0
+Traceback (most recent call last):
+  File "/app/shuwen/neurx/tests/inference_server/cancellation/explicit_cancel.py", line 34, in <module>
+    assert status==202,'explicit cancellation not accepted'
+           ^^^^^^^^^^^
+AssertionError: explicit cancellation not accepted

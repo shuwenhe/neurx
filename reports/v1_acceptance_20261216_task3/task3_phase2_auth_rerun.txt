@@ -1,0 +1,31 @@
+[Test 1] Single API Key Configuration
+  Missing key: 401 (expected 401)
+  Invalid key: 401 (expected 401)
+  Valid key: 200 (expected 200)
+  Testing protected endpoints with valid key:
+    GET /v1/models: 200
+    GET /ready: 503
+    GET /health: 200
+    GET /metrics: 200
+✅ Test 1 PASSED: Single API Key
+
+[Test 2] Multiple API Keys (Tenant Mapping)
+  tenant-a: 200
+  tenant-b: 200
+  tenant-c: 200
+  Unregistered key: 401 (expected 401)
+✅ Test 2 PASSED: Multiple API Keys
+
+[Test 3] Duplicate Keys Rejection
+  Server startup with duplicate keys:
+    Exit code: 2 (expected non-zero)
+✅ Test 3 PASSED: Duplicate keys rejected
+
+[Test 4] Missing API Key Configuration
+  Server startup without API keys:
+    Exit code: 2 (expected non-zero)
+✅ Test 4 PASSED: Missing keys rejected
+
+============================================================
+✅ ALL AUTHENTICATION TESTS PASSED
+============================================================

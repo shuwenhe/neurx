@@ -1,0 +1,11 @@
+pid 421689 exe /tmp/neurx-v1-task2-1-r3/neurx_serve
+100 requests queued before release
+A completed bytes 448
+outcomes {(202, 409): 100} mismatches []
+complete_cancel_log_records 11
+server_exit 0
+Traceback (most recent call last):
+  File "/app/shuwen/neurx/tests/inference_server/cancellation/cancel_dequeue_100.py", line 47, in <module>
+    assert len(records)==100 and set(records)=={ident for ident,_ in pairs}, 'missing or interleaved cancellation logs'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: missing or interleaved cancellation logs

@@ -1,0 +1,205 @@
+NeurX OpenAI-compatible server listening on http://127.0.0.1:19031
+model=neurx-qwen3.6-35b-a3b native_path=/app/shuwen/model/Qwen3.6-35B-A3B
+request=1 queue_enter_ms=23528215 queue_start_ms=23528215
+request=1 first_token_ready_ms=23554888
+request=1 finish_ms=23554889
+request=2 queue_enter_ms=23554899 queue_start_ms=23554899
+request=2 finish_ms=23554912
+request=3 queue_enter_ms=23554949 queue_start_ms=23554949
+request=3 finish_ms=23554961
+request=4 queue_enter_ms=23554963 queue_start_ms=23554963
+request=4 finish_ms=23554976
+request=5 queue_enter_ms=23554978 queue_start_ms=23554978
+request=5 finish_ms=23554991
+request=6 queue_enter_ms=23554993 queue_start_ms=23554993
+request=6 finish_ms=23555005
+request=7 queue_enter_ms=23555007 queue_start_ms=23555007
+request=7 finish_ms=23555020
+request=8 queue_enter_ms=23555022 queue_start_ms=23555022
+request=8 finish_ms=23555035
+request=9 queue_enter_ms=23555037 queue_start_ms=23555037
+request=9 finish_ms=23555050
+request=10 queue_enter_ms=23555052 queue_start_ms=23555052
+request=10 finish_ms=23555064
+request=11 queue_enter_ms=23555067 queue_start_ms=23555067
+request=11 finish_ms=23555079
+request=12 queue_enter_ms=23555081 queue_start_ms=23555081
+request=12 finish_ms=23555093
+request=13 queue_enter_ms=23555096 queue_start_ms=23555096
+request=13 finish_ms=23555108
+request=14 queue_enter_ms=23555110 queue_start_ms=23555110
+request=14 finish_ms=23555123
+request=15 queue_enter_ms=23555125 queue_start_ms=23555125
+request=15 finish_ms=23555137
+request=16 queue_enter_ms=23555139 queue_start_ms=23555139
+request=16 finish_ms=23555153
+request=17 queue_enter_ms=23555155 queue_start_ms=23555155
+request=17 finish_ms=23555167
+request=18 queue_enter_ms=23555169 queue_start_ms=23555169
+request=18 finish_ms=23555182
+request=19 queue_enter_ms=23555184 queue_start_ms=23555184
+request=19 finish_ms=23555198
+request=20 queue_enter_ms=23555200 queue_start_ms=23555200
+request=20 finish_ms=23555212
+request=21 queue_enter_ms=23555214 queue_start_ms=23555214
+request=21 finish_ms=23555227
+request=22 queue_enter_ms=23555229 queue_start_ms=23555229
+request=22 finish_ms=23555242
+request=23 queue_enter_ms=23555244 queue_start_ms=23555244
+request=23 finish_ms=23555257
+request=24 queue_enter_ms=23555259 queue_start_ms=23555259
+request=24 finish_ms=23555271
+request=25 queue_enter_ms=23555273 queue_start_ms=23555273
+request=25 finish_ms=23555289
+request=26 queue_enter_ms=23555291 queue_start_ms=23555291
+request=26 finish_ms=23555303
+request=27 queue_enter_ms=23555306 queue_start_ms=23555306
+request=27 finish_ms=23555318
+request=28 queue_enter_ms=23555321 queue_start_ms=23555321
+request=28 finish_ms=23555333
+request=29 queue_enter_ms=23555335 queue_start_ms=23555335
+request=29 finish_ms=23555348
+request=30 queue_enter_ms=23555350 queue_start_ms=23555350
+request=30 finish_ms=23555362
+request=31 queue_enter_ms=23555365 queue_start_ms=23555365
+request=31 finish_ms=23555377
+request=32 queue_enter_ms=23555379 queue_start_ms=23555379
+request=32 finish_ms=23555392
+request=33 queue_enter_ms=23555394 queue_start_ms=23555394
+request=33 finish_ms=23555407
+request=34 queue_enter_ms=23555409 queue_start_ms=23555409
+request=34 finish_ms=23555421
+request=35 queue_enter_ms=23555423 queue_start_ms=23555423
+request=35 finish_ms=23555436
+request=36 queue_enter_ms=23555438 queue_start_ms=23555438
+request=36 finish_ms=23555451
+request=37 queue_enter_ms=23555453 queue_start_ms=23555453
+request=37 finish_ms=23555465
+request=38 queue_enter_ms=23555467 queue_start_ms=23555467
+request=38 finish_ms=23555480
+request=39 queue_enter_ms=23555482 queue_start_ms=23555482
+request=39 finish_ms=23555495
+request=40 queue_enter_ms=23555497 queue_start_ms=23555497
+request=40 finish_ms=23555510
+request=41 queue_enter_ms=23555512 queue_start_ms=23555512
+request=41 finish_ms=23555526
+request=42 queue_enter_ms=23555529 queue_start_ms=23555529
+request=42 finish_ms=23555541
+request=43 queue_enter_ms=23555544 queue_start_ms=23555544
+request=43 finish_ms=23555556
+request=44 queue_enter_ms=23555558 queue_start_ms=23555558
+request=44 finish_ms=23555571
+request=45 queue_enter_ms=23555573 queue_start_ms=23555573
+request=45 finish_ms=23555586
+request=46 queue_enter_ms=23555588 queue_start_ms=23555588
+request=46 finish_ms=23555601
+request=47 queue_enter_ms=23555603 queue_start_ms=23555603
+request=47 finish_ms=23555616
+request=48 queue_enter_ms=23555618 queue_start_ms=23555618
+request=48 finish_ms=23555630
+request=49 queue_enter_ms=23555632 queue_start_ms=23555632
+request=49 finish_ms=23555645
+request=50 queue_enter_ms=23555647 queue_start_ms=23555647
+request=50 finish_ms=23555660
+request=51 queue_enter_ms=23555662 queue_start_ms=23555662
+request=51 finish_ms=23555675
+request=52 queue_enter_ms=23555677 queue_start_ms=23555677
+request=52 finish_ms=23555689
+request=53 queue_enter_ms=23555691 queue_start_ms=23555691
+request=53 finish_ms=23555704
+request=54 queue_enter_ms=23555706 queue_start_ms=23555706
+request=54 finish_ms=23555719
+request=55 queue_enter_ms=23555721 queue_start_ms=23555721
+request=55 finish_ms=23555733
+request=56 queue_enter_ms=23555735 queue_start_ms=23555735
+request=56 finish_ms=23555748
+request=57 queue_enter_ms=23555750 queue_start_ms=23555750
+request=57 finish_ms=23555763
+request=58 queue_enter_ms=23555765 queue_start_ms=23555765
+request=58 finish_ms=23555777
+request=59 queue_enter_ms=23555779 queue_start_ms=23555779
+request=59 finish_ms=23555792
+request=60 queue_enter_ms=23555794 queue_start_ms=23555794
+request=60 finish_ms=23555806
+request=61 queue_enter_ms=23555808 queue_start_ms=23555808
+request=61 finish_ms=23555821
+request=62 queue_enter_ms=23555823 queue_start_ms=23555823
+request=62 finish_ms=23555835
+request=63 queue_enter_ms=23555837 queue_start_ms=23555837
+request=63 finish_ms=23555850
+request=64 queue_enter_ms=23555852 queue_start_ms=23555852
+request=64 finish_ms=23555865
+request=65 queue_enter_ms=23555867 queue_start_ms=23555867
+request=65 finish_ms=23555879
+request=66 queue_enter_ms=23555882 queue_start_ms=23555882
+request=66 finish_ms=23555894
+request=67 queue_enter_ms=23555896 queue_start_ms=23555896
+request=67 finish_ms=23555909
+request=68 queue_enter_ms=23555911 queue_start_ms=23555911
+request=68 finish_ms=23555923
+request=69 queue_enter_ms=23555925 queue_start_ms=23555925
+request=69 finish_ms=23555938
+request=70 queue_enter_ms=23555940 queue_start_ms=23555940
+request=70 finish_ms=23555952
+request=71 queue_enter_ms=23555954 queue_start_ms=23555954
+request=71 finish_ms=23555967
+request=72 queue_enter_ms=23555969 queue_start_ms=23555969
+request=72 finish_ms=23555982
+request=73 queue_enter_ms=23555984 queue_start_ms=23555984
+request=73 finish_ms=23555997
+request=74 queue_enter_ms=23555999 queue_start_ms=23555999
+request=74 finish_ms=23556012
+request=75 queue_enter_ms=23556014 queue_start_ms=23556014
+request=75 finish_ms=23556026
+request=76 queue_enter_ms=23556029 queue_start_ms=23556029
+request=76 finish_ms=23556041
+request=77 queue_enter_ms=23556043 queue_start_ms=23556043
+request=77 finish_ms=23556056
+request=78 queue_enter_ms=23556058 queue_start_ms=23556058
+request=78 finish_ms=23556070
+request=79 queue_enter_ms=23556072 queue_start_ms=23556072
+request=79 finish_ms=23556085
+request=80 queue_enter_ms=23556087 queue_start_ms=23556087
+request=80 finish_ms=23556099
+request=81 queue_enter_ms=23556101 queue_start_ms=23556101
+request=81 finish_ms=23556114
+request=82 queue_enter_ms=23556116 queue_start_ms=23556116
+request=82 finish_ms=23556128
+request=83 queue_enter_ms=23556131 queue_start_ms=23556131
+request=83 finish_ms=23556143
+request=84 queue_enter_ms=23556145 queue_start_ms=23556145
+request=84 finish_ms=23556157
+request=85 queue_enter_ms=23556160 queue_start_ms=23556160
+request=85 finish_ms=23556172
+request=86 queue_enter_ms=23556175 queue_start_ms=23556175
+request=86 finish_ms=23556187
+request=87 queue_enter_ms=23556189 queue_start_ms=23556189
+request=87 finish_ms=23556201
+request=88 queue_enter_ms=23556204 queue_start_ms=23556204
+request=88 finish_ms=23556216
+request=89 queue_enter_ms=23556218 queue_start_ms=23556218
+request=89 finish_ms=23556230
+request=90 queue_enter_ms=23556232 queue_start_ms=23556232
+request=90 finish_ms=23556245
+request=91 queue_enter_ms=23556247 queue_start_ms=23556247
+request=91 finish_ms=23556260
+request=92 queue_enter_ms=23556262 queue_start_ms=23556262
+request=92 finish_ms=23556274
+request=93 queue_enter_ms=23556276 queue_start_ms=23556276
+request=93 finish_ms=23556289
+request=94 queue_enter_ms=23556291 queue_start_ms=23556291
+request=94 finish_ms=23556303
+request=95 queue_enter_ms=23556305 queue_start_ms=23556305
+request=95 finish_ms=23556318
+request=96 queue_enter_ms=23556320 queue_start_ms=23556320
+request=96 finish_ms=23556332
+request=97 queue_enter_ms=23556334 queue_start_ms=23556334
+request=97 finish_ms=23556347
+request=98 queue_enter_ms=23556349 queue_start_ms=23556349
+request=98 finish_ms=23556361
+request=99 queue_enter_ms=23556364 queue_start_ms=23556364
+request=99 finish_ms=23556376
+request=100 queue_enter_ms=23556378 queue_start_ms=23556378
+request=100 finish_ms=23556390
+request=101 queue_enter_ms=23556393 queue_start_ms=23556393
+request=101 finish_ms=23556405

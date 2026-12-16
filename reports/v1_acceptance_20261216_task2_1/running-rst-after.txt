@@ -1,0 +1,6 @@
+pid 380315 exe /tmp/neurx-v1-task2-1-r2/neurx_serve
+http 200 {"choices":[{"finish_reason":"length","index":0,"message":{"content":"4","role":"assistant"}}],"created":1797404363,"id":"chatcmpl-neurx-1","model":"neurx-qwen3.6-35b-a3b","object":"chat.completion","usage":{"completion_tokens":1,"prompt_tokens":19,"total_tokens":20}}
+active_after_reset 0 seconds 18.36
+http 200 {"choices":[{"finish_reason":"length","index":0,"message":{"content":"4","role":"assistant"}}],"created":1797404399,"id":"chatcmpl-neurx-3","model":"neurx-qwen3.6-35b-a3b","object":"chat.completion","usage":{"completion_tokens":1,"prompt_tokens":19,"total_tokens":20}}
+PASS running RST and recovery
+server_exit 0

@@ -1,0 +1,5 @@
+pid 386344 exe /tmp/neurx-v1-task2-1-r2/neurx_serve
+B reset removed, C still queued after half-close
+A 3 C 5
+PASS A and C after B RST
+server_exit 0

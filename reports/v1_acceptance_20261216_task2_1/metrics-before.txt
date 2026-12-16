@@ -1,0 +1,12 @@
+pid 394292 exe /tmp/neurx-v1-task2-1-r2/neurx_serve
+queued_before_disconnect 1
+cancel_metrics {'neurx_requests_total': 2, 'neurx_requests_failed_total': 1, 'neurx_active_requests': 1, 'neurx_queued_requests': 0, 'neurx_prompt_tokens_total': 0, 'neurx_generated_tokens_total': 0, 'neurx_model_load_count': 0}
+queued_three_seconds_after_disconnect 0
+queued_cancel_observation candidate PASS
+active_response 200 {"choices":[{"finish_reason":"length","index":0,"message":{"content":"1","role":"assistant"}}],"created":1797405100,"id":"chatcmpl-neurx-1","model":"neurx-qwen3.6-35b-a3b","object":"chat.completion","usage":{"completion_tokens":1,"prompt_tokens":18,"total_tokens":19}}
+server_exit 0
+Traceback (most recent call last):
+  File "/app/shuwen/neurx/tests/inference_server/cancellation/queue_metrics.py", line 44, in <module>
+    assert snapshot.get('neurx_cancelled_requests_total',0) == 1, 'missing cancelled request counter'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: missing cancelled request counter

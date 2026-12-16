@@ -1,0 +1,1 @@
+usage: neurx_serve --model DIR [--host 127.0.0.1] [--port 8000] [--served-model-name NAME] [--max-concurrency 1]

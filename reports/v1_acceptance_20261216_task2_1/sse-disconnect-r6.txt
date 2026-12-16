@@ -1,0 +1,7 @@
+pid 472964 exe /tmp/neurx-v1-task2-1-r6/neurx_serve
+first_content_received
+active_stopped_seconds 2.07
+recovery 200 4
+cancel_logged True
+PASS SSE disconnect and recovery
+server_exit 0

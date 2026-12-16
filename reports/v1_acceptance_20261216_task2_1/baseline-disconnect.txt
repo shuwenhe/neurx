@@ -1,0 +1,6 @@
+pid 371355 exe /tmp/neurx-v1-acceptance-20261216/neurx_serve
+queued_before_disconnect 1
+queued_three_seconds_after_disconnect 1
+FAIL queued disconnect not cancelled
+active_response 200 {"choices":[{"finish_reason":"length","index":0,"message":{"content":"1, 2, 3, 4, 5, 6, 7,","role":"assistant"}}],"created":1797403918,"id":"chatcmpl-neurx-1","model":"neurx-qwen3.6-35b-a3b","object":"chat.completion","usage":{"completion_tokens":20,"prompt_tokens":18,"total_tokens":38}}
+server_exit 0

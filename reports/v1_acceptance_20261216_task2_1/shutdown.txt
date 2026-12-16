@@ -1,0 +1,17 @@
+pid 471328 exe /tmp/neurx-v1-task2-1-r6/neurx_serve
+queued_response HTTP/1.1 503 Service Unavailable
+Content-Type: application/json
+Content-Length: 107
+Connection: close
+Cache-Control: no-store
+
+{"error":{"code":"server_shutdown","message":"server shutting down","param":null,"type":"server_shutdown"}}
+active_response HTTP/1.1 200 OK
+Content-Type: application/json
+Content-Length: 288
+Connection: close
+Cache-Control: no-store
+
+{"choices":[{"finish_reason":"length","index":0,"message":{"content":"1, 2, 3, 4, 5, 6, 7,","role":"assistant"}}],"created":1797408580,"id":"chatcmpl-neurx-1","model":"neurx-qwen3.6-35b-a3b","object":"chat.completion","usage":{"completion_tokens":20,"prompt_tokens":18,"total_tokens":38}}
+server_exit 0 seconds 33.95
+PASS shutdown with running and queued real requests

@@ -1,0 +1,13 @@
+pid 475566 exe /tmp/neurx-v1-task2-1-r6/neurx_serve
+recovery 200 4
+cancel 202 {"id":"ea991de6b5c9458cb06a98c7bdc9f8b3","status":"cancel_requested"}
+response_seconds 11.14 HTTP/1.1 409 Conflict
+Content-Type: application/json
+Content-Length: 108
+Connection: close
+Cache-Control: no-store
+
+{"error":{"code":"request_cancelled","message":"request cancelled","param":null,"type":"request_cancelled"}}
+recovery 200 4
+PASS explicit running cancellation and recovery
+server_exit 0

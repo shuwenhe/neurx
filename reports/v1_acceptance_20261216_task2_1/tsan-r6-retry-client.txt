@@ -1,0 +1,6 @@
+server_exit 66
+Traceback (most recent call last):
+  File "/app/shuwen/neurx/tests/inference_server/cancellation/queued_rst.py", line 24, in <module>
+    print('pid',p.pid,'exe',os.readlink(f'/proc/{p.pid}/exe'),flush=True)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/proc/477937/exe'

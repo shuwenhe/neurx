@@ -1,0 +1,22 @@
+pid 408709 exe /tmp/neurx-v1-task2-1-r3/neurx_serve
+fd_start_after_warmup 61
+cancelled 10
+cancelled 20
+cancelled 30
+cancelled 40
+cancelled 50
+cancelled 60
+cancelled 70
+cancelled 80
+cancelled 90
+cancelled 100
+active_response HTTP/1.1 200 OK
+Content-Type: application/json
+Content-Length: 332
+Connection: close
+Cache-Control: no-store
+
+{"choices":[{"finish_reason":"length","index":0,"message":{"content":"1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 1","role":"assistant"}}],"created":1797405850,"id":"chatcmpl-neurx-2","model":"neurx-qwen3.6-35b-a3b","object":"chat.completion","usage":{"completion_tokens":64,"prompt_tokens":18,"total_tokens":82}}
+metrics {'neurx_requests_total': 102.0, 'neurx_requests_failed_total': 100.0, 'neurx_cancelled_requests_total': 100.0, 'neurx_queue_wait_seconds_count': 102.0, 'neurx_queue_wait_seconds_sum': 10.0125, 'neurx_queue_wait_seconds_max': 0.100239, 'neurx_queue_wait_seconds_average': 0.0981614, 'neurx_active_requests': 0.0, 'neurx_queued_requests': 0.0, 'neurx_prompt_tokens_total': 36.0, 'neurx_generated_tokens_total': 65.0, 'neurx_model_load_count': 1.0} fd_end 61
+PASS 100 queued explicit cancellations; active real request completed
+server_exit 0

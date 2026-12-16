@@ -1,0 +1,20 @@
+pid 426352 exe /tmp/neurx-v1-task2-1-r4/neurx_serve
+first_token_received
+cancel 202 {"id":"c249e4756d8f42f586f0b81f9ecf81f7","status":"cancel_requested"}
+sse HTTP/1.1 200 OK
+Content-Type: text/event-stream
+Cache-Control: no-cache
+Connection: close
+X-Accel-Buffering: no
+
+data: {"choices":[{"delta":{"role":"assistant"},"finish_reason":null,"index":0}],"created":1797406695,"id":"chatcmpl-neurx-1","model":"neurx-qwen3.6-35b-a3b","object":"chat.completion.chunk"}
+
+data: {"choices":[{"delta":{"content":"Here"},"finish_reason":null,"index":0}],"created":1797406695,"id":"chatcmpl-neurx-1","model":"neurx-qwen3.6-35b-a3b","object":"chat.completion.chunk"}
+
+data: {"error":{"code":"request_cancelled","message":"request cancelled","param":null,"type":"request_cancelled"}}
+
+data: [DONE]
+
+
+PASS explicit SSE cancellation
+server_exit 0

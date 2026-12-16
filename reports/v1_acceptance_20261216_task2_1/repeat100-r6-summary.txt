@@ -1,0 +1,8 @@
+cancel_records 100 unique_ids 100 unique_request_numbers 100
+cancelled_with_one_finish 100
+gpu_memory_mib min 12779 max 14730 last 12795 samples 57
+gpu_util_percent min 73 max 97 last 97 samples 57
+process_rss_kib min 283724 max 298912 last 298884 samples 57
+fd_count min 62 max 63 last 63 samples 57
+threads min 6 max 6 last 6 samples 42
+gpu samples include concurrent TSan test process near start

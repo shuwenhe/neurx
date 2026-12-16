@@ -1,0 +1,7 @@
+pid 418960 exe /tmp/neurx-v1-task2-1-r4/neurx_serve
+100 requests queued before release
+A completed bytes 448
+outcomes {(202, 409): 100} mismatches []
+complete_cancel_log_records 100
+PASS 100 cancellations competing at one dequeue boundary
+server_exit 0

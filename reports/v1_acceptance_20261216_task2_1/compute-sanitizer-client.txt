@@ -1,0 +1,13 @@
+command ['compute-sanitizer', '--tool', 'memcheck', '--error-exitcode', '99', '--log-file', 'reports/v1_acceptance_20261216_task2_1/compute-sanitizer-report.txt', '/tmp/neurx-v1-task2-1-r2/neurx_serve', '--model', '/app/shuwen/model/Qwen3.6-35B-A3B', '--served-model-name', 'neurx-qwen3.6-35b-a3b', '--port', '19004']
+Traceback (most recent call last):
+  File "/app/shuwen/neurx/tests/inference_server/cancellation/compute_sanitizer_real.py", line 11, in <module>
+    if p.poll() is not None: raise RuntimeError(f'compute-sanitizer exited {p.returncode} before readiness')
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: compute-sanitizer exited 13 before readiness
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/app/shuwen/neurx/tests/inference_server/cancellation/compute_sanitizer_real.py", line 23, in <module>
+    os.killpg(p.pid,signal.SIGTERM)
+ProcessLookupError: [Errno 3] No such process

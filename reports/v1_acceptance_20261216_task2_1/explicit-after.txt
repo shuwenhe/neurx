@@ -1,0 +1,18 @@
+pid 399571 exe /tmp/neurx-v1-task2-1-r3/neurx_serve
+cancel_response 202 {"id":"e7f8bf8596a447d8abc163930d5396d0","status":"cancel_requested"}
+cancelled_response HTTP/1.1 409 Conflict
+Content-Type: application/json
+Content-Length: 108
+Connection: close
+Cache-Control: no-store
+
+{"error":{"code":"request_cancelled","message":"request cancelled","param":null,"type":"request_cancelled"}}
+active_response HTTP/1.1 200 OK
+Content-Type: application/json
+Content-Length: 266
+Connection: close
+Cache-Control: no-store
+
+{"choices":[{"finish_reason":"stop","index":0,"message":{"content":"3","role":"assistant"}}],"created":1797405383,"id":"chatcmpl-neurx-1","model":"neurx-qwen3.6-35b-a3b","object":"chat.completion","usage":{"completion_tokens":1,"prompt_tokens":23,"total_tokens":24}}
+PASS explicit queued cancellation with real model
+server_exit 0

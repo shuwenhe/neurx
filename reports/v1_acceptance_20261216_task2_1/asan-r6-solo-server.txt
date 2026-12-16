@@ -1,0 +1,5 @@
+NeurX OpenAI-compatible server listening on http://127.0.0.1:19038
+model=neurx-qwen3.6-35b-a3b native_path=/app/shuwen/model/Qwen3.6-35B-A3B
+request=1 queue_enter_ms=24422302 queue_start_ms=24422302
+request=2 request_id= cancelled reason=socket_error phase=queued cancel_requested_ms=0 cancel_completed_ms=24422506
+request=1 finish_ms=24424247

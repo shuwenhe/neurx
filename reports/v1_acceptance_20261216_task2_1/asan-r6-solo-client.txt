@@ -1,0 +1,11 @@
+pid 469172 exe /tmp/neurx-v1-task2-1-r6-asan/neurx_serve
+queued_before_disconnect 1.0
+active_error <HTTPError 503: 'Service Unavailable'> {"error":{"code":"model_not_ready","message":"model not ready: out of memory","param":null,"type":"model_not_ready"}}
+queued_three_seconds_after_disconnect 0.0
+queued_cancel_observation candidate PASS
+server_exit 0
+Traceback (most recent call last):
+  File "/app/shuwen/neurx/tests/inference_server/cancellation/queued_rst.py", line 42, in <module>
+    assert outcomes and outcomes[0][0] == 200, 'active real-model request failed'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: active real-model request failed

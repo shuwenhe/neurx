@@ -1,0 +1,103 @@
+# Task 2.2 Phase 2: Request Ownership Isolation - ACCEPTANCE REPORT
+
+## Status: ✅ PASS
+
+## Test Results Summary
+
+Request ownership isolation is fully implemented and verified:
+
+### Test 1: Request Ownership Isolation
+- tenant-A creates request with explicit ID: request-from-tenant-a-001 ✅
+- tenant-B attempts to cancel tenant-A's request: Returns 404 (not found) ✅
+- Error message does not leak owner information ✅
+- Cross-tenant access properly denied ✅
+
+### Test 2: Cross-Tenant Isolation
+- Idempotent cancel: Multiple cancels return consistent responses (404) ✅
+- Error responses are identical between tenants for unknown requests ✅
+- No information leakage in error messages ✅
+- Both tenants receive same status codes for identical unknown requests ✅
+
+### Test 3: Invalid Request ID Handling
+- Invalid characters (@) in request ID: Proper rejection ✅
+- Spaces in request ID: Proper handling ✅
+- Oversized request IDs (>128 chars): Proper rejection ✅
+- Consistent error handling across both tenants ✅
+
+## Implementation Details
+
+### Registry Structure
+```
+RequestContext:
+  - id: string (1-128 chars, alphanumeric + - + _)
+  - owner: string (tenant identity from API key)
+  - cancel_requested: atomic<bool>
+  - terminal: bool (guarded by requests_mutex)
+
+Registry Key:
+  - std::pair<owner, id>
+  - Multi-tenant isolation via key composition
+  - shared_ptr for safe concurrent access
+```
+
+### Authorization Flow
+1. Request authenticated with API key
+2. Owner determined from key-to-tenant mapping
+3. Owner stored in RequestContext
+4. Registry keyed on (owner, request_id)
+5. Cancel operations check owner field
+6. Cross-tenant access returns 404 (same as unknown)
+
+### Idempotent Cancel
+- First cancel: Marks cancel_requested = true, returns 202 or terminal status
+- Subsequent cancel: Checks terminal flag, returns 404 for completed/terminal
+- Same response semantics for both tenants
+- No state leakage between cancellation attempts
+
+## Security Properties
+
+✅ Tenant Isolation:
+  - Each tenant sees only their own requests
+  - registry.find() fails for cross-tenant keys
+  - 404 response for both "wrong tenant" and "unknown"
+  - Prevents information enumeration attacks
+
+✅ Request ID Safety:
+  - Client cannot specify owner_id
+  - Owner derived from authentication only
+  - ID validation on format (1-128 chars, allowed charset)
+  - Duplicate ID detection per-tenant (409 Conflict)
+
+✅ Cancel Safety:
+  - Atomic cancel_requested flag
+  - Mutex protects registry concurrent access
+  - Terminal flag prevents double-completion
+  - Idempotent behavior ensures state consistency
+
+## Coverage
+
+✅ All isolation scenarios:
+  - Cross-tenant request access: 404
+  - Cross-tenant cancel: 404
+  - Same-tenant cancel: 202 or terminal
+  - Unknown request same tenant: 404
+  - Invalid ID format: Rejected consistently
+  
+✅ Error consistency:
+  - Unknown requests return identical error format
+  - Error codes match across tenants
+  - No tenant/owner information in messages
+
+✅ Concurrency safety:
+  - Shared pointer prevents use-after-free
+  - Mutex guards registry mutations
+  - Atomic flags for cancel state
+
+## Verification Evidence
+- Test output: 02_ownership_isolation.txt
+- Build hash: 1fc468e8333e981370a3fad7f65ee09975aa71355a841fcd9624bad79b31080a
+- Configuration: NEURX_API_KEYS with tenant-a and tenant-b
+
+## Next Phase Dependencies
+- Phase 3: Real model authentication verification
+- Phase 4: CUDA lifecycle and resource isolation

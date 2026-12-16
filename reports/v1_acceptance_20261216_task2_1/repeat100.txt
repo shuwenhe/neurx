@@ -1,0 +1,25 @@
+pid 428484 exe /tmp/neurx-v1-task2-1-r4/neurx_serve
+warmup_complete fd 61
+rounds 5 elapsed_s 44.9 outcomes {(202, 409): 5} fd 61
+rounds 10 elapsed_s 73.0 outcomes {(202, 409): 10} fd 61
+rounds 15 elapsed_s 101.3 outcomes {(202, 409): 15} fd 61
+rounds 20 elapsed_s 129.7 outcomes {(202, 409): 20} fd 61
+rounds 25 elapsed_s 157.8 outcomes {(202, 409): 25} fd 61
+rounds 30 elapsed_s 186.3 outcomes {(202, 409): 30} fd 61
+rounds 35 elapsed_s 214.4 outcomes {(202, 409): 35} fd 61
+rounds 40 elapsed_s 242.6 outcomes {(202, 409): 40} fd 61
+rounds 45 elapsed_s 270.7 outcomes {(202, 409): 45} fd 61
+rounds 50 elapsed_s 298.7 outcomes {(202, 409): 50} fd 61
+rounds 55 elapsed_s 326.9 outcomes {(202, 409): 55} fd 61
+rounds 60 elapsed_s 354.9 outcomes {(202, 409): 60} fd 61
+rounds 65 elapsed_s 383.2 outcomes {(202, 409): 65} fd 61
+rounds 70 elapsed_s 411.4 outcomes {(202, 409): 70} fd 61
+rounds 75 elapsed_s 439.7 outcomes {(202, 409): 75} fd 61
+rounds 80 elapsed_s 468.1 outcomes {(202, 409): 80} fd 61
+rounds 85 elapsed_s 496.3 outcomes {(202, 409): 85} fd 61
+rounds 90 elapsed_s 524.4 outcomes {(202, 409): 90} fd 61
+rounds 95 elapsed_s 552.6 outcomes {(202, 409): 95} fd 61
+rounds 100 elapsed_s 580.8 outcomes {(202, 409): 100} fd 61
+fd_start 61 fd_end 61 outcomes {(202, 409): 100}
+PASS 100 independent dequeue boundary races
+server_exit 0

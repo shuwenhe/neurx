@@ -1,0 +1,605 @@
+NeurX OpenAI-compatible server listening on http://127.0.0.1:19029
+model=neurx-qwen3.6-35b-a3b native_path=/app/shuwen/model/Qwen3.6-35B-A3B
+request=1 queue_enter_ms=22777132 queue_start_ms=22777132
+request=1 first_token_ready_ms=22803767
+request=1 finish_ms=22803770
+request=2 queue_enter_ms=22804771 queue_start_ms=22804771
+request=2 first_token_ready_ms=22819492
+request=2 finish_ms=22819496
+request=3 queue_enter_ms=22804821 queue_start_ms=22819496
+request=3 request_id=de2368d5415d4852aa4744c269fc641a cancelled reason=explicit cancel_requested_ms=22819497 cancel_completed_ms=22819505
+request=3 finish_ms=22819506
+request=4 queue_enter_ms=22819506 queue_start_ms=22819506
+request=4 first_token_ready_ms=22829366
+request=4 finish_ms=22829369
+request=5 queue_enter_ms=22819507 queue_start_ms=22829369
+request=5 request_id=1388542238fa43ed85397c1217e1b084 cancelled reason=explicit cancel_requested_ms=22829370 cancel_completed_ms=22829378
+request=5 finish_ms=22829378
+request=6 queue_enter_ms=22829378 queue_start_ms=22829378
+request=6 first_token_ready_ms=22835687
+request=6 finish_ms=22835688
+request=7 queue_enter_ms=22829379 queue_start_ms=22835688
+request=7 request_id=8ed1d7a913ef43e58ceda7dedc22ac8b cancelled reason=explicit cancel_requested_ms=22835688 cancel_completed_ms=22835690
+request=7 finish_ms=22835690
+request=8 queue_enter_ms=22835691 queue_start_ms=22835691
+request=8 first_token_ready_ms=22842624
+request=8 finish_ms=22842625
+request=9 queue_enter_ms=22835691 queue_start_ms=22842625
+request=9 request_id=dd30a2933c884aea94f42e04d744bd04 cancelled reason=explicit cancel_requested_ms=22842626 cancel_completed_ms=22842628
+request=9 finish_ms=22842628
+request=10 queue_enter_ms=22842628 queue_start_ms=22842628
+request=10 first_token_ready_ms=22849644
+request=10 finish_ms=22849645
+request=11 queue_enter_ms=22842629 queue_start_ms=22849645
+request=11 request_id=ab7c1711d1ce4c40b82f4987511b0e5b cancelled reason=explicit cancel_requested_ms=22849645 cancel_completed_ms=22849648
+request=11 finish_ms=22849648
+request=12 queue_enter_ms=22849648 queue_start_ms=22849648
+request=12 first_token_ready_ms=22855241
+request=12 finish_ms=22855242
+request=13 queue_enter_ms=22849649 queue_start_ms=22855242
+request=13 request_id=c06e8a34d2514315a4df960a9b60bd1c cancelled reason=explicit cancel_requested_ms=22855242 cancel_completed_ms=22855244
+request=13 finish_ms=22855244
+request=14 queue_enter_ms=22855245 queue_start_ms=22855245
+request=14 first_token_ready_ms=22860829
+request=14 finish_ms=22860830
+request=15 queue_enter_ms=22855245 queue_start_ms=22860830
+request=15 request_id=3e8f35702bb447ec9b5d447cb2a39c92 cancelled reason=explicit cancel_requested_ms=22860830 cancel_completed_ms=22860833
+request=15 finish_ms=22860833
+request=16 queue_enter_ms=22860833 queue_start_ms=22860833
+request=16 first_token_ready_ms=22866500
+request=16 finish_ms=22866501
+request=17 queue_enter_ms=22860833 queue_start_ms=22866501
+request=17 request_id=ac184a5acd654c5ebd514668ab9f1ae9 cancelled reason=explicit cancel_requested_ms=22866502 cancel_completed_ms=22866504
+request=17 finish_ms=22866504
+request=18 queue_enter_ms=22866504 queue_start_ms=22866504
+request=18 first_token_ready_ms=22872169
+request=18 finish_ms=22872170
+request=19 queue_enter_ms=22866504 queue_start_ms=22872170
+request=19 request_id=762ea8c62d314ce8af872452afdb767d cancelled reason=explicit cancel_requested_ms=22872170 cancel_completed_ms=22872173
+request=19 finish_ms=22872173
+request=20 queue_enter_ms=22872173 queue_start_ms=22872173
+request=20 first_token_ready_ms=22877754
+request=20 finish_ms=22877755
+request=21 queue_enter_ms=22872173 queue_start_ms=22877755
+request=21 request_id=c3a631fd9fda4e2d9cd3bb4c52dea3e0 cancelled reason=explicit cancel_requested_ms=22877756 cancel_completed_ms=22877758
+request=21 finish_ms=22877758
+request=22 queue_enter_ms=22877758 queue_start_ms=22877758
+request=22 first_token_ready_ms=22883403
+request=22 finish_ms=22883404
+request=23 queue_enter_ms=22877759 queue_start_ms=22883404
+request=23 request_id=a4837c97fe59481eabb6b097888cf63d cancelled reason=explicit cancel_requested_ms=22883404 cancel_completed_ms=22883406
+request=23 finish_ms=22883406
+request=24 queue_enter_ms=22883407 queue_start_ms=22883407
+request=24 first_token_ready_ms=22889034
+request=24 finish_ms=22889035
+request=25 queue_enter_ms=22883407 queue_start_ms=22889035
+request=25 request_id=b2c6adfa70434b56984e670b121ce9b4 cancelled reason=explicit cancel_requested_ms=22889035 cancel_completed_ms=22889038
+request=25 finish_ms=22889038
+request=26 queue_enter_ms=22889038 queue_start_ms=22889038
+request=26 first_token_ready_ms=22894670
+request=26 finish_ms=22894671
+request=27 queue_enter_ms=22889038 queue_start_ms=22894671
+request=27 request_id=e7433007b2aa407a8bdaa83907dd7721 cancelled reason=explicit cancel_requested_ms=22894672 cancel_completed_ms=22894674
+request=27 finish_ms=22894674
+request=28 queue_enter_ms=22894674 queue_start_ms=22894674
+request=28 first_token_ready_ms=22900301
+request=28 finish_ms=22900302
+request=29 queue_enter_ms=22894674 queue_start_ms=22900302
+request=29 request_id=e0d7b64222dc47cb8458d56c56b66029 cancelled reason=explicit cancel_requested_ms=22900303 cancel_completed_ms=22900305
+request=29 finish_ms=22900305
+request=30 queue_enter_ms=22900305 queue_start_ms=22900305
+request=30 first_token_ready_ms=22906070
+request=30 finish_ms=22906071
+request=31 queue_enter_ms=22900305 queue_start_ms=22906071
+request=31 request_id=19941b518ea54a0faf72f0f0cfca823a cancelled reason=explicit cancel_requested_ms=22906072 cancel_completed_ms=22906074
+request=31 finish_ms=22906074
+request=32 queue_enter_ms=22906074 queue_start_ms=22906074
+request=32 first_token_ready_ms=22911807
+request=32 finish_ms=22911808
+request=33 queue_enter_ms=22906086 queue_start_ms=22911808
+request=33 request_id=b7fa29229c2a4f0c962d4b98d4509182 cancelled reason=explicit cancel_requested_ms=22911808 cancel_completed_ms=22911811
+request=33 finish_ms=22911811
+request=34 queue_enter_ms=22911811 queue_start_ms=22911811
+request=34 first_token_ready_ms=22917512
+request=34 finish_ms=22917513
+request=35 queue_enter_ms=22911811 queue_start_ms=22917513
+request=35 request_id=104f24bc12514a0e8764d3e4e67a32a4 cancelled reason=explicit cancel_requested_ms=22917513 cancel_completed_ms=22917517
+request=35 finish_ms=22917517
+request=36 queue_enter_ms=22917517 queue_start_ms=22917517
+request=36 first_token_ready_ms=22923139
+request=36 finish_ms=22923140
+request=37 queue_enter_ms=22917518 queue_start_ms=22923140
+request=37 request_id=2563e673e25f412b818094feaa3d659a cancelled reason=explicit cancel_requested_ms=22923140 cancel_completed_ms=22923143
+request=37 finish_ms=22923143
+request=38 queue_enter_ms=22923143 queue_start_ms=22923143
+request=38 first_token_ready_ms=22928788
+request=38 finish_ms=22928789
+request=39 queue_enter_ms=22923154 queue_start_ms=22928789
+request=39 request_id=64058bda06d84cab8db83f7385da3622 cancelled reason=explicit cancel_requested_ms=22928789 cancel_completed_ms=22928792
+request=39 finish_ms=22928792
+request=40 queue_enter_ms=22928792 queue_start_ms=22928792
+request=40 first_token_ready_ms=22934441
+request=40 finish_ms=22934442
+request=41 queue_enter_ms=22928792 queue_start_ms=22934442
+request=41 request_id=56f2876ae8ee4f9cab96b5f4d6bbdfc6 cancelled reason=explicit cancel_requested_ms=22934443 cancel_completed_ms=22934445
+request=41 finish_ms=22934445
+request=42 queue_enter_ms=22934445 queue_start_ms=22934445
+request=42 first_token_ready_ms=22940081
+request=42 finish_ms=22940082
+request=43 queue_enter_ms=22934446 queue_start_ms=22940082
+request=43 request_id=8d09ba8185df4340bae426f9ba067114 cancelled reason=explicit cancel_requested_ms=22940082 cancel_completed_ms=22940085
+request=43 finish_ms=22940085
+request=44 queue_enter_ms=22940085 queue_start_ms=22940085
+request=44 first_token_ready_ms=22945647
+request=44 finish_ms=22945648
+request=45 queue_enter_ms=22940085 queue_start_ms=22945648
+request=45 request_id=a336fe4059154b0f9b0a571775dca5eb cancelled reason=explicit cancel_requested_ms=22945648 cancel_completed_ms=22945651
+request=45 finish_ms=22945651
+request=46 queue_enter_ms=22945651 queue_start_ms=22945651
+request=46 first_token_ready_ms=22951286
+request=46 finish_ms=22951286
+request=47 queue_enter_ms=22945651 queue_start_ms=22951287
+request=47 request_id=bb47d89027c54f4da833812e64ef6438 cancelled reason=explicit cancel_requested_ms=22951287 cancel_completed_ms=22951289
+request=47 finish_ms=22951289
+request=48 queue_enter_ms=22951289 queue_start_ms=22951289
+request=48 first_token_ready_ms=22956939
+request=48 finish_ms=22956940
+request=49 queue_enter_ms=22951300 queue_start_ms=22956940
+request=49 request_id=a144a87614ca484f843d2e07eb26afee cancelled reason=explicit cancel_requested_ms=22956941 cancel_completed_ms=22956943
+request=49 finish_ms=22956943
+request=50 queue_enter_ms=22956943 queue_start_ms=22956943
+request=50 first_token_ready_ms=22962592
+request=50 finish_ms=22962593
+request=51 queue_enter_ms=22956944 queue_start_ms=22962593
+request=51 request_id=249714bb249545da992873e91dcc7686 cancelled reason=explicit cancel_requested_ms=22962594 cancel_completed_ms=22962596
+request=51 finish_ms=22962596
+request=52 queue_enter_ms=22962596 queue_start_ms=22962596
+request=52 first_token_ready_ms=22968370
+request=52 finish_ms=22968371
+request=53 queue_enter_ms=22962597 queue_start_ms=22968371
+request=53 request_id=b0e868ee1a25435c91f6340a60b4e15c cancelled reason=explicit cancel_requested_ms=22968371 cancel_completed_ms=22968373
+request=53 finish_ms=22968373
+request=54 queue_enter_ms=22968374 queue_start_ms=22968374
+request=54 first_token_ready_ms=22974089
+request=54 finish_ms=22974090
+request=55 queue_enter_ms=22968374 queue_start_ms=22974090
+request=55 request_id=d718076abe9640579a2e6690d898b039 cancelled reason=explicit cancel_requested_ms=22974091 cancel_completed_ms=22974093
+request=55 finish_ms=22974093
+request=56 queue_enter_ms=22974093 queue_start_ms=22974093
+request=56 first_token_ready_ms=22979748
+request=56 finish_ms=22979749
+request=57 queue_enter_ms=22974094 queue_start_ms=22979749
+request=57 request_id=d52ad3b78ea448338a96cced1435b876 cancelled reason=explicit cancel_requested_ms=22979749 cancel_completed_ms=22979751
+request=57 finish_ms=22979751
+request=58 queue_enter_ms=22979752 queue_start_ms=22979752
+request=58 first_token_ready_ms=22985421
+request=58 finish_ms=22985422
+request=59 queue_enter_ms=22979763 queue_start_ms=22985422
+request=59 request_id=be7c2002528440e5b8ad5ad7d71ff3de cancelled reason=explicit cancel_requested_ms=22985423 cancel_completed_ms=22985425
+request=59 finish_ms=22985425
+request=60 queue_enter_ms=22985425 queue_start_ms=22985425
+request=60 first_token_ready_ms=22991077
+request=60 finish_ms=22991078
+request=61 queue_enter_ms=22985425 queue_start_ms=22991078
+request=61 request_id=8e79613bf2184676a2bd07b9b1d294f1 cancelled reason=explicit cancel_requested_ms=22991078 cancel_completed_ms=22991080
+request=61 finish_ms=22991080
+request=62 queue_enter_ms=22991081 queue_start_ms=22991081
+request=62 first_token_ready_ms=22996672
+request=62 finish_ms=22996673
+request=63 queue_enter_ms=22991081 queue_start_ms=22996673
+request=63 request_id=35cc2e0fa8d1440ea368d3831f16a360 cancelled reason=explicit cancel_requested_ms=22996673 cancel_completed_ms=22996675
+request=63 finish_ms=22996675
+request=64 queue_enter_ms=22996676 queue_start_ms=22996676
+request=64 first_token_ready_ms=23002254
+request=64 finish_ms=23002255
+request=65 queue_enter_ms=22996686 queue_start_ms=23002255
+request=65 request_id=3fa934dfe7aa44608f456983d6ae6388 cancelled reason=explicit cancel_requested_ms=23002256 cancel_completed_ms=23002258
+request=65 finish_ms=23002258
+request=66 queue_enter_ms=23002258 queue_start_ms=23002258
+request=66 first_token_ready_ms=23007907
+request=66 finish_ms=23007908
+request=67 queue_enter_ms=23002259 queue_start_ms=23007908
+request=67 request_id=2faf29faf5a14b0795c170819f996abb cancelled reason=explicit cancel_requested_ms=23007908 cancel_completed_ms=23007910
+request=67 finish_ms=23007911
+request=68 queue_enter_ms=23007911 queue_start_ms=23007911
+request=68 first_token_ready_ms=23013513
+request=68 finish_ms=23013514
+request=69 queue_enter_ms=23007911 queue_start_ms=23013514
+request=69 request_id=b8026b5395034b698296004824809b57 cancelled reason=explicit cancel_requested_ms=23013514 cancel_completed_ms=23013516
+request=69 finish_ms=23013516
+request=70 queue_enter_ms=23013516 queue_start_ms=23013516
+request=70 first_token_ready_ms=23019190
+request=70 finish_ms=23019190
+request=71 queue_enter_ms=23013517 queue_start_ms=23019191
+request=71 request_id=5342500e61aa49e5bad41c27d494fb11 cancelled reason=explicit cancel_requested_ms=23019191 cancel_completed_ms=23019193
+request=71 finish_ms=23019193
+request=72 queue_enter_ms=23019193 queue_start_ms=23019193
+request=72 first_token_ready_ms=23024836
+request=72 finish_ms=23024837
+request=73 queue_enter_ms=23019194 queue_start_ms=23024837
+request=73 request_id=17d90a8490594324906c31c95a2f3d4a cancelled reason=explicit cancel_requested_ms=23024837 cancel_completed_ms=23024839
+request=73 finish_ms=23024839
+request=74 queue_enter_ms=23024840 queue_start_ms=23024840
+request=74 first_token_ready_ms=23030509
+request=74 finish_ms=23030510
+request=75 queue_enter_ms=23024840 queue_start_ms=23030510
+request=75 request_id=640c8a333c074a808b0c2ef052697625 cancelled reason=explicit cancel_requested_ms=23030510 cancel_completed_ms=23030513
+request=75 finish_ms=23030513
+request=76 queue_enter_ms=23030513 queue_start_ms=23030513
+request=76 first_token_ready_ms=23036163
+request=76 finish_ms=23036164
+request=77 queue_enter_ms=23030524 queue_start_ms=23036164
+request=77 request_id=5f8554f040194f989c2c7e2a1078a550 cancelled reason=explicit cancel_requested_ms=23036164 cancel_completed_ms=23036167
+request=77 finish_ms=23036167
+request=78 queue_enter_ms=23036167 queue_start_ms=23036167
+request=78 first_token_ready_ms=23041825
+request=78 finish_ms=23041826
+request=79 queue_enter_ms=23036178 queue_start_ms=23041826
+request=79 request_id=e40ced25f756482e8fc72b149c201772 cancelled reason=explicit cancel_requested_ms=23041826 cancel_completed_ms=23041828
+request=79 finish_ms=23041828
+request=80 queue_enter_ms=23041829 queue_start_ms=23041829
+request=80 first_token_ready_ms=23047409
+request=80 finish_ms=23047409
+request=81 queue_enter_ms=23041829 queue_start_ms=23047410
+request=81 request_id=3676d5a101a14900b4198528f53f43ab cancelled reason=explicit cancel_requested_ms=23047410 cancel_completed_ms=23047412
+request=81 finish_ms=23047412
+request=82 queue_enter_ms=23047413 queue_start_ms=23047413
+request=82 first_token_ready_ms=23052977
+request=82 finish_ms=23052977
+request=83 queue_enter_ms=23047413 queue_start_ms=23052977
+request=83 request_id=ec2a8336ce19471db11852554d86dcb4 cancelled reason=explicit cancel_requested_ms=23052978 cancel_completed_ms=23052980
+request=83 finish_ms=23052980
+request=84 queue_enter_ms=23052980 queue_start_ms=23052980
+request=84 first_token_ready_ms=23058625
+request=84 finish_ms=23058626
+request=85 queue_enter_ms=23052981 queue_start_ms=23058626
+request=85 request_id=7f034ea6ff9c4c7295f9f5fee250c8bf cancelled reason=explicit cancel_requested_ms=23058626 cancel_completed_ms=23058628
+request=85 finish_ms=23058629
+request=86 queue_enter_ms=23058629 queue_start_ms=23058629
+request=86 first_token_ready_ms=23064202
+request=86 finish_ms=23064202
+request=87 queue_enter_ms=23058629 queue_start_ms=23064203
+request=87 request_id=0ce267fdb92340c1b89039bcfa5a5e57 cancelled reason=explicit cancel_requested_ms=23064203 cancel_completed_ms=23064205
+request=87 finish_ms=23064205
+request=88 queue_enter_ms=23064206 queue_start_ms=23064206
+request=88 first_token_ready_ms=23069807
+request=88 finish_ms=23069808
+request=89 queue_enter_ms=23064206 queue_start_ms=23069808
+request=89 request_id=90bb57b8696f45e49c9b67e07f488e09 cancelled reason=explicit cancel_requested_ms=23069808 cancel_completed_ms=23069810
+request=89 finish_ms=23069810
+request=90 queue_enter_ms=23069811 queue_start_ms=23069811
+request=90 first_token_ready_ms=23075427
+request=90 finish_ms=23075428
+request=91 queue_enter_ms=23069811 queue_start_ms=23075428
+request=91 request_id=baae860dcdd24cc999b6742fee86296c cancelled reason=explicit cancel_requested_ms=23075428 cancel_completed_ms=23075431
+request=91 finish_ms=23075431
+request=92 queue_enter_ms=23075431 queue_start_ms=23075431
+request=92 first_token_ready_ms=23081009
+request=92 finish_ms=23081010
+request=93 queue_enter_ms=23075432 queue_start_ms=23081010
+request=93 request_id=565e25a362904e93a3196e38124ced72 cancelled reason=explicit cancel_requested_ms=23081010 cancel_completed_ms=23081012
+request=93 finish_ms=23081012
+request=94 queue_enter_ms=23081013 queue_start_ms=23081013
+request=94 first_token_ready_ms=23086638
+request=94 finish_ms=23086639
+request=95 queue_enter_ms=23081013 queue_start_ms=23086639
+request=95 request_id=dbc01433ca5e480591571b25de6d8edf cancelled reason=explicit cancel_requested_ms=23086639 cancel_completed_ms=23086641
+request=95 finish_ms=23086641
+request=96 queue_enter_ms=23086642 queue_start_ms=23086642
+request=96 first_token_ready_ms=23092224
+request=96 finish_ms=23092225
+request=97 queue_enter_ms=23086642 queue_start_ms=23092225
+request=97 request_id=8a3d40ec2b174f7a9e4256f0ef326bcc cancelled reason=explicit cancel_requested_ms=23092226 cancel_completed_ms=23092228
+request=97 finish_ms=23092228
+request=98 queue_enter_ms=23092228 queue_start_ms=23092228
+request=98 first_token_ready_ms=23097883
+request=98 finish_ms=23097884
+request=99 queue_enter_ms=23092239 queue_start_ms=23097884
+request=99 request_id=05916299af904c76aa87456f94649d26 cancelled reason=explicit cancel_requested_ms=23097884 cancel_completed_ms=23097886
+request=99 finish_ms=23097887
+request=100 queue_enter_ms=23097887 queue_start_ms=23097887
+request=100 first_token_ready_ms=23103475
+request=100 finish_ms=23103476
+request=101 queue_enter_ms=23097887 queue_start_ms=23103476
+request=101 request_id=c69733f1805145d28aaf7e0b67d7306c cancelled reason=explicit cancel_requested_ms=23103476 cancel_completed_ms=23103478
+request=101 finish_ms=23103478
+request=102 queue_enter_ms=23103479 queue_start_ms=23103479
+request=102 first_token_ready_ms=23109130
+request=102 finish_ms=23109131
+request=103 queue_enter_ms=23103479 queue_start_ms=23109131
+request=103 request_id=51a03b6583724ea9914e3b0d725401fd cancelled reason=explicit cancel_requested_ms=23109132 cancel_completed_ms=23109134
+request=103 finish_ms=23109134
+request=104 queue_enter_ms=23109134 queue_start_ms=23109134
+request=104 first_token_ready_ms=23114777
+request=104 finish_ms=23114777
+request=105 queue_enter_ms=23109135 queue_start_ms=23114778
+request=105 request_id=4a93f5f96bae4234bf9f4132b2d93e92 cancelled reason=explicit cancel_requested_ms=23114778 cancel_completed_ms=23114780
+request=105 finish_ms=23114780
+request=106 queue_enter_ms=23114780 queue_start_ms=23114780
+request=106 first_token_ready_ms=23120444
+request=106 finish_ms=23120445
+request=107 queue_enter_ms=23114781 queue_start_ms=23120445
+request=107 request_id=2aee9d04af6a415ebd0c7966e3a7627f cancelled reason=explicit cancel_requested_ms=23120445 cancel_completed_ms=23120448
+request=107 finish_ms=23120448
+request=108 queue_enter_ms=23120448 queue_start_ms=23120448
+request=108 first_token_ready_ms=23126094
+request=108 finish_ms=23126095
+request=109 queue_enter_ms=23120448 queue_start_ms=23126095
+request=109 request_id=10d5d89c127844359ff6a1dc04cbfef9 cancelled reason=explicit cancel_requested_ms=23126096 cancel_completed_ms=23126098
+request=109 finish_ms=23126098
+request=110 queue_enter_ms=23126098 queue_start_ms=23126098
+request=110 first_token_ready_ms=23131695
+request=110 finish_ms=23131695
+request=111 queue_enter_ms=23126099 queue_start_ms=23131695
+request=111 request_id=fa3f2c84a4574fa09082974a5f57d798 cancelled reason=explicit cancel_requested_ms=23131696 cancel_completed_ms=23131698
+request=111 finish_ms=23131699
+request=112 queue_enter_ms=23131699 queue_start_ms=23131699
+request=112 first_token_ready_ms=23137320
+request=112 finish_ms=23137321
+request=113 queue_enter_ms=23131699 queue_start_ms=23137321
+request=113 request_id=e624687d55df40498c746fd08d9c0e48 cancelled reason=explicit cancel_requested_ms=23137321 cancel_completed_ms=23137323
+request=113 finish_ms=23137323
+request=114 queue_enter_ms=23137323 queue_start_ms=23137323
+request=114 first_token_ready_ms=23142922
+request=114 finish_ms=23142923
+request=115 queue_enter_ms=23137324 queue_start_ms=23142923
+request=115 request_id=81e0ab0cf767459cb6745eda319d2e24 cancelled reason=explicit cancel_requested_ms=23142923 cancel_completed_ms=23142926
+request=115 finish_ms=23142926
+request=116 queue_enter_ms=23142926 queue_start_ms=23142926
+request=116 first_token_ready_ms=23148510
+request=116 finish_ms=23148511
+request=117 queue_enter_ms=23142926 queue_start_ms=23148511
+request=117 request_id=48b2c4693fe44c89af8a9efad98a29ea cancelled reason=explicit cancel_requested_ms=23148511 cancel_completed_ms=23148513
+request=117 finish_ms=23148513
+request=118 queue_enter_ms=23148514 queue_start_ms=23148514
+request=118 first_token_ready_ms=23154122
+request=118 finish_ms=23154123
+request=119 queue_enter_ms=23148514 queue_start_ms=23154123
+request=119 request_id=7408a3887cfa45a6bb14b17918b0d5c7 cancelled reason=explicit cancel_requested_ms=23154123 cancel_completed_ms=23154126
+request=119 finish_ms=23154126
+request=120 queue_enter_ms=23154126 queue_start_ms=23154126
+request=120 first_token_ready_ms=23159706
+request=120 finish_ms=23159706
+request=121 queue_enter_ms=23154126 queue_start_ms=23159707
+request=121 request_id=95594ed244f046f18a0d940de643a03b cancelled reason=explicit cancel_requested_ms=23159707 cancel_completed_ms=23159709
+request=121 finish_ms=23159709
+request=122 queue_enter_ms=23159710 queue_start_ms=23159710
+request=122 first_token_ready_ms=23165289
+request=122 finish_ms=23165290
+request=123 queue_enter_ms=23159710 queue_start_ms=23165290
+request=123 request_id=a2fda5c751974deaa99abacc41823e88 cancelled reason=explicit cancel_requested_ms=23165290 cancel_completed_ms=23165292
+request=123 finish_ms=23165292
+request=124 queue_enter_ms=23165292 queue_start_ms=23165292
+request=124 first_token_ready_ms=23170885
+request=124 finish_ms=23170886
+request=125 queue_enter_ms=23165293 queue_start_ms=23170887
+request=125 request_id=f77b4a70f36c4399840e855b0b6067e4 cancelled reason=explicit cancel_requested_ms=23170887 cancel_completed_ms=23170887
+request=125 finish_ms=23170887
+request=126 queue_enter_ms=23170887 queue_start_ms=23170887
+request=126 first_token_ready_ms=23176581
+request=126 finish_ms=23176582
+request=127 queue_enter_ms=23170898 queue_start_ms=23176582
+request=127 request_id=e1589a67691e4ace805e9d33a5f800ad cancelled reason=explicit cancel_requested_ms=23176583 cancel_completed_ms=23176585
+request=127 finish_ms=23176585
+request=128 queue_enter_ms=23176586 queue_start_ms=23176586
+request=128 first_token_ready_ms=23182302
+request=128 finish_ms=23182303
+request=129 queue_enter_ms=23176586 queue_start_ms=23182303
+request=129 request_id=1ef6d963cb2946a88213c02051a261fe cancelled reason=explicit cancel_requested_ms=23182304 cancel_completed_ms=23182306
+request=129 finish_ms=23182306
+request=130 queue_enter_ms=23182306 queue_start_ms=23182306
+request=130 first_token_ready_ms=23187985
+request=130 finish_ms=23187985
+request=131 queue_enter_ms=23182307 queue_start_ms=23187985
+request=131 request_id=7ef35eec084546f2854f4c16cfd0527a cancelled reason=explicit cancel_requested_ms=23187986 cancel_completed_ms=23187988
+request=131 finish_ms=23187988
+request=132 queue_enter_ms=23187988 queue_start_ms=23187988
+request=132 first_token_ready_ms=23193713
+request=132 finish_ms=23193714
+request=133 queue_enter_ms=23187989 queue_start_ms=23193714
+request=133 request_id=eb2b3a0f0f0d40efabb3a5d440679642 cancelled reason=explicit cancel_requested_ms=23193715 cancel_completed_ms=23193717
+request=133 finish_ms=23193717
+request=134 queue_enter_ms=23193717 queue_start_ms=23193717
+request=134 first_token_ready_ms=23199304
+request=134 finish_ms=23199304
+request=135 queue_enter_ms=23193717 queue_start_ms=23199305
+request=135 request_id=889a8acca3eb4c38a616bee001cbaa41 cancelled reason=explicit cancel_requested_ms=23199305 cancel_completed_ms=23199307
+request=135 finish_ms=23199307
+request=136 queue_enter_ms=23199307 queue_start_ms=23199307
+request=136 first_token_ready_ms=23204915
+request=136 finish_ms=23204916
+request=137 queue_enter_ms=23199308 queue_start_ms=23204916
+request=137 request_id=e070cc3ccf094db59912979acaece971 cancelled reason=explicit cancel_requested_ms=23204916 cancel_completed_ms=23204919
+request=137 finish_ms=23204919
+request=138 queue_enter_ms=23204920 queue_start_ms=23204920
+request=138 first_token_ready_ms=23210550
+request=138 finish_ms=23210551
+request=139 queue_enter_ms=23204920 queue_start_ms=23210551
+request=139 request_id=cfad6d3c5f4c4d46982772b53715f2a4 cancelled reason=explicit cancel_requested_ms=23210551 cancel_completed_ms=23210553
+request=139 finish_ms=23210553
+request=140 queue_enter_ms=23210554 queue_start_ms=23210554
+request=140 first_token_ready_ms=23216207
+request=140 finish_ms=23216208
+request=141 queue_enter_ms=23210565 queue_start_ms=23216208
+request=141 request_id=1044814bc6e34bdd98433de3836e3311 cancelled reason=explicit cancel_requested_ms=23216208 cancel_completed_ms=23216211
+request=141 finish_ms=23216211
+request=142 queue_enter_ms=23216211 queue_start_ms=23216211
+request=142 first_token_ready_ms=23221879
+request=142 finish_ms=23221880
+request=143 queue_enter_ms=23216211 queue_start_ms=23221880
+request=143 request_id=42784adc56764d92b2104c1a021fa5ca cancelled reason=explicit cancel_requested_ms=23221880 cancel_completed_ms=23221882
+request=143 finish_ms=23221882
+request=144 queue_enter_ms=23221883 queue_start_ms=23221883
+request=144 first_token_ready_ms=23227540
+request=144 finish_ms=23227541
+request=145 queue_enter_ms=23221894 queue_start_ms=23227541
+request=145 request_id=4d5ba737812e4289a58ad095e59b752b cancelled reason=explicit cancel_requested_ms=23227542 cancel_completed_ms=23227544
+request=145 finish_ms=23227544
+request=146 queue_enter_ms=23227544 queue_start_ms=23227544
+request=146 first_token_ready_ms=23233271
+request=146 finish_ms=23233272
+request=147 queue_enter_ms=23227545 queue_start_ms=23233272
+request=147 request_id=2b580b0fe5864caea3b00025d1281a54 cancelled reason=explicit cancel_requested_ms=23233272 cancel_completed_ms=23233275
+request=147 finish_ms=23233275
+request=148 queue_enter_ms=23233275 queue_start_ms=23233275
+request=148 first_token_ready_ms=23238914
+request=148 finish_ms=23238915
+request=149 queue_enter_ms=23233275 queue_start_ms=23238915
+request=149 request_id=89abf5c503d344c6aa2aaae1d8304ccb cancelled reason=explicit cancel_requested_ms=23238915 cancel_completed_ms=23238917
+request=149 finish_ms=23238917
+request=150 queue_enter_ms=23238918 queue_start_ms=23238918
+request=150 first_token_ready_ms=23244503
+request=150 finish_ms=23244504
+request=151 queue_enter_ms=23238918 queue_start_ms=23244504
+request=151 request_id=478be18274b64309b574617c20c3b872 cancelled reason=explicit cancel_requested_ms=23244504 cancel_completed_ms=23244507
+request=151 finish_ms=23244507
+request=152 queue_enter_ms=23244507 queue_start_ms=23244507
+request=152 first_token_ready_ms=23250128
+request=152 finish_ms=23250128
+request=153 queue_enter_ms=23244507 queue_start_ms=23250129
+request=153 request_id=764519bfc2b64445894dd81a39a64352 cancelled reason=explicit cancel_requested_ms=23250129 cancel_completed_ms=23250131
+request=153 finish_ms=23250131
+request=154 queue_enter_ms=23250131 queue_start_ms=23250131
+request=154 first_token_ready_ms=23255793
+request=154 finish_ms=23255794
+request=155 queue_enter_ms=23250132 queue_start_ms=23255794
+request=155 request_id=dab6866c046a44499a1459ae17905b6d cancelled reason=explicit cancel_requested_ms=23255795 cancel_completed_ms=23255797
+request=155 finish_ms=23255797
+request=156 queue_enter_ms=23255797 queue_start_ms=23255797
+request=156 first_token_ready_ms=23261498
+request=156 finish_ms=23261499
+request=157 queue_enter_ms=23255797 queue_start_ms=23261499
+request=157 request_id=fcbbe0b0d182483abb6755ebff3ae30c cancelled reason=explicit cancel_requested_ms=23261499 cancel_completed_ms=23261502
+request=157 finish_ms=23261502
+request=158 queue_enter_ms=23261502 queue_start_ms=23261502
+request=158 first_token_ready_ms=23267075
+request=158 finish_ms=23267076
+request=159 queue_enter_ms=23261503 queue_start_ms=23267076
+request=159 request_id=1ca873e873134f49bdea6dcabfc8bcbc cancelled reason=explicit cancel_requested_ms=23267077 cancel_completed_ms=23267079
+request=159 finish_ms=23267079
+request=160 queue_enter_ms=23267079 queue_start_ms=23267079
+request=160 first_token_ready_ms=23272844
+request=160 finish_ms=23272845
+request=161 queue_enter_ms=23267080 queue_start_ms=23272845
+request=161 request_id=79df6811ccbd40feae9727a4e90c997b cancelled reason=explicit cancel_requested_ms=23272845 cancel_completed_ms=23272847
+request=161 finish_ms=23272847
+request=162 queue_enter_ms=23272848 queue_start_ms=23272848
+request=162 first_token_ready_ms=23278507
+request=162 finish_ms=23278508
+request=163 queue_enter_ms=23272848 queue_start_ms=23278508
+request=163 request_id=c67e279a720c42f5885d772a03b7c6fd cancelled reason=explicit cancel_requested_ms=23278508 cancel_completed_ms=23278510
+request=163 finish_ms=23278510
+request=164 queue_enter_ms=23278510 queue_start_ms=23278510
+request=164 first_token_ready_ms=23284168
+request=164 finish_ms=23284169
+request=165 queue_enter_ms=23278511 queue_start_ms=23284169
+request=165 request_id=c548f2cb106d4b478dfc723557ec1460 cancelled reason=explicit cancel_requested_ms=23284169 cancel_completed_ms=23284171
+request=165 finish_ms=23284171
+request=166 queue_enter_ms=23284172 queue_start_ms=23284172
+request=166 first_token_ready_ms=23289767
+request=166 finish_ms=23289768
+request=167 queue_enter_ms=23284172 queue_start_ms=23289768
+request=167 request_id=e38b64a3e1c946a7860eadb58e115fdf cancelled reason=explicit cancel_requested_ms=23289768 cancel_completed_ms=23289768
+request=167 finish_ms=23289768
+request=168 queue_enter_ms=23289769 queue_start_ms=23289769
+request=168 first_token_ready_ms=23295374
+request=168 finish_ms=23295375
+request=169 queue_enter_ms=23289769 queue_start_ms=23295375
+request=169 request_id=d40f8838065d442da646dee085d9fc7e cancelled reason=explicit cancel_requested_ms=23295376 cancel_completed_ms=23295378
+request=169 finish_ms=23295378
+request=170 queue_enter_ms=23295378 queue_start_ms=23295378
+request=170 first_token_ready_ms=23301032
+request=170 finish_ms=23301033
+request=171 queue_enter_ms=23295379 queue_start_ms=23301033
+request=171 request_id=99380d0fea03405aa4ef340f74cd2317 cancelled reason=explicit cancel_requested_ms=23301033 cancel_completed_ms=23301036
+request=171 finish_ms=23301036
+request=172 queue_enter_ms=23301036 queue_start_ms=23301036
+request=172 first_token_ready_ms=23306625
+request=172 finish_ms=23306626
+request=173 queue_enter_ms=23301037 queue_start_ms=23306626
+request=173 request_id=a546b2b115c34a089ac2b4956a84cbaf cancelled reason=explicit cancel_requested_ms=23306626 cancel_completed_ms=23306628
+request=173 finish_ms=23306628
+request=174 queue_enter_ms=23306628 queue_start_ms=23306628
+request=174 first_token_ready_ms=23312263
+request=174 finish_ms=23312264
+request=175 queue_enter_ms=23306629 queue_start_ms=23312264
+request=175 request_id=ec8882b10d6642108956c1ce10fa7d12 cancelled reason=explicit cancel_requested_ms=23312265 cancel_completed_ms=23312267
+request=175 finish_ms=23312267
+request=176 queue_enter_ms=23312267 queue_start_ms=23312267
+request=176 first_token_ready_ms=23317934
+request=176 finish_ms=23317935
+request=177 queue_enter_ms=23312268 queue_start_ms=23317935
+request=177 request_id=ee4d56231f4b4576ac2e96b0b0d9edd2 cancelled reason=explicit cancel_requested_ms=23317935 cancel_completed_ms=23317938
+request=177 finish_ms=23317938
+request=178 queue_enter_ms=23317939 queue_start_ms=23317939
+request=178 first_token_ready_ms=23323526
+request=178 finish_ms=23323527
+request=179 queue_enter_ms=23317939 queue_start_ms=23323527
+request=179 request_id=0a77d88df1c349bea2d58093fb0f176e cancelled reason=explicit cancel_requested_ms=23323527 cancel_completed_ms=23323529
+request=179 finish_ms=23323529
+request=180 queue_enter_ms=23323530 queue_start_ms=23323530
+request=180 first_token_ready_ms=23329127
+request=180 finish_ms=23329128
+request=181 queue_enter_ms=23323530 queue_start_ms=23329128
+request=181 request_id=659de70d9adc4441b6468ad4a2a7276d cancelled reason=explicit cancel_requested_ms=23329129 cancel_completed_ms=23329131
+request=181 finish_ms=23329131
+request=182 queue_enter_ms=23329131 queue_start_ms=23329131
+request=182 first_token_ready_ms=23334773
+request=182 finish_ms=23334774
+request=183 queue_enter_ms=23329132 queue_start_ms=23334774
+request=183 request_id=0bcc2d52a953444ba229a3dc511d973c cancelled reason=explicit cancel_requested_ms=23334774 cancel_completed_ms=23334776
+request=183 finish_ms=23334776
+request=184 queue_enter_ms=23334777 queue_start_ms=23334777
+request=184 first_token_ready_ms=23340467
+request=184 finish_ms=23340468
+request=185 queue_enter_ms=23334777 queue_start_ms=23340468
+request=185 request_id=125bc39129434eb5aa6afa03c6b59e7c cancelled reason=explicit cancel_requested_ms=23340468 cancel_completed_ms=23340471
+request=185 finish_ms=23340471
+request=186 queue_enter_ms=23340471 queue_start_ms=23340471
+request=186 first_token_ready_ms=23346066
+request=186 finish_ms=23346067
+request=187 queue_enter_ms=23340471 queue_start_ms=23346067
+request=187 request_id=21e3453bb0e1402bbb46e422b7fee24c cancelled reason=explicit cancel_requested_ms=23346068 cancel_completed_ms=23346070
+request=187 finish_ms=23346070
+request=188 queue_enter_ms=23346070 queue_start_ms=23346070
+request=188 first_token_ready_ms=23351714
+request=188 finish_ms=23351714
+request=189 queue_enter_ms=23346071 queue_start_ms=23351715
+request=189 request_id=72fba64411cd4209b5056da32a8482d6 cancelled reason=explicit cancel_requested_ms=23351715 cancel_completed_ms=23351717
+request=189 finish_ms=23351717
+request=190 queue_enter_ms=23351717 queue_start_ms=23351717
+request=190 first_token_ready_ms=23357376
+request=190 finish_ms=23357377
+request=191 queue_enter_ms=23351718 queue_start_ms=23357377
+request=191 request_id=c3a5bff6e5134342825a5abde7de3d0a cancelled reason=explicit cancel_requested_ms=23357377 cancel_completed_ms=23357379
+request=191 finish_ms=23357379
+request=192 queue_enter_ms=23357380 queue_start_ms=23357380
+request=192 first_token_ready_ms=23362959
+request=192 finish_ms=23362960
+request=193 queue_enter_ms=23357380 queue_start_ms=23362960
+request=193 request_id=31e782c74af54b2cb62231011a102035 cancelled reason=explicit cancel_requested_ms=23362960 cancel_completed_ms=23362962
+request=193 finish_ms=23362962
+request=194 queue_enter_ms=23362963 queue_start_ms=23362963
+request=194 first_token_ready_ms=23368559
+request=194 finish_ms=23368560
+request=195 queue_enter_ms=23362963 queue_start_ms=23368560
+request=195 request_id=dd1725469acd4d84aa371594b2f42029 cancelled reason=explicit cancel_requested_ms=23368561 cancel_completed_ms=23368563
+request=195 finish_ms=23368563
+request=196 queue_enter_ms=23368563 queue_start_ms=23368563
+request=196 first_token_ready_ms=23374272
+request=196 finish_ms=23374276
+request=197 queue_enter_ms=23368563 queue_start_ms=23374276
+request=197 request_id=ba692b303f1f4b8fb63df963e5f111a8 cancelled reason=explicit cancel_requested_ms=23374277 cancel_completed_ms=23374287
+request=197 finish_ms=23374287
+request=198 queue_enter_ms=23374288 queue_start_ms=23374288
+request=198 first_token_ready_ms=23379900
+request=198 finish_ms=23379901
+request=199 queue_enter_ms=23374290 queue_start_ms=23379901
+request=199 request_id=9ac3ad2cd19e45959cffe93f92707978 cancelled reason=explicit cancel_requested_ms=23379901 cancel_completed_ms=23379904
+request=199 finish_ms=23379904
+request=200 queue_enter_ms=23379904 queue_start_ms=23379904
+request=200 first_token_ready_ms=23385562
+request=200 finish_ms=23385563
+request=201 queue_enter_ms=23379905 queue_start_ms=23385563
+request=201 request_id=79c1964c5533480db7361f8e92f041e5 cancelled reason=explicit cancel_requested_ms=23385564 cancel_completed_ms=23385566
+request=201 finish_ms=23385566

@@ -5,8 +5,12 @@
 #include "../../../src/runtime/model/bpe_tokenizer.h"
 #include "../../../src/runtime/model/qwen35_native_image.h"
 #include <nlohmann/json.hpp>
+#include <openssl/crypto.h>
 
+#include <algorithm>
 #include <atomic>
+#include <cctype>
+#include <cerrno>
 #include <chrono>
 #include <csignal>
 #include <cstdint>
@@ -14,12 +18,15 @@
 #include <cstring>
 #include <fstream>
 #include <iostream>
+#include <map>
+#include <memory>
 #include <mutex>
 #include <optional>
 #include <set>
 #include <sstream>
 #include <string>
 #include <thread>
+#include <utility>
 #include <vector>
 #include <cstdio>
 #include <unistd.h>
@@ -30,6 +37,13 @@ using neurx::runtime::model::bpe_tokenizer;
 
 namespace {
 std::atomic<bool> g_running{true};
+std::mutex g_log_mutex;
+template <typename... Args> void request_log(Args&&... args) {
+  std::ostringstream line;
+  (line << ... << std::forward<Args>(args));
+  std::lock_guard<std::mutex> lock(g_log_mutex);
+  std::cerr << line.str() << '\n';
+}
 
 struct Config {
   std::string host = "127.0.0.1";
@@ -40,12 +54,17 @@ struct Config {
   int max_concurrency = 1;
   int queue_capacity = 32;
   int queue_timeout_ms = 600000;
+  std::map<std::string, std::string> api_keys; // server-side identity -> secret
 };
 
 struct Metrics {
   std::mutex mutex;
   uint64_t requests_total = 0;
   uint64_t requests_failed = 0;
+  uint64_t requests_cancelled = 0;
+  uint64_t queue_wait_count = 0;
+  uint64_t queue_wait_ns_sum = 0;
+  uint64_t queue_wait_ns_max = 0;
   uint64_t active_requests = 0;
   uint64_t queued_requests = 0;
   uint64_t prompt_tokens = 0;
@@ -91,6 +110,24 @@ Config parse_args(int argc, char** argv) {
       std::exit(0);
     } else throw std::invalid_argument("unknown argument: " + arg);
   }
+  const char* single_key = std::getenv("NEURX_API_KEY");
+  const char* keys_json = std::getenv("NEURX_API_KEYS");
+  if (single_key && *single_key) config.api_keys.emplace("default", single_key);
+  if (keys_json && *keys_json) {
+    try {
+      auto keys = json::parse(keys_json);
+      if (!keys.is_object() || keys.empty()) throw std::invalid_argument("invalid keys");
+      for (auto it = keys.begin(); it != keys.end(); ++it) {
+        if (it.key().empty() || !it.value().is_string() || it.value().get<std::string>().empty() ||
+            !config.api_keys.emplace(it.key(), it.value().get<std::string>()).second)
+          throw std::invalid_argument("invalid keys");
+      }
+    } catch (...) { throw std::invalid_argument("invalid NEURX_API_KEYS configuration"); }
+  }
+  if (config.api_keys.empty()) throw std::invalid_argument("NEURX_API_KEY or NEURX_API_KEYS must be configured");
+  for (auto a = config.api_keys.begin(); a != config.api_keys.end(); ++a)
+    for (auto b = std::next(a); b != config.api_keys.end(); ++b)
+      if (a->second == b->second) throw std::invalid_argument("duplicate API keys are not permitted");
   if (config.model.empty()) throw std::invalid_argument("missing --model");
   if (config.max_concurrency != 1) throw std::invalid_argument("only --max-concurrency 1 is supported");
   return config;
@@ -178,10 +215,49 @@ bool parse_request(const std::string& request, std::string& method,
   return true;
 }
 
+struct RequestContext {
+  std::string id;
+  std::string owner;
+  std::atomic<bool> cancel_requested{false};
+  std::atomic<int64_t> cancel_requested_ms{0};
+  bool terminal = false;  // guarded by Runtime::requests_mutex
+};
+
+std::optional<std::string> request_header(const std::string& raw, const std::string& wanted) {
+  std::optional<std::string> result;
+  size_t pos = raw.find("\r\n");
+  if (pos == std::string::npos) return result;
+  pos += 2;
+  while (pos < raw.size()) {
+    const auto end = raw.find("\r\n", pos);
+    if (end == std::string::npos || end == pos) break;
+    auto line = raw.substr(pos, end - pos);
+    auto colon = line.find(':');
+    if (colon != std::string::npos && lower(line.substr(0, colon)) == wanted) {
+      if (result) throw std::invalid_argument("duplicate request id header");
+      auto value = line.substr(colon + 1);
+      auto first = value.find_first_not_of(" \t");
+      auto last = value.find_last_not_of(" \t");
+      result = first == std::string::npos ? "" : value.substr(first, last - first + 1);
+    }
+    pos = end + 2;
+  }
+  return result;
+}
+
+bool valid_request_id(const std::string& id) {
+  return !id.empty() && id.size() <= 128 && std::all_of(id.begin(), id.end(), [](unsigned char c) {
+    return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') ||
+           (c >= '0' && c <= '9') || c == '-' || c == '_';
+  });
+}
+
 struct Runtime {
   Config config;
   Metrics metrics;
   std::mutex model_mutex;
+  std::mutex requests_mutex;
+  std::map<std::pair<std::string, std::string>, std::shared_ptr<RequestContext>> requests;
   std::unique_ptr<bpe_tokenizer> tokenizer;
   std::unique_ptr<Qwen35ModelSession> model;
   std::string model_error;
@@ -189,6 +265,36 @@ struct Runtime {
   std::atomic<bool> model_loaded{false};
 
   explicit Runtime(Config c) : config(std::move(c)), scheduler(config.queue_capacity) {}
+
+  bool register_request(const std::shared_ptr<RequestContext>& request) {
+    if (request->id.empty()) return true;
+    std::lock_guard<std::mutex> lock(requests_mutex);
+    return requests.emplace(std::make_pair(request->owner, request->id), request).second;
+  }
+  void unregister_request(const std::shared_ptr<RequestContext>& request) {
+    std::lock_guard<std::mutex> lock(requests_mutex);
+    request->terminal = true;
+    if (!request->id.empty()) {
+      auto it = requests.find(std::make_pair(request->owner, request->id));
+      if (it != requests.end() && it->second == request) requests.erase(it);
+    }
+  }
+  bool cancel_request(const std::string& owner, const std::string& id) {
+    std::lock_guard<std::mutex> lock(requests_mutex);
+    auto it = requests.find(std::make_pair(owner, id));
+    if (it == requests.end() || it->second->terminal) return false;
+    if (!it->second->cancel_requested) {
+      it->second->cancel_requested_ms = neurx_net_monotonic_ms();
+      it->second->cancel_requested = true;
+    }
+    return true;
+  }
+  bool complete_request(const std::shared_ptr<RequestContext>& request) {
+    std::lock_guard<std::mutex> lock(requests_mutex);
+    if (request->cancel_requested) return false;
+    request->terminal = true;
+    return true;
+  }
 
   bool ensure_model() {
     std::lock_guard<std::mutex> lock(model_mutex);
@@ -378,11 +484,16 @@ struct Runtime {
   }
 };
 
+struct RequestCancelled : std::exception {
+  const char* what() const noexcept override { return "request cancelled or client disconnected"; }
+};
+
 void send_all(int fd, const std::string& data) {
   size_t offset = 0;
   while (offset < data.size()) {
     long long sent = neurx_net_write(fd, data.data() + offset, data.size() - offset);
-    if (sent <= 0) throw std::runtime_error("client disconnected");
+    if (sent == -EPIPE || sent == -ECONNRESET || sent == -ECONNABORTED) throw RequestCancelled();
+    if (sent <= 0) throw std::runtime_error("socket write failed");
     offset += static_cast<size_t>(sent);
   }
 }
@@ -395,6 +506,25 @@ void handle_client(int fd, Runtime& runtime) {
     std::string response = http_response(400, "Bad Request", "application/json",
                                          openai_error("Malformed HTTP request", "invalid_request_error", 400));
     try { send_all(fd, response); } catch (...) {}
+    neurx_net_close(fd);
+    return;
+  }
+  std::optional<std::string> owner;
+  try {
+    const auto auth = request_header(raw, "authorization");
+    if (auth && auth->compare(0, 7, "Bearer ") == 0) {
+      const auto token = auth->substr(7);
+      for (const auto& entry : runtime.config.api_keys) {
+        if (token.size() == entry.second.size() &&
+            CRYPTO_memcmp(token.data(), entry.second.data(), token.size()) == 0)
+          owner = entry.first;
+      }
+    }
+  } catch (const std::invalid_argument&) { /* duplicate authorization */ }
+  if (!owner) {
+    try { send_all(fd, http_response(401, "Unauthorized", "application/json",
+                                    openai_error("Invalid or missing API key", "authentication_error", 401),
+                                    "WWW-Authenticate: Bearer\r\n")); } catch (...) {}
     neurx_net_close(fd);
     return;
   }
@@ -419,18 +549,77 @@ void handle_client(int fd, Runtime& runtime) {
     std::ostringstream metrics;
     metrics << "neurx_requests_total " << runtime.metrics.requests_total << "\n"
             << "neurx_requests_failed_total " << runtime.metrics.requests_failed << "\n"
+            << "neurx_cancelled_requests_total " << runtime.metrics.requests_cancelled << "\n"
+            << "neurx_queue_wait_seconds_count " << runtime.metrics.queue_wait_count << "\n"
+            << "neurx_queue_wait_seconds_sum " << runtime.metrics.queue_wait_ns_sum / 1e9 << "\n"
+            << "neurx_queue_wait_seconds_max " << runtime.metrics.queue_wait_ns_max / 1e9 << "\n"
+            << "neurx_queue_wait_seconds_average " << (runtime.metrics.queue_wait_count ? runtime.metrics.queue_wait_ns_sum / 1e9 / runtime.metrics.queue_wait_count : 0.0) << "\n"
             << "neurx_active_requests " << runtime.metrics.active_requests << "\n"
             << "neurx_queued_requests " << runtime.scheduler.queued() << "\n"
             << "neurx_prompt_tokens_total " << runtime.metrics.prompt_tokens << "\n"
             << "neurx_generated_tokens_total " << runtime.metrics.generated_tokens << "\n"
             << "neurx_model_load_count " << runtime.metrics.model_load_count << "\n";
     send_all(fd, http_response(200, "OK", "text/plain; version=0.0.4", metrics.str()));
+  } else if (method == "POST" && target.rfind("/v1/requests/", 0) == 0 &&
+             target.size() > 20 && target.compare(target.size() - 7, 7, "/cancel") == 0) {
+    const auto id = target.substr(13, target.size() - 20);
+    const bool accepted = valid_request_id(id) && runtime.cancel_request(*owner, id);
+    if (accepted) send_all(fd, http_response(202, "Accepted", "application/json", json{{"id",id},{"status","cancel_requested"}}.dump()));
+    else send_all(fd, http_response(404, "Not Found", "application/json", openai_error("request not found or already finished", "not_found", 404)));
   } else if (method == "POST" && target == "/v1/chat/completions") {
+    auto context = std::make_shared<RequestContext>();
+    context->owner = *owner;
+    try {
+      auto id = request_header(raw, "x-neurx-request-id");
+      if (id) {
+        if (!valid_request_id(*id)) throw std::invalid_argument("invalid request id");
+        context->id = *id;
+      }
+    } catch (const std::invalid_argument& error) {
+      send_all(fd, http_response(400, "Bad Request", "application/json", openai_error(error.what(), "invalid_request_error", 400)));
+      neurx_net_close(fd); return;
+    }
+    if (!runtime.register_request(context)) {
+      send_all(fd, http_response(409, "Conflict", "application/json", openai_error("request id already active", "request_id_conflict", 409)));
+      neurx_net_close(fd); return;
+    }
+    struct Unregister { Runtime& runtime; std::shared_ptr<RequestContext> context; ~Unregister() { runtime.unregister_request(context); } } unregister{runtime,context};
+    static std::atomic<uint64_t> sequence{0};
+    const auto request_number = ++sequence;
     increment(runtime.metrics, runtime.metrics.requests_total);
     const auto queue_enter = std::chrono::steady_clock::now();
-    const auto admission = runtime.scheduler.acquire(std::chrono::milliseconds(runtime.config.queue_timeout_ms));
+    auto admission = runtime.scheduler.acquire(
+        std::chrono::milliseconds(runtime.config.queue_timeout_ms),
+        [fd, context] { return context->cancel_requested || neurx_net_has_error(fd) != 0; });
+    // Resolve timeout/full/shutdown and explicit cancellation under the same
+    // registry lock used by cancel_request, before emitting a terminal reply.
+    if (admission != RequestScheduler::Result::acquired &&
+        admission != RequestScheduler::Result::cancelled &&
+        !runtime.complete_request(context))
+      admission = RequestScheduler::Result::cancelled;
+    const auto queue_end = std::chrono::steady_clock::now();
+    const auto queue_ns = static_cast<uint64_t>(std::chrono::duration_cast<std::chrono::nanoseconds>(queue_end - queue_enter).count());
+    {
+      std::lock_guard<std::mutex> lock(runtime.metrics.mutex);
+      ++runtime.metrics.queue_wait_count;
+      runtime.metrics.queue_wait_ns_sum += queue_ns;
+      runtime.metrics.queue_wait_ns_max = std::max(runtime.metrics.queue_wait_ns_max, queue_ns);
+    }
     if (admission != RequestScheduler::Result::acquired) {
       increment(runtime.metrics, runtime.metrics.requests_failed);
+      if (admission == RequestScheduler::Result::cancelled) {
+        increment(runtime.metrics, runtime.metrics.requests_cancelled);
+        const bool explicit_cancel = context->cancel_requested;
+        request_log("request=", request_number, " request_id=", context->id,
+                    " cancelled reason=", (explicit_cancel ? "explicit" : "socket_error"),
+                    " phase=queued cancel_requested_ms=", context->cancel_requested_ms.load(),
+                    " cancel_completed_ms=", neurx_net_monotonic_ms());
+        if (explicit_cancel) {
+          try { send_all(fd, http_response(409, "Conflict", "application/json", openai_error("request cancelled", "request_cancelled", 409))); } catch (...) {}
+        }
+        neurx_net_close(fd);
+        return;
+      }
       const bool full = admission == RequestScheduler::Result::full;
       const bool timeout = admission == RequestScheduler::Result::timeout;
       const int status = full ? 429 : (timeout ? 408 : 503);
@@ -441,11 +630,9 @@ void handle_client(int fd, Runtime& runtime) {
     }
     struct Release { RequestScheduler& scheduler; ~Release() { scheduler.release(); } } release{runtime.scheduler};
     const auto queue_start = std::chrono::steady_clock::now();
-    static std::atomic<uint64_t> sequence{0};
-    const auto request_number = ++sequence;
-    std::cerr << "request=" << request_number << " queue_enter_ms="
-              << std::chrono::duration_cast<std::chrono::milliseconds>(queue_enter.time_since_epoch()).count()
-              << " queue_start_ms=" << std::chrono::duration_cast<std::chrono::milliseconds>(queue_start.time_since_epoch()).count() << '\n';
+    request_log("request=", request_number, " queue_enter_ms=",
+                std::chrono::duration_cast<std::chrono::milliseconds>(queue_enter.time_since_epoch()).count(),
+                " queue_start_ms=", std::chrono::duration_cast<std::chrono::milliseconds>(queue_start.time_since_epoch()).count());
     {
       std::lock_guard<std::mutex> lock(runtime.metrics.mutex);
       runtime.metrics.active_requests = 1;
@@ -455,7 +642,38 @@ void handle_client(int fd, Runtime& runtime) {
       ~ClearActive() { std::lock_guard<std::mutex> lock(metrics.mutex); metrics.active_requests = 0; }
     } clear_active{runtime.metrics};
     bool stream_started = false;
+    bool model_touched = false;
+    auto check_cancelled = [fd, context] {
+      if (context->cancel_requested || neurx_net_has_error(fd)) throw RequestCancelled();
+    };
+    auto complete = [&runtime, context] {
+      if (!runtime.complete_request(context)) throw RequestCancelled();
+    };
+    auto finish_cancel = [&] {
+      increment(runtime.metrics, runtime.metrics.requests_failed);
+      increment(runtime.metrics, runtime.metrics.requests_cancelled);
+      if (model_touched) {
+        try {
+          std::lock_guard<std::mutex> model_lock(runtime.model_mutex);
+          runtime.model->reset();
+        } catch (const std::exception& error) {
+          request_log("request=", request_number, " cancel_reset_failed=", error.what());
+        }
+      }
+      const bool explicit_cancel = context->cancel_requested;
+      request_log("request=", request_number, " request_id=", context->id,
+                  " cancelled reason=", (explicit_cancel ? "explicit" : "socket_error"),
+                  " cancel_requested_ms=", context->cancel_requested_ms.load(),
+                  " cancel_completed_ms=", neurx_net_monotonic_ms());
+      if (explicit_cancel) {
+        try {
+          if (stream_started) send_all(fd, "data: " + openai_error("request cancelled", "request_cancelled", 409) + "\n\ndata: [DONE]\n\n");
+          else send_all(fd, http_response(409, "Conflict", "application/json", openai_error("request cancelled", "request_cancelled", 409)));
+        } catch (...) {}
+      }
+    };
     try {
+      check_cancelled();
       json request = json::parse(body);
       if (!request.is_object()) throw std::invalid_argument("request must be an object");
       static const std::set<std::string> allowed_fields = {
@@ -479,12 +697,16 @@ void handle_client(int fd, Runtime& runtime) {
       if (max_tokens < 1 || max_tokens > runtime.config.max_tokens_limit)
         throw std::invalid_argument("max_tokens must be between 1 and " + std::to_string(runtime.config.max_tokens_limit));
 
+      check_cancelled();
       if (!runtime.ensure_model()) {
+        complete();
         increment(runtime.metrics, runtime.metrics.requests_failed);
         send_all(fd, http_response(503, "Service Unavailable", "application/json",
                                     openai_error("model not ready: " + runtime.model_error, "model_not_ready", 503)));
       } else {
+        check_cancelled();
         std::lock_guard<std::mutex> model_lock(runtime.model_mutex);
+        model_touched = true;
         runtime.model->reset();
         std::vector<neurx::cuda::hybrid::Qwen35ImageSpan> images;
         bool multimodal = false;
@@ -505,10 +727,12 @@ void handle_client(int fd, Runtime& runtime) {
           else if (request["stop"].is_array()) stop = request["stop"].get<std::vector<std::string>>();
           else throw std::invalid_argument("stop must be a string or array");
         }
+        check_cancelled();
         auto logits = images.empty()
             ? runtime.model->prefill(prompt)
             : runtime.model->prefill_images(prompt, images);
-        std::cerr << "request=" << request_number << " first_token_ready_ms=" << neurx_net_monotonic_ms() << '\n';
+        check_cancelled();
+        request_log("request=", request_number, " first_token_ready_ms=", neurx_net_monotonic_ms());
         bool stream = request.value("stream", false);
         std::vector<int32_t> generated;
         std::string generated_text;
@@ -529,6 +753,7 @@ void handle_client(int fd, Runtime& runtime) {
                           {"choices",json::array({{{"index",0},{"delta",{{"role","assistant"}}},{"finish_reason",nullptr}}})}};
           send_all(fd, "data: " + role_chunk.dump() + "\n\n");
           for (int step = 0; step < max_tokens; ++step) {
+            check_cancelled();
             int32_t token = runtime.greedy(logits);
             bool eos_found = std::find(eos.begin(), eos.end(), token) != eos.end();
             if (eos_found) { finish_reason = "stop"; break; }
@@ -545,11 +770,14 @@ void handle_client(int fd, Runtime& runtime) {
           }
           if (generated.size() >= static_cast<size_t>(max_tokens) && finish_reason == "stop")
             finish_reason = "length";
+          check_cancelled();
+          complete();
           json final_chunk{{"id",id},{"object","chat.completion.chunk"},{"created",created},{"model",model},
                            {"choices",json::array({{{"index",0},{"delta",json::object()},{"finish_reason",finish_reason}}})}};
           send_all(fd, "data: " + final_chunk.dump() + "\n\ndata: [DONE]\n\n");
         } else {
           for (int step = 0; step < max_tokens; ++step) {
+            check_cancelled();
             int32_t token = runtime.greedy(logits);
             if (std::find(eos.begin(), eos.end(), token) != eos.end()) { finish_reason = "stop"; break; }
             std::string piece = runtime.decode_one(token);
@@ -562,6 +790,8 @@ void handle_client(int fd, Runtime& runtime) {
           }
           if (generated.size() >= static_cast<size_t>(max_tokens) && finish_reason == "stop")
             finish_reason = "length";
+          check_cancelled();
+          complete();
           json response{
             {"id",id},{"object","chat.completion"},{"created",created},{"model",model},
             {"choices",json::array({{{"index",0},{"message",{{"role","assistant"},{"content",generated_text}}},
@@ -577,22 +807,33 @@ void handle_client(int fd, Runtime& runtime) {
           runtime.metrics.generated_tokens += generated.size();
         }
       }
+    } catch (const RequestCancelled&) {
+      finish_cancel();
     } catch (const json::exception& error) {
-      increment(runtime.metrics, runtime.metrics.requests_failed);
-      if (!stream_started) send_all(fd, http_response(400, "Bad Request", "application/json",
-                                  openai_error(error.what(), "invalid_request_error", 400)));
+      if (!runtime.complete_request(context)) finish_cancel();
+      else {
+        increment(runtime.metrics, runtime.metrics.requests_failed);
+        if (!stream_started) send_all(fd, http_response(400, "Bad Request", "application/json",
+                                    openai_error(error.what(), "invalid_request_error", 400)));
+      }
     } catch (const std::invalid_argument& error) {
-      increment(runtime.metrics, runtime.metrics.requests_failed);
-      if (!stream_started) send_all(fd, http_response(400, "Bad Request", "application/json",
-                                  openai_error(error.what(), "invalid_request_error", 400)));
+      if (!runtime.complete_request(context)) finish_cancel();
+      else {
+        increment(runtime.metrics, runtime.metrics.requests_failed);
+        if (!stream_started) send_all(fd, http_response(400, "Bad Request", "application/json",
+                                    openai_error(error.what(), "invalid_request_error", 400)));
+      }
     } catch (const std::exception& error) {
-      increment(runtime.metrics, runtime.metrics.requests_failed);
-      try {
-        if (!stream_started) send_all(fd, http_response(500, "Internal Server Error", "application/json",
-                                   openai_error(error.what(), "inference_error", 500)));
-      } catch (...) {}
+      if (!runtime.complete_request(context)) finish_cancel();
+      else {
+        increment(runtime.metrics, runtime.metrics.requests_failed);
+        try {
+          if (!stream_started) send_all(fd, http_response(500, "Internal Server Error", "application/json",
+                                     openai_error(error.what(), "inference_error", 500)));
+        } catch (...) {}
+      }
     }
-    std::cerr << "request=" << request_number << " finish_ms=" << neurx_net_monotonic_ms() << '\n';
+    request_log("request=", request_number, " finish_ms=", neurx_net_monotonic_ms());
   } else {
     increment(runtime.metrics, runtime.metrics.requests_failed);
     send_all(fd, http_response(404, "Not Found", "application/json",

@@ -1,0 +1,4 @@
+reports/v1_acceptance_20261216_task1/git-diff-before.patch
+reports/v1_acceptance_20261216_task1/git-status-before.txt
+reports/v1_acceptance_20261216_task1/head.txt
+reports/v1_acceptance_20261216_task1/untracked-before.txt

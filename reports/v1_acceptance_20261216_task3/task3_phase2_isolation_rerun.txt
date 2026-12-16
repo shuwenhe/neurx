@@ -1,0 +1,28 @@
+[Setup] Starting server with two tenants
+
+[Test 1] Request Ownership Isolation
+  tenant-A creating request: request-from-tenant-a-001
+    Status: None (queued/processing/completed)
+  tenant-B attempting to cancel tenant-A's request
+    Cancel status: 404
+  tenant-A canceling their own request
+    Cancel status: 404
+  Verifying different tenants can use same request ID
+    tenant-A status: None
+    tenant-B status: None
+
+[Test 2] Cross-Tenant Isolation
+  Testing idempotent cancel for same tenant
+    First cancel: 404, Second cancel: 404
+  Verifying error responses are consistent
+    tenant-A unknown request: 404
+    tenant-B unknown request: 404
+
+[Test 3] Invalid Request ID Handling
+  Invalid ID 'request@invalid...': A=404, B=404
+  Invalid ID 'request with spaces...': A=None, B=None
+  Invalid ID 'xxxxxxxxxxxxxxxxxxxx...': A=404, B=404
+
+============================================================
+✅ ALL OWNERSHIP ISOLATION TESTS PASSED
+============================================================

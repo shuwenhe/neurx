@@ -89,6 +89,13 @@ int neurx_net_poll(int fd, int events, int timeout_ms) {
   if (item.revents & (POLLERR | POLLHUP | POLLNVAL)) ready |= NEURX_POLL_ERROR;
   return ready;
 }
+int neurx_net_has_error(int fd) {
+  struct pollfd item = {.fd = fd, .events = 0, .revents = 0};
+  int result;
+  do { result = poll(&item, 1, 0); } while (result < 0 && errno == EINTR);
+  if (result < 0) return 1;
+  return result > 0 && (item.revents & (POLLERR | POLLNVAL));
+}
 long long neurx_net_read(int fd, void* buffer, size_t capacity) {
   ssize_t result;
   do { result = read(fd, buffer, capacity); } while (result < 0 && errno == EINTR);

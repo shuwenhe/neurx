@@ -1,0 +1,26 @@
+pid 405178 exe /tmp/neurx-v1-task2-1-r3/neurx_serve
+fd_start 6
+cancelled 10
+cancelled 20
+cancelled 30
+cancelled 40
+cancelled 50
+cancelled 60
+cancelled 70
+cancelled 80
+cancelled 90
+cancelled 100
+active_response HTTP/1.1 200 OK
+Content-Type: application/json
+Content-Length: 266
+Connection: close
+Cache-Control: no-store
+
+{"choices":[{"finish_reason":"stop","index":0,"message":{"content":"1","role":"assistant"}}],"created":1797405687,"id":"chatcmpl-neurx-1","model":"neurx-qwen3.6-35b-a3b","object":"chat.completion","usage":{"completion_tokens":1,"prompt_tokens":20,"total_tokens":21}}
+metrics {'neurx_requests_total': 101.0, 'neurx_requests_failed_total': 100.0, 'neurx_cancelled_requests_total': 100.0, 'neurx_queue_wait_seconds_count': 101.0, 'neurx_queue_wait_seconds_sum': 10.0096, 'neurx_queue_wait_seconds_max': 0.100166, 'neurx_queue_wait_seconds_average': 0.0991048, 'neurx_active_requests': 0.0, 'neurx_queued_requests': 0.0, 'neurx_prompt_tokens_total': 20.0, 'neurx_generated_tokens_total': 1.0, 'neurx_model_load_count': 1.0} fd_end 61
+server_exit 0
+Traceback (most recent call last):
+  File "/app/shuwen/neurx/tests/inference_server/cancellation/queued_cancel_100.py", line 36, in <module>
+    assert fd_end<=fd_start+2,(fd_start,fd_end)
+           ^^^^^^^^^^^^^^^^^^
+AssertionError: (6, 61)

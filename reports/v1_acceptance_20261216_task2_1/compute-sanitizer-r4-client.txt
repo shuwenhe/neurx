@@ -1,0 +1,7 @@
+command ['compute-sanitizer', '--tool', 'memcheck', '--target-processes', 'all', '--injection-path', '/usr/lib/nvidia-cuda-toolkit/compute-sanitizer', '--error-exitcode', '99', '--log-file', 'reports/v1_acceptance_20261216_task2_1/compute-sanitizer-r4-report.txt', '/tmp/neurx-v1-task2-1-r4/neurx_serve', '--model', '/app/shuwen/model/Qwen3.6-35B-A3B', '--served-model-name', 'neurx-qwen3.6-35b-a3b', '--port', '19025']
+sanitizer_exit 255
+Traceback (most recent call last):
+  File "/app/shuwen/neurx/tests/inference_server/cancellation/compute_sanitizer_real.py", line 11, in <module>
+    if p.poll() is not None: raise RuntimeError(f'compute-sanitizer exited {p.returncode} before readiness')
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: compute-sanitizer exited 255 before readiness

@@ -1,0 +1,14 @@
+pid 407630 exe /tmp/neurx-v1-task2-1-r3-asan/neurx_serve
+active_error <HTTPError 503: 'Service Unavailable'> {"error":{"code":"model_not_ready","message":"model not ready: out of memory","param":null,"type":"model_not_ready"}}
+server_exit 0
+Traceback (most recent call last):
+  File "/app/shuwen/neurx/tests/inference_server/cancellation/queued_rst.py", line 27, in <module>
+    while metrics()['neurx_active_requests'] != 1:
+          ^^^^^^^^^
+  File "/app/shuwen/neurx/tests/inference_server/cancellation/queued_rst.py", line 19, in metrics
+    return dict((k,int(v)) for k,v in (line.split() for line in r.read().decode().splitlines()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/shuwen/neurx/tests/inference_server/cancellation/queued_rst.py", line 19, in <genexpr>
+    return dict((k,int(v)) for k,v in (line.split() for line in r.read().decode().splitlines()))
+                   ^^^^^^
+ValueError: invalid literal for int() with base 10: '2.6199e-05'

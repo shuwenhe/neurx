@@ -1,0 +1,23 @@
+binary /tmp/neurx-v1-task2-1-r3/neurx_serve sha256 7af63711203c4658c7362855dca4904133b7739d6a1a37675f1cd0c826a5f748
+pid 402144 exe /tmp/neurx-v1-task2-1-r3/neurx_serve
+models 200 {"data": [{"created": 0, "id": "neurx-qwen3.6-35b-a3b", "object": "model", "owned_by": "neurx"}], "object": "list"}
+http 200 seconds 35.97 {"choices": [{"finish_reason": "stop", "index": 0, "message": {"content": "2 + 2 equals **4**.", "role": "assistant"}}], "created": 1797405529, "id": "chatcmpl-neurx-1", "model": "neurx-qwen3.6-35b-a3b", "object": "chat.completion", "usage": {"completion_tokens": 8, "prompt_tokens": 20, "total_tokens": 28}}
+raw_sse [[16.283, {"choices": [{"delta": {"role": "assistant"}, "finish_reason": null, "index": 0}], "created": 1797405554, "id": "chatcmpl-neurx-2", "model": "neurx-qwen3.6-35b-a3b", "object": "chat.completion.chunk"}], [16.285, {"choices": [{"delta": {"content": "2"}, "finish_reason": null, "index": 0}], "created": 1797405554, "id": "chatcmpl-neurx-2", "model": "neurx-qwen3.6-35b-a3b", "object": "chat.completion.chunk"}], [17.074, {"choices": [{"delta": {"content": " +"}, "finish_reason": null, "index": 0}], "created": 1797405554, "id": "chatcmpl-neurx-2", "model": "neurx-qwen3.6-35b-a3b", "object": "chat.completion.chunk"}], [17.913, {"choices": [{"delta": {"content": " "}, "finish_reason": null, "index": 0}], "created": 1797405554, "id": "chatcmpl-neurx-2", "model": "neurx-qwen3.6-35b-a3b", "object": "chat.completion.chunk"}], [18.835, {"choices": [{"delta": {"content": "2"}, "finish_reason": null, "index": 0}], "created": 1797405554, "id": "chatcmpl-neurx-2", "model": "neurx-qwen3.6-35b-a3b", "object": "chat.completion.chunk"}], [19.532, {"choices": [{"delta": {"content": " equals"}, "finish_reason": null, "index": 0}], "created": 1797405554, "id": "chatcmpl-neurx-2", "model": "neurx-qwen3.6-35b-a3b", "object": "chat.completion.chunk"}], [20.559, {"choices": [{"delta": {"content": " **"}, "finish_reason": null, "index": 0}], "created": 1797405554, "id": "chatcmpl-neurx-2", "model": "neurx-qwen3.6-35b-a3b", "object": "chat.completion.chunk"}], [21.647, {"choices": [{"delta": {"content": "4"}, "finish_reason": null, "index": 0}], "created": 1797405554, "id": "chatcmpl-neurx-2", "model": "neurx-qwen3.6-35b-a3b", "object": "chat.completion.chunk"}], [22.612, {"choices": [{"delta": {"content": "**."}, "finish_reason": null, "index": 0}], "created": 1797405554, "id": "chatcmpl-neurx-2", "model": "neurx-qwen3.6-35b-a3b", "object": "chat.completion.chunk"}], [24.064, {"choices": [{"delta": {}, "finish_reason": "stop", "index": 0}], "created": 1797405554, "id": "chatcmpl-neurx-2", "model": "neurx-qwen3.6-35b-a3b", "object": "chat.completion.chunk"}]] done True
+sdk 24.605 '2 + 2 equals **4**.'
+sdk_sse [(16.521, None, None), (16.522, '2', None), (17.369, ' +', None), (18.209, ' ', None), (19.106, '2', None), (19.843, ' equals', None), (20.935, ' **', None), (22.032, '4', None), (23.011, '**.', None), (24.476, None, 'stop')]
+PASS binary validation
+server_exit 0 server_log NeurX OpenAI-compatible server listening on http://127.0.0.1:19012
+model=neurx-qwen3.6-35b-a3b native_path=/app/shuwen/model/Qwen3.6-35B-A3B
+request=1 queue_enter_ms=21487837 queue_start_ms=21487837
+request=1 first_token_ready_ms=21515431
+request=1 finish_ms=21523806
+request=2 queue_enter_ms=21523807 queue_start_ms=21523807
+request=2 first_token_ready_ms=21540089
+request=2 finish_ms=21547870
+request=3 queue_enter_ms=21548077 queue_start_ms=21548077
+request=3 first_token_ready_ms=21564809
+request=3 finish_ms=21572641
+request=4 queue_enter_ms=21572655 queue_start_ms=21572655
+request=4 first_token_ready_ms=21589165
+request=4 finish_ms=21597126
+

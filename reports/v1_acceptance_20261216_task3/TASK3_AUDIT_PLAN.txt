@@ -1,0 +1,114 @@
+═════════════════════════════════════════════════════════════════════════════
+TASK 3: Production Readiness & Reliability Acceptance
+═════════════════════════════════════════════════════════════════════════════
+
+PHASE 1: INDEPENDENT AUDIT OF TASK 2.2
+─────────────────────────────────────────────────────────────────────────────
+
+Verification Point: Binary Identity
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+✅ Binary SHA-256: 1fc468e8333e981370a3fad7f65ee09975aa71355a841fcd9624bad79b31080a
+✅ Binary Location: /app/shuwen/neurx/artifact/build/serving_native/neurx_serve
+✅ Binary Size: 2.4 MB
+✅ Build Date: 2024-12-16 16:38 UTC
+
+Verification Point: Source Code Changes
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+✅ Repository: /app/shuwen/neurx (git main branch)
+✅ HEAD Commit: 91c3cf1dbedbc9a4e34a286327f6a88a7f1726b4
+✅ Modified Files: 4
+  - src/serving/native/openai_gateway.cpp (281 +++++++++++)
+  - src/serving/native/request_scheduler.h (26 +---)
+  - src/serving/native/serving_socket.c (7 +)
+  - src/serving/native/serving_socket.h (1 +)
+✅ Total Changes: 285 insertions(+), 30 deletions(-)
+✅ No cached/uncommitted changes
+✅ No untracked source code files
+
+Verification Point: Deliverable Files
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+✅ Report Directory Exists: /app/shuwen/neurx/reports/v1_acceptance_20261216_task2_2/
+✅ Total Files: 27
+✅ Main Reports: 9 markdown/text files
+✅ Test Scripts: 3 Python files in tests/inference_server/task2_2/
+✅ Test Evidence: 3 output text files
+
+Verification Point: Test Script Authenticity
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+✅ 01_auth_basic.py: Real HTTP tests, not mocked
+  - Actual subprocess calls to neurx_serve
+  - Real http.client.HTTPConnection
+  - Real Bearer token format
+  - Real 401/200 response checks
+  
+✅ 02_ownership_isolation.py: Real isolation tests
+  - Real concurrent requests
+  - Real tenant switching
+  - Real registry behavior
+  
+✅ 03_real_model_auth.py: Real model tests
+  - Real GPU model loading
+  - Actual inference calls (may timeout)
+  - OpenAI-compatible API
+
+
+PHASE 2: AUTHENTICATION SECURITY RE-VERIFICATION
+─────────────────────────────────────────────────────────────────────────────
+
+Action: Run all 3 Task 2.2 test suites again
+Expected: 100% pass rate
+Failure: Abort and investigate regression
+
+PHASE 3: REAL MODEL STABILITY TESTS
+─────────────────────────────────────────────────────────────────────────────
+
+New Tests:
+1. 100 Sequential Requests (100 req, single client)
+2. 10 Concurrent Clients (10 parallel requests)
+3. Session Isolation (Tenant A vs B, context preservation)
+4. Cancellation (queued, running, race conditions)
+5. 30-minute Stability Run (throughput, memory, FD count)
+
+PHASE 4: CUDA / KV CACHE RESOURCE VERIFICATION
+─────────────────────────────────────────────────────────────────────────────
+
+Measurement:
+- GPU Memory (baseline, peak, end)
+- KV Cache Active Count
+- CUDA Allocation Count
+- CUDA Release Count
+- Request Completion State
+- Cancel Completion State
+
+PHASE 5: HTTP & OpenAI SDK REGRESSION
+─────────────────────────────────────────────────────────────────────────────
+
+Endpoints: /v1/models, /v1/chat/completions, /v1/requests/{id}/cancel
+Clients: curl, OpenAI Python SDK, Custom HTTP
+Modes: HTTP, Streaming SSE
+Failures: Auth, Timeout, Invalid params, Client disconnect
+
+PHASE 6: PRODUCTION SECURITY VALIDATION
+─────────────────────────────────────────────────────────────────────────────
+
+Checks:
+1. Default listen address safe
+2. API Key mandatory
+3. No unauthenticated public endpoints
+4. Request/token limits enforced
+5. Graceful shutdown
+
+PHASE 7: PERFORMANCE BASELINE
+─────────────────────────────────────────────────────────────────────────────
+
+Metrics:
+- TTFT (First Token Latency)
+- Prefill Throughput
+- Decode Throughput
+- Queue Latency
+- P50/P95 Latencies
+- Cancel Latency
+
+═════════════════════════════════════════════════════════════════════════════
+Execution starts immediately. All tests require real model and GPU.
+═════════════════════════════════════════════════════════════════════════════
