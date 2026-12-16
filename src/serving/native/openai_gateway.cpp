@@ -1,4 +1,5 @@
 #include "serving_socket.h"
+#include "request_scheduler.h"
 #include "../../../backend/platform/cuda/qwen35_model_session.h"
 #include "../../../backend/platform/cuda/qwen35_vision_encoder.h"
 #include "../../../src/runtime/model/bpe_tokenizer.h"
@@ -15,6 +16,7 @@
 #include <iostream>
 #include <mutex>
 #include <optional>
+#include <set>
 #include <sstream>
 #include <string>
 #include <thread>
@@ -36,6 +38,8 @@ struct Config {
   std::string served_model = "Qwen3.6-35B-A3B";
   int max_tokens_limit = 256;
   int max_concurrency = 1;
+  int queue_capacity = 32;
+  int queue_timeout_ms = 600000;
 };
 
 struct Metrics {
@@ -79,6 +83,8 @@ Config parse_args(int argc, char** argv) {
     else if (arg == "--model") config.model = take("--model");
     else if (arg == "--served-model-name") config.served_model = take("--served-model-name");
     else if (arg == "--max-concurrency") config.max_concurrency = parse_positive(take("--max-concurrency"), "max-concurrency");
+    else if (arg == "--queue-capacity") config.queue_capacity = parse_positive(take("--queue-capacity"), "queue-capacity");
+    else if (arg == "--queue-timeout-ms") config.queue_timeout_ms = parse_positive(take("--queue-timeout-ms"), "queue-timeout-ms");
     else if (arg == "--help") {
       std::cout << "usage: neurx_serve --model DIR [--host 127.0.0.1] [--port 8000] "
                    "[--served-model-name NAME] [--max-concurrency 1]\n";
@@ -86,6 +92,7 @@ Config parse_args(int argc, char** argv) {
     } else throw std::invalid_argument("unknown argument: " + arg);
   }
   if (config.model.empty()) throw std::invalid_argument("missing --model");
+  if (config.max_concurrency != 1) throw std::invalid_argument("only --max-concurrency 1 is supported");
   return config;
 }
 
@@ -129,7 +136,7 @@ std::string openai_error(const std::string& message, const std::string& code,
 bool read_http_request(int fd, std::string& request) {
   request.clear();
   char buffer[4096];
-  for (int i = 0; i < 12000 && request.size() < 1048576; ++i) {
+  for (int i = 0; g_running && i < 12000 && request.size() < 1048576; ++i) {
     int ready = neurx_net_poll(fd, NEURX_POLL_READ, 50);
     if (ready == 0) continue;
     if (ready & NEURX_POLL_ERROR) return false;
@@ -178,10 +185,10 @@ struct Runtime {
   std::unique_ptr<bpe_tokenizer> tokenizer;
   std::unique_ptr<Qwen35ModelSession> model;
   std::string model_error;
-  std::atomic<bool> active{false};
+  RequestScheduler scheduler;
   std::atomic<bool> model_loaded{false};
 
-  explicit Runtime(Config c) : config(std::move(c)) {}
+  explicit Runtime(Config c) : config(std::move(c)), scheduler(config.queue_capacity) {}
 
   bool ensure_model() {
     std::lock_guard<std::mutex> lock(model_mutex);
@@ -413,27 +420,50 @@ void handle_client(int fd, Runtime& runtime) {
     metrics << "neurx_requests_total " << runtime.metrics.requests_total << "\n"
             << "neurx_requests_failed_total " << runtime.metrics.requests_failed << "\n"
             << "neurx_active_requests " << runtime.metrics.active_requests << "\n"
-            << "neurx_queued_requests " << runtime.metrics.queued_requests << "\n"
+            << "neurx_queued_requests " << runtime.scheduler.queued() << "\n"
             << "neurx_prompt_tokens_total " << runtime.metrics.prompt_tokens << "\n"
             << "neurx_generated_tokens_total " << runtime.metrics.generated_tokens << "\n"
             << "neurx_model_load_count " << runtime.metrics.model_load_count << "\n";
     send_all(fd, http_response(200, "OK", "text/plain; version=0.0.4", metrics.str()));
   } else if (method == "POST" && target == "/v1/chat/completions") {
     increment(runtime.metrics, runtime.metrics.requests_total);
-    bool expected = false;
-    if (!runtime.active.compare_exchange_strong(expected, true)) {
+    const auto queue_enter = std::chrono::steady_clock::now();
+    const auto admission = runtime.scheduler.acquire(std::chrono::milliseconds(runtime.config.queue_timeout_ms));
+    if (admission != RequestScheduler::Result::acquired) {
       increment(runtime.metrics, runtime.metrics.requests_failed);
-      send_all(fd, http_response(429, "Too Many Requests", "application/json",
-                                  openai_error("request queue is full", "queue_full", 429)));
+      const bool full = admission == RequestScheduler::Result::full;
+      const bool timeout = admission == RequestScheduler::Result::timeout;
+      const int status = full ? 429 : (timeout ? 408 : 503);
+      send_all(fd, http_response(status, full ? "Too Many Requests" : (timeout ? "Request Timeout" : "Service Unavailable"), "application/json",
+                                  openai_error(full ? "request queue is full" : (timeout ? "request queue timeout" : "server shutting down"), full ? "queue_full" : (timeout ? "queue_timeout" : "server_shutdown"), status)));
       neurx_net_close(fd);
       return;
     }
+    struct Release { RequestScheduler& scheduler; ~Release() { scheduler.release(); } } release{runtime.scheduler};
+    const auto queue_start = std::chrono::steady_clock::now();
+    static std::atomic<uint64_t> sequence{0};
+    const auto request_number = ++sequence;
+    std::cerr << "request=" << request_number << " queue_enter_ms="
+              << std::chrono::duration_cast<std::chrono::milliseconds>(queue_enter.time_since_epoch()).count()
+              << " queue_start_ms=" << std::chrono::duration_cast<std::chrono::milliseconds>(queue_start.time_since_epoch()).count() << '\n';
     {
       std::lock_guard<std::mutex> lock(runtime.metrics.mutex);
       runtime.metrics.active_requests = 1;
     }
+    struct ClearActive {
+      Metrics& metrics;
+      ~ClearActive() { std::lock_guard<std::mutex> lock(metrics.mutex); metrics.active_requests = 0; }
+    } clear_active{runtime.metrics};
+    bool stream_started = false;
     try {
       json request = json::parse(body);
+      if (!request.is_object()) throw std::invalid_argument("request must be an object");
+      static const std::set<std::string> allowed_fields = {
+          "model", "messages", "temperature", "top_p", "max_tokens",
+          "max_completion_tokens", "stream", "stop"};
+      for (auto it = request.begin(); it != request.end(); ++it)
+        if (!allowed_fields.count(it.key()))
+          throw std::invalid_argument("unsupported parameter: " + it.key());
       if (!request.contains("messages") || !request["messages"].is_array() || request["messages"].empty())
         throw std::invalid_argument("messages must be a non-empty array");
       std::string model = request.value("model", runtime.config.served_model);
@@ -445,6 +475,9 @@ void handle_client(int fd, Runtime& runtime) {
         throw std::invalid_argument("unsupported parameter: top_p (only 1 is supported)");
       if (request.contains("top_k"))
         throw std::invalid_argument("unsupported parameter: top_k");
+      int max_tokens = request.value("max_tokens", request.value("max_completion_tokens", 32));
+      if (max_tokens < 1 || max_tokens > runtime.config.max_tokens_limit)
+        throw std::invalid_argument("max_tokens must be between 1 and " + std::to_string(runtime.config.max_tokens_limit));
 
       if (!runtime.ensure_model()) {
         increment(runtime.metrics, runtime.metrics.requests_failed);
@@ -463,9 +496,6 @@ void handle_client(int fd, Runtime& runtime) {
         }
         auto prompt = multimodal ? runtime.build_prompt_and_images(request, images)
                                  : runtime.build_prompt(request);
-        int max_tokens = request.value("max_tokens", request.value("max_completion_tokens", 32));
-        if (max_tokens < 1 || max_tokens > runtime.config.max_tokens_limit)
-          throw std::invalid_argument("max_tokens must be between 1 and " + std::to_string(runtime.config.max_tokens_limit));
         if (prompt.size() + static_cast<size_t>(max_tokens) > 2048)
           throw std::invalid_argument("prompt plus generation exceeds model context");
         auto eos = runtime.eos_tokens();
@@ -478,13 +508,14 @@ void handle_client(int fd, Runtime& runtime) {
         auto logits = images.empty()
             ? runtime.model->prefill(prompt)
             : runtime.model->prefill_images(prompt, images);
+        std::cerr << "request=" << request_number << " first_token_ready_ms=" << neurx_net_monotonic_ms() << '\n';
         bool stream = request.value("stream", false);
         std::vector<int32_t> generated;
         std::string generated_text;
         std::string finish_reason = "stop";
         int64_t created = std::chrono::duration_cast<std::chrono::seconds>(
             std::chrono::system_clock::now().time_since_epoch()).count();
-        std::string id = "chatcmpl-neurx-" + std::to_string(created);
+        std::string id = "chatcmpl-neurx-" + std::to_string(request_number);
 
         if (stream) {
           std::string header = "HTTP/1.1 200 OK\r\n"
@@ -493,6 +524,7 @@ void handle_client(int fd, Runtime& runtime) {
                                "Connection: close\r\n"
                                "X-Accel-Buffering: no\r\n\r\n";
           send_all(fd, header);
+          stream_started = true;
           json role_chunk{{"id",id},{"object","chat.completion.chunk"},{"created",created},{"model",model},
                           {"choices",json::array({{{"index",0},{"delta",{{"role","assistant"}}},{"finish_reason",nullptr}}})}};
           send_all(fd, "data: " + role_chunk.dump() + "\n\n");
@@ -547,24 +579,20 @@ void handle_client(int fd, Runtime& runtime) {
       }
     } catch (const json::exception& error) {
       increment(runtime.metrics, runtime.metrics.requests_failed);
-      send_all(fd, http_response(400, "Bad Request", "application/json",
+      if (!stream_started) send_all(fd, http_response(400, "Bad Request", "application/json",
                                   openai_error(error.what(), "invalid_request_error", 400)));
     } catch (const std::invalid_argument& error) {
       increment(runtime.metrics, runtime.metrics.requests_failed);
-      send_all(fd, http_response(400, "Bad Request", "application/json",
+      if (!stream_started) send_all(fd, http_response(400, "Bad Request", "application/json",
                                   openai_error(error.what(), "invalid_request_error", 400)));
     } catch (const std::exception& error) {
       increment(runtime.metrics, runtime.metrics.requests_failed);
       try {
-        send_all(fd, http_response(500, "Internal Server Error", "application/json",
+        if (!stream_started) send_all(fd, http_response(500, "Internal Server Error", "application/json",
                                    openai_error(error.what(), "inference_error", 500)));
       } catch (...) {}
     }
-    runtime.active = false;
-    {
-      std::lock_guard<std::mutex> lock(runtime.metrics.mutex);
-      runtime.metrics.active_requests = 0;
-    }
+    std::cerr << "request=" << request_number << " finish_ms=" << neurx_net_monotonic_ms() << '\n';
   } else {
     increment(runtime.metrics, runtime.metrics.requests_failed);
     send_all(fd, http_response(404, "Not Found", "application/json",
@@ -587,14 +615,26 @@ int main(int argc, char** argv) {
     }
     std::cout << "NeurX OpenAI-compatible server listening on http://" << config.host << ":" << config.port << "\n";
     std::cout << "model=" << config.served_model << " native_path=" << config.model << "\n";
+    std::vector<std::pair<std::thread, std::shared_ptr<std::atomic<bool>>>> workers;
     while (g_running) {
+      for (auto it = workers.begin(); it != workers.end();) {
+        if (it->second->load()) { it->first.join(); it = workers.erase(it); }
+        else ++it;
+      }
       int ready = neurx_net_poll(listener, NEURX_POLL_READ, 250);
       if (!(ready & NEURX_POLL_READ)) continue;
       int fd = neurx_net_accept(listener);
       if (fd < 0) continue;
-      std::thread(handle_client, fd, std::ref(runtime)).detach();
+      auto done = std::make_shared<std::atomic<bool>>(false);
+      workers.emplace_back(std::thread([fd, &runtime, done] {
+        try { handle_client(fd, runtime); }
+        catch (...) { neurx_net_close(fd); }
+        *done = true;
+      }), done);
     }
     neurx_net_close(listener);
+    runtime.scheduler.shutdown();
+    for (auto& worker : workers) worker.first.join();
     return 0;
   } catch (const std::exception& error) {
     std::cerr << "NeurX serve: " << error.what() << "\n";

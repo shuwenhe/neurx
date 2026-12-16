@@ -2886,7 +2886,7 @@ openai-gateway-test: build-openai-gateway
 
 openai-sdk-test: openai-gateway-test
 	@python3 test/openai_sdk_test.py \
-		--base-url http://127.0.0.1:8000/v1 \
+		--base-url http://127.0.0.1:8001/v1 \
 		--model "$(notdir $(CHAT_MODEL_PATH))"
 openai-sse-streaming-test: build-openai-gateway
 	@PYTORCH_PYTHON="$${PYTORCH_PYTHON:-/home/shuwen/venv/bin/python}"; \
