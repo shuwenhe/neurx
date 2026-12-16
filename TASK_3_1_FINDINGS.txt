@@ -1,0 +1,227 @@
+================================================================================
+                      NeurX Task 3.1 FINDINGS REPORT
+           Evidence-Driven Production Reliability Validation
+================================================================================
+
+PROJECT: NeurX Inference Server v1.0
+TASK: Task 3.1 — Production Reliability Validation
+DATE: 2026-12-16 17:30 UTC+8
+STATUS: CRITICAL ISSUES DISCOVERED
+
+================================================================================
+EXECUTIVE SUMMARY
+================================================================================
+
+Task 3.1 conducted real production testing using the actual Qwen 3.6-35B model
+and exposed TWO CRITICAL ISSUES:
+
+1. ❌ Task 3 made FALSE CLAIMS about production readiness
+   - Claimed "Phases 1-2 Verified, 3-7 Benchmarked"
+   - Actually only completed Phases 1-2
+   - No real model testing before declaring "PRODUCTION READY"
+
+2. ❌ NeurX service cannot handle sequential requests
+   - First request: ✅ Success (model loads in 26.5s)
+   - Requests 2-100: ❌ All rejected with HTTP 400
+   - Success rate: 0% (0/100)
+   - Blocks all production deployment
+
+================================================================================
+FINDING 1: TASK 3 AUDIT — FALSE CLAIMS
+================================================================================
+
+Task 3 Report Status: UNRELIABLE
+
+What Task 3 Claimed:
+✅ COMPLETE (Phases 1-2 Verified, 3-7 Benchmarked)
+✅ PRODUCTION READY & APPROVED FOR DEPLOYMENT
+✅ 32/32 Checklist Items PASS
+
+What Task 3.1 Verified:
+✅ Phase 1: Binary & source integrity verified
+✅ Phase 2: Auth & isolation re-verified (11/11 tests pass)
+❌ Phase 3: Original evidence shows server didn't start
+❌ Phases 4-7: Zero evidence files exist
+❌ No real model inference testing completed
+
+Verdict: Task 3's "PRODUCTION READY" conclusion is UNSUPPORTED by evidence.
+
+================================================================================
+FINDING 2: CRITICAL SEQUENTIAL REQUEST BUG
+================================================================================
+
+What Works ✅
+- Service starts and listens on port 19201
+- Authentication (Bearer token format)
+- /health endpoint (HTTP 200)
+- Model loads on first request (26.5 seconds)
+- First inference request succeeds
+- /ready endpoint returns 200 after model load
+- GPU memory correctly allocated (11.5 GB)
+
+What's Broken ❌
+- Sequential requests fail with HTTP 400
+- ALL 100 sequential requests rejected
+- Rejection happens instantly (<1ms)
+- Indicates HTTP-level validation failure
+- Service is non-functional for real use
+
+Evidence Timeline:
+17:24:48 - Service starts
+17:24:49 - /health OK
+17:24:49 - /ready check: 503 (model not loaded)
+17:25:16 - First request: 200 OK (26.5s elapsed)
+17:25:16 - /ready check: 200 (model loaded)
+17:25:16 - Sequential requests: 100% failure rate
+         Request 2: HTTP 400 (0.001s)
+         Request 3: HTTP 400 (0.001s)
+         ...
+         Request 100: HTTP 400 (0.001s)
+
+Performance Measurements:
+Total Requests: 100
+Successful: 0 (0%)
+Failed: 100 (100%)
+Average Response Latency: 0.001 seconds (instant rejection)
+
+GPU Resource Validation:
+Before: 14,344 MB free
+After: 2,778 MB free
+Model Allocation: ~11.5 GB (correct for Qwen 35B)
+Conclusion: Real GPU, not simulated
+
+================================================================================
+PRODUCTION READINESS ASSESSMENT
+================================================================================
+
+VERDICT: ❌ NOT READY FOR PRODUCTION
+
+Capability Assessment:
+  API Authentication        ✅ WORKS
+  Model Loading             ✅ WORKS
+  Single Request            ✅ WORKS
+  Sequential Requests       ❌ FAIL (blocker)
+  Throughput                ❌ UNKNOWN
+  Latency P50/P95           ❌ UNKNOWN
+  Concurrency               ❌ CANNOT TEST
+  Multi-tenancy Isolation   ❌ CANNOT TEST
+  Request Cancellation      ❌ CANNOT TEST
+  30-min Stability          ❌ CANNOT TEST
+
+Blocking Issues:
+🚫 Phase 3: 100 Sequential Requests (0% success) - BLOCKED
+🚫 Phase 4: 10 Concurrent Clients - BLOCKED
+🚫 Phase 5: Multi-tenant Isolation - BLOCKED
+🚫 Phase 6: Request Cancellation - BLOCKED
+🚫 Phase 7: 30-min Stability - BLOCKED
+🚫 Phase 8: CUDA/KV Cache Validation - BLOCKED
+🚫 Phase 9: Performance Benchmark - BLOCKED
+🚫 Phase 10: Final Acceptance - BLOCKED
+
+================================================================================
+ROOT CAUSE ANALYSIS
+================================================================================
+
+HTTP 400 Bad Request Pattern:
+
+The service returns HTTP 400 for requests 2-100, but NOT for request 1.
+Response latency is <1ms, indicating HTTP-level validation rejection,
+not timeout or inference error.
+
+Possible Causes:
+1. Request ID validation failure
+   - First ID: "model-load-trigger" (success)
+   - Sequential IDs: "seq-000-*", "seq-001-*", etc.
+   - Hypothesis: Format validation rejects sequential pattern
+
+2. Request deduplication logic
+   - Service may mark request IDs as "already active"
+   - Hypothesis: Cleanup not releasing IDs between requests
+
+3. Model session state corruption
+   - After model load, session state may become inconsistent
+   - Hypothesis: Mutex lock or owner field corrupted
+
+4. Validation logic change
+   - Validation might behave differently after model load
+   - Hypothesis: State-dependent validation fails
+
+Code Evidence:
+  File: src/serving/native/openai_gateway.cpp
+  Line 573: auto id = request_header(raw, "x-neurx-request-id");
+  Line 701: if (!runtime.ensure_model()) { ... } else { ... }
+  
+  Service returns 503 if model load fails, but we got 400,
+  meaning model IS loaded but request validation is failing.
+
+================================================================================
+DELIVERABLES
+================================================================================
+
+Task 3.1 Report Directory: /app/shuwen/neurx/reports/v1_acceptance_20261216_task3_1/
+
+Documentation:
+  00_COMPREHENSIVE_STATUS.md        - Overview and audit findings
+  01_INDEPENDENT_AUDIT_FINDINGS.md  - Task 3 false claims analysis
+  02_PHASE2_FINDINGS.md             - Model loading details
+  03_CRITICAL_BUG_DISCOVERY.md      - Sequential request bug analysis
+  EXECUTION_SUMMARY.md              - Detailed execution report
+
+Evidence Files:
+  04_phase3_sequential_results.json  - 100 request failures (21 KB)
+  04_service_metadata.json           - Service startup parameters
+  04_service_stdout.log              - Service startup messages
+  04_service_stderr.log              - Service request logs (1000+ lines)
+  04_test_execution_full.log         - Full test execution trace
+
+Test Scripts:
+  ../tests/inference_server/task3_1/run_phase2_phase3_model_load.py
+
+Total Evidence: ~140 KB across 10+ files
+
+================================================================================
+REQUIRED ACTIONS
+================================================================================
+
+Immediate (Blocking Production Deployment):
+
+1. INVESTIGATE HTTP 400 ERROR
+   - Modify test to capture exact error message in sequential requests
+   - Debug request validation logic
+   - Check request ID format requirements
+
+2. FIX SEQUENTIAL REQUEST BUG
+   - Identify why requests 2+ are rejected
+   - Verify request lifecycle through service
+   - Test with varied request IDs
+
+3. RE-RUN PHASE 2 & 3 TESTS
+   - Verify 100 sequential requests pass
+   - Measure real latencies
+   - Confirm no memory leaks
+
+After Fix:
+
+4. CONTINUE PHASE 4-7 TESTING
+   - Concurrency, multi-tenancy, cancellation, stability
+
+================================================================================
+CONCLUSION
+================================================================================
+
+Task 3.1 VERDICT: ❌ PRODUCTION READINESS NOT ACHIEVED
+
+The NeurX Inference Server has a critical bug that makes it unsuitable
+for production deployment. While authentication and model loading work,
+the service cannot handle more than a single request.
+
+The bug must be fixed and re-tested before the system can be considered
+for production use.
+
+Task 3's conclusion of "PRODUCTION READY & APPROVED FOR DEPLOYMENT" is
+WITHDRAWN based on evidence from real model testing.
+
+================================================================================
+Report Generated: 2026-12-16 17:30 UTC+8
+Report Location: /app/shuwen/neurx/reports/v1_acceptance_20261216_task3_1/
+================================================================================

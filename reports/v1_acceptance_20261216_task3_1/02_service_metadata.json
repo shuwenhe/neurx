@@ -1,0 +1,10 @@
+{
+  "timestamp": "2026-12-16T17:12:38.514315",
+  "pid": 536939,
+  "binary": "/app/shuwen/neurx/artifact/build/serving_native/neurx_serve",
+  "binary_sha256": "1fc468e8333e981370a3fad7f65ee09975aa71355a841fcd9624bad79b31080a",
+  "model": "/app/shuwen/model/Qwen3.6-35B-A3B",
+  "model_size_gb": 74.69165399391204,
+  "port": 19201,
+  "api_key": "test-key-e09d305b-0ac"
+}

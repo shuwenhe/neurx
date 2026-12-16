@@ -1,0 +1,46 @@
+{
+  "request_1": {
+    "id": "req-1-model-load",
+    "status": 200,
+    "body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"1\",\"role\":\"assistant\"}}],\"created\":1797413589,\"id\":\"chatcmpl-neurx-1\",\"model\":\"Qwen3.6-35B-A3B\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":1,\"prompt_tokens\":16,\"total_tokens\":17}}",
+    "parsed": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "1",
+            "role": "assistant"
+          }
+        }
+      ],
+      "created": 1797413589,
+      "id": "chatcmpl-neurx-1",
+      "model": "Qwen3.6-35B-A3B",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 1,
+        "prompt_tokens": 16,
+        "total_tokens": 17
+      }
+    },
+    "latency": 21.421377897262573,
+    "purpose": "Model load trigger"
+  },
+  "request_2": {
+    "id": "req-2-sequential",
+    "status": 200,
+    "body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"2\",\"role\":\"assistant\"}}],\"created\":1797413600,\"id\":\"chatcmpl-neurx-2\",\"model\":\"Qwen3.6-35B-A3B\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":1,\"prompt_tokens\":16,\"total_tokens\":17}}",
+    "parsed": null,
+    "latency": 9.527200937271118,
+    "purpose": "First sequential (THE BUG)",
+    "error": null
+  },
+  "request_3": {
+    "id": "req-3-different",
+    "status": 200,
+    "body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"3\",\"role\":\"assistant\"}}],\"created\":1797413611,\"id\":\"chatcmpl-neurx-3\",\"model\":\"Qwen3.6-35B-A3B\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":1,\"prompt_tokens\":16,\"total_tokens\":17}}",
+    "latency": 10.673901081085205,
+    "purpose": "Second sequential"
+  }
+}

@@ -1,0 +1,6 @@
+[Test] 100 Sequential Requests
+Server: /app/shuwen/neurx/artifact/build/serving_native/neurx_serve
+Model: /app/shuwen/model/Qwen3.6-35B-A3B
+Port: 19201
+API Key: test-key-22828023-33...
+❌ Server did not start

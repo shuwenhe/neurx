@@ -1,0 +1,1024 @@
+{
+  "phase": "3_sequential_requests",
+  "start_time": "2026-12-16T17:22:40.018158",
+  "total_requests": 100,
+  "successful": 0,
+  "failed": 100,
+  "timeouts": 0,
+  "errors": [],
+  "latencies": [
+    0.001444101333618164,
+    0.0010302066802978516,
+    0.0008578300476074219,
+    0.0010139942169189453,
+    0.001079559326171875,
+    0.0006005764007568359,
+    0.000751495361328125,
+    0.0007555484771728516,
+    0.0006451606750488281,
+    0.0008261203765869141,
+    0.0009865760803222656,
+    0.0010793209075927734,
+    0.0007231235504150391,
+    0.0007801055908203125,
+    0.0009052753448486328,
+    0.0006413459777832031,
+    0.0007889270782470703,
+    0.0007276535034179688,
+    0.0007426738739013672,
+    0.0005598068237304688,
+    0.0005571842193603516,
+    0.0006706714630126953,
+    0.0006282329559326172,
+    0.0006167888641357422,
+    0.0006117820739746094,
+    0.0006685256958007812,
+    0.0006432533264160156,
+    0.0006222724914550781,
+    0.000560760498046875,
+    0.0005998611450195312,
+    0.0004954338073730469,
+    0.0005044937133789062,
+    0.00040650367736816406,
+    0.0005955696105957031,
+    0.0003902912139892578,
+    0.0005764961242675781,
+    0.0005676746368408203,
+    0.0005552768707275391,
+    0.0006062984466552734,
+    0.0005793571472167969,
+    0.0004191398620605469,
+    0.0005676746368408203,
+    0.0005736351013183594,
+    0.0005905628204345703,
+    0.0004956722259521484,
+    0.000621795654296875,
+    0.0008800029754638672,
+    0.0009109973907470703,
+    0.0009021759033203125,
+    0.0007665157318115234,
+    0.0007715225219726562,
+    0.0005826950073242188,
+    0.00046634674072265625,
+    0.0006527900695800781,
+    0.000446319580078125,
+    0.0007433891296386719,
+    0.0005757808685302734,
+    0.0006256103515625,
+    0.0005686283111572266,
+    0.0005643367767333984,
+    0.0006015300750732422,
+    0.0006544589996337891,
+    0.0006785392761230469,
+    0.0005505084991455078,
+    0.0006425380706787109,
+    0.0005640983581542969,
+    0.0006132125854492188,
+    0.0006186962127685547,
+    0.00045490264892578125,
+    0.0006237030029296875,
+    0.0006096363067626953,
+    0.0005915164947509766,
+    0.0006144046783447266,
+    0.0005817413330078125,
+    0.0008876323699951172,
+    0.0006310939788818359,
+    0.0006940364837646484,
+    0.0006017684936523438,
+    0.0005996227264404297,
+    0.0006656646728515625,
+    0.0006759166717529297,
+    0.0004856586456298828,
+    0.00048065185546875,
+    0.000606536865234375,
+    0.0005471706390380859,
+    0.0005831718444824219,
+    0.0006744861602783203,
+    0.0008106231689453125,
+    0.0006804466247558594,
+    0.0006339550018310547,
+    0.0005848407745361328,
+    0.00045609474182128906,
+    0.0005433559417724609,
+    0.0006022453308105469,
+    0.0005593299865722656,
+    0.0006167888641357422,
+    0.0006606578826904297,
+    0.0006525516510009766,
+    0.0008511543273925781,
+    0.0007002353668212891
+  ],
+  "token_counts": [],
+  "requests": [
+    {
+      "request_num": 0,
+      "request_id": "seq-000-2a90a4c7",
+      "status": 400,
+      "latency_s": 0.001444101333618164,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 1,
+      "request_id": "seq-001-25ccaa42",
+      "status": 400,
+      "latency_s": 0.0010302066802978516,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 2,
+      "request_id": "seq-002-df5969fb",
+      "status": 400,
+      "latency_s": 0.0008578300476074219,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 3,
+      "request_id": "seq-003-12193c5d",
+      "status": 400,
+      "latency_s": 0.0010139942169189453,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 4,
+      "request_id": "seq-004-7dae5190",
+      "status": 400,
+      "latency_s": 0.001079559326171875,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 5,
+      "request_id": "seq-005-b6412a59",
+      "status": 400,
+      "latency_s": 0.0006005764007568359,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 6,
+      "request_id": "seq-006-9fe5b587",
+      "status": 400,
+      "latency_s": 0.000751495361328125,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 7,
+      "request_id": "seq-007-b819c76d",
+      "status": 400,
+      "latency_s": 0.0007555484771728516,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 8,
+      "request_id": "seq-008-7a79ed1b",
+      "status": 400,
+      "latency_s": 0.0006451606750488281,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 9,
+      "request_id": "seq-009-e97fbcfe",
+      "status": 400,
+      "latency_s": 0.0008261203765869141,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 10,
+      "request_id": "seq-010-6b94544f",
+      "status": 400,
+      "latency_s": 0.0009865760803222656,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 11,
+      "request_id": "seq-011-80816ea8",
+      "status": 400,
+      "latency_s": 0.0010793209075927734,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 12,
+      "request_id": "seq-012-4b00f241",
+      "status": 400,
+      "latency_s": 0.0007231235504150391,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 13,
+      "request_id": "seq-013-1d8a3353",
+      "status": 400,
+      "latency_s": 0.0007801055908203125,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 14,
+      "request_id": "seq-014-d9022fdc",
+      "status": 400,
+      "latency_s": 0.0009052753448486328,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 15,
+      "request_id": "seq-015-6adf23cd",
+      "status": 400,
+      "latency_s": 0.0006413459777832031,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 16,
+      "request_id": "seq-016-fa78fddf",
+      "status": 400,
+      "latency_s": 0.0007889270782470703,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 17,
+      "request_id": "seq-017-2ce0f723",
+      "status": 400,
+      "latency_s": 0.0007276535034179688,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 18,
+      "request_id": "seq-018-96e06d16",
+      "status": 400,
+      "latency_s": 0.0007426738739013672,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 19,
+      "request_id": "seq-019-5dcf98e6",
+      "status": 400,
+      "latency_s": 0.0005598068237304688,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 20,
+      "request_id": "seq-020-15be6b36",
+      "status": 400,
+      "latency_s": 0.0005571842193603516,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 21,
+      "request_id": "seq-021-d1e794c2",
+      "status": 400,
+      "latency_s": 0.0006706714630126953,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 22,
+      "request_id": "seq-022-3b14a5f9",
+      "status": 400,
+      "latency_s": 0.0006282329559326172,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 23,
+      "request_id": "seq-023-33822cf5",
+      "status": 400,
+      "latency_s": 0.0006167888641357422,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 24,
+      "request_id": "seq-024-a60cb964",
+      "status": 400,
+      "latency_s": 0.0006117820739746094,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 25,
+      "request_id": "seq-025-4729b4b2",
+      "status": 400,
+      "latency_s": 0.0006685256958007812,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 26,
+      "request_id": "seq-026-e18ae1a6",
+      "status": 400,
+      "latency_s": 0.0006432533264160156,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 27,
+      "request_id": "seq-027-ed33430a",
+      "status": 400,
+      "latency_s": 0.0006222724914550781,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 28,
+      "request_id": "seq-028-186d4bd1",
+      "status": 400,
+      "latency_s": 0.000560760498046875,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 29,
+      "request_id": "seq-029-f09f6a1e",
+      "status": 400,
+      "latency_s": 0.0005998611450195312,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 30,
+      "request_id": "seq-030-00019972",
+      "status": 400,
+      "latency_s": 0.0004954338073730469,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 31,
+      "request_id": "seq-031-73474ad4",
+      "status": 400,
+      "latency_s": 0.0005044937133789062,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 32,
+      "request_id": "seq-032-e25e25c6",
+      "status": 400,
+      "latency_s": 0.00040650367736816406,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 33,
+      "request_id": "seq-033-13bc5965",
+      "status": 400,
+      "latency_s": 0.0005955696105957031,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 34,
+      "request_id": "seq-034-cd2534c2",
+      "status": 400,
+      "latency_s": 0.0003902912139892578,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 35,
+      "request_id": "seq-035-1450ca0b",
+      "status": 400,
+      "latency_s": 0.0005764961242675781,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 36,
+      "request_id": "seq-036-a5b1155c",
+      "status": 400,
+      "latency_s": 0.0005676746368408203,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 37,
+      "request_id": "seq-037-5d488d84",
+      "status": 400,
+      "latency_s": 0.0005552768707275391,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 38,
+      "request_id": "seq-038-5c7d6e60",
+      "status": 400,
+      "latency_s": 0.0006062984466552734,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 39,
+      "request_id": "seq-039-77ee04ef",
+      "status": 400,
+      "latency_s": 0.0005793571472167969,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 40,
+      "request_id": "seq-040-9d2f9364",
+      "status": 400,
+      "latency_s": 0.0004191398620605469,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 41,
+      "request_id": "seq-041-5f91654b",
+      "status": 400,
+      "latency_s": 0.0005676746368408203,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 42,
+      "request_id": "seq-042-a59142d8",
+      "status": 400,
+      "latency_s": 0.0005736351013183594,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 43,
+      "request_id": "seq-043-e3c605be",
+      "status": 400,
+      "latency_s": 0.0005905628204345703,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 44,
+      "request_id": "seq-044-01e11008",
+      "status": 400,
+      "latency_s": 0.0004956722259521484,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 45,
+      "request_id": "seq-045-2e8ebe39",
+      "status": 400,
+      "latency_s": 0.000621795654296875,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 46,
+      "request_id": "seq-046-48d2fa85",
+      "status": 400,
+      "latency_s": 0.0008800029754638672,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 47,
+      "request_id": "seq-047-61d66955",
+      "status": 400,
+      "latency_s": 0.0009109973907470703,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 48,
+      "request_id": "seq-048-5db9966d",
+      "status": 400,
+      "latency_s": 0.0009021759033203125,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 49,
+      "request_id": "seq-049-7f27affc",
+      "status": 400,
+      "latency_s": 0.0007665157318115234,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 50,
+      "request_id": "seq-050-080a1abe",
+      "status": 400,
+      "latency_s": 0.0007715225219726562,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 51,
+      "request_id": "seq-051-cf3bf77d",
+      "status": 400,
+      "latency_s": 0.0005826950073242188,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 52,
+      "request_id": "seq-052-5eeb9de7",
+      "status": 400,
+      "latency_s": 0.00046634674072265625,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 53,
+      "request_id": "seq-053-68aaf3a6",
+      "status": 400,
+      "latency_s": 0.0006527900695800781,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 54,
+      "request_id": "seq-054-905aeddb",
+      "status": 400,
+      "latency_s": 0.000446319580078125,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 55,
+      "request_id": "seq-055-11d5acd3",
+      "status": 400,
+      "latency_s": 0.0007433891296386719,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 56,
+      "request_id": "seq-056-f638852f",
+      "status": 400,
+      "latency_s": 0.0005757808685302734,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 57,
+      "request_id": "seq-057-8d7b5442",
+      "status": 400,
+      "latency_s": 0.0006256103515625,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 58,
+      "request_id": "seq-058-839207a1",
+      "status": 400,
+      "latency_s": 0.0005686283111572266,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 59,
+      "request_id": "seq-059-6681e62d",
+      "status": 400,
+      "latency_s": 0.0005643367767333984,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 60,
+      "request_id": "seq-060-39e8293c",
+      "status": 400,
+      "latency_s": 0.0006015300750732422,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 61,
+      "request_id": "seq-061-fa92b5dd",
+      "status": 400,
+      "latency_s": 0.0006544589996337891,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 62,
+      "request_id": "seq-062-a4da6fca",
+      "status": 400,
+      "latency_s": 0.0006785392761230469,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 63,
+      "request_id": "seq-063-fbfdd707",
+      "status": 400,
+      "latency_s": 0.0005505084991455078,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 64,
+      "request_id": "seq-064-c0e3d850",
+      "status": 400,
+      "latency_s": 0.0006425380706787109,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 65,
+      "request_id": "seq-065-12a45630",
+      "status": 400,
+      "latency_s": 0.0005640983581542969,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 66,
+      "request_id": "seq-066-ce2f7274",
+      "status": 400,
+      "latency_s": 0.0006132125854492188,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 67,
+      "request_id": "seq-067-ae17bd08",
+      "status": 400,
+      "latency_s": 0.0006186962127685547,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 68,
+      "request_id": "seq-068-e641b61d",
+      "status": 400,
+      "latency_s": 0.00045490264892578125,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 69,
+      "request_id": "seq-069-288988a1",
+      "status": 400,
+      "latency_s": 0.0006237030029296875,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 70,
+      "request_id": "seq-070-db0d6acc",
+      "status": 400,
+      "latency_s": 0.0006096363067626953,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 71,
+      "request_id": "seq-071-86e1fe8a",
+      "status": 400,
+      "latency_s": 0.0005915164947509766,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 72,
+      "request_id": "seq-072-0fb2b529",
+      "status": 400,
+      "latency_s": 0.0006144046783447266,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 73,
+      "request_id": "seq-073-46e3fd75",
+      "status": 400,
+      "latency_s": 0.0005817413330078125,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 74,
+      "request_id": "seq-074-35648b1b",
+      "status": 400,
+      "latency_s": 0.0008876323699951172,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 75,
+      "request_id": "seq-075-0e0fb7d2",
+      "status": 400,
+      "latency_s": 0.0006310939788818359,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 76,
+      "request_id": "seq-076-4a701a87",
+      "status": 400,
+      "latency_s": 0.0006940364837646484,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 77,
+      "request_id": "seq-077-e94d8d32",
+      "status": 400,
+      "latency_s": 0.0006017684936523438,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 78,
+      "request_id": "seq-078-7434b9d7",
+      "status": 400,
+      "latency_s": 0.0005996227264404297,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 79,
+      "request_id": "seq-079-5f067022",
+      "status": 400,
+      "latency_s": 0.0006656646728515625,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 80,
+      "request_id": "seq-080-00807577",
+      "status": 400,
+      "latency_s": 0.0006759166717529297,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 81,
+      "request_id": "seq-081-69a2d920",
+      "status": 400,
+      "latency_s": 0.0004856586456298828,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 82,
+      "request_id": "seq-082-783e7d45",
+      "status": 400,
+      "latency_s": 0.00048065185546875,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 83,
+      "request_id": "seq-083-5101368d",
+      "status": 400,
+      "latency_s": 0.000606536865234375,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 84,
+      "request_id": "seq-084-06931985",
+      "status": 400,
+      "latency_s": 0.0005471706390380859,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 85,
+      "request_id": "seq-085-9e9b547a",
+      "status": 400,
+      "latency_s": 0.0005831718444824219,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 86,
+      "request_id": "seq-086-996c92f9",
+      "status": 400,
+      "latency_s": 0.0006744861602783203,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 87,
+      "request_id": "seq-087-99cf6cd8",
+      "status": 400,
+      "latency_s": 0.0008106231689453125,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 88,
+      "request_id": "seq-088-43af4355",
+      "status": 400,
+      "latency_s": 0.0006804466247558594,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 89,
+      "request_id": "seq-089-4403c863",
+      "status": 400,
+      "latency_s": 0.0006339550018310547,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 90,
+      "request_id": "seq-090-a17832bb",
+      "status": 400,
+      "latency_s": 0.0005848407745361328,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 91,
+      "request_id": "seq-091-fdda03d3",
+      "status": 400,
+      "latency_s": 0.00045609474182128906,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 92,
+      "request_id": "seq-092-23e9eb9f",
+      "status": 400,
+      "latency_s": 0.0005433559417724609,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 93,
+      "request_id": "seq-093-4e44933b",
+      "status": 400,
+      "latency_s": 0.0006022453308105469,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 94,
+      "request_id": "seq-094-61016e69",
+      "status": 400,
+      "latency_s": 0.0005593299865722656,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 95,
+      "request_id": "seq-095-358090be",
+      "status": 400,
+      "latency_s": 0.0006167888641357422,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 96,
+      "request_id": "seq-096-861a18e6",
+      "status": 400,
+      "latency_s": 0.0006606578826904297,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 97,
+      "request_id": "seq-097-28568ac0",
+      "status": 400,
+      "latency_s": 0.0006525516510009766,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 98,
+      "request_id": "seq-098-06ec7fc6",
+      "status": 400,
+      "latency_s": 0.0008511543273925781,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    },
+    {
+      "request_num": 99,
+      "request_id": "seq-099-e146f7af",
+      "status": 400,
+      "latency_s": 0.0007002353668212891,
+      "success": false,
+      "tokens": 0,
+      "error": "HTTP 400"
+    }
+  ],
+  "end_time": "2026-12-16T17:22:40.087706",
+  "success_rate": 0.0,
+  "latency_stats": {
+    "min": 0.0003902912139892578,
+    "max": 0.001444101333618164,
+    "mean": 0.0006600689888000489,
+    "p50": 0.0006186962127685547,
+    "p95": 0.0010139942169189453,
+    "p99": 0.001444101333618164
+  }
+}
