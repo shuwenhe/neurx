@@ -1,0 +1,7 @@
+HTTP/1.1 200 OK
+Content-Type: application/json
+Content-Length: 260
+Connection: close
+Cache-Control: no-store
+
+{"choices":[{"finish_reason":"stop","index":0,"message":{"content":"2","role":"assistant"}}],"created":1797414022,"id":"chatcmpl-neurx-2","model":"Qwen3.6-35B-A3B","object":"chat.completion","usage":{"completion_tokens":1,"prompt_tokens":16,"total_tokens":17}}
