@@ -405,10 +405,210 @@
       "status": "FAIL",
       "error": "TimeoutError('barrier hit timeout')",
       "traceback": "Traceback (most recent call last):\n  File \"/app/shuwen/neurx/reports/v1_acceptance_20261220_phase4_2/02_terminal_cancel_100_v2.py\", line 159, in run_iteration\n    barrier_msg = ctl.recv(1)\n                  ^^^^^^^^^^^\nTimeoutError: timed out\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/app/shuwen/neurx/reports/v1_acceptance_20261220_phase4_2/02_terminal_cancel_100_v2.py\", line 163, in run_iteration\n    raise TimeoutError(\"barr"
+    },
+    {
+      "iteration": 50,
+      "request_id": "term-050",
+      "start": "2026-12-17T08:09:01.653971+00:00",
+      "status": "FAIL",
+      "error": "TimeoutError('barrier hit timeout')",
+      "traceback": "Traceback (most recent call last):\n  File \"/app/shuwen/neurx/reports/v1_acceptance_20261220_phase4_2/02_terminal_cancel_100_v2.py\", line 159, in run_iteration\n    barrier_msg = ctl.recv(1)\n                  ^^^^^^^^^^^\nTimeoutError: timed out\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/app/shuwen/neurx/reports/v1_acceptance_20261220_phase4_2/02_terminal_cancel_100_v2.py\", line 163, in run_iteration\n    raise TimeoutError(\"barr"
+    },
+    {
+      "iteration": 51,
+      "request_id": "term-051",
+      "start": "2026-12-17T08:12:01.755869+00:00",
+      "status": "FAIL",
+      "error": "TimeoutError('barrier hit timeout')",
+      "traceback": "Traceback (most recent call last):\n  File \"/app/shuwen/neurx/reports/v1_acceptance_20261220_phase4_2/02_terminal_cancel_100_v2.py\", line 159, in run_iteration\n    barrier_msg = ctl.recv(1)\n                  ^^^^^^^^^^^\nTimeoutError: timed out\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/app/shuwen/neurx/reports/v1_acceptance_20261220_phase4_2/02_terminal_cancel_100_v2.py\", line 163, in run_iteration\n    raise TimeoutError(\"barr"
+    },
+    {
+      "iteration": 52,
+      "request_id": "term-052",
+      "start": "2026-12-17T08:15:01.836316+00:00",
+      "status": "FAIL",
+      "error": "TimeoutError('barrier hit timeout')",
+      "traceback": "Traceback (most recent call last):\n  File \"/app/shuwen/neurx/reports/v1_acceptance_20261220_phase4_2/02_terminal_cancel_100_v2.py\", line 159, in run_iteration\n    barrier_msg = ctl.recv(1)\n                  ^^^^^^^^^^^\nTimeoutError: timed out\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/app/shuwen/neurx/reports/v1_acceptance_20261220_phase4_2/02_terminal_cancel_100_v2.py\", line 163, in run_iteration\n    raise TimeoutError(\"barr"
+    },
+    {
+      "iteration": 53,
+      "request_id": "term-053",
+      "start": "2026-12-17T08:18:01.936116+00:00",
+      "status": "FAIL",
+      "error": "TimeoutError('barrier hit timeout')",
+      "traceback": "Traceback (most recent call last):\n  File \"/app/shuwen/neurx/reports/v1_acceptance_20261220_phase4_2/02_terminal_cancel_100_v2.py\", line 159, in run_iteration\n    barrier_msg = ctl.recv(1)\n                  ^^^^^^^^^^^\nTimeoutError: timed out\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/app/shuwen/neurx/reports/v1_acceptance_20261220_phase4_2/02_terminal_cancel_100_v2.py\", line 163, in run_iteration\n    raise TimeoutError(\"barr"
+    },
+    {
+      "iteration": 54,
+      "request_id": "term-054",
+      "start": "2026-12-17T08:21:02.036173+00:00",
+      "status": "FAIL",
+      "error": "TimeoutError('barrier hit timeout')",
+      "traceback": "Traceback (most recent call last):\n  File \"/app/shuwen/neurx/reports/v1_acceptance_20261220_phase4_2/02_terminal_cancel_100_v2.py\", line 159, in run_iteration\n    barrier_msg = ctl.recv(1)\n                  ^^^^^^^^^^^\nTimeoutError: timed out\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/app/shuwen/neurx/reports/v1_acceptance_20261220_phase4_2/02_terminal_cancel_100_v2.py\", line 163, in run_iteration\n    raise TimeoutError(\"barr"
+    },
+    {
+      "iteration": 55,
+      "request_id": "term-055",
+      "start": "2026-12-17T08:24:02.137127+00:00",
+      "status": "FAIL",
+      "error": "TimeoutError('barrier hit timeout')",
+      "traceback": "Traceback (most recent call last):\n  File \"/app/shuwen/neurx/reports/v1_acceptance_20261220_phase4_2/02_terminal_cancel_100_v2.py\", line 159, in run_iteration\n    barrier_msg = ctl.recv(1)\n                  ^^^^^^^^^^^\nTimeoutError: timed out\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/app/shuwen/neurx/reports/v1_acceptance_20261220_phase4_2/02_terminal_cancel_100_v2.py\", line 163, in run_iteration\n    raise TimeoutError(\"barr"
+    },
+    {
+      "iteration": 56,
+      "request_id": "term-056",
+      "start": "2026-12-17T08:27:02.237979+00:00",
+      "status": "FAIL",
+      "error": "TimeoutError('barrier hit timeout')",
+      "traceback": "Traceback (most recent call last):\n  File \"/app/shuwen/neurx/reports/v1_acceptance_20261220_phase4_2/02_terminal_cancel_100_v2.py\", line 159, in run_iteration\n    barrier_msg = ctl.recv(1)\n                  ^^^^^^^^^^^\nTimeoutError: timed out\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/app/shuwen/neurx/reports/v1_acceptance_20261220_phase4_2/02_terminal_cancel_100_v2.py\", line 163, in run_iteration\n    raise TimeoutError(\"barr"
+    },
+    {
+      "iteration": 57,
+      "request_id": "term-057",
+      "start": "2026-12-17T08:30:02.338154+00:00",
+      "status": "FAIL",
+      "error": "TimeoutError('barrier hit timeout')",
+      "traceback": "Traceback (most recent call last):\n  File \"/app/shuwen/neurx/reports/v1_acceptance_20261220_phase4_2/02_terminal_cancel_100_v2.py\", line 159, in run_iteration\n    barrier_msg = ctl.recv(1)\n                  ^^^^^^^^^^^\nTimeoutError: timed out\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/app/shuwen/neurx/reports/v1_acceptance_20261220_phase4_2/02_terminal_cancel_100_v2.py\", line 163, in run_iteration\n    raise TimeoutError(\"barr"
+    },
+    {
+      "iteration": 58,
+      "request_id": "term-058",
+      "start": "2026-12-17T08:33:02.439046+00:00",
+      "status": "FAIL",
+      "error": "TimeoutError('barrier hit timeout')",
+      "traceback": "Traceback (most recent call last):\n  File \"/app/shuwen/neurx/reports/v1_acceptance_20261220_phase4_2/02_terminal_cancel_100_v2.py\", line 159, in run_iteration\n    barrier_msg = ctl.recv(1)\n                  ^^^^^^^^^^^\nTimeoutError: timed out\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/app/shuwen/neurx/reports/v1_acceptance_20261220_phase4_2/02_terminal_cancel_100_v2.py\", line 163, in run_iteration\n    raise TimeoutError(\"barr"
+    },
+    {
+      "iteration": 59,
+      "request_id": "term-059",
+      "start": "2026-12-17T08:36:02.539909+00:00",
+      "status": "FAIL",
+      "error": "TimeoutError('barrier hit timeout')",
+      "traceback": "Traceback (most recent call last):\n  File \"/app/shuwen/neurx/reports/v1_acceptance_20261220_phase4_2/02_terminal_cancel_100_v2.py\", line 159, in run_iteration\n    barrier_msg = ctl.recv(1)\n                  ^^^^^^^^^^^\nTimeoutError: timed out\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/app/shuwen/neurx/reports/v1_acceptance_20261220_phase4_2/02_terminal_cancel_100_v2.py\", line 163, in run_iteration\n    raise TimeoutError(\"barr"
+    },
+    {
+      "iteration": 60,
+      "request_id": "term-060",
+      "start": "2026-12-17T08:39:02.640905+00:00",
+      "status": "FAIL",
+      "error": "TimeoutError('barrier hit timeout')",
+      "traceback": "Traceback (most recent call last):\n  File \"/app/shuwen/neurx/reports/v1_acceptance_20261220_phase4_2/02_terminal_cancel_100_v2.py\", line 159, in run_iteration\n    barrier_msg = ctl.recv(1)\n                  ^^^^^^^^^^^\nTimeoutError: timed out\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/app/shuwen/neurx/reports/v1_acceptance_20261220_phase4_2/02_terminal_cancel_100_v2.py\", line 163, in run_iteration\n    raise TimeoutError(\"barr"
+    },
+    {
+      "iteration": 61,
+      "request_id": "term-061",
+      "start": "2026-12-17T08:42:02.741213+00:00",
+      "status": "FAIL",
+      "error": "TimeoutError('barrier hit timeout')",
+      "traceback": "Traceback (most recent call last):\n  File \"/app/shuwen/neurx/reports/v1_acceptance_20261220_phase4_2/02_terminal_cancel_100_v2.py\", line 159, in run_iteration\n    barrier_msg = ctl.recv(1)\n                  ^^^^^^^^^^^\nTimeoutError: timed out\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/app/shuwen/neurx/reports/v1_acceptance_20261220_phase4_2/02_terminal_cancel_100_v2.py\", line 163, in run_iteration\n    raise TimeoutError(\"barr"
+    },
+    {
+      "iteration": 62,
+      "request_id": "term-062",
+      "start": "2026-12-17T08:45:02.785848+00:00",
+      "status": "FAIL",
+      "error": "TimeoutError('barrier hit timeout')",
+      "traceback": "Traceback (most recent call last):\n  File \"/app/shuwen/neurx/reports/v1_acceptance_20261220_phase4_2/02_terminal_cancel_100_v2.py\", line 159, in run_iteration\n    barrier_msg = ctl.recv(1)\n                  ^^^^^^^^^^^\nTimeoutError: timed out\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/app/shuwen/neurx/reports/v1_acceptance_20261220_phase4_2/02_terminal_cancel_100_v2.py\", line 163, in run_iteration\n    raise TimeoutError(\"barr"
+    },
+    {
+      "iteration": 63,
+      "request_id": "term-063",
+      "start": "2026-12-17T08:48:02.886592+00:00",
+      "status": "FAIL",
+      "error": "TimeoutError('barrier hit timeout')",
+      "traceback": "Traceback (most recent call last):\n  File \"/app/shuwen/neurx/reports/v1_acceptance_20261220_phase4_2/02_terminal_cancel_100_v2.py\", line 159, in run_iteration\n    barrier_msg = ctl.recv(1)\n                  ^^^^^^^^^^^\nTimeoutError: timed out\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/app/shuwen/neurx/reports/v1_acceptance_20261220_phase4_2/02_terminal_cancel_100_v2.py\", line 163, in run_iteration\n    raise TimeoutError(\"barr"
+    },
+    {
+      "iteration": 64,
+      "request_id": "term-064",
+      "start": "2026-12-17T08:51:02.987580+00:00",
+      "status": "FAIL",
+      "error": "TimeoutError('barrier hit timeout')",
+      "traceback": "Traceback (most recent call last):\n  File \"/app/shuwen/neurx/reports/v1_acceptance_20261220_phase4_2/02_terminal_cancel_100_v2.py\", line 159, in run_iteration\n    barrier_msg = ctl.recv(1)\n                  ^^^^^^^^^^^\nTimeoutError: timed out\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/app/shuwen/neurx/reports/v1_acceptance_20261220_phase4_2/02_terminal_cancel_100_v2.py\", line 163, in run_iteration\n    raise TimeoutError(\"barr"
+    },
+    {
+      "iteration": 65,
+      "request_id": "term-065",
+      "start": "2026-12-17T08:54:03.068171+00:00",
+      "status": "FAIL",
+      "error": "TimeoutError('barrier hit timeout')",
+      "traceback": "Traceback (most recent call last):\n  File \"/app/shuwen/neurx/reports/v1_acceptance_20261220_phase4_2/02_terminal_cancel_100_v2.py\", line 159, in run_iteration\n    barrier_msg = ctl.recv(1)\n                  ^^^^^^^^^^^\nTimeoutError: timed out\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/app/shuwen/neurx/reports/v1_acceptance_20261220_phase4_2/02_terminal_cancel_100_v2.py\", line 163, in run_iteration\n    raise TimeoutError(\"barr"
+    },
+    {
+      "iteration": 66,
+      "request_id": "term-066",
+      "start": "2026-12-17T08:57:03.169141+00:00",
+      "status": "FAIL",
+      "error": "TimeoutError('barrier hit timeout')",
+      "traceback": "Traceback (most recent call last):\n  File \"/app/shuwen/neurx/reports/v1_acceptance_20261220_phase4_2/02_terminal_cancel_100_v2.py\", line 159, in run_iteration\n    barrier_msg = ctl.recv(1)\n                  ^^^^^^^^^^^\nTimeoutError: timed out\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/app/shuwen/neurx/reports/v1_acceptance_20261220_phase4_2/02_terminal_cancel_100_v2.py\", line 163, in run_iteration\n    raise TimeoutError(\"barr"
+    },
+    {
+      "iteration": 67,
+      "request_id": "term-067",
+      "start": "2026-12-17T09:00:03.269253+00:00",
+      "status": "FAIL",
+      "error": "TimeoutError('barrier hit timeout')",
+      "traceback": "Traceback (most recent call last):\n  File \"/app/shuwen/neurx/reports/v1_acceptance_20261220_phase4_2/02_terminal_cancel_100_v2.py\", line 159, in run_iteration\n    barrier_msg = ctl.recv(1)\n                  ^^^^^^^^^^^\nTimeoutError: timed out\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/app/shuwen/neurx/reports/v1_acceptance_20261220_phase4_2/02_terminal_cancel_100_v2.py\", line 163, in run_iteration\n    raise TimeoutError(\"barr"
+    },
+    {
+      "iteration": 68,
+      "request_id": "term-068",
+      "start": "2026-12-17T09:03:03.367158+00:00",
+      "status": "FAIL",
+      "error": "TimeoutError('barrier hit timeout')",
+      "traceback": "Traceback (most recent call last):\n  File \"/app/shuwen/neurx/reports/v1_acceptance_20261220_phase4_2/02_terminal_cancel_100_v2.py\", line 159, in run_iteration\n    barrier_msg = ctl.recv(1)\n                  ^^^^^^^^^^^\nTimeoutError: timed out\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/app/shuwen/neurx/reports/v1_acceptance_20261220_phase4_2/02_terminal_cancel_100_v2.py\", line 163, in run_iteration\n    raise TimeoutError(\"barr"
+    },
+    {
+      "iteration": 69,
+      "request_id": "term-069",
+      "start": "2026-12-17T09:06:03.468018+00:00",
+      "status": "FAIL",
+      "error": "TimeoutError('barrier hit timeout')",
+      "traceback": "Traceback (most recent call last):\n  File \"/app/shuwen/neurx/reports/v1_acceptance_20261220_phase4_2/02_terminal_cancel_100_v2.py\", line 159, in run_iteration\n    barrier_msg = ctl.recv(1)\n                  ^^^^^^^^^^^\nTimeoutError: timed out\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/app/shuwen/neurx/reports/v1_acceptance_20261220_phase4_2/02_terminal_cancel_100_v2.py\", line 163, in run_iteration\n    raise TimeoutError(\"barr"
+    },
+    {
+      "iteration": 70,
+      "request_id": "term-070",
+      "start": "2026-12-17T09:09:03.520470+00:00",
+      "status": "FAIL",
+      "error": "TimeoutError('barrier hit timeout')",
+      "traceback": "Traceback (most recent call last):\n  File \"/app/shuwen/neurx/reports/v1_acceptance_20261220_phase4_2/02_terminal_cancel_100_v2.py\", line 159, in run_iteration\n    barrier_msg = ctl.recv(1)\n                  ^^^^^^^^^^^\nTimeoutError: timed out\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/app/shuwen/neurx/reports/v1_acceptance_20261220_phase4_2/02_terminal_cancel_100_v2.py\", line 163, in run_iteration\n    raise TimeoutError(\"barr"
+    },
+    {
+      "iteration": 71,
+      "request_id": "term-071",
+      "start": "2026-12-17T09:12:03.621466+00:00",
+      "status": "FAIL",
+      "error": "TimeoutError('barrier hit timeout')",
+      "traceback": "Traceback (most recent call last):\n  File \"/app/shuwen/neurx/reports/v1_acceptance_20261220_phase4_2/02_terminal_cancel_100_v2.py\", line 159, in run_iteration\n    barrier_msg = ctl.recv(1)\n                  ^^^^^^^^^^^\nTimeoutError: timed out\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/app/shuwen/neurx/reports/v1_acceptance_20261220_phase4_2/02_terminal_cancel_100_v2.py\", line 163, in run_iteration\n    raise TimeoutError(\"barr"
+    },
+    {
+      "iteration": 72,
+      "request_id": "term-072",
+      "start": "2026-12-17T09:15:03.696979+00:00",
+      "status": "FAIL",
+      "error": "TimeoutError('barrier hit timeout')",
+      "traceback": "Traceback (most recent call last):\n  File \"/app/shuwen/neurx/reports/v1_acceptance_20261220_phase4_2/02_terminal_cancel_100_v2.py\", line 159, in run_iteration\n    barrier_msg = ctl.recv(1)\n                  ^^^^^^^^^^^\nTimeoutError: timed out\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/app/shuwen/neurx/reports/v1_acceptance_20261220_phase4_2/02_terminal_cancel_100_v2.py\", line 163, in run_iteration\n    raise TimeoutError(\"barr"
+    },
+    {
+      "iteration": 73,
+      "request_id": "term-073",
+      "start": "2026-12-17T09:18:03.782938+00:00",
+      "status": "FAIL",
+      "error": "TimeoutError('barrier hit timeout')",
+      "traceback": "Traceback (most recent call last):\n  File \"/app/shuwen/neurx/reports/v1_acceptance_20261220_phase4_2/02_terminal_cancel_100_v2.py\", line 159, in run_iteration\n    barrier_msg = ctl.recv(1)\n                  ^^^^^^^^^^^\nTimeoutError: timed out\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/app/shuwen/neurx/reports/v1_acceptance_20261220_phase4_2/02_terminal_cancel_100_v2.py\", line 163, in run_iteration\n    raise TimeoutError(\"barr"
+    },
+    {
+      "iteration": 74,
+      "request_id": "term-074",
+      "start": "2026-12-17T09:21:03.883533+00:00",
+      "status": "FAIL",
+      "error": "TimeoutError('barrier hit timeout')",
+      "traceback": "Traceback (most recent call last):\n  File \"/app/shuwen/neurx/reports/v1_acceptance_20261220_phase4_2/02_terminal_cancel_100_v2.py\", line 159, in run_iteration\n    barrier_msg = ctl.recv(1)\n                  ^^^^^^^^^^^\nTimeoutError: timed out\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/app/shuwen/neurx/reports/v1_acceptance_20261220_phase4_2/02_terminal_cancel_100_v2.py\", line 163, in run_iteration\n    raise TimeoutError(\"barr"
     }
   ],
   "summary": {
-    "failed": 50
+    "failed": 75
   },
   "start_time": "2026-12-17T05:38:57.402698+00:00"
 }
