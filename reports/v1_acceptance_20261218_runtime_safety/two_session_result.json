@@ -1,0 +1,37 @@
+{
+  "command": [
+    "/tmp/neurx-runtime-safety-two-session/neurx_serve",
+    "/app/shuwen/model/Qwen3.6-35B-A3B"
+  ],
+  "exit_code": -6,
+  "stdout": "",
+  "stderr": "terminate called after throwing an instance of 'std::runtime_error'\n  what():  expert cache admission rejected: insufficient expert cache capacity; requested_cache_budget=0 minimum_required_budget=2013265920 available_gpu_memory=10011869184 required_slots=8 available_slots=0\n",
+  "duration_s": 10.541032512001038,
+  "status": "FAIL",
+  "gpu_samples": [
+    {
+      "elapsed_s": 0.048507683000934776,
+      "gpu_global_mib": "1609, 14331"
+    },
+    {
+      "elapsed_s": 2.078635565001605,
+      "gpu_global_mib": "2265, 13675"
+    },
+    {
+      "elapsed_s": 4.0938180380017,
+      "gpu_global_mib": "3277, 12663"
+    },
+    {
+      "elapsed_s": 6.113999895000234,
+      "gpu_global_mib": "4142, 11798"
+    },
+    {
+      "elapsed_s": 8.129138380001677,
+      "gpu_global_mib": "5217, 10723"
+    },
+    {
+      "elapsed_s": 10.16346573300143,
+      "gpu_global_mib": "6392, 9548"
+    }
+  ]
+}

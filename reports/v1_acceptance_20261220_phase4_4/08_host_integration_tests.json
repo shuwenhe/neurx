@@ -1,0 +1,31 @@
+{
+  "status": "PENDING",
+  "registry": {
+    "command": [
+      "/tmp/neurx-phase44-host/neurx_serve"
+    ],
+    "exit_code": 0,
+    "stdout": "PASS 100 real Runtime registry completions; detected duplicate terminal, duplicate unregister, missing unregister\n",
+    "stderr": "",
+    "duration_s": 0.0645,
+    "time_utc": "2026-12-17T06:57:31.404504+00:00"
+  },
+  "scheduler": {
+    "command": [
+      "/tmp/neurx-phase44-scheduler-test"
+    ],
+    "exit_code": 0,
+    "stdout": "PASS 100 scheduler acquisition/release, queued cancellation and repeated shutdown; wrapper ledger calls\n",
+    "stderr": "",
+    "duration_s": 10.0512,
+    "time_utc": "2026-12-17T06:57:41.455750+00:00"
+  },
+  "thread_sanitizer": "BLOCKED; see tsan_result.json",
+  "limitations": [
+    "No HTTP request through instrumented handler",
+    "Scheduler events are manually recorded by wrapper",
+    "No cancellation terminal hook",
+    "No resource hooks",
+    "No checker-disabled controls"
+  ]
+}

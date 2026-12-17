@@ -18,7 +18,7 @@ BINARY = "/app/shuwen/neurx/artifact/build/serving_native/neurx_serve"
 MODEL = "/app/shuwen/model/Qwen3.6-35B-A3B"
 PORT = 19201
 HOST = "127.0.0.1"
-REPORT_DIR = Path("/app/shuwen/neurx/reports/v1_acceptance_20261216_task3_1")
+REPORT_DIR = Path("/app/shuwen/neurx/reports") / f"v1_acceptance_task3_1_{datetime.now().strftime('%Y%m%d_%H%M%S')}_{uuid.uuid4().hex[:8]}"
 API_KEY = None
 SERVICE_PROCESS = None
 
@@ -80,7 +80,7 @@ def phase_2_startup_and_model_load():
     log("=" * 70)
     
     API_KEY = "test-key-" + str(uuid.uuid4())[:12]
-    log(f"Generated API Key: {API_KEY}")
+    log("Generated temporary API key")
     
     import hashlib
     with open(BINARY, 'rb') as f:
@@ -120,7 +120,6 @@ def phase_2_startup_and_model_load():
         'model': MODEL,
         'model_size_gb': model_size / (1024**3),
         'port': PORT,
-        'api_key': API_KEY,
     }
     
     with open(REPORT_DIR / "04_service_metadata.json", 'w') as f:
@@ -256,7 +255,7 @@ def phase_3_sequential():
                 {'role': 'user', 'content': f'Count to 2. Request #{i}.'}
             ],
             'max_tokens': 10,
-            'temperature': 0.7,
+            'temperature': 0.0,
         }
         
         start = time.time()
@@ -281,12 +280,18 @@ def phase_3_sequential():
             'success': False,
             'tokens': 0,
             'error': None,
+            'response_body': response,
         }
         
         if status == 200:
             try:
                 resp_data = json.loads(response)
-                if 'choices' in resp_data and len(resp_data['choices']) > 0:
+                choices = resp_data.get('choices', []) if isinstance(resp_data, dict) else []
+                first = choices[0] if isinstance(choices, list) and choices and isinstance(choices[0], dict) else {}
+                message = first.get('message')
+                content = message.get('content') if isinstance(message, dict) else None
+                if isinstance(content, str) and content.strip():
+                    req_result['generated_text'] = content
                     results['successful'] += 1
                     req_result['success'] = True
                     
@@ -300,7 +305,7 @@ def phase_3_sequential():
                         log(f"  Request {i+1:3d}: OK ({elapsed:6.1f}s, {tokens:2d} tokens)")
                 else:
                     results['failed'] += 1
-                    req_result['error'] = "No choices"
+                    req_result['error'] = "Missing or empty generated text"
             except json.JSONDecodeError as e:
                 results['failed'] += 1
                 req_result['error'] = f"Invalid JSON"
@@ -368,18 +373,15 @@ def phase_3_sequential():
     
     log(f"Results saved: {results_file}")
     
-    if results['success_rate'] >= 0.9:
-        log(f"✅ PHASE 3 PASSED ({results['success_rate']*100:.1f}%)")
+    if results['successful'] == results['total_requests'] and results['failed'] == 0 and results['timeouts'] == 0:
+        log("✅ PHASE 3 PASSED (100% valid nonempty outputs)")
         return True
-    elif results['success_rate'] >= 0.7:
-        log(f"⚠️ PHASE 3 WARNING ({results['success_rate']*100:.1f}% success, target ≥90%)")
-        return True
-    else:
-        log(f"❌ PHASE 3 FAILED ({results['success_rate']*100:.1f}% success)")
-        return False
+    log(f"❌ PHASE 3 FAILED ({results['success_rate']*100:.1f}% valid outputs)")
+    return False
 
 
 def main():
+    REPORT_DIR.mkdir(parents=True, exist_ok=False)
     signal.signal(signal.SIGTERM, signal_handler)
     signal.signal(signal.SIGINT, signal_handler)
     

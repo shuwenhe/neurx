@@ -1,0 +1,175 @@
+{
+  "command": "python3 reports/v1_acceptance_20261220_phase4/protocol_test.py",
+  "cases": [
+    {
+      "scenario": "release",
+      "status": "PASS",
+      "events": [
+        [
+          "2026-12-17T05:14:22.492365+00:00",
+          "before 0"
+        ],
+        [
+          "2026-12-17T05:14:22.492392+00:00",
+          "hit",
+          "H"
+        ],
+        [
+          "2026-12-17T05:14:22.692737+00:00",
+          "verified_paused"
+        ],
+        [
+          "2026-12-17T05:14:22.692807+00:00",
+          "release"
+        ],
+        [
+          "2026-12-17T05:14:22.693015+00:00",
+          "after 0"
+        ],
+        [
+          "2026-12-17T05:14:22.693660+00:00",
+          "exit",
+          0
+        ]
+      ],
+      "elapsed_s": 0.203,
+      "stdout_remaining": "",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "scenario": "repeated_activation",
+      "status": "PASS",
+      "events": [
+        [
+          "2026-12-17T05:14:22.697843+00:00",
+          "before 0"
+        ],
+        [
+          "2026-12-17T05:14:22.697892+00:00",
+          "hit",
+          "H"
+        ],
+        [
+          "2026-12-17T05:14:22.898251+00:00",
+          "verified_paused"
+        ],
+        [
+          "2026-12-17T05:14:22.898326+00:00",
+          "release"
+        ],
+        [
+          "2026-12-17T05:14:22.898588+00:00",
+          "after 0"
+        ],
+        [
+          "2026-12-17T05:14:22.898625+00:00",
+          "before 1"
+        ],
+        [
+          "2026-12-17T05:14:22.898687+00:00",
+          "hit",
+          "H"
+        ],
+        [
+          "2026-12-17T05:14:23.099029+00:00",
+          "verified_paused"
+        ],
+        [
+          "2026-12-17T05:14:23.099102+00:00",
+          "release"
+        ],
+        [
+          "2026-12-17T05:14:23.099266+00:00",
+          "after 1"
+        ],
+        [
+          "2026-12-17T05:14:23.100449+00:00",
+          "exit",
+          0
+        ]
+      ],
+      "elapsed_s": 0.406,
+      "stdout_remaining": "",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "scenario": "parent_disconnect",
+      "status": "PASS",
+      "events": [
+        [
+          "2026-12-17T05:14:23.106217+00:00",
+          "before 0"
+        ],
+        [
+          "2026-12-17T05:14:23.106290+00:00",
+          "hit",
+          "H"
+        ],
+        [
+          "2026-12-17T05:14:23.106338+00:00",
+          "controller_disconnected"
+        ],
+        [
+          "2026-12-17T05:14:23.106981+00:00",
+          "exit",
+          0
+        ]
+      ],
+      "elapsed_s": 0.005,
+      "stdout_remaining": "after 0\n",
+      "stderr": "test barrier terminal timeout or controller disconnected\n",
+      "exit_code": 0
+    },
+    {
+      "scenario": "timeout_60s",
+      "status": "PASS",
+      "events": [
+        [
+          "2026-12-17T05:14:23.112065+00:00",
+          "before 0"
+        ],
+        [
+          "2026-12-17T05:14:23.112117+00:00",
+          "hit",
+          "H"
+        ],
+        [
+          "2026-12-17T05:14:23.112129+00:00",
+          "awaiting_timeout"
+        ],
+        [
+          "2026-12-17T05:15:23.166341+00:00",
+          "exit",
+          0
+        ]
+      ],
+      "elapsed_s": 60.058,
+      "stdout_remaining": "after 0\n",
+      "stderr": "test barrier terminal timeout or controller disconnected\n",
+      "exit_code": 0
+    },
+    {
+      "scenario": "unmatched_point_disabled",
+      "status": "FAIL",
+      "timestamp_utc": "2026-12-17T05:16:43.192870+00:00",
+      "duration_s": 0.003,
+      "exit_code": 0,
+      "stdout": "before 0\nafter 0\n",
+      "stderr": "",
+      "control_readable": true,
+      "analysis": "Readability alone also signals peer EOF; original assertion was invalid and did not inspect the bytes."
+    },
+    {
+      "scenario": "unmatched_point_eof_control",
+      "status": "PASS",
+      "timestamp_utc": "2026-12-17T05:17:03.035543+00:00",
+      "duration_s": 0.002,
+      "exit_code": 0,
+      "stdout": "before 0\nafter 0\n",
+      "stderr": "",
+      "bytes_received_hex": ""
+    }
+  ]
+}

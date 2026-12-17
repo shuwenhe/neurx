@@ -1,0 +1,25 @@
+{
+  "status": "PENDING",
+  "executed_scope": "synthetic 8 threads x 100 resources, synthetic repeated pointer value, repeated cleanup, tenant ID reuse, allocation and release failure",
+  "results": [
+    "allocation_failure PASS",
+    "release_failure PASS",
+    "concurrent_allocation_release_pointer_reuse PASS",
+    "repeated_cleanup DETECTED",
+    "tenant_id_reuse PASS"
+  ],
+  "limitations": [
+    "No actual GPU allocation callbacks",
+    "Session destruction and diagnostic shutdown not exercised",
+    "No concurrent real gateway operations"
+  ],
+  "execution": {
+    "command": [
+      "/tmp/neurx-phase43-ledger-test"
+    ],
+    "exit_code": 0,
+    "stdout": "duplicate_terminal DETECTED\nduplicate_unregister DETECTED\nduplicate_worker_release DETECTED\nduplicate_cuda_release DETECTED\nunknown_release DETECTED\nmissing_unregister DETECTED\nmissing_cuda_release DETECTED\nwrong_owner DETECTED\nallocation_failure PASS\nrelease_failure PASS\nconcurrent_allocation_release_pointer_reuse PASS\nrepeated_cleanup DETECTED\ntenant_id_reuse PASS\n",
+    "stderr": "",
+    "duration_s": 0.008571177000703756
+  }
+}

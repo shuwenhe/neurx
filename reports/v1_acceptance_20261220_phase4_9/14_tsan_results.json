@@ -1,0 +1,12 @@
+{
+  "status": "BLOCKED",
+  "execution": {
+    "command": [
+      "/tmp/neurx-phase46-tsan-minimal"
+    ],
+    "exit_code": -11,
+    "stdout": "",
+    "stderr": ""
+  },
+  "environment_source": "../v1_acceptance_20261220_phase4_7/15_tsan_results.json"
+}

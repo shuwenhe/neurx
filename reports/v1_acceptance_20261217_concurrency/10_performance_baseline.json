@@ -1,0 +1,5807 @@
+{
+  "workload": "identical deterministic counting prompt, streaming, max_tokens 10",
+  "warmup": {
+    "id": "perf-warm",
+    "submitted_utc": "2026-12-17T01:42:33.281324+00:00",
+    "chunks": [],
+    "status": 200,
+    "error": null,
+    "body": "{\"choices\":[{\"finish_reason\":\"length\",\"index\":0,\"message\":{\"content\":\"1, 2, 3, 4\",\"role\":\"assistant\"}}],\"created\":1797471777,\"id\":\"chatcmpl-neurx-1\",\"model\":\"Qwen3.6-35B-A3B\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":10,\"prompt_tokens\":30,\"total_tokens\":40}}",
+    "generated_text": "1, 2, 3, 4",
+    "usage": {
+      "completion_tokens": 10,
+      "prompt_tokens": 30,
+      "total_tokens": 40
+    },
+    "completed_utc": "2026-12-17T01:43:04.877777+00:00",
+    "latency_s": 31.59647645699988
+  },
+  "results": [
+    {
+      "concurrency": 1,
+      "elapsed_s": 20.357188762999613,
+      "requests": [
+        {
+          "id": "perf-1-0",
+          "submitted_utc": "2026-12-17T01:43:42.299777+00:00",
+          "chunks": [
+            {
+              "seconds": 13.675177532999896,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "role": "assistant"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471835,
+                "id": "chatcmpl-neurx-7",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 13.676756269999714,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "1"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471835,
+                "id": "chatcmpl-neurx-7",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 14.365590254999915,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": ","
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471835,
+                "id": "chatcmpl-neurx-7",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 15.22506025499979,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": " "
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471835,
+                "id": "chatcmpl-neurx-7",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 16.021246425999834,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "2"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471835,
+                "id": "chatcmpl-neurx-7",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 16.882738482999684,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": ","
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471835,
+                "id": "chatcmpl-neurx-7",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 17.57316323499981,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": " "
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471835,
+                "id": "chatcmpl-neurx-7",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 18.377557067999987,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "3"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471835,
+                "id": "chatcmpl-neurx-7",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 18.99435365699992,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": ","
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471835,
+                "id": "chatcmpl-neurx-7",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 19.670655848000024,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": " "
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471835,
+                "id": "chatcmpl-neurx-7",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 20.356602035999913,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "4"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471835,
+                "id": "chatcmpl-neurx-7",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 20.356637085999864,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {},
+                    "finish_reason": "length",
+                    "index": 0
+                  }
+                ],
+                "created": 1797471835,
+                "id": "chatcmpl-neurx-7",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            }
+          ],
+          "status": 200,
+          "error": null,
+          "done": true,
+          "generated_text": "1, 2, 3, 4",
+          "output_tokens_from_content_chunks": 10,
+          "ttft_s": 13.676756269999714,
+          "tpot_s": 0.7422050851111331,
+          "completed_utc": "2026-12-17T01:44:02.656452+00:00",
+          "latency_s": 20.356701387999692
+        }
+      ],
+      "success": 1,
+      "request_throughput": 0.04912269624465824,
+      "latency_mean_s": 20.356701387999692,
+      "latency_p50_s": 20.356701387999692,
+      "latency_p95_nearest_rank_s": 20.356701387999692,
+      "latency_p99_nearest_rank_s": 20.356701387999692
+    },
+    {
+      "concurrency": 2,
+      "elapsed_s": 42.207677432999844,
+      "requests": [
+        {
+          "id": "perf-2-0",
+          "submitted_utc": "2026-12-17T01:44:02.657629+00:00",
+          "chunks": [
+            {
+              "seconds": 35.805199297999934,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "role": "assistant"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471878,
+                "id": "chatcmpl-neurx-9",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 35.80638134999981,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "1"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471878,
+                "id": "chatcmpl-neurx-9",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 36.52543662200014,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": ","
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471878,
+                "id": "chatcmpl-neurx-9",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 37.26133614499986,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": " "
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471878,
+                "id": "chatcmpl-neurx-9",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 37.88226516099985,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "2"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471878,
+                "id": "chatcmpl-neurx-9",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 38.55357505599977,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": ","
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471878,
+                "id": "chatcmpl-neurx-9",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 39.39437979400009,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": " "
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471878,
+                "id": "chatcmpl-neurx-9",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 40.26397337099979,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "3"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471878,
+                "id": "chatcmpl-neurx-9",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 40.87003116400001,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": ","
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471878,
+                "id": "chatcmpl-neurx-9",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 41.51178573600009,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": " "
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471878,
+                "id": "chatcmpl-neurx-9",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 42.206027521000124,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "4"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471878,
+                "id": "chatcmpl-neurx-9",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 42.20607306000011,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {},
+                    "finish_reason": "length",
+                    "index": 0
+                  }
+                ],
+                "created": 1797471878,
+                "id": "chatcmpl-neurx-9",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            }
+          ],
+          "status": 200,
+          "error": null,
+          "done": true,
+          "generated_text": "1, 2, 3, 4",
+          "output_tokens_from_content_chunks": 10,
+          "ttft_s": 35.80638134999981,
+          "tpot_s": 0.7110717967778126,
+          "completed_utc": "2026-12-17T01:44:44.863762+00:00",
+          "latency_s": 42.20616724799993
+        },
+        {
+          "id": "perf-2-1",
+          "submitted_utc": "2026-12-17T01:44:02.657311+00:00",
+          "chunks": [
+            {
+              "seconds": 14.738423284999953,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "role": "assistant"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471857,
+                "id": "chatcmpl-neurx-8",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 14.740242429999853,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "1"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471857,
+                "id": "chatcmpl-neurx-8",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 15.443893623999884,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": ","
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471857,
+                "id": "chatcmpl-neurx-8",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 16.21487779300014,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": " "
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471857,
+                "id": "chatcmpl-neurx-8",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 16.818985775999863,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "2"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471857,
+                "id": "chatcmpl-neurx-8",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 17.588902928000152,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": ","
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471857,
+                "id": "chatcmpl-neurx-8",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 18.43179737699984,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": " "
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471857,
+                "id": "chatcmpl-neurx-8",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 19.333406358000047,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "3"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471857,
+                "id": "chatcmpl-neurx-8",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 19.94645048099983,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": ","
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471857,
+                "id": "chatcmpl-neurx-8",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 20.611078789000203,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": " "
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471857,
+                "id": "chatcmpl-neurx-8",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 21.298526392999975,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "4"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471857,
+                "id": "chatcmpl-neurx-8",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 21.298543492000135,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {},
+                    "finish_reason": "length",
+                    "index": 0
+                  }
+                ],
+                "created": 1797471857,
+                "id": "chatcmpl-neurx-8",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            }
+          ],
+          "status": 200,
+          "error": null,
+          "done": true,
+          "generated_text": "1, 2, 3, 4",
+          "output_tokens_from_content_chunks": 10,
+          "ttft_s": 14.740242429999853,
+          "tpot_s": 0.7286982181111247,
+          "completed_utc": "2026-12-17T01:44:23.955879+00:00",
+          "latency_s": 21.298586356000214
+        }
+      ],
+      "success": 2,
+      "request_throughput": 0.04738474423698829,
+      "latency_mean_s": 31.75237680200007,
+      "latency_p50_s": 31.75237680200007,
+      "latency_p95_nearest_rank_s": 42.20616724799993,
+      "latency_p99_nearest_rank_s": 42.20616724799993
+    },
+    {
+      "concurrency": 4,
+      "elapsed_s": 83.79271320099997,
+      "requests": [
+        {
+          "id": "perf-4-0",
+          "submitted_utc": "2026-12-17T01:44:44.868035+00:00",
+          "chunks": [
+            {
+              "seconds": 35.09953739399998,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "role": "assistant"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471919,
+                "id": "chatcmpl-neurx-11",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 35.10224945500022,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "1"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471919,
+                "id": "chatcmpl-neurx-11",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 35.78998690200024,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": ","
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471919,
+                "id": "chatcmpl-neurx-11",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 36.499581041000056,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": " "
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471919,
+                "id": "chatcmpl-neurx-11",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 37.10791323800004,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "2"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471919,
+                "id": "chatcmpl-neurx-11",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 37.881065499000215,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": ","
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471919,
+                "id": "chatcmpl-neurx-11",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 38.722653100000116,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": " "
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471919,
+                "id": "chatcmpl-neurx-11",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 39.575992999999926,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "3"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471919,
+                "id": "chatcmpl-neurx-11",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 40.17729508699995,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": ","
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471919,
+                "id": "chatcmpl-neurx-11",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 40.831591957,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": " "
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471919,
+                "id": "chatcmpl-neurx-11",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 41.53435958399996,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "4"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471919,
+                "id": "chatcmpl-neurx-11",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 41.53437504700014,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {},
+                    "finish_reason": "length",
+                    "index": 0
+                  }
+                ],
+                "created": 1797471919,
+                "id": "chatcmpl-neurx-11",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            }
+          ],
+          "status": 200,
+          "error": null,
+          "done": true,
+          "generated_text": "1, 2, 3, 4",
+          "output_tokens_from_content_chunks": 10,
+          "ttft_s": 35.10224945500022,
+          "tpot_s": 0.7146789032221932,
+          "completed_utc": "2026-12-17T01:45:26.402429+00:00",
+          "latency_s": 41.534416238000176
+        },
+        {
+          "id": "perf-4-1",
+          "submitted_utc": "2026-12-17T01:44:44.867015+00:00",
+          "chunks": [
+            {
+              "seconds": 14.359183372000189,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "role": "assistant"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471899,
+                "id": "chatcmpl-neurx-10",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 14.360515946000305,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "1"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471899,
+                "id": "chatcmpl-neurx-10",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 15.041745014000298,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": ","
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471899,
+                "id": "chatcmpl-neurx-10",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 15.764479413000117,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": " "
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471899,
+                "id": "chatcmpl-neurx-10",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 16.368621131000054,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "2"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471899,
+                "id": "chatcmpl-neurx-10",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 17.168038508000336,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": ","
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471899,
+                "id": "chatcmpl-neurx-10",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 17.987133067000286,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": " "
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471899,
+                "id": "chatcmpl-neurx-10",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 18.84407862800026,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "3"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471899,
+                "id": "chatcmpl-neurx-10",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 19.447396504000153,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": ","
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471899,
+                "id": "chatcmpl-neurx-10",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 20.09964805100026,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": " "
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471899,
+                "id": "chatcmpl-neurx-10",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 20.82869655200011,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "4"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471899,
+                "id": "chatcmpl-neurx-10",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 20.828715936000208,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {},
+                    "finish_reason": "length",
+                    "index": 0
+                  }
+                ],
+                "created": 1797471899,
+                "id": "chatcmpl-neurx-10",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            }
+          ],
+          "status": 200,
+          "error": null,
+          "done": true,
+          "generated_text": "1, 2, 3, 4",
+          "output_tokens_from_content_chunks": 10,
+          "ttft_s": 14.360515946000305,
+          "tpot_s": 0.7186867339999784,
+          "completed_utc": "2026-12-17T01:45:05.695756+00:00",
+          "latency_s": 20.828762806000213
+        },
+        {
+          "id": "perf-4-2",
+          "submitted_utc": "2026-12-17T01:44:44.867489+00:00",
+          "chunks": [
+            {
+              "seconds": 77.22318924399997,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "role": "assistant"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471962,
+                "id": "chatcmpl-neurx-13",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 77.22462345899976,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "1"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471962,
+                "id": "chatcmpl-neurx-13",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 77.948301506,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": ","
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471962,
+                "id": "chatcmpl-neurx-13",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 78.69163570299997,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": " "
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471962,
+                "id": "chatcmpl-neurx-13",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 79.31351059500003,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "2"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471962,
+                "id": "chatcmpl-neurx-13",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 80.110739534,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": ","
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471962,
+                "id": "chatcmpl-neurx-13",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 80.91990469799975,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": " "
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471962,
+                "id": "chatcmpl-neurx-13",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 81.76214773099991,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "3"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471962,
+                "id": "chatcmpl-neurx-13",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 82.40754483599994,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": ","
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471962,
+                "id": "chatcmpl-neurx-13",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 83.06973823499993,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": " "
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471962,
+                "id": "chatcmpl-neurx-13",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 83.78908559999991,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "4"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471962,
+                "id": "chatcmpl-neurx-13",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 83.78916823400004,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {},
+                    "finish_reason": "length",
+                    "index": 0
+                  }
+                ],
+                "created": 1797471962,
+                "id": "chatcmpl-neurx-13",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            }
+          ],
+          "status": 200,
+          "error": null,
+          "done": true,
+          "generated_text": "1, 2, 3, 4",
+          "output_tokens_from_content_chunks": 10,
+          "ttft_s": 77.22462345899976,
+          "tpot_s": 0.7293846823333499,
+          "completed_utc": "2026-12-17T01:46:08.656709+00:00",
+          "latency_s": 83.7892554709997
+        },
+        {
+          "id": "perf-4-3",
+          "submitted_utc": "2026-12-17T01:44:44.866618+00:00",
+          "chunks": [
+            {
+              "seconds": 56.10939230599979,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "role": "assistant"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471940,
+                "id": "chatcmpl-neurx-12",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 56.11084337600005,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "1"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471940,
+                "id": "chatcmpl-neurx-12",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 56.76527067899997,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": ","
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471940,
+                "id": "chatcmpl-neurx-12",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 57.510471682000116,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": " "
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471940,
+                "id": "chatcmpl-neurx-12",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 58.10639451499992,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "2"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471940,
+                "id": "chatcmpl-neurx-12",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 58.8984686179997,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": ","
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471940,
+                "id": "chatcmpl-neurx-12",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 59.71552752699972,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": " "
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471940,
+                "id": "chatcmpl-neurx-12",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 60.553750492999825,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "3"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471940,
+                "id": "chatcmpl-neurx-12",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 61.169513899999856,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": ","
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471940,
+                "id": "chatcmpl-neurx-12",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 61.822624577999704,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": " "
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471940,
+                "id": "chatcmpl-neurx-12",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 62.50935699399997,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "4"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471940,
+                "id": "chatcmpl-neurx-12",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 62.50937268400003,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {},
+                    "finish_reason": "length",
+                    "index": 0
+                  }
+                ],
+                "created": 1797471940,
+                "id": "chatcmpl-neurx-12",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            }
+          ],
+          "status": 200,
+          "error": null,
+          "done": true,
+          "generated_text": "1, 2, 3, 4",
+          "output_tokens_from_content_chunks": 10,
+          "ttft_s": 56.11084337600005,
+          "tpot_s": 0.7109459575555471,
+          "completed_utc": "2026-12-17T01:45:47.376019+00:00",
+          "latency_s": 62.50942132699993
+        }
+      ],
+      "success": 4,
+      "request_throughput": 0.047736847837888896,
+      "latency_mean_s": 52.165463960500006,
+      "latency_p50_s": 52.02191878250005,
+      "latency_p95_nearest_rank_s": 83.7892554709997,
+      "latency_p99_nearest_rank_s": 83.7892554709997
+    },
+    {
+      "concurrency": 8,
+      "elapsed_s": 168.87591577900002,
+      "requests": [
+        {
+          "id": "perf-8-0",
+          "submitted_utc": "2026-12-17T01:46:08.661068+00:00",
+          "chunks": [
+            {
+              "seconds": 35.819338745000096,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "role": "assistant"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472004,
+                "id": "chatcmpl-neurx-15",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 35.82078728800025,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "1"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472004,
+                "id": "chatcmpl-neurx-15",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 36.523200158000236,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": ","
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472004,
+                "id": "chatcmpl-neurx-15",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 37.28476732499985,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": " "
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472004,
+                "id": "chatcmpl-neurx-15",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 37.91521059600018,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "2"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472004,
+                "id": "chatcmpl-neurx-15",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 38.7170984710001,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": ","
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472004,
+                "id": "chatcmpl-neurx-15",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 39.55239159099983,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": " "
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472004,
+                "id": "chatcmpl-neurx-15",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 40.397336717000144,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "3"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472004,
+                "id": "chatcmpl-neurx-15",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 41.01199431299983,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": ","
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472004,
+                "id": "chatcmpl-neurx-15",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 41.66249798299987,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": " "
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472004,
+                "id": "chatcmpl-neurx-15",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 42.384308448999946,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "4"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472004,
+                "id": "chatcmpl-neurx-15",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 42.38434549300018,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {},
+                    "finish_reason": "length",
+                    "index": 0
+                  }
+                ],
+                "created": 1797472004,
+                "id": "chatcmpl-neurx-15",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            }
+          ],
+          "status": 200,
+          "error": null,
+          "done": true,
+          "generated_text": "1, 2, 3, 4",
+          "output_tokens_from_content_chunks": 10,
+          "ttft_s": 35.82078728800025,
+          "tpot_s": 0.7292801289999665,
+          "completed_utc": "2026-12-17T01:46:51.045458+00:00",
+          "latency_s": 42.38441002299987
+        },
+        {
+          "id": "perf-8-1",
+          "submitted_utc": "2026-12-17T01:46:08.660714+00:00",
+          "chunks": [
+            {
+              "seconds": 98.85249929600013,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "role": "assistant"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472067,
+                "id": "chatcmpl-neurx-18",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 98.85395863900021,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "1"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472067,
+                "id": "chatcmpl-neurx-18",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 99.53960011500021,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": ","
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472067,
+                "id": "chatcmpl-neurx-18",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 100.27522464999993,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": " "
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472067,
+                "id": "chatcmpl-neurx-18",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 100.87933066200003,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "2"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472067,
+                "id": "chatcmpl-neurx-18",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 101.6463164730003,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": ","
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472067,
+                "id": "chatcmpl-neurx-18",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 102.46610670900009,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": " "
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472067,
+                "id": "chatcmpl-neurx-18",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 103.30375079900023,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "3"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472067,
+                "id": "chatcmpl-neurx-18",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 103.9085295509999,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": ","
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472067,
+                "id": "chatcmpl-neurx-18",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 104.56010496199997,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": " "
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472067,
+                "id": "chatcmpl-neurx-18",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 105.25878005000004,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "4"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472067,
+                "id": "chatcmpl-neurx-18",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 105.25879726099993,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {},
+                    "finish_reason": "length",
+                    "index": 0
+                  }
+                ],
+                "created": 1797472067,
+                "id": "chatcmpl-neurx-18",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            }
+          ],
+          "status": 200,
+          "error": null,
+          "done": true,
+          "generated_text": "1, 2, 3, 4",
+          "output_tokens_from_content_chunks": 10,
+          "ttft_s": 98.85395863900021,
+          "tpot_s": 0.7116468234444255,
+          "completed_utc": "2026-12-17T01:47:53.919533+00:00",
+          "latency_s": 105.25884062000023
+        },
+        {
+          "id": "perf-8-2",
+          "submitted_utc": "2026-12-17T01:46:08.662466+00:00",
+          "chunks": [
+            {
+              "seconds": 14.647988142000031,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "role": "assistant"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471983,
+                "id": "chatcmpl-neurx-14",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 14.650218328999927,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "1"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471983,
+                "id": "chatcmpl-neurx-14",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 15.323277190000226,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": ","
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471983,
+                "id": "chatcmpl-neurx-14",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 16.09329738999986,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": " "
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471983,
+                "id": "chatcmpl-neurx-14",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 16.725031457000114,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "2"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471983,
+                "id": "chatcmpl-neurx-14",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 17.49754209499997,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": ","
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471983,
+                "id": "chatcmpl-neurx-14",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 18.341593298000134,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": " "
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471983,
+                "id": "chatcmpl-neurx-14",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 19.185378524000043,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "3"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471983,
+                "id": "chatcmpl-neurx-14",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 19.809264387999974,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": ","
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471983,
+                "id": "chatcmpl-neurx-14",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 20.473201453,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": " "
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471983,
+                "id": "chatcmpl-neurx-14",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 21.174893333,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "4"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797471983,
+                "id": "chatcmpl-neurx-14",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 21.174927126000057,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {},
+                    "finish_reason": "length",
+                    "index": 0
+                  }
+                ],
+                "created": 1797471983,
+                "id": "chatcmpl-neurx-14",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            }
+          ],
+          "status": 200,
+          "error": null,
+          "done": true,
+          "generated_text": "1, 2, 3, 4",
+          "output_tokens_from_content_chunks": 10,
+          "ttft_s": 14.650218328999927,
+          "tpot_s": 0.7249638893333414,
+          "completed_utc": "2026-12-17T01:46:29.837440+00:00",
+          "latency_s": 21.1750030420003
+        },
+        {
+          "id": "perf-8-3",
+          "submitted_utc": "2026-12-17T01:46:08.662222+00:00",
+          "chunks": [
+            {
+              "seconds": 57.120956921000015,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "role": "assistant"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472025,
+                "id": "chatcmpl-neurx-16",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 57.12289282899974,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "1"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472025,
+                "id": "chatcmpl-neurx-16",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 57.814112717999706,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": ","
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472025,
+                "id": "chatcmpl-neurx-16",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 58.56583157900013,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": " "
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472025,
+                "id": "chatcmpl-neurx-16",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 59.16804242599983,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "2"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472025,
+                "id": "chatcmpl-neurx-16",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 59.95512608199988,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": ","
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472025,
+                "id": "chatcmpl-neurx-16",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 60.798986570000125,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": " "
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472025,
+                "id": "chatcmpl-neurx-16",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 61.619511110000076,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "3"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472025,
+                "id": "chatcmpl-neurx-16",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 62.20281873399972,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": ","
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472025,
+                "id": "chatcmpl-neurx-16",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 62.860226611000144,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": " "
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472025,
+                "id": "chatcmpl-neurx-16",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 63.55923468999981,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "4"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472025,
+                "id": "chatcmpl-neurx-16",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 63.55926764100013,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {},
+                    "finish_reason": "length",
+                    "index": 0
+                  }
+                ],
+                "created": 1797472025,
+                "id": "chatcmpl-neurx-16",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            }
+          ],
+          "status": 200,
+          "error": null,
+          "done": true,
+          "generated_text": "1, 2, 3, 4",
+          "output_tokens_from_content_chunks": 10,
+          "ttft_s": 57.12289282899974,
+          "tpot_s": 0.7151490956666748,
+          "completed_utc": "2026-12-17T01:47:12.221518+00:00",
+          "latency_s": 63.55931726500012
+        },
+        {
+          "id": "perf-8-4",
+          "submitted_utc": "2026-12-17T01:46:08.661341+00:00",
+          "chunks": [
+            {
+              "seconds": 77.990273032,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "role": "assistant"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472046,
+                "id": "chatcmpl-neurx-17",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 77.99167528299995,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "1"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472046,
+                "id": "chatcmpl-neurx-17",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 78.70979610999984,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": ","
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472046,
+                "id": "chatcmpl-neurx-17",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 79.48908216999962,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": " "
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472046,
+                "id": "chatcmpl-neurx-17",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 80.12506176599982,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "2"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472046,
+                "id": "chatcmpl-neurx-17",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 80.8930077379996,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": ","
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472046,
+                "id": "chatcmpl-neurx-17",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 81.66361616599988,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": " "
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472046,
+                "id": "chatcmpl-neurx-17",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 82.50700956699984,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "3"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472046,
+                "id": "chatcmpl-neurx-17",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 83.11967437199974,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": ","
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472046,
+                "id": "chatcmpl-neurx-17",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 83.77478305299974,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": " "
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472046,
+                "id": "chatcmpl-neurx-17",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 84.46432532399967,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "4"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472046,
+                "id": "chatcmpl-neurx-17",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 84.46434207199991,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {},
+                    "finish_reason": "length",
+                    "index": 0
+                  }
+                ],
+                "created": 1797472046,
+                "id": "chatcmpl-neurx-17",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            }
+          ],
+          "status": 200,
+          "error": null,
+          "done": true,
+          "generated_text": "1, 2, 3, 4",
+          "output_tokens_from_content_chunks": 10,
+          "ttft_s": 77.99167528299995,
+          "tpot_s": 0.7191833378888582,
+          "completed_utc": "2026-12-17T01:47:33.125708+00:00",
+          "latency_s": 84.46438640399992
+        },
+        {
+          "id": "perf-8-5",
+          "submitted_utc": "2026-12-17T01:46:08.661767+00:00",
+          "chunks": [
+            {
+              "seconds": 162.31409347299996,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "role": "assistant"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472130,
+                "id": "chatcmpl-neurx-21",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 162.31633318000013,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "1"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472130,
+                "id": "chatcmpl-neurx-21",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 163.04741236400014,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": ","
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472130,
+                "id": "chatcmpl-neurx-21",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 163.81546827900002,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": " "
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472130,
+                "id": "chatcmpl-neurx-21",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 164.40822959399975,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "2"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472130,
+                "id": "chatcmpl-neurx-21",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 165.23494260000007,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": ","
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472130,
+                "id": "chatcmpl-neurx-21",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 166.02530586300009,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": " "
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472130,
+                "id": "chatcmpl-neurx-21",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 166.9076997889997,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "3"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472130,
+                "id": "chatcmpl-neurx-21",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 167.53601001900006,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": ","
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472130,
+                "id": "chatcmpl-neurx-21",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 168.18029468399982,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": " "
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472130,
+                "id": "chatcmpl-neurx-21",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 168.8709441850001,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "4"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472130,
+                "id": "chatcmpl-neurx-21",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 168.87097697799982,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {},
+                    "finish_reason": "length",
+                    "index": 0
+                  }
+                ],
+                "created": 1797472130,
+                "id": "chatcmpl-neurx-21",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            }
+          ],
+          "status": 200,
+          "error": null,
+          "done": true,
+          "generated_text": "1, 2, 3, 4",
+          "output_tokens_from_content_chunks": 10,
+          "ttft_s": 162.31633318000013,
+          "tpot_s": 0.7282901116666634,
+          "completed_utc": "2026-12-17T01:48:57.532768+00:00",
+          "latency_s": 168.8710214759999
+        },
+        {
+          "id": "perf-8-6",
+          "submitted_utc": "2026-12-17T01:46:08.662711+00:00",
+          "chunks": [
+            {
+              "seconds": 119.99007525999968,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "role": "assistant"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472088,
+                "id": "chatcmpl-neurx-19",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 119.9922705009999,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "1"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472088,
+                "id": "chatcmpl-neurx-19",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 120.68181352099964,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": ","
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472088,
+                "id": "chatcmpl-neurx-19",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 121.41713283399986,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": " "
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472088,
+                "id": "chatcmpl-neurx-19",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 122.03152115399962,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "2"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472088,
+                "id": "chatcmpl-neurx-19",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 122.81802774399966,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": ","
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472088,
+                "id": "chatcmpl-neurx-19",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 123.637397082,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": " "
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472088,
+                "id": "chatcmpl-neurx-19",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 124.50551652199965,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "3"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472088,
+                "id": "chatcmpl-neurx-19",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 125.12936423199972,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": ","
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472088,
+                "id": "chatcmpl-neurx-19",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 125.7920075549996,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": " "
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472088,
+                "id": "chatcmpl-neurx-19",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 126.47156956499975,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "4"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472088,
+                "id": "chatcmpl-neurx-19",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 126.47158981699977,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {},
+                    "finish_reason": "length",
+                    "index": 0
+                  }
+                ],
+                "created": 1797472088,
+                "id": "chatcmpl-neurx-19",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            }
+          ],
+          "status": 200,
+          "error": null,
+          "done": true,
+          "generated_text": "1, 2, 3, 4",
+          "output_tokens_from_content_chunks": 10,
+          "ttft_s": 119.9922705009999,
+          "tpot_s": 0.7199221182222068,
+          "completed_utc": "2026-12-17T01:48:15.134328+00:00",
+          "latency_s": 126.47163860599994
+        },
+        {
+          "id": "perf-8-7",
+          "submitted_utc": "2026-12-17T01:46:08.660408+00:00",
+          "chunks": [
+            {
+              "seconds": 141.07277992799982,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "role": "assistant"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472109,
+                "id": "chatcmpl-neurx-20",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 141.0750191510001,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "1"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472109,
+                "id": "chatcmpl-neurx-20",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 141.792508731,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": ","
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472109,
+                "id": "chatcmpl-neurx-20",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 142.57435156100019,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": " "
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472109,
+                "id": "chatcmpl-neurx-20",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 143.1699148910002,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "2"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472109,
+                "id": "chatcmpl-neurx-20",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 143.94182016700006,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": ","
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472109,
+                "id": "chatcmpl-neurx-20",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 144.77344182700017,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": " "
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472109,
+                "id": "chatcmpl-neurx-20",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 145.63516348299981,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "3"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472109,
+                "id": "chatcmpl-neurx-20",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 146.23555632599982,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": ","
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472109,
+                "id": "chatcmpl-neurx-20",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 146.8874849570002,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": " "
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472109,
+                "id": "chatcmpl-neurx-20",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 147.58368420199986,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "4"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472109,
+                "id": "chatcmpl-neurx-20",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 147.58372845700023,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {},
+                    "finish_reason": "length",
+                    "index": 0
+                  }
+                ],
+                "created": 1797472109,
+                "id": "chatcmpl-neurx-20",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            }
+          ],
+          "status": 200,
+          "error": null,
+          "done": true,
+          "generated_text": "1, 2, 3, 4",
+          "output_tokens_from_content_chunks": 10,
+          "ttft_s": 141.0750191510001,
+          "tpot_s": 0.7231850056666391,
+          "completed_utc": "2026-12-17T01:48:36.244177+00:00",
+          "latency_s": 147.58379912400005
+        }
+      ],
+      "success": 8,
+      "request_throughput": 0.047372059912138234,
+      "latency_mean_s": 94.97105207000004,
+      "latency_p50_s": 94.86161351200008,
+      "latency_p95_nearest_rank_s": 168.8710214759999,
+      "latency_p99_nearest_rank_s": 168.8710214759999
+    },
+    {
+      "concurrency": 10,
+      "elapsed_s": 208.89255040000035,
+      "requests": [
+        {
+          "id": "perf-10-0",
+          "submitted_utc": "2026-12-17T01:48:57.537209+00:00",
+          "chunks": [
+            {
+              "seconds": 56.60544714000025,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "role": "assistant"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472194,
+                "id": "chatcmpl-neurx-24",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 56.606949373000134,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "1"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472194,
+                "id": "chatcmpl-neurx-24",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 57.31321247100004,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": ","
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472194,
+                "id": "chatcmpl-neurx-24",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 58.08316493300026,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": " "
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472194,
+                "id": "chatcmpl-neurx-24",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 58.72026464800001,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "2"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472194,
+                "id": "chatcmpl-neurx-24",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 59.53841321900018,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": ","
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472194,
+                "id": "chatcmpl-neurx-24",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 60.19868997599997,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": " "
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472194,
+                "id": "chatcmpl-neurx-24",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 61.061016847000246,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "3"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472194,
+                "id": "chatcmpl-neurx-24",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 61.66030827600025,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": ","
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472194,
+                "id": "chatcmpl-neurx-24",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 62.31137608600011,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": " "
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472194,
+                "id": "chatcmpl-neurx-24",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 62.97513161500001,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "4"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472194,
+                "id": "chatcmpl-neurx-24",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 62.97517244300025,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {},
+                    "finish_reason": "length",
+                    "index": 0
+                  }
+                ],
+                "created": 1797472194,
+                "id": "chatcmpl-neurx-24",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            }
+          ],
+          "status": 200,
+          "error": null,
+          "done": true,
+          "generated_text": "1, 2, 3, 4",
+          "output_tokens_from_content_chunks": 10,
+          "ttft_s": 56.606949373000134,
+          "tpot_s": 0.7075758046666528,
+          "completed_utc": "2026-12-17T01:50:00.512424+00:00",
+          "latency_s": 62.97524662500018
+        },
+        {
+          "id": "perf-10-1",
+          "submitted_utc": "2026-12-17T01:48:57.536131+00:00",
+          "chunks": [
+            {
+              "seconds": 35.48849472500024,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "role": "assistant"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472173,
+                "id": "chatcmpl-neurx-23",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 35.491226693000044,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "1"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472173,
+                "id": "chatcmpl-neurx-23",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 36.257465206000234,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": ","
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472173,
+                "id": "chatcmpl-neurx-23",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 37.00402846900033,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": " "
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472173,
+                "id": "chatcmpl-neurx-23",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 37.59358846100031,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "2"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472173,
+                "id": "chatcmpl-neurx-23",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 38.38792701300008,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": ","
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472173,
+                "id": "chatcmpl-neurx-23",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 39.1765919860004,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": " "
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472173,
+                "id": "chatcmpl-neurx-23",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 39.892626112000016,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "3"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472173,
+                "id": "chatcmpl-neurx-23",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 40.51543525600027,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": ","
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472173,
+                "id": "chatcmpl-neurx-23",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 41.17648060400006,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": " "
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472173,
+                "id": "chatcmpl-neurx-23",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 41.8918280820003,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "4"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472173,
+                "id": "chatcmpl-neurx-23",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 41.89189619400031,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {},
+                    "finish_reason": "length",
+                    "index": 0
+                  }
+                ],
+                "created": 1797472173,
+                "id": "chatcmpl-neurx-23",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            }
+          ],
+          "status": 200,
+          "error": null,
+          "done": true,
+          "generated_text": "1, 2, 3, 4",
+          "output_tokens_from_content_chunks": 10,
+          "ttft_s": 35.491226693000044,
+          "tpot_s": 0.7111779321111398,
+          "completed_utc": "2026-12-17T01:49:39.428159+00:00",
+          "latency_s": 41.89205924400039
+        },
+        {
+          "id": "perf-10-2",
+          "submitted_utc": "2026-12-17T01:48:57.537636+00:00",
+          "chunks": [
+            {
+              "seconds": 118.57113688300024,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "role": "assistant"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472256,
+                "id": "chatcmpl-neurx-27",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 118.57264673200007,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "1"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472256,
+                "id": "chatcmpl-neurx-27",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 119.25944077500026,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": ","
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472256,
+                "id": "chatcmpl-neurx-27",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 119.99782428200024,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": " "
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472256,
+                "id": "chatcmpl-neurx-27",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 120.63706421300003,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "2"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472256,
+                "id": "chatcmpl-neurx-27",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 121.43902208700001,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": ","
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472256,
+                "id": "chatcmpl-neurx-27",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 122.24845068200011,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": " "
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472256,
+                "id": "chatcmpl-neurx-27",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 123.09050832699995,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "3"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472256,
+                "id": "chatcmpl-neurx-27",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 123.70384847200012,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": ","
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472256,
+                "id": "chatcmpl-neurx-27",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 124.38606091400015,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": " "
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472256,
+                "id": "chatcmpl-neurx-27",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 125.08916471900011,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "4"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472256,
+                "id": "chatcmpl-neurx-27",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 125.0892026890001,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {},
+                    "finish_reason": "length",
+                    "index": 0
+                  }
+                ],
+                "created": 1797472256,
+                "id": "chatcmpl-neurx-27",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            }
+          ],
+          "status": 200,
+          "error": null,
+          "done": true,
+          "generated_text": "1, 2, 3, 4",
+          "output_tokens_from_content_chunks": 10,
+          "ttft_s": 118.57264673200007,
+          "tpot_s": 0.7240575541111158,
+          "completed_utc": "2026-12-17T01:51:02.626862+00:00",
+          "latency_s": 125.08924041699993
+        },
+        {
+          "id": "perf-10-3",
+          "submitted_utc": "2026-12-17T01:48:57.536278+00:00",
+          "chunks": [
+            {
+              "seconds": 77.19034591599984,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "role": "assistant"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472214,
+                "id": "chatcmpl-neurx-25",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 77.19166610799994,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "1"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472214,
+                "id": "chatcmpl-neurx-25",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 77.84318755899994,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": ","
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472214,
+                "id": "chatcmpl-neurx-25",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 78.58236645199986,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": " "
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472214,
+                "id": "chatcmpl-neurx-25",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 79.17954471099983,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "2"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472214,
+                "id": "chatcmpl-neurx-25",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 79.95831614200006,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": ","
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472214,
+                "id": "chatcmpl-neurx-25",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 80.79436779099979,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": " "
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472214,
+                "id": "chatcmpl-neurx-25",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 81.66250128899992,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "3"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472214,
+                "id": "chatcmpl-neurx-25",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 82.23616067600005,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": ","
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472214,
+                "id": "chatcmpl-neurx-25",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 82.86447164399988,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": " "
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472214,
+                "id": "chatcmpl-neurx-25",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 83.56476387300017,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "4"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472214,
+                "id": "chatcmpl-neurx-25",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 83.56479401099978,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {},
+                    "finish_reason": "length",
+                    "index": 0
+                  }
+                ],
+                "created": 1797472214,
+                "id": "chatcmpl-neurx-25",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            }
+          ],
+          "status": 200,
+          "error": null,
+          "done": true,
+          "generated_text": "1, 2, 3, 4",
+          "output_tokens_from_content_chunks": 10,
+          "ttft_s": 77.19166610799994,
+          "tpot_s": 0.7081219738889154,
+          "completed_utc": "2026-12-17T01:50:21.101098+00:00",
+          "latency_s": 83.56484210300005
+        },
+        {
+          "id": "perf-10-4",
+          "submitted_utc": "2026-12-17T01:48:57.537778+00:00",
+          "chunks": [
+            {
+              "seconds": 98.02230629999985,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "role": "assistant"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472235,
+                "id": "chatcmpl-neurx-26",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 98.0236643369999,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "1"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472235,
+                "id": "chatcmpl-neurx-26",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 98.73113680699998,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": ","
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472235,
+                "id": "chatcmpl-neurx-26",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 99.52190337399998,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": " "
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472235,
+                "id": "chatcmpl-neurx-26",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 100.12320177699985,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "2"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472235,
+                "id": "chatcmpl-neurx-26",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 100.81745661899959,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": ","
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472235,
+                "id": "chatcmpl-neurx-26",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 101.52347056500003,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": " "
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472235,
+                "id": "chatcmpl-neurx-26",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 102.35833344799994,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "3"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472235,
+                "id": "chatcmpl-neurx-26",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 102.964733153,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": ","
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472235,
+                "id": "chatcmpl-neurx-26",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 103.58099424900001,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": " "
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472235,
+                "id": "chatcmpl-neurx-26",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 104.31477147499982,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "4"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472235,
+                "id": "chatcmpl-neurx-26",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 104.31485497599988,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {},
+                    "finish_reason": "length",
+                    "index": 0
+                  }
+                ],
+                "created": 1797472235,
+                "id": "chatcmpl-neurx-26",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            }
+          ],
+          "status": 200,
+          "error": null,
+          "done": true,
+          "generated_text": "1, 2, 3, 4",
+          "output_tokens_from_content_chunks": 10,
+          "ttft_s": 98.0236643369999,
+          "tpot_s": 0.6990119042222128,
+          "completed_utc": "2026-12-17T01:50:41.852711+00:00",
+          "latency_s": 104.31497270299997
+        },
+        {
+          "id": "perf-10-5",
+          "submitted_utc": "2026-12-17T01:48:57.538304+00:00",
+          "chunks": [
+            {
+              "seconds": 139.2804567600001,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "role": "assistant"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472276,
+                "id": "chatcmpl-neurx-28",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 139.28263780700036,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "1"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472276,
+                "id": "chatcmpl-neurx-28",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 140.00961529200003,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": ","
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472276,
+                "id": "chatcmpl-neurx-28",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 140.7458461870001,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": " "
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472276,
+                "id": "chatcmpl-neurx-28",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 141.35768136000024,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "2"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472276,
+                "id": "chatcmpl-neurx-28",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 142.1375672060003,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": ","
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472276,
+                "id": "chatcmpl-neurx-28",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 142.95399946099997,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": " "
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472276,
+                "id": "chatcmpl-neurx-28",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 143.81835311700024,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "3"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472276,
+                "id": "chatcmpl-neurx-28",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 144.4086627910001,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": ","
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472276,
+                "id": "chatcmpl-neurx-28",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 145.04857102300002,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": " "
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472276,
+                "id": "chatcmpl-neurx-28",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 145.72747107000032,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "4"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472276,
+                "id": "chatcmpl-neurx-28",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 145.7274873680003,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {},
+                    "finish_reason": "length",
+                    "index": 0
+                  }
+                ],
+                "created": 1797472276,
+                "id": "chatcmpl-neurx-28",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            }
+          ],
+          "status": 200,
+          "error": null,
+          "done": true,
+          "generated_text": "1, 2, 3, 4",
+          "output_tokens_from_content_chunks": 10,
+          "ttft_s": 139.28263780700036,
+          "tpot_s": 0.7160925847777738,
+          "completed_utc": "2026-12-17T01:51:23.265815+00:00",
+          "latency_s": 145.72752668500016
+        },
+        {
+          "id": "perf-10-6",
+          "submitted_utc": "2026-12-17T01:48:57.536525+00:00",
+          "chunks": [
+            {
+              "seconds": 14.816895757000111,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "role": "assistant"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472152,
+                "id": "chatcmpl-neurx-22",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 14.818704763999904,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "1"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472152,
+                "id": "chatcmpl-neurx-22",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 15.443132771999899,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": ","
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472152,
+                "id": "chatcmpl-neurx-22",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 16.169801216999986,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": " "
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472152,
+                "id": "chatcmpl-neurx-22",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 16.769768547999774,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "2"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472152,
+                "id": "chatcmpl-neurx-22",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 17.495164737999858,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": ","
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472152,
+                "id": "chatcmpl-neurx-22",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 18.26667094100003,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": " "
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472152,
+                "id": "chatcmpl-neurx-22",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 19.084891119000076,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "3"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472152,
+                "id": "chatcmpl-neurx-22",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 19.688150521999887,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": ","
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472152,
+                "id": "chatcmpl-neurx-22",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 20.277438470000106,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": " "
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472152,
+                "id": "chatcmpl-neurx-22",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 20.80775081999991,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "4"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472152,
+                "id": "chatcmpl-neurx-22",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 20.807765495999774,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {},
+                    "finish_reason": "length",
+                    "index": 0
+                  }
+                ],
+                "created": 1797472152,
+                "id": "chatcmpl-neurx-22",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            }
+          ],
+          "status": 200,
+          "error": null,
+          "done": true,
+          "generated_text": "1, 2, 3, 4",
+          "output_tokens_from_content_chunks": 10,
+          "ttft_s": 14.818704763999904,
+          "tpot_s": 0.6654495617777785,
+          "completed_utc": "2026-12-17T01:49:18.344312+00:00",
+          "latency_s": 20.807805637
+        },
+        {
+          "id": "perf-10-7",
+          "submitted_utc": "2026-12-17T01:48:57.537465+00:00",
+          "chunks": [
+            {
+              "seconds": 160.3682258890003,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "role": "assistant"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472297,
+                "id": "chatcmpl-neurx-29",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 160.36955330399996,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "1"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472297,
+                "id": "chatcmpl-neurx-29",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 161.05135596200034,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": ","
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472297,
+                "id": "chatcmpl-neurx-29",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 161.78871184100035,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": " "
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472297,
+                "id": "chatcmpl-neurx-29",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 162.39807067100037,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "2"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472297,
+                "id": "chatcmpl-neurx-29",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 163.19193637600029,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": ","
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472297,
+                "id": "chatcmpl-neurx-29",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 163.99868411900025,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": " "
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472297,
+                "id": "chatcmpl-neurx-29",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 164.89144436700008,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "3"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472297,
+                "id": "chatcmpl-neurx-29",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 165.51121092600033,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": ","
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472297,
+                "id": "chatcmpl-neurx-29",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 166.16630958099995,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": " "
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472297,
+                "id": "chatcmpl-neurx-29",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 166.87774761000037,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "4"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472297,
+                "id": "chatcmpl-neurx-29",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 166.87777181800038,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {},
+                    "finish_reason": "length",
+                    "index": 0
+                  }
+                ],
+                "created": 1797472297,
+                "id": "chatcmpl-neurx-29",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            }
+          ],
+          "status": 200,
+          "error": null,
+          "done": true,
+          "generated_text": "1, 2, 3, 4",
+          "output_tokens_from_content_chunks": 10,
+          "ttft_s": 160.36955330399996,
+          "tpot_s": 0.7231327006667116,
+          "completed_utc": "2026-12-17T01:51:44.415273+00:00",
+          "latency_s": 166.87783047700032
+        },
+        {
+          "id": "perf-10-8",
+          "submitted_utc": "2026-12-17T01:48:57.536956+00:00",
+          "chunks": [
+            {
+              "seconds": 181.53137854099987,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "role": "assistant"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472319,
+                "id": "chatcmpl-neurx-30",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 181.53297968199968,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "1"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472319,
+                "id": "chatcmpl-neurx-30",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 182.2263810149998,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": ","
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472319,
+                "id": "chatcmpl-neurx-30",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 183.00452890799988,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": " "
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472319,
+                "id": "chatcmpl-neurx-30",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 183.5974033919997,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "2"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472319,
+                "id": "chatcmpl-neurx-30",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 184.39118452599996,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": ","
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472319,
+                "id": "chatcmpl-neurx-30",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 185.2238875539997,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": " "
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472319,
+                "id": "chatcmpl-neurx-30",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 186.08535726399987,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "3"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472319,
+                "id": "chatcmpl-neurx-30",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 186.64450609699998,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": ","
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472319,
+                "id": "chatcmpl-neurx-30",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 187.24893876999977,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": " "
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472319,
+                "id": "chatcmpl-neurx-30",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 187.92970922799987,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "4"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472319,
+                "id": "chatcmpl-neurx-30",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 187.9297285069997,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {},
+                    "finish_reason": "length",
+                    "index": 0
+                  }
+                ],
+                "created": 1797472319,
+                "id": "chatcmpl-neurx-30",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            }
+          ],
+          "status": 200,
+          "error": null,
+          "done": true,
+          "generated_text": "1, 2, 3, 4",
+          "output_tokens_from_content_chunks": 10,
+          "ttft_s": 181.53297968199968,
+          "tpot_s": 0.7107477273333542,
+          "completed_utc": "2026-12-17T01:52:05.466708+00:00",
+          "latency_s": 187.92976870799976
+        },
+        {
+          "id": "perf-10-9",
+          "submitted_utc": "2026-12-17T01:48:57.535930+00:00",
+          "chunks": [
+            {
+              "seconds": 202.30270271900008,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "role": "assistant"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472339,
+                "id": "chatcmpl-neurx-31",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 202.30528271599997,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "1"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472339,
+                "id": "chatcmpl-neurx-31",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 203.04455690999976,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": ","
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472339,
+                "id": "chatcmpl-neurx-31",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 203.8177258329997,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": " "
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472339,
+                "id": "chatcmpl-neurx-31",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 204.46480918399993,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "2"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472339,
+                "id": "chatcmpl-neurx-31",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 205.28006739900002,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": ","
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472339,
+                "id": "chatcmpl-neurx-31",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 206.10940098799983,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": " "
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472339,
+                "id": "chatcmpl-neurx-31",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 206.9681804249999,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "3"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472339,
+                "id": "chatcmpl-neurx-31",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 207.5757754149995,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": ","
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472339,
+                "id": "chatcmpl-neurx-31",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 208.22156737900013,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": " "
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472339,
+                "id": "chatcmpl-neurx-31",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 208.88964180599987,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {
+                      "content": "4"
+                    },
+                    "finish_reason": null,
+                    "index": 0
+                  }
+                ],
+                "created": 1797472339,
+                "id": "chatcmpl-neurx-31",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            },
+            {
+              "seconds": 208.8896566039998,
+              "data": {
+                "choices": [
+                  {
+                    "delta": {},
+                    "finish_reason": "length",
+                    "index": 0
+                  }
+                ],
+                "created": 1797472339,
+                "id": "chatcmpl-neurx-31",
+                "model": "Qwen3.6-35B-A3B",
+                "object": "chat.completion.chunk"
+              }
+            }
+          ],
+          "status": 200,
+          "error": null,
+          "done": true,
+          "generated_text": "1, 2, 3, 4",
+          "output_tokens_from_content_chunks": 10,
+          "ttft_s": 202.30528271599997,
+          "tpot_s": 0.7315954544444341,
+          "completed_utc": "2026-12-17T01:52:26.425598+00:00",
+          "latency_s": 208.88970456699963
+        }
+      ],
+      "success": 10,
+      "request_throughput": 0.04787150130941186,
+      "latency_mean_s": 114.80689971660004,
+      "latency_p50_s": 114.70210655999995,
+      "latency_p95_nearest_rank_s": 208.88970456699963,
+      "latency_p99_nearest_rank_s": 208.88970456699963
+    }
+  ],
+  "measurement_notes": "TTFT measured to first content chunk, TPOT from content chunks when >1 token; peak GPU memory from separately sampled telemetry, not continuous peak. Prompt tokens from warmup usage."
+}

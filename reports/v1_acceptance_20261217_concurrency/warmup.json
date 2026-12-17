@@ -1,0 +1,14 @@
+{
+  "client_id": 0,
+  "request_id": "warm-000",
+  "prompt": "Reply with the number 2.",
+  "submitted_utc": "2026-12-17T01:17:56.167400+00:00",
+  "completed_utc": "2026-12-17T01:18:46.315209+00:00",
+  "latency_s": 50.14783832799981,
+  "status": 200,
+  "response_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"2\",\"role\":\"assistant\"}}],\"created\":1797470324,\"id\":\"chatcmpl-neurx-1\",\"model\":\"Qwen3.6-35B-A3B\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":1,\"prompt_tokens\":19,\"total_tokens\":20}}",
+  "generated_text": "2",
+  "error": null,
+  "queue_wait_s": null,
+  "ttft_s": null
+}

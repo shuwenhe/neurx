@@ -1,0 +1,730 @@
+{
+  "command": [
+    "/tmp/neurx-runtime-safety-diag-kv-release/neurx_serve",
+    "--model",
+    "/app/shuwen/model/Qwen3.6-35B-A3B",
+    "--port",
+    "54005"
+  ],
+  "status": "PASS",
+  "scenarios": {
+    "normal": {
+      "response": {
+        "status": 200,
+        "body": "{\"choices\":[{\"finish_reason\":\"length\",\"index\":0,\"message\":{\"content\":\"5\",\"role\":\"assistant\"}}],\"created\":1797476647,\"id\":\"chatcmpl-neurx-1\",\"model\":\"Qwen3.6-35B-A3B\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":1,\"prompt_tokens\":26,\"total_tokens\":27}}",
+        "latency_s": 20.05981225299911,
+        "text": "5"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": 0.0,
+        "neurx_test_kv_live_bytes": 83886080.0,
+        "neurx_test_kv_live_allocations": 20.0,
+        "neurx_test_registry_entries": 0.0,
+        "neurx_test_owner_entries": 0.0,
+        "neurx_test_model_cache_tokens": 26.0,
+        "neurx_test_model_allocated_bytes": 12143819552.0,
+        "neurx_requests_total": 1.0,
+        "neurx_requests_failed_total": 0.0,
+        "neurx_cancelled_requests_total": 0.0,
+        "neurx_queue_wait_seconds_count": 1.0,
+        "neurx_queue_wait_seconds_sum": 3.53e-06,
+        "neurx_queue_wait_seconds_max": 3.53e-06,
+        "neurx_queue_wait_seconds_average": 3.53e-06,
+        "neurx_active_requests": 0.0,
+        "neurx_queued_requests": 0.0,
+        "neurx_prompt_tokens_total": 26.0,
+        "neurx_generated_tokens_total": 1.0,
+        "neurx_model_load_count": 1.0
+      }
+    },
+    "queued_cancel": {
+      "before": {
+        "A": {
+          "neurx_test_kv_free_failures": 0.0,
+          "neurx_test_kv_live_bytes": 83886080.0,
+          "neurx_test_kv_live_allocations": 20.0,
+          "neurx_test_registry_entries": 2.0,
+          "neurx_test_owner_entries": 1.0,
+          "neurx_test_model_cache_tokens": -2.0,
+          "neurx_test_model_allocated_bytes": -2.0,
+          "neurx_requests_total": 3.0,
+          "neurx_requests_failed_total": 0.0,
+          "neurx_cancelled_requests_total": 0.0,
+          "neurx_queue_wait_seconds_count": 2.0,
+          "neurx_queue_wait_seconds_sum": 4.538e-06,
+          "neurx_queue_wait_seconds_max": 3.53e-06,
+          "neurx_queue_wait_seconds_average": 2.269e-06,
+          "neurx_active_requests": 1.0,
+          "neurx_queued_requests": 1.0,
+          "neurx_prompt_tokens_total": 26.0,
+          "neurx_generated_tokens_total": 1.0,
+          "neurx_model_load_count": 1.0
+        },
+        "B": {
+          "neurx_test_kv_free_failures": 0.0,
+          "neurx_test_kv_live_bytes": 83886080.0,
+          "neurx_test_kv_live_allocations": 20.0,
+          "neurx_test_registry_entries": 2.0,
+          "neurx_test_owner_entries": 1.0,
+          "neurx_test_model_cache_tokens": -2.0,
+          "neurx_test_model_allocated_bytes": -2.0,
+          "neurx_requests_total": 3.0,
+          "neurx_requests_failed_total": 0.0,
+          "neurx_cancelled_requests_total": 0.0,
+          "neurx_queue_wait_seconds_count": 2.0,
+          "neurx_queue_wait_seconds_sum": 4.538e-06,
+          "neurx_queue_wait_seconds_max": 3.53e-06,
+          "neurx_queue_wait_seconds_average": 2.269e-06,
+          "neurx_active_requests": 1.0,
+          "neurx_queued_requests": 1.0,
+          "neurx_prompt_tokens_total": 26.0,
+          "neurx_generated_tokens_total": 1.0,
+          "neurx_model_load_count": 1.0
+        }
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"queue-cancel\",\"status\":\"cancel_requested\"}",
+        "latency_s": 0.00028423399999155663
+      },
+      "cancelled": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}",
+        "latency_s": 0.10123536200080707,
+        "text": null
+      },
+      "active": {
+        "status": 200,
+        "body": "{\"choices\":[{\"finish_reason\":\"length\",\"index\":0,\"message\":{\"content\":\"5\",\"role\":\"assistant\"}}],\"created\":1797476654,\"id\":\"chatcmpl-neurx-2\",\"model\":\"Qwen3.6-35B-A3B\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":1,\"prompt_tokens\":26,\"total_tokens\":27}}",
+        "latency_s": 7.227142257999731,
+        "text": "5"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": 0.0,
+        "neurx_test_kv_live_bytes": 83886080.0,
+        "neurx_test_kv_live_allocations": 20.0,
+        "neurx_test_registry_entries": 0.0,
+        "neurx_test_owner_entries": 0.0,
+        "neurx_test_model_cache_tokens": 26.0,
+        "neurx_test_model_allocated_bytes": 12143819552.0,
+        "neurx_requests_total": 3.0,
+        "neurx_requests_failed_total": 1.0,
+        "neurx_cancelled_requests_total": 1.0,
+        "neurx_queue_wait_seconds_count": 3.0,
+        "neurx_queue_wait_seconds_sum": 0.100071,
+        "neurx_queue_wait_seconds_max": 0.100066,
+        "neurx_queue_wait_seconds_average": 0.0333569,
+        "neurx_active_requests": 0.0,
+        "neurx_queued_requests": 0.0,
+        "neurx_prompt_tokens_total": 52.0,
+        "neurx_generated_tokens_total": 2.0,
+        "neurx_model_load_count": 1.0
+      }
+    },
+    "active_cancel": {
+      "before": {
+        "neurx_test_kv_free_failures": 0.0,
+        "neurx_test_kv_live_bytes": 83886080.0,
+        "neurx_test_kv_live_allocations": 20.0,
+        "neurx_test_registry_entries": 1.0,
+        "neurx_test_owner_entries": 1.0,
+        "neurx_test_model_cache_tokens": -2.0,
+        "neurx_test_model_allocated_bytes": -2.0,
+        "neurx_requests_total": 4.0,
+        "neurx_requests_failed_total": 1.0,
+        "neurx_cancelled_requests_total": 1.0,
+        "neurx_queue_wait_seconds_count": 4.0,
+        "neurx_queue_wait_seconds_sum": 0.100073,
+        "neurx_queue_wait_seconds_max": 0.100066,
+        "neurx_queue_wait_seconds_average": 0.0250181,
+        "neurx_active_requests": 1.0,
+        "neurx_queued_requests": 0.0,
+        "neurx_prompt_tokens_total": 52.0,
+        "neurx_generated_tokens_total": 2.0,
+        "neurx_model_load_count": 1.0
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"active-cancel\",\"status\":\"cancel_requested\"}",
+        "latency_s": 0.0007898399999248795
+      },
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}",
+        "latency_s": 7.247693019000508,
+        "text": null
+      },
+      "after": {
+        "neurx_test_kv_free_failures": 0.0,
+        "neurx_test_kv_live_bytes": 83886080.0,
+        "neurx_test_kv_live_allocations": 20.0,
+        "neurx_test_registry_entries": 0.0,
+        "neurx_test_owner_entries": 0.0,
+        "neurx_test_model_cache_tokens": 0.0,
+        "neurx_test_model_allocated_bytes": 12143819552.0,
+        "neurx_requests_total": 4.0,
+        "neurx_requests_failed_total": 2.0,
+        "neurx_cancelled_requests_total": 2.0,
+        "neurx_queue_wait_seconds_count": 4.0,
+        "neurx_queue_wait_seconds_sum": 0.100073,
+        "neurx_queue_wait_seconds_max": 0.100066,
+        "neurx_queue_wait_seconds_average": 0.0250181,
+        "neurx_active_requests": 0.0,
+        "neurx_queued_requests": 0.0,
+        "neurx_prompt_tokens_total": 52.0,
+        "neurx_generated_tokens_total": 2.0,
+        "neurx_model_load_count": 1.0
+      }
+    },
+    "disconnect": {
+      "saw_content": true,
+      "after": {
+        "neurx_test_kv_free_failures": 0.0,
+        "neurx_test_kv_live_bytes": 83886080.0,
+        "neurx_test_kv_live_allocations": 20.0,
+        "neurx_test_registry_entries": 0.0,
+        "neurx_test_owner_entries": 0.0,
+        "neurx_test_model_cache_tokens": 0.0,
+        "neurx_test_model_allocated_bytes": 12143819552.0,
+        "neurx_requests_total": 5.0,
+        "neurx_requests_failed_total": 3.0,
+        "neurx_cancelled_requests_total": 3.0,
+        "neurx_queue_wait_seconds_count": 5.0,
+        "neurx_queue_wait_seconds_sum": 0.100073,
+        "neurx_queue_wait_seconds_max": 0.100066,
+        "neurx_queue_wait_seconds_average": 0.0200147,
+        "neurx_active_requests": 0.0,
+        "neurx_queued_requests": 0.0,
+        "neurx_prompt_tokens_total": 52.0,
+        "neurx_generated_tokens_total": 2.0,
+        "neurx_model_load_count": 1.0
+      }
+    }
+  },
+  "sequential": [
+    {
+      "id": "repeat-000",
+      "response": {
+        "status": 200,
+        "body": "{\"choices\":[{\"finish_reason\":\"length\",\"index\":0,\"message\":{\"content\":\"5\",\"role\":\"assistant\"}}],\"created\":1797476723,\"id\":\"chatcmpl-neurx-12\",\"model\":\"Qwen3.6-35B-A3B\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":1,\"prompt_tokens\":26,\"total_tokens\":27}}",
+        "latency_s": 7.2757116129996575,
+        "text": "5"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": 0.0,
+        "neurx_test_kv_live_bytes": 83886080.0,
+        "neurx_test_kv_live_allocations": 20.0,
+        "neurx_test_registry_entries": 0.0,
+        "neurx_test_owner_entries": 0.0,
+        "neurx_test_model_cache_tokens": 26.0,
+        "neurx_test_model_allocated_bytes": 12143819552.0,
+        "neurx_requests_total": 12.0,
+        "neurx_requests_failed_total": 6.0,
+        "neurx_cancelled_requests_total": 6.0,
+        "neurx_queue_wait_seconds_count": 12.0,
+        "neurx_queue_wait_seconds_sum": 0.100082,
+        "neurx_queue_wait_seconds_max": 0.100066,
+        "neurx_queue_wait_seconds_average": 0.00834013,
+        "neurx_active_requests": 0.0,
+        "neurx_queued_requests": 0.0,
+        "neurx_prompt_tokens_total": 156.0,
+        "neurx_generated_tokens_total": 6.0,
+        "neurx_model_load_count": 1.0
+      }
+    },
+    {
+      "id": "repeat-001",
+      "response": {
+        "status": 200,
+        "body": "{\"choices\":[{\"finish_reason\":\"length\",\"index\":0,\"message\":{\"content\":\"5\",\"role\":\"assistant\"}}],\"created\":1797476730,\"id\":\"chatcmpl-neurx-13\",\"model\":\"Qwen3.6-35B-A3B\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":1,\"prompt_tokens\":26,\"total_tokens\":27}}",
+        "latency_s": 7.2862226010001905,
+        "text": "5"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": 0.0,
+        "neurx_test_kv_live_bytes": 83886080.0,
+        "neurx_test_kv_live_allocations": 20.0,
+        "neurx_test_registry_entries": 0.0,
+        "neurx_test_owner_entries": 0.0,
+        "neurx_test_model_cache_tokens": 26.0,
+        "neurx_test_model_allocated_bytes": 12143819552.0,
+        "neurx_requests_total": 13.0,
+        "neurx_requests_failed_total": 6.0,
+        "neurx_cancelled_requests_total": 6.0,
+        "neurx_queue_wait_seconds_count": 13.0,
+        "neurx_queue_wait_seconds_sum": 0.100084,
+        "neurx_queue_wait_seconds_max": 0.100066,
+        "neurx_queue_wait_seconds_average": 0.0076988,
+        "neurx_active_requests": 0.0,
+        "neurx_queued_requests": 0.0,
+        "neurx_prompt_tokens_total": 182.0,
+        "neurx_generated_tokens_total": 7.0,
+        "neurx_model_load_count": 1.0
+      }
+    },
+    {
+      "id": "repeat-002",
+      "response": {
+        "status": 200,
+        "body": "{\"choices\":[{\"finish_reason\":\"length\",\"index\":0,\"message\":{\"content\":\"5\",\"role\":\"assistant\"}}],\"created\":1797476737,\"id\":\"chatcmpl-neurx-14\",\"model\":\"Qwen3.6-35B-A3B\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":1,\"prompt_tokens\":26,\"total_tokens\":27}}",
+        "latency_s": 7.263890825000999,
+        "text": "5"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": 0.0,
+        "neurx_test_kv_live_bytes": 83886080.0,
+        "neurx_test_kv_live_allocations": 20.0,
+        "neurx_test_registry_entries": 0.0,
+        "neurx_test_owner_entries": 0.0,
+        "neurx_test_model_cache_tokens": 26.0,
+        "neurx_test_model_allocated_bytes": 12143819552.0,
+        "neurx_requests_total": 14.0,
+        "neurx_requests_failed_total": 6.0,
+        "neurx_cancelled_requests_total": 6.0,
+        "neurx_queue_wait_seconds_count": 14.0,
+        "neurx_queue_wait_seconds_sum": 0.100085,
+        "neurx_queue_wait_seconds_max": 0.100066,
+        "neurx_queue_wait_seconds_average": 0.00714894,
+        "neurx_active_requests": 0.0,
+        "neurx_queued_requests": 0.0,
+        "neurx_prompt_tokens_total": 208.0,
+        "neurx_generated_tokens_total": 8.0,
+        "neurx_model_load_count": 1.0
+      }
+    },
+    {
+      "id": "repeat-003",
+      "response": {
+        "status": 200,
+        "body": "{\"choices\":[{\"finish_reason\":\"length\",\"index\":0,\"message\":{\"content\":\"5\",\"role\":\"assistant\"}}],\"created\":1797476745,\"id\":\"chatcmpl-neurx-15\",\"model\":\"Qwen3.6-35B-A3B\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":1,\"prompt_tokens\":26,\"total_tokens\":27}}",
+        "latency_s": 7.25394574100028,
+        "text": "5"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": 0.0,
+        "neurx_test_kv_live_bytes": 83886080.0,
+        "neurx_test_kv_live_allocations": 20.0,
+        "neurx_test_registry_entries": 0.0,
+        "neurx_test_owner_entries": 0.0,
+        "neurx_test_model_cache_tokens": 26.0,
+        "neurx_test_model_allocated_bytes": 12143819552.0,
+        "neurx_requests_total": 15.0,
+        "neurx_requests_failed_total": 6.0,
+        "neurx_cancelled_requests_total": 6.0,
+        "neurx_queue_wait_seconds_count": 15.0,
+        "neurx_queue_wait_seconds_sum": 0.100086,
+        "neurx_queue_wait_seconds_max": 0.100066,
+        "neurx_queue_wait_seconds_average": 0.0066724,
+        "neurx_active_requests": 0.0,
+        "neurx_queued_requests": 0.0,
+        "neurx_prompt_tokens_total": 234.0,
+        "neurx_generated_tokens_total": 9.0,
+        "neurx_model_load_count": 1.0
+      }
+    },
+    {
+      "id": "repeat-004",
+      "response": {
+        "status": 200,
+        "body": "{\"choices\":[{\"finish_reason\":\"length\",\"index\":0,\"message\":{\"content\":\"5\",\"role\":\"assistant\"}}],\"created\":1797476752,\"id\":\"chatcmpl-neurx-16\",\"model\":\"Qwen3.6-35B-A3B\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":1,\"prompt_tokens\":26,\"total_tokens\":27}}",
+        "latency_s": 7.27628896600072,
+        "text": "5"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": 0.0,
+        "neurx_test_kv_live_bytes": 83886080.0,
+        "neurx_test_kv_live_allocations": 20.0,
+        "neurx_test_registry_entries": 0.0,
+        "neurx_test_owner_entries": 0.0,
+        "neurx_test_model_cache_tokens": 26.0,
+        "neurx_test_model_allocated_bytes": 12143819552.0,
+        "neurx_requests_total": 16.0,
+        "neurx_requests_failed_total": 6.0,
+        "neurx_cancelled_requests_total": 6.0,
+        "neurx_queue_wait_seconds_count": 16.0,
+        "neurx_queue_wait_seconds_sum": 0.100091,
+        "neurx_queue_wait_seconds_max": 0.100066,
+        "neurx_queue_wait_seconds_average": 0.00625569,
+        "neurx_active_requests": 0.0,
+        "neurx_queued_requests": 0.0,
+        "neurx_prompt_tokens_total": 260.0,
+        "neurx_generated_tokens_total": 10.0,
+        "neurx_model_load_count": 1.0
+      }
+    },
+    {
+      "id": "repeat-005",
+      "response": {
+        "status": 200,
+        "body": "{\"choices\":[{\"finish_reason\":\"length\",\"index\":0,\"message\":{\"content\":\"5\",\"role\":\"assistant\"}}],\"created\":1797476759,\"id\":\"chatcmpl-neurx-17\",\"model\":\"Qwen3.6-35B-A3B\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":1,\"prompt_tokens\":26,\"total_tokens\":27}}",
+        "latency_s": 7.2237536659995385,
+        "text": "5"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": 0.0,
+        "neurx_test_kv_live_bytes": 83886080.0,
+        "neurx_test_kv_live_allocations": 20.0,
+        "neurx_test_registry_entries": 0.0,
+        "neurx_test_owner_entries": 0.0,
+        "neurx_test_model_cache_tokens": 26.0,
+        "neurx_test_model_allocated_bytes": 12143819552.0,
+        "neurx_requests_total": 17.0,
+        "neurx_requests_failed_total": 6.0,
+        "neurx_cancelled_requests_total": 6.0,
+        "neurx_queue_wait_seconds_count": 17.0,
+        "neurx_queue_wait_seconds_sum": 0.100092,
+        "neurx_queue_wait_seconds_max": 0.100066,
+        "neurx_queue_wait_seconds_average": 0.00588775,
+        "neurx_active_requests": 0.0,
+        "neurx_queued_requests": 0.0,
+        "neurx_prompt_tokens_total": 286.0,
+        "neurx_generated_tokens_total": 11.0,
+        "neurx_model_load_count": 1.0
+      }
+    },
+    {
+      "id": "repeat-006",
+      "response": {
+        "status": 200,
+        "body": "{\"choices\":[{\"finish_reason\":\"length\",\"index\":0,\"message\":{\"content\":\"5\",\"role\":\"assistant\"}}],\"created\":1797476766,\"id\":\"chatcmpl-neurx-18\",\"model\":\"Qwen3.6-35B-A3B\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":1,\"prompt_tokens\":26,\"total_tokens\":27}}",
+        "latency_s": 7.293732137999541,
+        "text": "5"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": 0.0,
+        "neurx_test_kv_live_bytes": 83886080.0,
+        "neurx_test_kv_live_allocations": 20.0,
+        "neurx_test_registry_entries": 0.0,
+        "neurx_test_owner_entries": 0.0,
+        "neurx_test_model_cache_tokens": 26.0,
+        "neurx_test_model_allocated_bytes": 12143819552.0,
+        "neurx_requests_total": 18.0,
+        "neurx_requests_failed_total": 6.0,
+        "neurx_cancelled_requests_total": 6.0,
+        "neurx_queue_wait_seconds_count": 18.0,
+        "neurx_queue_wait_seconds_sum": 0.100093,
+        "neurx_queue_wait_seconds_max": 0.100066,
+        "neurx_queue_wait_seconds_average": 0.00556072,
+        "neurx_active_requests": 0.0,
+        "neurx_queued_requests": 0.0,
+        "neurx_prompt_tokens_total": 312.0,
+        "neurx_generated_tokens_total": 12.0,
+        "neurx_model_load_count": 1.0
+      }
+    },
+    {
+      "id": "repeat-007",
+      "response": {
+        "status": 200,
+        "body": "{\"choices\":[{\"finish_reason\":\"length\",\"index\":0,\"message\":{\"content\":\"5\",\"role\":\"assistant\"}}],\"created\":1797476774,\"id\":\"chatcmpl-neurx-19\",\"model\":\"Qwen3.6-35B-A3B\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":1,\"prompt_tokens\":26,\"total_tokens\":27}}",
+        "latency_s": 7.265665916998842,
+        "text": "5"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": 0.0,
+        "neurx_test_kv_live_bytes": 83886080.0,
+        "neurx_test_kv_live_allocations": 20.0,
+        "neurx_test_registry_entries": 0.0,
+        "neurx_test_owner_entries": 0.0,
+        "neurx_test_model_cache_tokens": 26.0,
+        "neurx_test_model_allocated_bytes": 12143819552.0,
+        "neurx_requests_total": 19.0,
+        "neurx_requests_failed_total": 6.0,
+        "neurx_cancelled_requests_total": 6.0,
+        "neurx_queue_wait_seconds_count": 19.0,
+        "neurx_queue_wait_seconds_sum": 0.100094,
+        "neurx_queue_wait_seconds_max": 0.100066,
+        "neurx_queue_wait_seconds_average": 0.00526809,
+        "neurx_active_requests": 0.0,
+        "neurx_queued_requests": 0.0,
+        "neurx_prompt_tokens_total": 338.0,
+        "neurx_generated_tokens_total": 13.0,
+        "neurx_model_load_count": 1.0
+      }
+    },
+    {
+      "id": "repeat-008",
+      "response": {
+        "status": 200,
+        "body": "{\"choices\":[{\"finish_reason\":\"length\",\"index\":0,\"message\":{\"content\":\"5\",\"role\":\"assistant\"}}],\"created\":1797476781,\"id\":\"chatcmpl-neurx-20\",\"model\":\"Qwen3.6-35B-A3B\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":1,\"prompt_tokens\":26,\"total_tokens\":27}}",
+        "latency_s": 7.280319096998937,
+        "text": "5"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": 0.0,
+        "neurx_test_kv_live_bytes": 83886080.0,
+        "neurx_test_kv_live_allocations": 20.0,
+        "neurx_test_registry_entries": 0.0,
+        "neurx_test_owner_entries": 0.0,
+        "neurx_test_model_cache_tokens": 26.0,
+        "neurx_test_model_allocated_bytes": 12143819552.0,
+        "neurx_requests_total": 20.0,
+        "neurx_requests_failed_total": 6.0,
+        "neurx_cancelled_requests_total": 6.0,
+        "neurx_queue_wait_seconds_count": 20.0,
+        "neurx_queue_wait_seconds_sum": 0.100094,
+        "neurx_queue_wait_seconds_max": 0.100066,
+        "neurx_queue_wait_seconds_average": 0.00500472,
+        "neurx_active_requests": 0.0,
+        "neurx_queued_requests": 0.0,
+        "neurx_prompt_tokens_total": 364.0,
+        "neurx_generated_tokens_total": 14.0,
+        "neurx_model_load_count": 1.0
+      }
+    },
+    {
+      "id": "repeat-009",
+      "response": {
+        "status": 200,
+        "body": "{\"choices\":[{\"finish_reason\":\"length\",\"index\":0,\"message\":{\"content\":\"5\",\"role\":\"assistant\"}}],\"created\":1797476788,\"id\":\"chatcmpl-neurx-21\",\"model\":\"Qwen3.6-35B-A3B\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":1,\"prompt_tokens\":26,\"total_tokens\":27}}",
+        "latency_s": 7.286326545998236,
+        "text": "5"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": 0.0,
+        "neurx_test_kv_live_bytes": 83886080.0,
+        "neurx_test_kv_live_allocations": 20.0,
+        "neurx_test_registry_entries": 0.0,
+        "neurx_test_owner_entries": 0.0,
+        "neurx_test_model_cache_tokens": 26.0,
+        "neurx_test_model_allocated_bytes": 12143819552.0,
+        "neurx_requests_total": 21.0,
+        "neurx_requests_failed_total": 6.0,
+        "neurx_cancelled_requests_total": 6.0,
+        "neurx_queue_wait_seconds_count": 21.0,
+        "neurx_queue_wait_seconds_sum": 0.100095,
+        "neurx_queue_wait_seconds_max": 0.100066,
+        "neurx_queue_wait_seconds_average": 0.00476644,
+        "neurx_active_requests": 0.0,
+        "neurx_queued_requests": 0.0,
+        "neurx_prompt_tokens_total": 390.0,
+        "neurx_generated_tokens_total": 15.0,
+        "neurx_model_load_count": 1.0
+      }
+    }
+  ],
+  "initial": {
+    "neurx_test_kv_free_failures": 0.0,
+    "neurx_test_kv_live_bytes": 0.0,
+    "neurx_test_kv_live_allocations": 0.0,
+    "neurx_test_registry_entries": 0.0,
+    "neurx_test_owner_entries": 0.0,
+    "neurx_test_model_cache_tokens": -1.0,
+    "neurx_test_model_allocated_bytes": -1.0,
+    "neurx_requests_total": 0.0,
+    "neurx_requests_failed_total": 0.0,
+    "neurx_cancelled_requests_total": 0.0,
+    "neurx_queue_wait_seconds_count": 0.0,
+    "neurx_queue_wait_seconds_sum": 0.0,
+    "neurx_queue_wait_seconds_max": 0.0,
+    "neurx_queue_wait_seconds_average": 0.0,
+    "neurx_active_requests": 0.0,
+    "neurx_queued_requests": 0.0,
+    "neurx_prompt_tokens_total": 0.0,
+    "neurx_generated_tokens_total": 0.0,
+    "neurx_model_load_count": 0.0
+  },
+  "repeated_resets": [
+    {
+      "before_response": {
+        "status": 200,
+        "body": "{\"choices\":[{\"finish_reason\":\"length\",\"index\":0,\"message\":{\"content\":\"5\",\"role\":\"assistant\"}}],\"created\":1797476679,\"id\":\"chatcmpl-neurx-6\",\"model\":\"Qwen3.6-35B-A3B\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":1,\"prompt_tokens\":26,\"total_tokens\":27}}",
+        "latency_s": 7.289785835000657,
+        "text": "5"
+      },
+      "before_reset": {
+        "neurx_test_kv_free_failures": 0.0,
+        "neurx_test_kv_live_bytes": 83886080.0,
+        "neurx_test_kv_live_allocations": 20.0,
+        "neurx_test_registry_entries": 0.0,
+        "neurx_test_owner_entries": 0.0,
+        "neurx_test_model_cache_tokens": 26.0,
+        "neurx_test_model_allocated_bytes": 12143819552.0,
+        "neurx_requests_total": 6.0,
+        "neurx_requests_failed_total": 3.0,
+        "neurx_cancelled_requests_total": 3.0,
+        "neurx_queue_wait_seconds_count": 6.0,
+        "neurx_queue_wait_seconds_sum": 0.100076,
+        "neurx_queue_wait_seconds_max": 0.100066,
+        "neurx_queue_wait_seconds_average": 0.0166794,
+        "neurx_active_requests": 0.0,
+        "neurx_queued_requests": 0.0,
+        "neurx_prompt_tokens_total": 78.0,
+        "neurx_generated_tokens_total": 3.0,
+        "neurx_model_load_count": 1.0
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"reset-cancel-0\",\"status\":\"cancel_requested\"}",
+        "latency_s": 0.00033203700149897486
+      },
+      "cancelled": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}",
+        "latency_s": 7.2377833259997715,
+        "text": null
+      },
+      "after_reset": {
+        "neurx_test_kv_free_failures": 0.0,
+        "neurx_test_kv_live_bytes": 83886080.0,
+        "neurx_test_kv_live_allocations": 20.0,
+        "neurx_test_registry_entries": 0.0,
+        "neurx_test_owner_entries": 0.0,
+        "neurx_test_model_cache_tokens": 0.0,
+        "neurx_test_model_allocated_bytes": 12143819552.0,
+        "neurx_requests_total": 7.0,
+        "neurx_requests_failed_total": 4.0,
+        "neurx_cancelled_requests_total": 4.0,
+        "neurx_queue_wait_seconds_count": 7.0,
+        "neurx_queue_wait_seconds_sum": 0.100077,
+        "neurx_queue_wait_seconds_max": 0.100066,
+        "neurx_queue_wait_seconds_average": 0.0142968,
+        "neurx_active_requests": 0.0,
+        "neurx_queued_requests": 0.0,
+        "neurx_prompt_tokens_total": 78.0,
+        "neurx_generated_tokens_total": 3.0,
+        "neurx_model_load_count": 1.0
+      }
+    },
+    {
+      "before_response": {
+        "status": 200,
+        "body": "{\"choices\":[{\"finish_reason\":\"length\",\"index\":0,\"message\":{\"content\":\"5\",\"role\":\"assistant\"}}],\"created\":1797476694,\"id\":\"chatcmpl-neurx-8\",\"model\":\"Qwen3.6-35B-A3B\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":1,\"prompt_tokens\":26,\"total_tokens\":27}}",
+        "latency_s": 7.25539002700134,
+        "text": "5"
+      },
+      "before_reset": {
+        "neurx_test_kv_free_failures": 0.0,
+        "neurx_test_kv_live_bytes": 83886080.0,
+        "neurx_test_kv_live_allocations": 20.0,
+        "neurx_test_registry_entries": 0.0,
+        "neurx_test_owner_entries": 0.0,
+        "neurx_test_model_cache_tokens": 26.0,
+        "neurx_test_model_allocated_bytes": 12143819552.0,
+        "neurx_requests_total": 8.0,
+        "neurx_requests_failed_total": 4.0,
+        "neurx_cancelled_requests_total": 4.0,
+        "neurx_queue_wait_seconds_count": 8.0,
+        "neurx_queue_wait_seconds_sum": 0.100078,
+        "neurx_queue_wait_seconds_max": 0.100066,
+        "neurx_queue_wait_seconds_average": 0.0125098,
+        "neurx_active_requests": 0.0,
+        "neurx_queued_requests": 0.0,
+        "neurx_prompt_tokens_total": 104.0,
+        "neurx_generated_tokens_total": 4.0,
+        "neurx_model_load_count": 1.0
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"reset-cancel-1\",\"status\":\"cancel_requested\"}",
+        "latency_s": 0.0012435219996405067
+      },
+      "cancelled": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}",
+        "latency_s": 7.250657044000036,
+        "text": null
+      },
+      "after_reset": {
+        "neurx_test_kv_free_failures": 0.0,
+        "neurx_test_kv_live_bytes": 83886080.0,
+        "neurx_test_kv_live_allocations": 20.0,
+        "neurx_test_registry_entries": 0.0,
+        "neurx_test_owner_entries": 0.0,
+        "neurx_test_model_cache_tokens": 0.0,
+        "neurx_test_model_allocated_bytes": 12143819552.0,
+        "neurx_requests_total": 9.0,
+        "neurx_requests_failed_total": 5.0,
+        "neurx_cancelled_requests_total": 5.0,
+        "neurx_queue_wait_seconds_count": 9.0,
+        "neurx_queue_wait_seconds_sum": 0.100079,
+        "neurx_queue_wait_seconds_max": 0.100066,
+        "neurx_queue_wait_seconds_average": 0.0111199,
+        "neurx_active_requests": 0.0,
+        "neurx_queued_requests": 0.0,
+        "neurx_prompt_tokens_total": 104.0,
+        "neurx_generated_tokens_total": 4.0,
+        "neurx_model_load_count": 1.0
+      }
+    },
+    {
+      "before_response": {
+        "status": 200,
+        "body": "{\"choices\":[{\"finish_reason\":\"length\",\"index\":0,\"message\":{\"content\":\"5\",\"role\":\"assistant\"}}],\"created\":1797476708,\"id\":\"chatcmpl-neurx-10\",\"model\":\"Qwen3.6-35B-A3B\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":1,\"prompt_tokens\":26,\"total_tokens\":27}}",
+        "latency_s": 7.2774300150013005,
+        "text": "5"
+      },
+      "before_reset": {
+        "neurx_test_kv_free_failures": 0.0,
+        "neurx_test_kv_live_bytes": 83886080.0,
+        "neurx_test_kv_live_allocations": 20.0,
+        "neurx_test_registry_entries": 0.0,
+        "neurx_test_owner_entries": 0.0,
+        "neurx_test_model_cache_tokens": 26.0,
+        "neurx_test_model_allocated_bytes": 12143819552.0,
+        "neurx_requests_total": 10.0,
+        "neurx_requests_failed_total": 5.0,
+        "neurx_cancelled_requests_total": 5.0,
+        "neurx_queue_wait_seconds_count": 10.0,
+        "neurx_queue_wait_seconds_sum": 0.10008,
+        "neurx_queue_wait_seconds_max": 0.100066,
+        "neurx_queue_wait_seconds_average": 0.010008,
+        "neurx_active_requests": 0.0,
+        "neurx_queued_requests": 0.0,
+        "neurx_prompt_tokens_total": 130.0,
+        "neurx_generated_tokens_total": 5.0,
+        "neurx_model_load_count": 1.0
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"reset-cancel-2\",\"status\":\"cancel_requested\"}",
+        "latency_s": 0.0011250459992879769
+      },
+      "cancelled": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}",
+        "latency_s": 7.260070336000354,
+        "text": null
+      },
+      "after_reset": {
+        "neurx_test_kv_free_failures": 0.0,
+        "neurx_test_kv_live_bytes": 83886080.0,
+        "neurx_test_kv_live_allocations": 20.0,
+        "neurx_test_registry_entries": 0.0,
+        "neurx_test_owner_entries": 0.0,
+        "neurx_test_model_cache_tokens": 0.0,
+        "neurx_test_model_allocated_bytes": 12143819552.0,
+        "neurx_requests_total": 11.0,
+        "neurx_requests_failed_total": 6.0,
+        "neurx_cancelled_requests_total": 6.0,
+        "neurx_queue_wait_seconds_count": 11.0,
+        "neurx_queue_wait_seconds_sum": 0.100081,
+        "neurx_queue_wait_seconds_max": 0.100066,
+        "neurx_queue_wait_seconds_average": 0.00909824,
+        "neurx_active_requests": 0.0,
+        "neurx_queued_requests": 0.0,
+        "neurx_prompt_tokens_total": 130.0,
+        "neurx_generated_tokens_total": 5.0,
+        "neurx_model_load_count": 1.0
+      }
+    }
+  ],
+  "server_alive": true,
+  "duration_s": 268.77318538800137,
+  "server_exit": 0,
+  "shutdown_log": [
+    "request=35 finish_ms=8639477",
+    "request=36 queue_enter_ms=8631028 queue_start_ms=8639477",
+    "request=36 first_token_ready_ms=8647301",
+    "request=36 finish_ms=8647619",
+    "test_kv_final_bytes=0 test_kv_final_allocations=0 test_kv_free_failures=0"
+  ],
+  "checks": {
+    "ten_valid": true,
+    "registry_zero_each": true,
+    "reset_zero": true,
+    "kv_stable": true,
+    "shutdown_no_tracked_allocations": true,
+    "exit_zero": true
+  }
+}

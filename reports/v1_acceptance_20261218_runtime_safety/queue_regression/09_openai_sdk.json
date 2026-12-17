@@ -1,0 +1,193 @@
+{
+  "sdk_version": "3.72.0",
+  "base_url": "http://127.0.0.1:37135/v1",
+  "models": {
+    "result": {
+      "data": [
+        {
+          "id": "Qwen3.6-35B-A3B",
+          "created": 0,
+          "object": "model",
+          "owned_by": "neurx",
+          "shutdown_date": null
+        }
+      ],
+      "object": "list"
+    }
+  },
+  "completion": {
+    "result": {
+      "id": "chatcmpl-neurx-11",
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "logprobs": null,
+          "message": {
+            "content": "5",
+            "refusal": null,
+            "role": "assistant",
+            "annotations": null,
+            "audio": null,
+            "function_call": null,
+            "tool_calls": null
+          }
+        }
+      ],
+      "created": 1797477061,
+      "model": "Qwen3.6-35B-A3B",
+      "object": "chat.completion",
+      "metadata": null,
+      "moderation": null,
+      "service_tier": null,
+      "system_fingerprint": null,
+      "usage": {
+        "completion_tokens": 1,
+        "prompt_tokens": 26,
+        "total_tokens": 27,
+        "completion_tokens_details": null,
+        "prompt_tokens_details": null
+      }
+    }
+  },
+  "stream": {
+    "result": [
+      {
+        "id": "chatcmpl-neurx-12",
+        "choices": [
+          {
+            "delta": {
+              "audio": null,
+              "content": null,
+              "function_call": null,
+              "refusal": null,
+              "role": "assistant",
+              "tool_calls": null
+            },
+            "index": 0,
+            "finish_reason": null,
+            "logprobs": null
+          }
+        ],
+        "created": 1797477069,
+        "model": "Qwen3.6-35B-A3B",
+        "object": "chat.completion.chunk",
+        "moderation": null,
+        "obfuscation": null,
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": null
+      },
+      {
+        "id": "chatcmpl-neurx-12",
+        "choices": [
+          {
+            "delta": {
+              "audio": null,
+              "content": "7",
+              "function_call": null,
+              "refusal": null,
+              "role": null,
+              "tool_calls": null
+            },
+            "index": 0,
+            "finish_reason": null,
+            "logprobs": null
+          }
+        ],
+        "created": 1797477069,
+        "model": "Qwen3.6-35B-A3B",
+        "object": "chat.completion.chunk",
+        "moderation": null,
+        "obfuscation": null,
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": null
+      },
+      {
+        "id": "chatcmpl-neurx-12",
+        "choices": [
+          {
+            "delta": {
+              "audio": null,
+              "content": null,
+              "function_call": null,
+              "refusal": null,
+              "role": null,
+              "tool_calls": null
+            },
+            "index": 0,
+            "finish_reason": "stop",
+            "logprobs": null
+          }
+        ],
+        "created": 1797477069,
+        "model": "Qwen3.6-35B-A3B",
+        "object": "chat.completion.chunk",
+        "moderation": null,
+        "obfuscation": null,
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": null
+      }
+    ]
+  },
+  "invalid_temperature": {
+    "result": {
+      "status_code": 400,
+      "body": {
+        "code": "invalid_request_error",
+        "message": "unsupported parameter: temperature (only 0 is supported)",
+        "param": null,
+        "type": "invalid_request_error"
+      }
+    }
+  },
+  "bad_auth": {
+    "result": {
+      "status_code": 401
+    }
+  },
+  "concurrent": [
+    {
+      "error_type": "APIStatusError",
+      "status_code": 408
+    },
+    {
+      "result": {
+        "id": "chatcmpl-neurx-14",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "content": "4",
+              "refusal": null,
+              "role": "assistant",
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": null
+            }
+          }
+        ],
+        "created": 1797477078,
+        "model": "Qwen3.6-35B-A3B",
+        "object": "chat.completion",
+        "metadata": null,
+        "moderation": null,
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "completion_tokens": 1,
+          "prompt_tokens": 26,
+          "total_tokens": 27,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": null
+        }
+      }
+    }
+  ],
+  "cancellation": "PENDING: SDK has no server-specific cancellation operation tested here"
+}

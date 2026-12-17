@@ -1,0 +1,61 @@
+{
+  "unit_test": {
+    "command": [
+      "/tmp/neurx-runtime-safety-races/neurx_serve"
+    ],
+    "status": "PASS",
+    "exit_code": 0,
+    "duration_s": 0.03700964400013618,
+    "stdout": "PASS iterations=100 before=100 after=100 double_cancel=100 owner=100 simultaneous_cancel_wins=78 simultaneous_complete_wins=22 queue_acquired=0 queue_cancelled=100 shutdown=100 registry_final=0\n",
+    "stderr": "",
+    "limitations": [
+      "In-process registry/scheduler calls, not HTTP or CUDA.",
+      "Before/after transitions are ordered; simultaneous races are probabilistic, not a hook-controlled pause inside finalization.",
+      "Shutdown scenario tests queued scheduler shutdown, not an active CUDA worker shutdown."
+    ]
+  },
+  "asan_registry_unit": {
+    "command": [
+      "/tmp/neurx-runtime-safety-races-asan/neurx_serve"
+    ],
+    "asan_options": "detect_leaks=1:halt_on_error=1",
+    "exit_code": 0,
+    "stdout": "PASS iterations=100 before=100 after=100 double_cancel=100 owner=100 simultaneous_cancel_wins=0 simultaneous_complete_wins=100 queue_acquired=0 queue_cancelled=100 shutdown=100 registry_final=0\n",
+    "stderr": "",
+    "duration_s": 0.09988958499980072,
+    "status": "PASS",
+    "limitations": [
+      "In-process host-only test; no GPU or HTTP path."
+    ]
+  },
+  "ordered_scheduler_asan_ubsan": {
+    "command": [
+      "/tmp/neurx-scheduler-ordered"
+    ],
+    "exit_code": 0,
+    "stdout": "PASS 100 ordered cancellations before dequeue and 100 after acquisition\n",
+    "stderr": "",
+    "duration_s": 10.08265797399963,
+    "status": "PASS",
+    "limitations": [
+      "scheduler in isolation, no HTTP, registry or CUDA execution"
+    ]
+  },
+  "status": "PENDING",
+  "pending": [
+    "No deterministic pause inside the mutex-protected terminal transition or proof of the HTTP/SSE and GPU resource-release race.",
+    "Concurrent dequeue stress produced only cancellation wins; separate ordered scheduler checks cover cancellation before dequeue and after acquisition.",
+    "Queued scheduler shutdown was tested; active CUDA worker shutdown race was not."
+  ],
+  "ordered_terminal_before_unregistration": {
+    "command": [
+      "/tmp/neurx-runtime-safety-races-finalization/neurx_serve"
+    ],
+    "exit_code": 0,
+    "stdout": "PASS iterations=100 before=100 after=100 double_cancel=100 owner=100 simultaneous_cancel_wins=72 simultaneous_complete_wins=28 queue_acquired=0 queue_cancelled=100 shutdown=100 registry_final=0\n",
+    "stderr": "",
+    "duration_s": 0.03491988999849127,
+    "status": "PASS",
+    "scope": "100 ordered tests assert cancel after terminal marking and before unregistration is denied; also checks cancel after cleanup."
+  }
+}

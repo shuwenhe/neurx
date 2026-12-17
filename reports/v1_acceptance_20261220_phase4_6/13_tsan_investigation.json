@@ -1,0 +1,62 @@
+{
+  "minimal_tsan": {
+    "command": [
+      "/tmp/neurx-phase46-tsan-minimal"
+    ],
+    "exit_code": 66,
+    "stdout": "",
+    "stderr": "FATAL: ThreadSanitizer: unexpected memory mapping 0x5a6cbd8a8000-0x5a6cbd8a9000\n",
+    "duration_s": 0.0027889970006071962
+  },
+  "compiler": {
+    "command": [
+      "g++",
+      "--version"
+    ],
+    "exit_code": 0,
+    "stdout": "g++ (Ubuntu 11.5.0-1ubuntu1~24.04.3) 11.5.0\nCopyright (C) 2021 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+    "stderr": "",
+    "duration_s": 0.0009080800009542145
+  },
+  "kernel": {
+    "command": [
+      "uname",
+      "-a"
+    ],
+    "exit_code": 0,
+    "stdout": "Linux shuwen 7.0.0-44-generic #44~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Tue Nov 10 20:33:11 UTC 2 x86_64 x86_64 x86_64 GNU/Linux\n",
+    "stderr": "",
+    "duration_s": 0.0006775289984943811
+  },
+  "aslr": {
+    "command": [
+      "cat",
+      "/proc/sys/kernel/randomize_va_space"
+    ],
+    "exit_code": 0,
+    "stdout": "2\n",
+    "stderr": "",
+    "duration_s": 0.0005768310002167709
+  },
+  "tsan_library": {
+    "command": [
+      "g++",
+      "-print-file-name=libtsan.so"
+    ],
+    "exit_code": 0,
+    "stdout": "/usr/lib/gcc/x86_64-linux-gnu/11/libtsan.so\n",
+    "stderr": "",
+    "duration_s": 0.0007507880000048317
+  },
+  "maps_limit": {
+    "command": [
+      "cat",
+      "/proc/sys/vm/max_map_count"
+    ],
+    "exit_code": 0,
+    "stdout": "1048576\n",
+    "stderr": "",
+    "duration_s": 0.000588004997553071
+  },
+  "status": "BLOCKED"
+}

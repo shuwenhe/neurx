@@ -1,0 +1,59 @@
+{
+  "prefill_cancel_reply": {
+    "status": 202,
+    "body": "{\"id\":\"prefill-cancel\",\"status\":\"cancel_requested\"}",
+    "latency_s": 0.0008550469997317123
+  },
+  "prefill_request": {
+    "status": 409,
+    "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}",
+    "latency_s": 7.229210500000136
+  },
+  "prefill_repeat_after_terminal": {
+    "status": 404,
+    "body": "{\"error\":{\"code\":\"not_found\",\"message\":\"request not found or already finished\",\"param\":null,\"type\":\"not_found\"}}",
+    "latency_s": 0.0003116349998890655
+  },
+  "completed_request": {
+    "status": 200,
+    "body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"5\",\"role\":\"assistant\"}}],\"created\":1797471674,\"id\":\"chatcmpl-neurx-9\",\"model\":\"Qwen3.6-35B-A3B\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":1,\"prompt_tokens\":26,\"total_tokens\":27}}",
+    "latency_s": 7.614493508999658
+  },
+  "cancel_after_completion": {
+    "status": 404,
+    "body": "{\"error\":{\"code\":\"not_found\",\"message\":\"request not found or already finished\",\"param\":null,\"type\":\"not_found\"}}",
+    "latency_s": 0.00026419599998916965
+  },
+  "decode_cancel_reply": {
+    "status": 202,
+    "body": "{\"id\":\"decode-cancel\",\"status\":\"cancel_requested\"}",
+    "latency_s": 0.0007312130001082551
+  },
+  "decode_stream": {
+    "chunks": [
+      "data: {\"choices\":[{\"delta\":{\"role\":\"assistant\"},\"finish_reason\":null,\"index\":0}],\"created\":1797471685,\"id\":\"chatcmpl-neurx-10\",\"model\":\"Qwen3.6-35B-A3B\",\"object\":\"chat.completion.chunk\"}",
+      "data: {\"choices\":[{\"delta\":{\"content\":\"1\"},\"finish_reason\":null,\"index\":0}],\"created\":1797471685,\"id\":\"chatcmpl-neurx-10\",\"model\":\"Qwen3.6-35B-A3B\",\"object\":\"chat.completion.chunk\"}",
+      "data: {\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}",
+      "data: [DONE]"
+    ],
+    "status": 200
+  },
+  "metrics_after": {
+    "neurx_requests_total": 10.0,
+    "neurx_requests_failed_total": 6.0,
+    "neurx_cancelled_requests_total": 3.0,
+    "neurx_queue_wait_seconds_count": 10.0,
+    "neurx_queue_wait_seconds_sum": 4.10026,
+    "neurx_queue_wait_seconds_max": 2.00012,
+    "neurx_queue_wait_seconds_average": 0.410026,
+    "neurx_active_requests": 0.0,
+    "neurx_queued_requests": 0.0,
+    "neurx_prompt_tokens_total": 104.0,
+    "neurx_generated_tokens_total": 4.0,
+    "neurx_model_load_count": 1.0
+  },
+  "limitations": [
+    "Prefill phase is inferred from immediate cancellation after active metric; verify service log for actual phase.",
+    "Client disconnect, cancellation/completion race, and GPU resource release are not established by these checks."
+  ]
+}

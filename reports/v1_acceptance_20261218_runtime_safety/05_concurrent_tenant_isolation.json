@@ -1,0 +1,146 @@
+{
+  "command": [
+    "/app/shuwen/neurx/artifact/build/serving_native/neurx_serve",
+    "--model",
+    "/app/shuwen/model/Qwen3.6-35B-A3B",
+    "--port",
+    "34517"
+  ],
+  "warmup": {
+    "status": 200,
+    "body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"5\",\"role\":\"assistant\"}}],\"created\":1797475529,\"id\":\"chatcmpl-neurx-1\",\"model\":\"Qwen3.6-35B-A3B\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":1,\"prompt_tokens\":26,\"total_tokens\":27}}",
+    "submitted_utc": "2026-12-17T02:45:09.285808+00:00",
+    "elapsed_s": 21.042261758999302,
+    "tenant": "A",
+    "request_id": "warmup",
+    "expected": "5",
+    "output": "5"
+  },
+  "concurrent": [
+    {
+      "status": 200,
+      "body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"7\",\"role\":\"assistant\"}}],\"created\":1797475557,\"id\":\"chatcmpl-neurx-4\",\"model\":\"Qwen3.6-35B-A3B\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":1,\"prompt_tokens\":26,\"total_tokens\":27}}",
+      "submitted_utc": "2026-12-17T02:45:30.333597+00:00",
+      "elapsed_s": 27.12556893600049,
+      "tenant": "A",
+      "request_id": "shared-1",
+      "expected": "7",
+      "output": "7"
+    },
+    {
+      "status": 200,
+      "body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"11\",\"role\":\"assistant\"}}],\"created\":1797475565,\"id\":\"chatcmpl-neurx-5\",\"model\":\"Qwen3.6-35B-A3B\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":2,\"prompt_tokens\":26,\"total_tokens\":28}}",
+      "submitted_utc": "2026-12-17T02:45:30.333057+00:00",
+      "elapsed_s": 35.553344310000284,
+      "tenant": "B",
+      "request_id": "shared-1",
+      "expected": "11",
+      "output": "11"
+    },
+    {
+      "status": 200,
+      "body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"13\",\"role\":\"assistant\"}}],\"created\":1797475539,\"id\":\"chatcmpl-neurx-2\",\"model\":\"Qwen3.6-35B-A3B\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":2,\"prompt_tokens\":27,\"total_tokens\":29}}",
+      "submitted_utc": "2026-12-17T02:45:30.332494+00:00",
+      "elapsed_s": 10.099532068000372,
+      "tenant": "A",
+      "request_id": "shared-2",
+      "expected": "13",
+      "output": "13"
+    },
+    {
+      "status": 200,
+      "body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"17\",\"role\":\"assistant\"}}],\"created\":1797475548,\"id\":\"chatcmpl-neurx-3\",\"model\":\"Qwen3.6-35B-A3B\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":2,\"prompt_tokens\":27,\"total_tokens\":29}}",
+      "submitted_utc": "2026-12-17T02:45:30.332241+00:00",
+      "elapsed_s": 18.796165259999725,
+      "tenant": "B",
+      "request_id": "shared-2",
+      "expected": "17",
+      "output": "17"
+    }
+  ],
+  "concurrent_correct": true,
+  "inspect_cross": {
+    "status": 404,
+    "body": "{\"error\":{\"code\":\"not_found\",\"message\":\"route not found\",\"param\":null,\"type\":\"not_found\"}}",
+    "submitted_utc": "2026-12-17T02:46:05.888876+00:00",
+    "elapsed_s": 0.0006308110005193157
+  },
+  "inspect_own": {
+    "status": 404,
+    "body": "{\"error\":{\"code\":\"not_found\",\"message\":\"route not found\",\"param\":null,\"type\":\"not_found\"}}",
+    "submitted_utc": "2026-12-17T02:46:05.889518+00:00",
+    "elapsed_s": 0.00043192300017835805
+  },
+  "cross_cancel": {
+    "status": 404,
+    "body": "{\"error\":{\"code\":\"not_found\",\"message\":\"request not found or already finished\",\"param\":null,\"type\":\"not_found\"}}",
+    "submitted_utc": "2026-12-17T02:46:05.889961+00:00",
+    "elapsed_s": 0.0004090809998160694
+  },
+  "owner_b_cancel": {
+    "status": 202,
+    "body": "{\"id\":\"b-queued\",\"status\":\"cancel_requested\"}",
+    "submitted_utc": "2026-12-17T02:46:05.890379+00:00",
+    "elapsed_s": 0.00035896999997930834
+  },
+  "owner_a_cancel": {
+    "status": 202,
+    "body": "{\"id\":\"a-active\",\"status\":\"cancel_requested\"}",
+    "submitted_utc": "2026-12-17T02:46:05.890750+00:00",
+    "elapsed_s": 0.0003626589996201801
+  },
+  "queued_response": {
+    "status": 409,
+    "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}",
+    "submitted_utc": "2026-12-17T02:46:05.888136+00:00",
+    "elapsed_s": 0.006349225000121805,
+    "tenant": "B",
+    "request_id": "b-queued",
+    "expected": "23",
+    "output": null
+  },
+  "active_response": {
+    "status": 409,
+    "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}",
+    "submitted_utc": "2026-12-17T02:46:05.887189+00:00",
+    "elapsed_s": 0.0072008229999482865,
+    "tenant": "A",
+    "request_id": "a-active",
+    "expected": "19",
+    "output": null
+  },
+  "metrics_after": {
+    "neurx_requests_total": 7.0,
+    "neurx_requests_failed_total": 4.0,
+    "neurx_cancelled_requests_total": 2.0,
+    "neurx_queue_wait_seconds_count": 7.0,
+    "neurx_queue_wait_seconds_sum": 56.0131,
+    "neurx_queue_wait_seconds_max": 27.1171,
+    "neurx_queue_wait_seconds_average": 8.00187,
+    "neurx_active_requests": 0.0,
+    "neurx_queued_requests": 0.0,
+    "neurx_prompt_tokens_total": 132.0,
+    "neurx_generated_tokens_total": 8.0,
+    "neurx_model_load_count": 1.0
+  },
+  "server_alive": true,
+  "limitations": [
+    "No request-inspection route or HTTP session identifiers were found; 404 on both own and cross GET proves no accessible route, not fine-grained inspection authorization.",
+    "Shared-ID test exercises independent active request registrations, not persistent sessions."
+  ],
+  "exit_code": 0,
+  "checks": {
+    "four_concurrent_unique_answers": true,
+    "reused_id_across_owners": true,
+    "cross_cancel_denied": true,
+    "owner_a_cancel_accepted": true,
+    "owner_b_cancel_accepted": true,
+    "cancelled_responses": true,
+    "queue_and_active_drained": true
+  },
+  "status": "PENDING",
+  "pending": [
+    "Persistent sessions and session reset ownership are not exposed by this gateway.",
+    "Own and cross-tenant inspection both return 404 because the inspection route is absent."
+  ]
+}

@@ -1,0 +1,4315 @@
+{
+  "command": [
+    "/tmp/neurx-phase4-diag/neurx_serve",
+    "--model",
+    "/app/shuwen/model/Qwen3.6-35B-A3B",
+    "--port",
+    "39295"
+  ],
+  "requested_iterations": 100,
+  "status": "PASS",
+  "iterations": [
+    {
+      "iteration": 1,
+      "start": "2026-12-17T05:13:57.427184+00:00",
+      "barrier_hit": "2026-12-17T05:14:15.844591+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "1",
+        "neurx_cancelled_requests_total": "0",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:14:15.847405+00:00",
+      "released": "2026-12-17T05:14:15.847442+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "1",
+        "neurx_cancelled_requests_total": "1",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:14:15.850111+00:00"
+    },
+    {
+      "iteration": 2,
+      "start": "2026-12-17T05:14:15.850728+00:00",
+      "barrier_hit": "2026-12-17T05:14:23.019891+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "2",
+        "neurx_cancelled_requests_total": "1",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:14:23.022564+00:00",
+      "released": "2026-12-17T05:14:23.022618+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "2",
+        "neurx_cancelled_requests_total": "2",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:14:23.025601+00:00"
+    },
+    {
+      "iteration": 3,
+      "start": "2026-12-17T05:14:23.026224+00:00",
+      "barrier_hit": "2026-12-17T05:14:30.158340+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "3",
+        "neurx_cancelled_requests_total": "2",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:14:30.161190+00:00",
+      "released": "2026-12-17T05:14:30.161232+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "3",
+        "neurx_cancelled_requests_total": "3",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:14:30.163831+00:00"
+    },
+    {
+      "iteration": 4,
+      "start": "2026-12-17T05:14:30.164582+00:00",
+      "barrier_hit": "2026-12-17T05:14:37.282369+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "4",
+        "neurx_cancelled_requests_total": "3",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:14:37.284518+00:00",
+      "released": "2026-12-17T05:14:37.284549+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "4",
+        "neurx_cancelled_requests_total": "4",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:14:37.286925+00:00"
+    },
+    {
+      "iteration": 5,
+      "start": "2026-12-17T05:14:37.287687+00:00",
+      "barrier_hit": "2026-12-17T05:14:44.424765+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "5",
+        "neurx_cancelled_requests_total": "4",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:14:44.427524+00:00",
+      "released": "2026-12-17T05:14:44.427574+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "5",
+        "neurx_cancelled_requests_total": "5",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:14:44.430021+00:00"
+    },
+    {
+      "iteration": 6,
+      "start": "2026-12-17T05:14:44.430909+00:00",
+      "barrier_hit": "2026-12-17T05:14:51.758464+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "6",
+        "neurx_cancelled_requests_total": "5",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:14:51.761310+00:00",
+      "released": "2026-12-17T05:14:51.761359+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "6",
+        "neurx_cancelled_requests_total": "6",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:14:51.764306+00:00"
+    },
+    {
+      "iteration": 7,
+      "start": "2026-12-17T05:14:51.765290+00:00",
+      "barrier_hit": "2026-12-17T05:14:58.917926+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "7",
+        "neurx_cancelled_requests_total": "6",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:14:58.919978+00:00",
+      "released": "2026-12-17T05:14:58.920012+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "7",
+        "neurx_cancelled_requests_total": "7",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:14:58.922260+00:00"
+    },
+    {
+      "iteration": 8,
+      "start": "2026-12-17T05:14:58.923260+00:00",
+      "barrier_hit": "2026-12-17T05:15:06.155872+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "8",
+        "neurx_cancelled_requests_total": "7",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:15:06.158659+00:00",
+      "released": "2026-12-17T05:15:06.158720+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "8",
+        "neurx_cancelled_requests_total": "8",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:15:06.161187+00:00"
+    },
+    {
+      "iteration": 9,
+      "start": "2026-12-17T05:15:06.162271+00:00",
+      "barrier_hit": "2026-12-17T05:15:13.221843+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "9",
+        "neurx_cancelled_requests_total": "8",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:15:13.223801+00:00",
+      "released": "2026-12-17T05:15:13.223832+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "9",
+        "neurx_cancelled_requests_total": "9",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:15:13.226136+00:00"
+    },
+    {
+      "iteration": 10,
+      "start": "2026-12-17T05:15:13.227145+00:00",
+      "barrier_hit": "2026-12-17T05:15:20.394253+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "10",
+        "neurx_cancelled_requests_total": "9",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:15:20.396884+00:00",
+      "released": "2026-12-17T05:15:20.396925+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "10",
+        "neurx_cancelled_requests_total": "10",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:15:20.399612+00:00"
+    },
+    {
+      "iteration": 11,
+      "start": "2026-12-17T05:15:20.400882+00:00",
+      "barrier_hit": "2026-12-17T05:15:27.619449+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "11",
+        "neurx_cancelled_requests_total": "10",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:15:27.621373+00:00",
+      "released": "2026-12-17T05:15:27.621405+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "11",
+        "neurx_cancelled_requests_total": "11",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:15:27.623382+00:00"
+    },
+    {
+      "iteration": 12,
+      "start": "2026-12-17T05:15:27.624568+00:00",
+      "barrier_hit": "2026-12-17T05:15:34.775450+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "12",
+        "neurx_cancelled_requests_total": "11",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:15:34.777711+00:00",
+      "released": "2026-12-17T05:15:34.777746+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "12",
+        "neurx_cancelled_requests_total": "12",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:15:34.779996+00:00"
+    },
+    {
+      "iteration": 13,
+      "start": "2026-12-17T05:15:34.781323+00:00",
+      "barrier_hit": "2026-12-17T05:15:42.030527+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "13",
+        "neurx_cancelled_requests_total": "12",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:15:42.032956+00:00",
+      "released": "2026-12-17T05:15:42.032998+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "13",
+        "neurx_cancelled_requests_total": "13",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:15:42.036294+00:00"
+    },
+    {
+      "iteration": 14,
+      "start": "2026-12-17T05:15:42.037626+00:00",
+      "barrier_hit": "2026-12-17T05:15:49.131256+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "14",
+        "neurx_cancelled_requests_total": "13",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:15:49.133753+00:00",
+      "released": "2026-12-17T05:15:49.133794+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "14",
+        "neurx_cancelled_requests_total": "14",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:15:49.136806+00:00"
+    },
+    {
+      "iteration": 15,
+      "start": "2026-12-17T05:15:49.138455+00:00",
+      "barrier_hit": "2026-12-17T05:15:56.177272+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "15",
+        "neurx_cancelled_requests_total": "14",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:15:56.179974+00:00",
+      "released": "2026-12-17T05:15:56.180014+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "15",
+        "neurx_cancelled_requests_total": "15",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:15:56.182480+00:00"
+    },
+    {
+      "iteration": 16,
+      "start": "2026-12-17T05:15:56.184019+00:00",
+      "barrier_hit": "2026-12-17T05:16:03.220541+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "16",
+        "neurx_cancelled_requests_total": "15",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:16:03.222492+00:00",
+      "released": "2026-12-17T05:16:03.222522+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "16",
+        "neurx_cancelled_requests_total": "16",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:16:03.224932+00:00"
+    },
+    {
+      "iteration": 17,
+      "start": "2026-12-17T05:16:03.226369+00:00",
+      "barrier_hit": "2026-12-17T05:16:10.297663+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "17",
+        "neurx_cancelled_requests_total": "16",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:16:10.299968+00:00",
+      "released": "2026-12-17T05:16:10.300004+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "17",
+        "neurx_cancelled_requests_total": "17",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:16:10.302281+00:00"
+    },
+    {
+      "iteration": 18,
+      "start": "2026-12-17T05:16:10.303820+00:00",
+      "barrier_hit": "2026-12-17T05:16:17.505581+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "18",
+        "neurx_cancelled_requests_total": "17",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:16:17.507929+00:00",
+      "released": "2026-12-17T05:16:17.507963+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "18",
+        "neurx_cancelled_requests_total": "18",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:16:17.510303+00:00"
+    },
+    {
+      "iteration": 19,
+      "start": "2026-12-17T05:16:17.511976+00:00",
+      "barrier_hit": "2026-12-17T05:16:24.601931+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "19",
+        "neurx_cancelled_requests_total": "18",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:16:24.604232+00:00",
+      "released": "2026-12-17T05:16:24.604275+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "19",
+        "neurx_cancelled_requests_total": "19",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:16:24.606735+00:00"
+    },
+    {
+      "iteration": 20,
+      "start": "2026-12-17T05:16:24.608453+00:00",
+      "barrier_hit": "2026-12-17T05:16:31.795194+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "20",
+        "neurx_cancelled_requests_total": "19",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:16:31.796998+00:00",
+      "released": "2026-12-17T05:16:31.797035+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "20",
+        "neurx_cancelled_requests_total": "20",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:16:31.799332+00:00"
+    },
+    {
+      "iteration": 21,
+      "start": "2026-12-17T05:16:31.800932+00:00",
+      "barrier_hit": "2026-12-17T05:16:39.200484+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "21",
+        "neurx_cancelled_requests_total": "20",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:16:39.202526+00:00",
+      "released": "2026-12-17T05:16:39.202555+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "21",
+        "neurx_cancelled_requests_total": "21",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:16:39.204996+00:00"
+    },
+    {
+      "iteration": 22,
+      "start": "2026-12-17T05:16:39.206876+00:00",
+      "barrier_hit": "2026-12-17T05:16:46.630845+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "22",
+        "neurx_cancelled_requests_total": "21",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:16:46.632869+00:00",
+      "released": "2026-12-17T05:16:46.632904+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "22",
+        "neurx_cancelled_requests_total": "22",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:16:46.635019+00:00"
+    },
+    {
+      "iteration": 23,
+      "start": "2026-12-17T05:16:46.636840+00:00",
+      "barrier_hit": "2026-12-17T05:16:53.731526+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "23",
+        "neurx_cancelled_requests_total": "22",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:16:53.732395+00:00",
+      "released": "2026-12-17T05:16:53.732408+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "23",
+        "neurx_cancelled_requests_total": "23",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:16:53.733373+00:00"
+    },
+    {
+      "iteration": 24,
+      "start": "2026-12-17T05:16:53.734170+00:00",
+      "barrier_hit": "2026-12-17T05:17:01.085736+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "24",
+        "neurx_cancelled_requests_total": "23",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:17:01.086481+00:00",
+      "released": "2026-12-17T05:17:01.086492+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "24",
+        "neurx_cancelled_requests_total": "24",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:17:01.087231+00:00"
+    },
+    {
+      "iteration": 25,
+      "start": "2026-12-17T05:17:01.087780+00:00",
+      "barrier_hit": "2026-12-17T05:17:08.187142+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "25",
+        "neurx_cancelled_requests_total": "24",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:17:08.189232+00:00",
+      "released": "2026-12-17T05:17:08.189261+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "25",
+        "neurx_cancelled_requests_total": "25",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:17:08.191792+00:00"
+    },
+    {
+      "iteration": 26,
+      "start": "2026-12-17T05:17:08.194232+00:00",
+      "barrier_hit": "2026-12-17T05:17:15.311494+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "26",
+        "neurx_cancelled_requests_total": "25",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:17:15.313520+00:00",
+      "released": "2026-12-17T05:17:15.313548+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "26",
+        "neurx_cancelled_requests_total": "26",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:17:15.315884+00:00"
+    },
+    {
+      "iteration": 27,
+      "start": "2026-12-17T05:17:15.317754+00:00",
+      "barrier_hit": "2026-12-17T05:17:22.511809+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "27",
+        "neurx_cancelled_requests_total": "26",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:17:22.514652+00:00",
+      "released": "2026-12-17T05:17:22.514701+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "27",
+        "neurx_cancelled_requests_total": "27",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:17:22.517404+00:00"
+    },
+    {
+      "iteration": 28,
+      "start": "2026-12-17T05:17:22.519776+00:00",
+      "barrier_hit": "2026-12-17T05:17:29.794474+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "28",
+        "neurx_cancelled_requests_total": "27",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:17:29.796601+00:00",
+      "released": "2026-12-17T05:17:29.796651+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "28",
+        "neurx_cancelled_requests_total": "28",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:17:29.798962+00:00"
+    },
+    {
+      "iteration": 29,
+      "start": "2026-12-17T05:17:29.801045+00:00",
+      "barrier_hit": "2026-12-17T05:17:36.690292+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "29",
+        "neurx_cancelled_requests_total": "28",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:17:36.692317+00:00",
+      "released": "2026-12-17T05:17:36.692347+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "29",
+        "neurx_cancelled_requests_total": "29",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:17:36.694527+00:00"
+    },
+    {
+      "iteration": 30,
+      "start": "2026-12-17T05:17:36.696656+00:00",
+      "barrier_hit": "2026-12-17T05:17:43.907579+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "30",
+        "neurx_cancelled_requests_total": "29",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:17:43.909426+00:00",
+      "released": "2026-12-17T05:17:43.909466+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "30",
+        "neurx_cancelled_requests_total": "30",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:17:43.912541+00:00"
+    },
+    {
+      "iteration": 31,
+      "start": "2026-12-17T05:17:43.914770+00:00",
+      "barrier_hit": "2026-12-17T05:17:50.860688+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "31",
+        "neurx_cancelled_requests_total": "30",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:17:50.861454+00:00",
+      "released": "2026-12-17T05:17:50.861464+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "31",
+        "neurx_cancelled_requests_total": "31",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:17:50.862343+00:00"
+    },
+    {
+      "iteration": 32,
+      "start": "2026-12-17T05:17:50.863023+00:00",
+      "barrier_hit": "2026-12-17T05:17:58.069875+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "32",
+        "neurx_cancelled_requests_total": "31",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:17:58.072242+00:00",
+      "released": "2026-12-17T05:17:58.072293+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "32",
+        "neurx_cancelled_requests_total": "32",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:17:58.074653+00:00"
+    },
+    {
+      "iteration": 33,
+      "start": "2026-12-17T05:17:58.078663+00:00",
+      "barrier_hit": "2026-12-17T05:18:05.122430+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "33",
+        "neurx_cancelled_requests_total": "32",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:18:05.124687+00:00",
+      "released": "2026-12-17T05:18:05.124720+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "33",
+        "neurx_cancelled_requests_total": "33",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:18:05.127250+00:00"
+    },
+    {
+      "iteration": 34,
+      "start": "2026-12-17T05:18:05.130099+00:00",
+      "barrier_hit": "2026-12-17T05:18:12.424745+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "34",
+        "neurx_cancelled_requests_total": "33",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:18:12.426930+00:00",
+      "released": "2026-12-17T05:18:12.426973+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "34",
+        "neurx_cancelled_requests_total": "34",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:18:12.429324+00:00"
+    },
+    {
+      "iteration": 35,
+      "start": "2026-12-17T05:18:12.431942+00:00",
+      "barrier_hit": "2026-12-17T05:18:19.700075+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "35",
+        "neurx_cancelled_requests_total": "34",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:18:19.702560+00:00",
+      "released": "2026-12-17T05:18:19.702600+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "35",
+        "neurx_cancelled_requests_total": "35",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:18:19.704962+00:00"
+    },
+    {
+      "iteration": 36,
+      "start": "2026-12-17T05:18:19.707644+00:00",
+      "barrier_hit": "2026-12-17T05:18:26.529973+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "36",
+        "neurx_cancelled_requests_total": "35",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:18:26.530776+00:00",
+      "released": "2026-12-17T05:18:26.530788+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "36",
+        "neurx_cancelled_requests_total": "36",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:18:26.531666+00:00"
+    },
+    {
+      "iteration": 37,
+      "start": "2026-12-17T05:18:26.532962+00:00",
+      "barrier_hit": "2026-12-17T05:18:33.560806+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "37",
+        "neurx_cancelled_requests_total": "36",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:18:33.562889+00:00",
+      "released": "2026-12-17T05:18:33.562921+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "37",
+        "neurx_cancelled_requests_total": "37",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:18:33.565191+00:00"
+    },
+    {
+      "iteration": 38,
+      "start": "2026-12-17T05:18:33.568127+00:00",
+      "barrier_hit": "2026-12-17T05:18:40.741382+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "38",
+        "neurx_cancelled_requests_total": "37",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:18:40.743374+00:00",
+      "released": "2026-12-17T05:18:40.743404+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "38",
+        "neurx_cancelled_requests_total": "38",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:18:40.745838+00:00"
+    },
+    {
+      "iteration": 39,
+      "start": "2026-12-17T05:18:40.748619+00:00",
+      "barrier_hit": "2026-12-17T05:18:47.720851+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "39",
+        "neurx_cancelled_requests_total": "38",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:18:47.723186+00:00",
+      "released": "2026-12-17T05:18:47.723224+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "39",
+        "neurx_cancelled_requests_total": "39",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:18:47.725780+00:00"
+    },
+    {
+      "iteration": 40,
+      "start": "2026-12-17T05:18:47.728667+00:00",
+      "barrier_hit": "2026-12-17T05:18:54.964372+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "40",
+        "neurx_cancelled_requests_total": "39",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:18:54.966440+00:00",
+      "released": "2026-12-17T05:18:54.966470+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "40",
+        "neurx_cancelled_requests_total": "40",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:18:54.968760+00:00"
+    },
+    {
+      "iteration": 41,
+      "start": "2026-12-17T05:18:54.971666+00:00",
+      "barrier_hit": "2026-12-17T05:19:01.909203+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "41",
+        "neurx_cancelled_requests_total": "40",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:19:01.911584+00:00",
+      "released": "2026-12-17T05:19:01.911651+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "41",
+        "neurx_cancelled_requests_total": "41",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:19:01.914518+00:00"
+    },
+    {
+      "iteration": 42,
+      "start": "2026-12-17T05:19:01.917549+00:00",
+      "barrier_hit": "2026-12-17T05:19:09.285622+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "42",
+        "neurx_cancelled_requests_total": "41",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:19:09.287594+00:00",
+      "released": "2026-12-17T05:19:09.287624+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "42",
+        "neurx_cancelled_requests_total": "42",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:19:09.289759+00:00"
+    },
+    {
+      "iteration": 43,
+      "start": "2026-12-17T05:19:09.292743+00:00",
+      "barrier_hit": "2026-12-17T05:19:16.414948+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "43",
+        "neurx_cancelled_requests_total": "42",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:19:16.417041+00:00",
+      "released": "2026-12-17T05:19:16.417072+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "43",
+        "neurx_cancelled_requests_total": "43",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:19:16.419190+00:00"
+    },
+    {
+      "iteration": 44,
+      "start": "2026-12-17T05:19:16.422073+00:00",
+      "barrier_hit": "2026-12-17T05:19:23.476864+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "44",
+        "neurx_cancelled_requests_total": "43",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:19:23.478806+00:00",
+      "released": "2026-12-17T05:19:23.478834+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "44",
+        "neurx_cancelled_requests_total": "44",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:19:23.481259+00:00"
+    },
+    {
+      "iteration": 45,
+      "start": "2026-12-17T05:19:23.484240+00:00",
+      "barrier_hit": "2026-12-17T05:19:30.439664+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "45",
+        "neurx_cancelled_requests_total": "44",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:19:30.441782+00:00",
+      "released": "2026-12-17T05:19:30.441831+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "45",
+        "neurx_cancelled_requests_total": "45",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:19:30.444184+00:00"
+    },
+    {
+      "iteration": 46,
+      "start": "2026-12-17T05:19:30.447446+00:00",
+      "barrier_hit": "2026-12-17T05:19:37.880080+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "46",
+        "neurx_cancelled_requests_total": "45",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:19:37.882439+00:00",
+      "released": "2026-12-17T05:19:37.882474+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "46",
+        "neurx_cancelled_requests_total": "46",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:19:37.884856+00:00"
+    },
+    {
+      "iteration": 47,
+      "start": "2026-12-17T05:19:37.888465+00:00",
+      "barrier_hit": "2026-12-17T05:19:44.994083+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "47",
+        "neurx_cancelled_requests_total": "46",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:19:44.996185+00:00",
+      "released": "2026-12-17T05:19:44.996220+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "47",
+        "neurx_cancelled_requests_total": "47",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:19:44.998347+00:00"
+    },
+    {
+      "iteration": 48,
+      "start": "2026-12-17T05:19:45.001437+00:00",
+      "barrier_hit": "2026-12-17T05:19:52.106040+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "48",
+        "neurx_cancelled_requests_total": "47",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:19:52.107713+00:00",
+      "released": "2026-12-17T05:19:52.107742+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "48",
+        "neurx_cancelled_requests_total": "48",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:19:52.109587+00:00"
+    },
+    {
+      "iteration": 49,
+      "start": "2026-12-17T05:19:52.112715+00:00",
+      "barrier_hit": "2026-12-17T05:19:59.210695+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "49",
+        "neurx_cancelled_requests_total": "48",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:19:59.212647+00:00",
+      "released": "2026-12-17T05:19:59.212683+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "49",
+        "neurx_cancelled_requests_total": "49",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:19:59.215296+00:00"
+    },
+    {
+      "iteration": 50,
+      "start": "2026-12-17T05:19:59.218819+00:00",
+      "barrier_hit": "2026-12-17T05:20:06.373715+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "50",
+        "neurx_cancelled_requests_total": "49",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:20:06.375616+00:00",
+      "released": "2026-12-17T05:20:06.375666+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "50",
+        "neurx_cancelled_requests_total": "50",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:20:06.377893+00:00"
+    },
+    {
+      "iteration": 51,
+      "start": "2026-12-17T05:20:06.381368+00:00",
+      "barrier_hit": "2026-12-17T05:20:13.419294+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "51",
+        "neurx_cancelled_requests_total": "50",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:20:13.421738+00:00",
+      "released": "2026-12-17T05:20:13.421772+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "51",
+        "neurx_cancelled_requests_total": "51",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:20:13.424054+00:00"
+    },
+    {
+      "iteration": 52,
+      "start": "2026-12-17T05:20:13.427886+00:00",
+      "barrier_hit": "2026-12-17T05:20:20.557189+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "52",
+        "neurx_cancelled_requests_total": "51",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:20:20.559120+00:00",
+      "released": "2026-12-17T05:20:20.559148+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "52",
+        "neurx_cancelled_requests_total": "52",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:20:20.561011+00:00"
+    },
+    {
+      "iteration": 53,
+      "start": "2026-12-17T05:20:20.564237+00:00",
+      "barrier_hit": "2026-12-17T05:20:27.775383+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "53",
+        "neurx_cancelled_requests_total": "52",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:20:27.777836+00:00",
+      "released": "2026-12-17T05:20:27.777877+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "53",
+        "neurx_cancelled_requests_total": "53",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:20:27.780844+00:00"
+    },
+    {
+      "iteration": 54,
+      "start": "2026-12-17T05:20:27.785057+00:00",
+      "barrier_hit": "2026-12-17T05:20:35.053910+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "54",
+        "neurx_cancelled_requests_total": "53",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:20:35.055840+00:00",
+      "released": "2026-12-17T05:20:35.055875+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "54",
+        "neurx_cancelled_requests_total": "54",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:20:35.058065+00:00"
+    },
+    {
+      "iteration": 55,
+      "start": "2026-12-17T05:20:35.061404+00:00",
+      "barrier_hit": "2026-12-17T05:20:42.052152+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "55",
+        "neurx_cancelled_requests_total": "54",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:20:42.054414+00:00",
+      "released": "2026-12-17T05:20:42.054452+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "55",
+        "neurx_cancelled_requests_total": "55",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:20:42.056904+00:00"
+    },
+    {
+      "iteration": 56,
+      "start": "2026-12-17T05:20:42.060450+00:00",
+      "barrier_hit": "2026-12-17T05:20:49.163333+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "56",
+        "neurx_cancelled_requests_total": "55",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:20:49.165468+00:00",
+      "released": "2026-12-17T05:20:49.165507+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "56",
+        "neurx_cancelled_requests_total": "56",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:20:49.167847+00:00"
+    },
+    {
+      "iteration": 57,
+      "start": "2026-12-17T05:20:49.173744+00:00",
+      "barrier_hit": "2026-12-17T05:20:56.193544+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "57",
+        "neurx_cancelled_requests_total": "56",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:20:56.195673+00:00",
+      "released": "2026-12-17T05:20:56.195710+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "57",
+        "neurx_cancelled_requests_total": "57",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:20:56.198326+00:00"
+    },
+    {
+      "iteration": 58,
+      "start": "2026-12-17T05:20:56.202338+00:00",
+      "barrier_hit": "2026-12-17T05:21:03.227196+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "58",
+        "neurx_cancelled_requests_total": "57",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:21:03.229435+00:00",
+      "released": "2026-12-17T05:21:03.229476+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "58",
+        "neurx_cancelled_requests_total": "58",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:21:03.231918+00:00"
+    },
+    {
+      "iteration": 59,
+      "start": "2026-12-17T05:21:03.235915+00:00",
+      "barrier_hit": "2026-12-17T05:21:10.295269+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "59",
+        "neurx_cancelled_requests_total": "58",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:21:10.297328+00:00",
+      "released": "2026-12-17T05:21:10.297357+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "59",
+        "neurx_cancelled_requests_total": "59",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:21:10.299722+00:00"
+    },
+    {
+      "iteration": 60,
+      "start": "2026-12-17T05:21:10.303656+00:00",
+      "barrier_hit": "2026-12-17T05:21:17.595855+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "60",
+        "neurx_cancelled_requests_total": "59",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:21:17.597842+00:00",
+      "released": "2026-12-17T05:21:17.597875+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "60",
+        "neurx_cancelled_requests_total": "60",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:21:17.600336+00:00"
+    },
+    {
+      "iteration": 61,
+      "start": "2026-12-17T05:21:17.604702+00:00",
+      "barrier_hit": "2026-12-17T05:21:24.611741+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "61",
+        "neurx_cancelled_requests_total": "60",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:21:24.613961+00:00",
+      "released": "2026-12-17T05:21:24.613997+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "61",
+        "neurx_cancelled_requests_total": "61",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:21:24.616564+00:00"
+    },
+    {
+      "iteration": 62,
+      "start": "2026-12-17T05:21:24.621096+00:00",
+      "barrier_hit": "2026-12-17T05:21:31.755077+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "62",
+        "neurx_cancelled_requests_total": "61",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:21:31.757157+00:00",
+      "released": "2026-12-17T05:21:31.757193+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "62",
+        "neurx_cancelled_requests_total": "62",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:21:31.759351+00:00"
+    },
+    {
+      "iteration": 63,
+      "start": "2026-12-17T05:21:31.763231+00:00",
+      "barrier_hit": "2026-12-17T05:21:38.918000+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "63",
+        "neurx_cancelled_requests_total": "62",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:21:38.920271+00:00",
+      "released": "2026-12-17T05:21:38.920309+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "63",
+        "neurx_cancelled_requests_total": "63",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:21:38.922667+00:00"
+    },
+    {
+      "iteration": 64,
+      "start": "2026-12-17T05:21:38.926624+00:00",
+      "barrier_hit": "2026-12-17T05:21:46.134205+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "64",
+        "neurx_cancelled_requests_total": "63",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:21:46.136168+00:00",
+      "released": "2026-12-17T05:21:46.136196+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "64",
+        "neurx_cancelled_requests_total": "64",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:21:46.138480+00:00"
+    },
+    {
+      "iteration": 65,
+      "start": "2026-12-17T05:21:46.142885+00:00",
+      "barrier_hit": "2026-12-17T05:21:53.236069+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "65",
+        "neurx_cancelled_requests_total": "64",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:21:53.237145+00:00",
+      "released": "2026-12-17T05:21:53.237160+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "65",
+        "neurx_cancelled_requests_total": "65",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:21:53.238567+00:00"
+    },
+    {
+      "iteration": 66,
+      "start": "2026-12-17T05:21:53.241589+00:00",
+      "barrier_hit": "2026-12-17T05:22:00.191169+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "66",
+        "neurx_cancelled_requests_total": "65",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:22:00.193145+00:00",
+      "released": "2026-12-17T05:22:00.193173+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "66",
+        "neurx_cancelled_requests_total": "66",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:22:00.195159+00:00"
+    },
+    {
+      "iteration": 67,
+      "start": "2026-12-17T05:22:00.199359+00:00",
+      "barrier_hit": "2026-12-17T05:22:07.219133+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "67",
+        "neurx_cancelled_requests_total": "66",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:22:07.221500+00:00",
+      "released": "2026-12-17T05:22:07.221536+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "67",
+        "neurx_cancelled_requests_total": "67",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:22:07.224315+00:00"
+    },
+    {
+      "iteration": 68,
+      "start": "2026-12-17T05:22:07.229350+00:00",
+      "barrier_hit": "2026-12-17T05:22:14.170934+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "68",
+        "neurx_cancelled_requests_total": "67",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:22:14.173132+00:00",
+      "released": "2026-12-17T05:22:14.173168+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "68",
+        "neurx_cancelled_requests_total": "68",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:22:14.175308+00:00"
+    },
+    {
+      "iteration": 69,
+      "start": "2026-12-17T05:22:14.179599+00:00",
+      "barrier_hit": "2026-12-17T05:22:21.258231+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "69",
+        "neurx_cancelled_requests_total": "68",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:22:21.260408+00:00",
+      "released": "2026-12-17T05:22:21.260440+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "69",
+        "neurx_cancelled_requests_total": "69",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:22:21.262705+00:00"
+    },
+    {
+      "iteration": 70,
+      "start": "2026-12-17T05:22:21.267254+00:00",
+      "barrier_hit": "2026-12-17T05:22:28.318352+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "70",
+        "neurx_cancelled_requests_total": "69",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:22:28.320517+00:00",
+      "released": "2026-12-17T05:22:28.320551+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "70",
+        "neurx_cancelled_requests_total": "70",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:22:28.323022+00:00"
+    },
+    {
+      "iteration": 71,
+      "start": "2026-12-17T05:22:28.327811+00:00",
+      "barrier_hit": "2026-12-17T05:22:35.361001+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "71",
+        "neurx_cancelled_requests_total": "70",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:22:35.363208+00:00",
+      "released": "2026-12-17T05:22:35.363240+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "71",
+        "neurx_cancelled_requests_total": "71",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:22:35.365550+00:00"
+    },
+    {
+      "iteration": 72,
+      "start": "2026-12-17T05:22:35.370358+00:00",
+      "barrier_hit": "2026-12-17T05:22:42.401980+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "72",
+        "neurx_cancelled_requests_total": "71",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:22:42.404844+00:00",
+      "released": "2026-12-17T05:22:42.404886+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "72",
+        "neurx_cancelled_requests_total": "72",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:22:42.407885+00:00"
+    },
+    {
+      "iteration": 73,
+      "start": "2026-12-17T05:22:42.413215+00:00",
+      "barrier_hit": "2026-12-17T05:22:49.480064+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "73",
+        "neurx_cancelled_requests_total": "72",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:22:49.482336+00:00",
+      "released": "2026-12-17T05:22:49.482376+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "73",
+        "neurx_cancelled_requests_total": "73",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:22:49.486169+00:00"
+    },
+    {
+      "iteration": 74,
+      "start": "2026-12-17T05:22:49.491261+00:00",
+      "barrier_hit": "2026-12-17T05:22:56.538466+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "74",
+        "neurx_cancelled_requests_total": "73",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:22:56.540517+00:00",
+      "released": "2026-12-17T05:22:56.540546+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "74",
+        "neurx_cancelled_requests_total": "74",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:22:56.542649+00:00"
+    },
+    {
+      "iteration": 75,
+      "start": "2026-12-17T05:22:56.547174+00:00",
+      "barrier_hit": "2026-12-17T05:23:03.685604+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "75",
+        "neurx_cancelled_requests_total": "74",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:23:03.688029+00:00",
+      "released": "2026-12-17T05:23:03.688070+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "75",
+        "neurx_cancelled_requests_total": "75",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:23:03.690938+00:00"
+    },
+    {
+      "iteration": 76,
+      "start": "2026-12-17T05:23:03.696379+00:00",
+      "barrier_hit": "2026-12-17T05:23:10.679035+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "76",
+        "neurx_cancelled_requests_total": "75",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:23:10.681619+00:00",
+      "released": "2026-12-17T05:23:10.681688+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "76",
+        "neurx_cancelled_requests_total": "76",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:23:10.684273+00:00"
+    },
+    {
+      "iteration": 77,
+      "start": "2026-12-17T05:23:10.690011+00:00",
+      "barrier_hit": "2026-12-17T05:23:17.789096+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "77",
+        "neurx_cancelled_requests_total": "76",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:23:17.791511+00:00",
+      "released": "2026-12-17T05:23:17.791553+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "77",
+        "neurx_cancelled_requests_total": "77",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:23:17.794245+00:00"
+    },
+    {
+      "iteration": 78,
+      "start": "2026-12-17T05:23:17.800301+00:00",
+      "barrier_hit": "2026-12-17T05:23:24.841019+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "78",
+        "neurx_cancelled_requests_total": "77",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:23:24.842765+00:00",
+      "released": "2026-12-17T05:23:24.842792+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "78",
+        "neurx_cancelled_requests_total": "78",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:23:24.845021+00:00"
+    },
+    {
+      "iteration": 79,
+      "start": "2026-12-17T05:23:24.850514+00:00",
+      "barrier_hit": "2026-12-17T05:23:31.802941+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "79",
+        "neurx_cancelled_requests_total": "78",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:23:31.805287+00:00",
+      "released": "2026-12-17T05:23:31.805328+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "79",
+        "neurx_cancelled_requests_total": "79",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:23:31.807812+00:00"
+    },
+    {
+      "iteration": 80,
+      "start": "2026-12-17T05:23:31.813168+00:00",
+      "barrier_hit": "2026-12-17T05:23:38.907768+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "80",
+        "neurx_cancelled_requests_total": "79",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:23:38.909475+00:00",
+      "released": "2026-12-17T05:23:38.909503+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "80",
+        "neurx_cancelled_requests_total": "80",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:23:38.911682+00:00"
+    },
+    {
+      "iteration": 81,
+      "start": "2026-12-17T05:23:38.917480+00:00",
+      "barrier_hit": "2026-12-17T05:23:45.940762+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "81",
+        "neurx_cancelled_requests_total": "80",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:23:45.942548+00:00",
+      "released": "2026-12-17T05:23:45.942574+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "81",
+        "neurx_cancelled_requests_total": "81",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:23:45.944992+00:00"
+    },
+    {
+      "iteration": 82,
+      "start": "2026-12-17T05:23:45.950662+00:00",
+      "barrier_hit": "2026-12-17T05:23:53.068924+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "82",
+        "neurx_cancelled_requests_total": "81",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:23:53.071303+00:00",
+      "released": "2026-12-17T05:23:53.071344+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "82",
+        "neurx_cancelled_requests_total": "82",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:23:53.073732+00:00"
+    },
+    {
+      "iteration": 83,
+      "start": "2026-12-17T05:23:53.078991+00:00",
+      "barrier_hit": "2026-12-17T05:24:00.469373+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "83",
+        "neurx_cancelled_requests_total": "82",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:24:00.471529+00:00",
+      "released": "2026-12-17T05:24:00.471568+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "83",
+        "neurx_cancelled_requests_total": "83",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:24:00.473790+00:00"
+    },
+    {
+      "iteration": 84,
+      "start": "2026-12-17T05:24:00.478870+00:00",
+      "barrier_hit": "2026-12-17T05:24:07.538366+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "84",
+        "neurx_cancelled_requests_total": "83",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:24:07.540513+00:00",
+      "released": "2026-12-17T05:24:07.540546+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "84",
+        "neurx_cancelled_requests_total": "84",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:24:07.542755+00:00"
+    },
+    {
+      "iteration": 85,
+      "start": "2026-12-17T05:24:07.547974+00:00",
+      "barrier_hit": "2026-12-17T05:24:14.728972+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "85",
+        "neurx_cancelled_requests_total": "84",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:24:14.730670+00:00",
+      "released": "2026-12-17T05:24:14.730701+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "85",
+        "neurx_cancelled_requests_total": "85",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:24:14.732926+00:00"
+    },
+    {
+      "iteration": 86,
+      "start": "2026-12-17T05:24:14.738406+00:00",
+      "barrier_hit": "2026-12-17T05:24:21.947929+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "86",
+        "neurx_cancelled_requests_total": "85",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:24:21.949870+00:00",
+      "released": "2026-12-17T05:24:21.949906+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "86",
+        "neurx_cancelled_requests_total": "86",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:24:21.952105+00:00"
+    },
+    {
+      "iteration": 87,
+      "start": "2026-12-17T05:24:21.957275+00:00",
+      "barrier_hit": "2026-12-17T05:24:31.530432+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "87",
+        "neurx_cancelled_requests_total": "86",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:24:31.532756+00:00",
+      "released": "2026-12-17T05:24:31.532787+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "87",
+        "neurx_cancelled_requests_total": "87",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:24:31.535130+00:00"
+    },
+    {
+      "iteration": 88,
+      "start": "2026-12-17T05:24:31.540758+00:00",
+      "barrier_hit": "2026-12-17T05:24:38.201529+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "88",
+        "neurx_cancelled_requests_total": "87",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:24:38.202316+00:00",
+      "released": "2026-12-17T05:24:38.202325+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "88",
+        "neurx_cancelled_requests_total": "88",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:24:38.203075+00:00"
+    },
+    {
+      "iteration": 89,
+      "start": "2026-12-17T05:24:38.204689+00:00",
+      "barrier_hit": "2026-12-17T05:24:43.045376+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "89",
+        "neurx_cancelled_requests_total": "88",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:24:43.046332+00:00",
+      "released": "2026-12-17T05:24:43.046340+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "89",
+        "neurx_cancelled_requests_total": "89",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:24:43.047248+00:00"
+    },
+    {
+      "iteration": 90,
+      "start": "2026-12-17T05:24:43.048900+00:00",
+      "barrier_hit": "2026-12-17T05:24:47.810811+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "90",
+        "neurx_cancelled_requests_total": "89",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:24:47.811604+00:00",
+      "released": "2026-12-17T05:24:47.811612+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "90",
+        "neurx_cancelled_requests_total": "90",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:24:47.812609+00:00"
+    },
+    {
+      "iteration": 91,
+      "start": "2026-12-17T05:24:47.814327+00:00",
+      "barrier_hit": "2026-12-17T05:24:52.640033+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "91",
+        "neurx_cancelled_requests_total": "90",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:24:52.640980+00:00",
+      "released": "2026-12-17T05:24:52.640990+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "91",
+        "neurx_cancelled_requests_total": "91",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:24:52.642033+00:00"
+    },
+    {
+      "iteration": 92,
+      "start": "2026-12-17T05:24:52.643711+00:00",
+      "barrier_hit": "2026-12-17T05:24:57.471725+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "92",
+        "neurx_cancelled_requests_total": "91",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:24:57.472748+00:00",
+      "released": "2026-12-17T05:24:57.472759+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "92",
+        "neurx_cancelled_requests_total": "92",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:24:57.473839+00:00"
+    },
+    {
+      "iteration": 93,
+      "start": "2026-12-17T05:24:57.475527+00:00",
+      "barrier_hit": "2026-12-17T05:25:02.232011+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "93",
+        "neurx_cancelled_requests_total": "92",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:25:02.233025+00:00",
+      "released": "2026-12-17T05:25:02.233035+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "93",
+        "neurx_cancelled_requests_total": "93",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:25:02.234887+00:00"
+    },
+    {
+      "iteration": 94,
+      "start": "2026-12-17T05:25:02.236599+00:00",
+      "barrier_hit": "2026-12-17T05:25:07.058601+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "94",
+        "neurx_cancelled_requests_total": "93",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:25:07.059480+00:00",
+      "released": "2026-12-17T05:25:07.059489+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "94",
+        "neurx_cancelled_requests_total": "94",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:25:07.060622+00:00"
+    },
+    {
+      "iteration": 95,
+      "start": "2026-12-17T05:25:07.062383+00:00",
+      "barrier_hit": "2026-12-17T05:25:11.809292+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "95",
+        "neurx_cancelled_requests_total": "94",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:25:11.810041+00:00",
+      "released": "2026-12-17T05:25:11.810050+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "95",
+        "neurx_cancelled_requests_total": "95",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:25:11.811159+00:00"
+    },
+    {
+      "iteration": 96,
+      "start": "2026-12-17T05:25:11.812969+00:00",
+      "barrier_hit": "2026-12-17T05:25:16.645254+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "96",
+        "neurx_cancelled_requests_total": "95",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:25:16.646190+00:00",
+      "released": "2026-12-17T05:25:16.646200+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "96",
+        "neurx_cancelled_requests_total": "96",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:25:16.647144+00:00"
+    },
+    {
+      "iteration": 97,
+      "start": "2026-12-17T05:25:16.648993+00:00",
+      "barrier_hit": "2026-12-17T05:25:21.463230+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "97",
+        "neurx_cancelled_requests_total": "96",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:25:21.464040+00:00",
+      "released": "2026-12-17T05:25:21.464049+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "97",
+        "neurx_cancelled_requests_total": "97",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:25:21.465088+00:00"
+    },
+    {
+      "iteration": 98,
+      "start": "2026-12-17T05:25:21.466917+00:00",
+      "barrier_hit": "2026-12-17T05:25:26.291082+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "98",
+        "neurx_cancelled_requests_total": "97",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:25:26.292120+00:00",
+      "released": "2026-12-17T05:25:26.292131+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "98",
+        "neurx_cancelled_requests_total": "98",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:25:26.292986+00:00"
+    },
+    {
+      "iteration": 99,
+      "start": "2026-12-17T05:25:26.294702+00:00",
+      "barrier_hit": "2026-12-17T05:25:31.041993+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "99",
+        "neurx_cancelled_requests_total": "98",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:25:31.042906+00:00",
+      "released": "2026-12-17T05:25:31.042916+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "99",
+        "neurx_cancelled_requests_total": "99",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:25:31.043945+00:00"
+    },
+    {
+      "iteration": 100,
+      "start": "2026-12-17T05:25:31.045823+00:00",
+      "barrier_hit": "2026-12-17T05:25:35.780072+00:00",
+      "at_barrier": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "1",
+        "neurx_test_owner_entries": "1",
+        "neurx_test_model_cache_tokens": "-2",
+        "neurx_test_model_allocated_bytes": "-2",
+        "neurx_requests_total": "100",
+        "neurx_cancelled_requests_total": "99",
+        "neurx_active_requests": "1",
+        "neurx_queued_requests": "0"
+      },
+      "cancel": {
+        "status": 202,
+        "body": "{\"id\":\"phase4-repeat-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      "cancel_time": "2026-12-17T05:25:35.780929+00:00",
+      "released": "2026-12-17T05:25:35.780939+00:00",
+      "response": {
+        "status": 409,
+        "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+      },
+      "after": {
+        "neurx_test_kv_free_failures": "0",
+        "neurx_test_kv_live_bytes": "83886080",
+        "neurx_test_kv_live_allocations": "20",
+        "neurx_test_registry_entries": "0",
+        "neurx_test_owner_entries": "0",
+        "neurx_test_model_cache_tokens": "0",
+        "neurx_test_model_allocated_bytes": "12143819552",
+        "neurx_requests_total": "100",
+        "neurx_cancelled_requests_total": "100",
+        "neurx_active_requests": "0",
+        "neurx_queued_requests": "0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-17T05:25:35.781939+00:00"
+    }
+  ],
+  "duration_s": 699.081,
+  "server_exit_code": 0
+}

@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "scope": "isolated local SQLite fixture, not wired to controller or native transport",
+  "cases": [
+    {
+      "case": "controller_restart_and_identical_replay",
+      "status": "PASS"
+    },
+    {
+      "case": "conflict",
+      "status": "PASS",
+      "observed": "conflicting event identity"
+    },
+    {
+      "case": "gap",
+      "status": "PASS",
+      "observed": "sequence gap"
+    },
+    {
+      "case": "record_capacity",
+      "status": "PASS",
+      "observed": "capacity"
+    }
+  ]
+}

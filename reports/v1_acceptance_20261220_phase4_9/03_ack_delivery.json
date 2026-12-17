@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "scope": "actual diagnostic Runtime registry operation events through native socket and stop-and-wait bridge; no HTTP, scheduler events, reconnect or complete loss accounting",
+  "actual": {
+    "generated": 415,
+    "sent": 415,
+    "acked": 415,
+    "pending": 0,
+    "eos_ack": true,
+    "max_in_flight": 1
+  },
+  "native_received": 415,
+  "controller_persisted": 415,
+  "limitation": "Native producer does not expose final generation/drop counters; this cannot establish no loss at source."
+}

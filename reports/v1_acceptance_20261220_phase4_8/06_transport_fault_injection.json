@@ -1,0 +1,56 @@
+{
+  "status": "PENDING",
+  "scope": "isolated protocol prototype; only listed faults executed",
+  "cases": [
+    {
+      "case": "checksum",
+      "status": "PASS",
+      "detail": {
+        "errors": [
+          "checksum"
+        ],
+        "accepted": []
+      }
+    },
+    {
+      "case": "truncated_frame",
+      "status": "PASS",
+      "detail": {
+        "errors": [
+          "premature EOF"
+        ],
+        "accepted": []
+      }
+    },
+    {
+      "case": "oversized_frame",
+      "status": "PASS",
+      "detail": {
+        "errors": [
+          "invalid length"
+        ],
+        "accepted": []
+      }
+    },
+    {
+      "case": "eos_wrong_count",
+      "status": "PASS",
+      "detail": {
+        "errors": [
+          "EOS count"
+        ],
+        "accepted": []
+      }
+    },
+    {
+      "case": "out_of_order_ack",
+      "status": "PASS",
+      "detail": "invalid ACK"
+    },
+    {
+      "case": "disconnect_before_event",
+      "status": "PASS",
+      "detail": "BrokenPipeError"
+    }
+  ]
+}

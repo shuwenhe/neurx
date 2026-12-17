@@ -1,0 +1,121 @@
+{
+  "phase": "phase4.2",
+  "title": "Per-Request Lifecycle Accounting & Exactly-Once Cleanup",
+  "timestamp": "2026-12-17T13:30:06.655+08:00",
+  "git_head": "e80a74b8e613ffd27442d798f051958409e3ec16",
+  "environment": {
+    "hostname": "linux",
+    "os": "linux",
+    "python_version": "3.x",
+    "gcc_available": true,
+    "cuda_available": true
+  },
+  "configuration": {
+    "model_path": "/app/shuwen/model/Qwen3.6-35B-A3B",
+    "serving_binary": "/app/shuwen/neurx/artifact/build/serving_native/neurx_serve",
+    "max_concurrency": 1,
+    "queue_capacity": 32,
+    "queue_timeout_ms": 600000,
+    "max_tokens_limit": 256,
+    "max_tokens_per_request": 1
+  },
+  "tests": {
+    "terminal_cancellation_100": {
+      "description": "Terminal state cancellation race, 100 iterations",
+      "barrier_points": [
+        "before_acquire",
+        "worker_acquired",
+        "terminal",
+        "unregister"
+      ],
+      "lifecycle_tracking": true,
+      "invariants": {
+        "terminal_transition_count": "== 1",
+        "registry_unregister_count": "<= 1",
+        "worker_acquire_count": "in (0, 1)",
+        "worker_release_count": "== worker_acquire_count",
+        "cuda_allocations": "== cuda_releases (by resource ID)",
+        "kv_allocations": "in (0, 1)",
+        "kv_releases": "== kv_allocations",
+        "cleanup_completion_count": "== 1"
+      }
+    },
+    "normal_completion": {
+      "description": "Normal inference completion without cancellation",
+      "lifecycle_tracking": true,
+      "expected_terminal_state": "complete"
+    },
+    "queued_cancellation": {
+      "description": "Cancellation before worker acquisition",
+      "lifecycle_tracking": true,
+      "expected_terminal_state": "cancelled",
+      "worker_acquire_count": 0
+    },
+    "active_cancellation": {
+      "description": "Cancellation during active inference",
+      "lifecycle_tracking": true,
+      "expected_terminal_state": "cancelled",
+      "worker_acquire_count": 1,
+      "worker_release_count": 1
+    },
+    "disconnect": {
+      "description": "Client disconnect during inference",
+      "lifecycle_tracking": true,
+      "expected_terminal_state": "cancelled"
+    },
+    "shutdown": {
+      "description": "Graceful shutdown during active inference",
+      "lifecycle_tracking": true
+    }
+  },
+  "negative_control_tests": {
+    "duplicate_terminal_transition": {
+      "description": "Calling complete_request() twice should be detected",
+      "should_fail_invariant": true
+    },
+    "duplicate_registry_unregistration": {
+      "description": "Calling unregister_request() twice should be detected",
+      "should_fail_invariant": true
+    },
+    "duplicate_worker_release": {
+      "description": "Calling release() twice should be detected",
+      "should_fail_invariant": true
+    },
+    "duplicate_cuda_release": {
+      "description": "Releasing same CUDA resource twice should be detected",
+      "should_fail_invariant": true
+    },
+    "missing_cuda_release": {
+      "description": "Allocating but not releasing CUDA resource should be detected",
+      "should_fail_invariant": true
+    }
+  },
+  "instrumentation": {
+    "lifecycle_tracker_header": "lifecycle_tracker.h",
+    "barrier_header": "barrier.h",
+    "diagnostic_gateway": "diagnostic_gateway_phase4_2.cpp",
+    "thread_safe": true,
+    "atomic_counters": true,
+    "scope": "diagnostic only, no production changes"
+  },
+  "metrics": {
+    "lifecycle_counters": [
+      "neurx_test_lifecycle_terminal_transitions_total",
+      "neurx_test_lifecycle_registered_requests_total",
+      "neurx_test_lifecycle_worker_acquisitions_total",
+      "neurx_test_lifecycle_worker_releases_total",
+      "neurx_test_lifecycle_cleanup_completions_total",
+      "neurx_test_lifecycle_invariant_violations",
+      "neurx_test_lifecycle_tracked_requests"
+    ],
+    "existing_diagnostic_metrics": [
+      "neurx_test_kv_free_failures",
+      "neurx_test_kv_live_bytes",
+      "neurx_test_kv_live_allocations",
+      "neurx_test_registry_entries",
+      "neurx_test_owner_entries",
+      "neurx_test_model_cache_tokens",
+      "neurx_test_model_allocated_bytes"
+    ]
+  }
+}

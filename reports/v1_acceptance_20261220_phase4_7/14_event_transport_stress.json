@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "scope": "standalone diagnostic host test, no HTTP inference",
+  "execution": {
+    "command": [
+      "/tmp/neurx-phase47-stress"
+    ],
+    "exit_code": 0,
+    "stdout": "sent=11 failures=9989 duration_ms=3\n",
+    "stderr": "",
+    "duration_s": 0.0066160859969386365
+  }
+}

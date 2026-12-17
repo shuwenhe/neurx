@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "scope": "native scheduler events emitted directly to shared event stream, not full resource ledger or HTTP export",
+  "execution": {
+    "command": [
+      "/tmp/neurx-phase46-unified-scheduler"
+    ],
+    "exit_code": 0,
+    "stdout": "1 23046515639344 scheduler admitted 11 1 0 observed\n2 23046515647781 scheduler acquired 11 1 0 observed\n3 23046515909454 scheduler admitted 12 2 1 observed\n4 23046616019963 scheduler cancelled 12 2 1 observed\n5 23046616153343 scheduler release 11 1 0 observed\n6 23046616162017 scheduler shutdown 0 0 0 observed\nPASS unified scheduler ownership and sequence\n",
+    "stderr": "",
+    "duration_s": 0.10384732899910887,
+    "timestamp_utc": "2026-12-17T07:08:14.993663+00:00"
+  }
+}

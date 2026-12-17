@@ -1,0 +1,53 @@
+{
+  "cross_cancel": {
+    "status": 404,
+    "body": "{\"error\":{\"code\":\"not_found\",\"message\":\"request not found or already finished\",\"param\":null,\"type\":\"not_found\"}}",
+    "latency_s": 0.00013906000094721094
+  },
+  "owner_cancel": {
+    "status": 202,
+    "body": "{\"id\":\"tenant-b-queued\",\"status\":\"cancel_requested\"}",
+    "latency_s": 0.00011253500088059809
+  },
+  "cancelled_request": {
+    "status": 409,
+    "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}",
+    "latency_s": 0.10057374099960725
+  },
+  "repeated_cancel": {
+    "status": 404,
+    "body": "{\"error\":{\"code\":\"not_found\",\"message\":\"request not found or already finished\",\"param\":null,\"type\":\"not_found\"}}",
+    "latency_s": 0.0003965340001741424
+  },
+  "active_request": {
+    "status": 200,
+    "body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"5\",\"role\":\"assistant\"}}],\"created\":1797477033,\"id\":\"chatcmpl-neurx-6\",\"model\":\"Qwen3.6-35B-A3B\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":1,\"prompt_tokens\":26,\"total_tokens\":27}}",
+    "latency_s": 7.734069840998927
+  },
+  "metrics_after": {
+    "neurx_requests_total": 7.0,
+    "neurx_requests_failed_total": 4.0,
+    "neurx_cancelled_requests_total": 1.0,
+    "neurx_queue_wait_seconds_count": 7.0,
+    "neurx_queue_wait_seconds_sum": 4.10042,
+    "neurx_queue_wait_seconds_max": 2.00015,
+    "neurx_queue_wait_seconds_average": 0.585774,
+    "neurx_active_requests": 0.0,
+    "neurx_queued_requests": 0.0,
+    "neurx_prompt_tokens_total": 78.0,
+    "neurx_generated_tokens_total": 3.0,
+    "neurx_model_load_count": 1.0
+  },
+  "checks": {
+    "cross_tenant_cancel_404": true,
+    "own_cancel_202": true,
+    "queued_request_409": true,
+    "repeat_after_cleanup_404": true,
+    "active_unaffected_200": true,
+    "queue_drained": true
+  },
+  "limitations": [
+    "Only queued cancellation ownership was tested; no request inspection endpoint was found.",
+    "No concurrent completed output-isolation test in this stage."
+  ]
+}

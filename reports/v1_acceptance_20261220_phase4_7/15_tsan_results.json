@@ -1,0 +1,66 @@
+{
+  "minimal": {
+    "command": [
+      "/tmp/neurx-phase46-tsan-minimal"
+    ],
+    "exit_code": 66,
+    "stdout": "",
+    "stderr": "FATAL: ThreadSanitizer: unexpected memory mapping 0x5c74c1176000-0x5c74c1177000\n"
+  },
+  "ldd": {
+    "command": [
+      "ldd",
+      "/tmp/neurx-phase46-tsan-minimal"
+    ],
+    "exit_code": 0,
+    "stdout": "\tlinux-vdso.so.1 (0x0000794a5fcc1000)\n\tlibtsan.so.0 => /lib/x86_64-linux-gnu/libtsan.so.0 (0x0000794a5f000000)\n\tlibstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x0000794a5ec00000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x0000794a5fbac000)\n\tlibgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x0000794a5fb7e000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x0000794a5e800000)\n\t/lib64/ld-linux-x86-64.so.2 (0x0000794a5fcc3000)\n",
+    "stderr": ""
+  },
+  "kernel": {
+    "command": [
+      "uname",
+      "-a"
+    ],
+    "exit_code": 0,
+    "stdout": "Linux shuwen 7.0.0-44-generic #44~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Tue Nov 10 20:33:11 UTC 2 x86_64 x86_64 x86_64 GNU/Linux\n",
+    "stderr": ""
+  },
+  "aslr": {
+    "command": [
+      "cat",
+      "/proc/sys/kernel/randomize_va_space"
+    ],
+    "exit_code": 0,
+    "stdout": "2\n",
+    "stderr": ""
+  },
+  "cgroup": {
+    "command": [
+      "cat",
+      "/proc/1/cgroup"
+    ],
+    "exit_code": 0,
+    "stdout": "0::/init.scope\n",
+    "stderr": ""
+  },
+  "compiler": {
+    "command": [
+      "g++",
+      "--version"
+    ],
+    "exit_code": 0,
+    "stdout": "g++ (Ubuntu 11.5.0-1ubuntu1~24.04.3) 11.5.0\nCopyright (C) 2021 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+    "stderr": ""
+  },
+  "package": {
+    "command": [
+      "dpkg-query",
+      "-W",
+      "libtsan0"
+    ],
+    "exit_code": 0,
+    "stdout": "libtsan0:amd64\t11.5.0-1ubuntu1~24.04.3\n",
+    "stderr": ""
+  },
+  "status": "BLOCKED"
+}

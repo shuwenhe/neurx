@@ -1,0 +1,18 @@
+{
+  "command": [
+    "/tmp/neurx-acceptance-20261217-asan/neurx_serve",
+    "--model",
+    "/app/shuwen/model/Qwen3.6-35B-A3B",
+    "--port",
+    "60213"
+  ],
+  "asan_options": "detect_leaks=1:halt_on_error=1",
+  "status": "BLOCKED",
+  "readiness": 200,
+  "inference": {
+    "status": 503,
+    "body": "{\"error\":{\"code\":\"model_not_ready\",\"message\":\"model not ready: out of memory\",\"param\":null,\"type\":\"model_not_ready\"}}"
+  },
+  "reason": "model load returned HTTP 503 model_not_ready: out of memory",
+  "exit_code": 0
+}

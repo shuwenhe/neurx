@@ -1,0 +1,81 @@
+{
+  "status": "PARTIAL",
+  "distinct_request_ids": true,
+  "correct_answers": 10,
+  "requests": [
+    {
+      "client_id": 1,
+      "request_id": "c-001",
+      "expected": "5",
+      "actual": "5",
+      "exact_match": true
+    },
+    {
+      "client_id": 2,
+      "request_id": "c-002",
+      "expected": "11",
+      "actual": "11",
+      "exact_match": true
+    },
+    {
+      "client_id": 3,
+      "request_id": "c-003",
+      "expected": "6",
+      "actual": "6",
+      "exact_match": true
+    },
+    {
+      "client_id": 4,
+      "request_id": "c-004",
+      "expected": "12",
+      "actual": "12",
+      "exact_match": true
+    },
+    {
+      "client_id": 5,
+      "request_id": "c-005",
+      "expected": "8",
+      "actual": "8",
+      "exact_match": true
+    },
+    {
+      "client_id": 6,
+      "request_id": "c-006",
+      "expected": "13",
+      "actual": "13",
+      "exact_match": true
+    },
+    {
+      "client_id": 7,
+      "request_id": "c-007",
+      "expected": "15",
+      "actual": "15",
+      "exact_match": true
+    },
+    {
+      "client_id": 8,
+      "request_id": "c-008",
+      "expected": "6",
+      "actual": "6",
+      "exact_match": true
+    },
+    {
+      "client_id": 9,
+      "request_id": "c-009",
+      "expected": "11",
+      "actual": "11",
+      "exact_match": true
+    },
+    {
+      "client_id": 10,
+      "request_id": "c-010",
+      "expected": "14",
+      "actual": "14",
+      "exact_match": true
+    }
+  ],
+  "limitations": [
+    "Two pairs of prompts share expected answers, so exact matching alone cannot prove absence of every cross-request mix-up.",
+    "No tenant ownership or session-state proof in this run."
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "status": "PENDING",
+  "scope": "observed cleanup only; exactly-once ownership/release not instrumented",
+  "iterations_completed": 100,
+  "registry_zero": 100,
+  "active_zero": 100,
+  "logical_cache_zero": 100,
+  "zero_tracked_free_failures": 100,
+  "one_cancel_counter_increment": 100,
+  "retained_session_kv_allocations": [
+    "20"
+  ],
+  "retained_session_kv_bytes": [
+    "83886080"
+  ],
+  "shutdown_counter_line": "test_kv_final_bytes=0 test_kv_final_allocations=0 test_kv_free_failures=0",
+  "server_exit_code": 0,
+  "notes": [
+    "These counters cover full-attention K/V session buffers, not all request-owned CUDA allocations.",
+    "Counters do not prove exactly-once unregistration or release or absence of use-after-free."
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "build": {
+    "command": [
+      "g++",
+      "-std=c++17",
+      "-O2",
+      "-pthread",
+      "tests/inference_server/request_scheduler_test.cpp",
+      "-o",
+      "/tmp/neurx-phase2-scheduler-original"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "run": {
+    "command": [
+      "/tmp/neurx-phase2-scheduler-original"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "PASS"
+  },
+  "duration_s": 0.6761976219995631
+}

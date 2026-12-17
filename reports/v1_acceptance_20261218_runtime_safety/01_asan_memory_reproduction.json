@@ -1,0 +1,104 @@
+{
+  "command": [
+    "/tmp/neurx-acceptance-20261217-asan/neurx_serve",
+    "--model",
+    "/app/shuwen/model/Qwen3.6-35B-A3B",
+    "--port",
+    "39385"
+  ],
+  "asan_options": "detect_leaks=1:halt_on_error=1",
+  "samples": [
+    {
+      "elapsed_s": 0.0338822670000809,
+      "process": {
+        "VmPeak": "5004 kB",
+        "VmSize": "5004 kB",
+        "VmHWM": "272 kB",
+        "VmRSS": "272 kB",
+        "VmSwap": "0 kB"
+      },
+      "gpu_global_mib": "1538, 14402"
+    },
+    {
+      "elapsed_s": 0.3197974089998752,
+      "process": {
+        "VmPeak": "21475809316 kB",
+        "VmSize": "21475809316 kB",
+        "VmHWM": "143572 kB",
+        "VmRSS": "143572 kB",
+        "VmSwap": "0 kB"
+      },
+      "gpu_global_mib": "1538, 14402"
+    },
+    {
+      "elapsed_s": 0.5870971060003285,
+      "process": {
+        "VmPeak": "21475809316 kB",
+        "VmSize": "21475809316 kB",
+        "VmHWM": "170056 kB",
+        "VmRSS": "170056 kB",
+        "VmSwap": "0 kB"
+      },
+      "gpu_global_mib": "1552, 14389"
+    },
+    {
+      "elapsed_s": 0.8544753280002624,
+      "process": {
+        "VmPeak": "21475809316 kB",
+        "VmSize": "21475809316 kB",
+        "VmHWM": "185128 kB",
+        "VmRSS": "185128 kB",
+        "VmSwap": "0 kB"
+      },
+      "gpu_global_mib": "1552, 14389"
+    },
+    {
+      "elapsed_s": 1.1264192010003171,
+      "process": {
+        "VmPeak": "21475813324 kB",
+        "VmSize": "21475813324 kB",
+        "VmHWM": "203876 kB",
+        "VmRSS": "203876 kB",
+        "VmSwap": "0 kB"
+      },
+      "gpu_global_mib": "1551, 14389"
+    },
+    {
+      "elapsed_s": 1.42551746800018,
+      "process": {
+        "VmPeak": "21475830976 kB",
+        "VmSize": "21475830976 kB",
+        "VmHWM": "249852 kB",
+        "VmRSS": "249852 kB",
+        "VmSwap": "0 kB"
+      },
+      "gpu_global_mib": "1555, 14385"
+    },
+    {
+      "elapsed_s": 1.692515354000534,
+      "process": {
+        "VmPeak": "21475840096 kB",
+        "VmSize": "21475840096 kB",
+        "VmHWM": "300292 kB",
+        "VmRSS": "300292 kB",
+        "VmSwap": "0 kB"
+      },
+      "gpu_global_mib": "1555, 14385"
+    },
+    {
+      "elapsed_s": 1.9634968059999665,
+      "process": {
+        "VmPeak": "21475855708 kB",
+        "VmSize": "21475855708 kB",
+        "VmHWM": "376212 kB",
+        "VmRSS": "376212 kB",
+        "VmSwap": "0 kB"
+      },
+      "gpu_global_mib": "1555, 14385"
+    }
+  ],
+  "http_status": 503,
+  "body": "{\"error\":{\"code\":\"model_not_ready\",\"message\":\"model not ready: out of memory\",\"param\":null,\"type\":\"model_not_ready\"}}",
+  "server_exit": 0,
+  "elapsed_s": 2.6489651379997667
+}

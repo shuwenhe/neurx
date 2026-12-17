@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "scope": "100 direct calls of diagnostic Runtime registry methods, host only; normal terminal and three fault controls",
+  "execution": {
+    "command": [
+      "/tmp/neurx-phase44-host/neurx_serve"
+    ],
+    "exit_code": 0,
+    "stdout": "PASS 100 real Runtime registry completions; detected duplicate terminal, duplicate unregister, missing unregister\n",
+    "stderr": "",
+    "duration_s": 0.0645,
+    "time_utc": "2026-12-17T06:57:31.404504+00:00"
+  }
+}

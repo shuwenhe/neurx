@@ -1,0 +1,44 @@
+{
+  "registry_asan": {
+    "command": [
+      "/tmp/neurx-runtime-safety-races-asan/neurx_serve"
+    ],
+    "environment": {
+      "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
+      "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+    },
+    "duration_s": 0.32,
+    "exit_code": 0,
+    "stdout": "PASS iterations=100 before=100 after=100 double_cancel=100 owner=100 simultaneous_cancel_wins=0 simultaneous_complete_wins=100 queue_acquired=0 queue_cancelled=100 shutdown=100 registry_final=0\n",
+    "stderr": "",
+    "status": "PASS"
+  },
+  "registry_ordered": {
+    "command": [
+      "/tmp/neurx-runtime-safety-races-finalization/neurx_serve"
+    ],
+    "environment": {
+      "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
+      "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+    },
+    "duration_s": 0.098,
+    "exit_code": 0,
+    "stdout": "PASS iterations=100 before=100 after=100 double_cancel=100 owner=100 simultaneous_cancel_wins=70 simultaneous_complete_wins=30 queue_acquired=0 queue_cancelled=100 shutdown=100 registry_final=0\n",
+    "stderr": "",
+    "status": "PASS"
+  },
+  "scheduler_asan_ubsan": {
+    "command": [
+      "/tmp/neurx-scheduler-ordered"
+    ],
+    "environment": {
+      "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
+      "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+    },
+    "duration_s": 10.15,
+    "exit_code": 0,
+    "stdout": "PASS 100 ordered cancellations before dequeue and 100 after acquisition\n",
+    "stderr": "",
+    "status": "PASS"
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "status": "BLOCKED",
+  "reason": "Host-ASan CUDA initialization returns cudaErrorMemoryAllocation at cudaGetDevice even in a minimal program; underlying toolkit/driver/ASan interaction remains unresolved.",
+  "real_model": {
+    "command": [
+      "/tmp/neurx-acceptance-20261217-asan/neurx_serve",
+      "--model",
+      "/app/shuwen/model/Qwen3.6-35B-A3B",
+      "--port",
+      "39385"
+    ],
+    "status": "BLOCKED",
+    "http_status": 503,
+    "body": "{\"error\":{\"code\":\"model_not_ready\",\"message\":\"model not ready: out of memory\",\"param\":null,\"type\":\"model_not_ready\"}}",
+    "duration_s": 2.6489651379997667,
+    "samples_file": "01_asan_memory_reproduction.json",
+    "max_sampled_rss_kib": 376212,
+    "max_sampled_gpu_used_mib": 1555,
+    "trace": "asan_gdb_detail.log shows constructor cudaGetDevice followed by CUDA error check; GDB/strace are diagnostic only and cannot validate LeakSanitizer."
+  },
+  "initialization_controls": [
+    {
+      "name": "normal",
+      "command": [
+        "/tmp/neurx-cuda-init-probe"
+      ],
+      "exit_code": 0,
+      "stdout": "cudaGetDevice status=0 text=no error device=0\n",
+      "stderr": "",
+      "duration_s": 0.012902831000246806
+    },
+    {
+      "name": "asan_static_cudart",
+      "command": [
+        "/tmp/neurx-cuda-init-probe-asan"
+      ],
+      "exit_code": 1,
+      "stdout": "cudaGetDevice status=2 text=out of memory device=-1\n",
+      "stderr": "",
+      "duration_s": 0.018844547999833594
+    },
+    {
+      "name": "asan_shared_cudart",
+      "command": [
+        "/tmp/neurx-cuda-init-shared-asan"
+      ],
+      "exit_code": 1,
+      "stdout": "cudaGetDevice status=2 text=out of memory device=-1\n",
+      "stderr": "",
+      "duration_s": 0.021914594000008947
+    },
+    {
+      "name": "asan_ubsan",
+      "command": [
+        "/tmp/neurx-cuda-init-asan-ubsan"
+      ],
+      "exit_code": 1,
+      "stdout": "cudaGetDevice status=2 text=out of memory device=-1\n",
+      "stderr": "",
+      "duration_s": 0.01889522700002999
+    }
+  ],
+  "asan_ubsan_combined_minimal": "BLOCKED: cudaGetDevice returned status 2, exit 1",
+  "host_scheduler_asan_ubsan": "PASS: see 06_cancellation_completion_races.json",
+  "host_registry_asan": "PASS: see 06_cancellation_completion_races.json",
+  "prior_single_real_model_ubsan": "PASS for one request only: ../v1_acceptance_20261217_concurrency/ubsan_real_result.json",
+  "limitation": "GPU use is global sampled usage and RSS is process resident host memory; virtual shadow reservation is not physical RAM. No proof of root mechanism beyond initialization failure."
+}

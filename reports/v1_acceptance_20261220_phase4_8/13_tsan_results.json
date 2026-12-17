@@ -1,0 +1,12 @@
+{
+  "status": "BLOCKED",
+  "execution": {
+    "command": [
+      "/tmp/neurx-phase46-tsan-minimal"
+    ],
+    "exit_code": 66,
+    "stdout": "",
+    "stderr": "FATAL: ThreadSanitizer: unexpected memory mapping 0x6034e6061000-0x6034e6062000\n"
+  },
+  "environment_source": "../v1_acceptance_20261220_phase4_7/15_tsan_results.json"
+}

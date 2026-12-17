@@ -1,0 +1,37 @@
+{
+  "timestamp_utc": "2026-12-17T02:47:00.023854+00:00",
+  "head": "e80a74b8e613ffd27442d798f051958409e3ec16",
+  "git_status": " M tests/inference_server/task3_1/run_phase2_phase3_model_load.py\n?? reports/v1_acceptance_20261216_task3_2/05_fixed_100_requests.json\n?? reports/v1_acceptance_20261216_task3_2/FINAL_ROOT_CAUSE_ANALYSIS.md\n?? reports/v1_acceptance_20261217_concurrency/\n?? reports/v1_acceptance_20261218_runtime_safety/\n",
+  "binary_sha256": "1fc468e8333e981370a3fad7f65ee09975aa71355a841fcd9624bad79b31080a",
+  "model": "/app/shuwen/model/Qwen3.6-35B-A3B",
+  "gpu": {
+    "command": [
+      "nvidia-smi",
+      "--query-gpu=name,driver_version,memory.total,memory.used,memory.free",
+      "--format=csv,noheader"
+    ],
+    "exit_code": 0,
+    "stdout": "NVIDIA GeForce RTX 4060 Ti, 580.196.07, 16380 MiB, 1537 MiB, 14403 MiB\n",
+    "stderr": ""
+  },
+  "nvcc": {
+    "command": [
+      "nvcc",
+      "--version"
+    ],
+    "exit_code": 0,
+    "stdout": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2023 NVIDIA Corporation\nBuilt on Fri_Jan__6_16:45:21_PST_2023\nCuda compilation tools, release 12.0, V12.0.140\nBuild cuda_12.0.r12.0/compiler.32267302_0\n",
+    "stderr": ""
+  },
+  "compute_sanitizer": {
+    "command": [
+      "compute-sanitizer",
+      "--version"
+    ],
+    "exit_code": 0,
+    "stdout": "NVIDIA (R) Compute Sanitizer\nCopyright (c) 2020-2023 NVIDIA Corporation\nVersion 2022.4.1\n",
+    "stderr": ""
+  },
+  "meminfo": "MemTotal:       32657316 kB\nMemFree:          515600 kB\nMemAvailable:   24214564 kB\nBuffers:          117608 kB\nCached:         21961796 kB\nSwapCached:        96876 kB\nActive:          3835116 kB\nInactive:       23990772 kB\nActive(anon):    3022904 kB\nInactive(anon):  2774432 kB\nActive(file):     812212 kB\nInactive(file): 21216340 kB\nUnevictable:         112 kB\nMlocked:             112 kB\nSwapTotal:       8388604 kB\nSwapFree:        7870532 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:             87036 kB\nWriteback:             0 kB\nAnonPages:       5734304 kB\nMapped:          1922156 kB\nShmem:             50856 kB\nKReclaimable:    2130740 kB\nSlab:            2539072 kB\nSReclaimable:    2130740 kB\nSUnreclaim:       408332 kB\nKernelStack:       27900 kB\nPageTables:        93900 kB\nSecPageTables:      2948 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:    24717260 kB\nCommitted_AS:   29839168 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:      163260 kB\nVmallocChunk:          0 kB\nPercpu:            14496 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:         0 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:      4096 kB\nFilePmdMapped:         0 kB\nCmaTotal:              0 kB\nCmaFree:          138488 kB\nUnaccepted:            0 kB\nBalloon:               0 kB\nGPUActive:             0 kB\nGPUReclaim:            0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:     2477880 kB\nDirectMap2M:    28782592 kB\nDirectMap1G:     2097152 kB\n",
+  "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/app-com.microsoft.VSCode-6776.scope\n"
+}

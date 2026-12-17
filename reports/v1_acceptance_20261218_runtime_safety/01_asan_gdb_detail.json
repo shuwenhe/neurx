@@ -1,0 +1,17 @@
+{
+  "command": [
+    "gdb",
+    "-batch",
+    "-x",
+    "/app/shuwen/neurx/reports/v1_acceptance_20261218_runtime_safety/asan_throw_trace_detail.gdb",
+    "--args",
+    "/tmp/neurx-acceptance-20261217-asan/neurx_serve",
+    "--model",
+    "/app/shuwen/model/Qwen3.6-35B-A3B",
+    "--port",
+    "40801"
+  ],
+  "status": 503,
+  "body": "{\"error\":{\"code\":\"model_not_ready\",\"message\":\"model not ready: out of memory\",\"param\":null,\"type\":\"model_not_ready\"}}",
+  "exit_code": 0
+}

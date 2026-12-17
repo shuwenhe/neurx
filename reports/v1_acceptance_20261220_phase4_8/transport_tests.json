@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "results": [
+    {
+      "name": "415_acknowledged_eos",
+      "status": "PASS",
+      "detail": {
+        "generated": 415,
+        "sent": 415,
+        "acked": 415,
+        "pending": 0,
+        "eos_ack": true,
+        "max_in_flight": 1
+      },
+      "duration_s": 0.78408
+    },
+    {
+      "name": "frame_validation",
+      "status": "PASS",
+      "detail": {
+        "cases": [
+          "checksum",
+          "truncation",
+          "oversize"
+        ]
+      },
+      "duration_s": 6e-05
+    },
+    {
+      "name": "sequence_gap",
+      "status": "PASS",
+      "detail": [
+        "event sequence gap or duplicate"
+      ],
+      "duration_s": 0.00093
+    }
+  ]
+}

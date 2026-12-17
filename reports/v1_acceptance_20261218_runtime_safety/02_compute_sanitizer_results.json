@@ -1,0 +1,247 @@
+{
+  "probe": "cuda_probe.cu",
+  "results": [
+    {
+      "tool": "memcheck",
+      "command": [
+        "compute-sanitizer",
+        "--tool",
+        "memcheck",
+        "--target-processes",
+        "all",
+        "--injection-path",
+        "/usr/lib/nvidia-cuda-toolkit/compute-sanitizer",
+        "--error-exitcode",
+        "99",
+        "/tmp/neurx-runtime-safety-cuda-probe"
+      ],
+      "exit_code": 255,
+      "duration_s": 1.0141130190004333,
+      "stdout": "========= COMPUTE-SANITIZER\n========= Error: Target application terminated before first instrumented API call\n========= Error: couldn't find exit code.\n",
+      "stderr": ""
+    },
+    {
+      "tool": "initcheck",
+      "command": [
+        "compute-sanitizer",
+        "--tool",
+        "initcheck",
+        "--target-processes",
+        "all",
+        "--injection-path",
+        "/usr/lib/nvidia-cuda-toolkit/compute-sanitizer",
+        "--error-exitcode",
+        "99",
+        "/tmp/neurx-runtime-safety-cuda-probe"
+      ],
+      "exit_code": 255,
+      "duration_s": 1.0129826319998756,
+      "stdout": "========= COMPUTE-SANITIZER\n========= Error: Target application terminated before first instrumented API call\n========= Error: couldn't find exit code.\n",
+      "stderr": ""
+    },
+    {
+      "tool": "racecheck",
+      "command": [
+        "compute-sanitizer",
+        "--tool",
+        "racecheck",
+        "--target-processes",
+        "all",
+        "--injection-path",
+        "/usr/lib/nvidia-cuda-toolkit/compute-sanitizer",
+        "--error-exitcode",
+        "99",
+        "/tmp/neurx-runtime-safety-cuda-probe"
+      ],
+      "exit_code": 255,
+      "duration_s": 1.0106950270001107,
+      "stdout": "========= COMPUTE-SANITIZER\n========= Error: Target application terminated before first instrumented API call\n========= Error: couldn't find exit code.\n",
+      "stderr": ""
+    },
+    {
+      "tool": "synccheck",
+      "command": [
+        "compute-sanitizer",
+        "--tool",
+        "synccheck",
+        "--target-processes",
+        "all",
+        "--injection-path",
+        "/usr/lib/nvidia-cuda-toolkit/compute-sanitizer",
+        "--error-exitcode",
+        "99",
+        "/tmp/neurx-runtime-safety-cuda-probe"
+      ],
+      "exit_code": 255,
+      "duration_s": 1.012582012999701,
+      "stdout": "========= COMPUTE-SANITIZER\n========= Error: Target application terminated before first instrumented API call\n========= Error: couldn't find exit code.\n",
+      "stderr": ""
+    }
+  ],
+  "alternative_configuration": [
+    {
+      "command": [
+        "compute-sanitizer",
+        "--tool",
+        "memcheck",
+        "--error-exitcode",
+        "99",
+        "/tmp/neurx-runtime-safety-cuda-probe"
+      ],
+      "exit_code": 13,
+      "stdout": "========= COMPUTE-SANITIZER\n========= Unable to find injection library libsanitizer-collection.so\n",
+      "stderr": "",
+      "duration_s": 0.006094536999626143
+    },
+    {
+      "command": [
+        "compute-sanitizer",
+        "--tool",
+        "memcheck",
+        "--target-processes",
+        "application-only",
+        "--injection-path",
+        "/usr/lib/nvidia-cuda-toolkit/compute-sanitizer",
+        "/tmp/neurx-runtime-safety-cuda-probe"
+      ],
+      "exit_code": 255,
+      "stdout": "========= COMPUTE-SANITIZER\n========= Error: Target application terminated before first instrumented API call\n========= Tracking kernels launched by child processes requires the --target-processes all option.\n========= Error: couldn't find exit code.\n",
+      "stderr": "",
+      "duration_s": 1.009331272000054
+    }
+  ],
+  "temporary_layout_results": [
+    {
+      "tool": "memcheck",
+      "command": [
+        "compute-sanitizer",
+        "--tool",
+        "memcheck",
+        "--target-processes",
+        "all",
+        "--injection-path",
+        "/tmp/neurx-runtime-safety-sanitizer",
+        "--error-exitcode",
+        "99",
+        "/tmp/neurx-runtime-safety-cuda-probe"
+      ],
+      "exit_code": 0,
+      "duration_s": 0.3363789189988893,
+      "stdout": "========= COMPUTE-SANITIZER\nallocation, kernel, synchronization, copy, and free passed\n========= ERROR SUMMARY: 0 errors\n",
+      "stderr": "",
+      "status": "PASS"
+    },
+    {
+      "tool": "initcheck",
+      "command": [
+        "compute-sanitizer",
+        "--tool",
+        "initcheck",
+        "--target-processes",
+        "all",
+        "--injection-path",
+        "/tmp/neurx-runtime-safety-sanitizer",
+        "--error-exitcode",
+        "99",
+        "/tmp/neurx-runtime-safety-cuda-probe"
+      ],
+      "exit_code": 0,
+      "duration_s": 0.3295656520003831,
+      "stdout": "========= COMPUTE-SANITIZER\nallocation, kernel, synchronization, copy, and free passed\n========= ERROR SUMMARY: 0 errors\n",
+      "stderr": "",
+      "status": "PASS"
+    },
+    {
+      "tool": "racecheck",
+      "command": [
+        "compute-sanitizer",
+        "--tool",
+        "racecheck",
+        "--target-processes",
+        "all",
+        "--injection-path",
+        "/tmp/neurx-runtime-safety-sanitizer",
+        "--error-exitcode",
+        "99",
+        "/tmp/neurx-runtime-safety-cuda-probe"
+      ],
+      "exit_code": 0,
+      "duration_s": 0.49095292700076243,
+      "stdout": "========= COMPUTE-SANITIZER\nallocation, kernel, synchronization, copy, and free passed\n========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)\n",
+      "stderr": "",
+      "status": "PASS",
+      "classification_note": "racecheck uses a distinct summary format; zero hazards/errors/warnings and exit 0"
+    },
+    {
+      "tool": "synccheck",
+      "command": [
+        "compute-sanitizer",
+        "--tool",
+        "synccheck",
+        "--target-processes",
+        "all",
+        "--injection-path",
+        "/tmp/neurx-runtime-safety-sanitizer",
+        "--error-exitcode",
+        "99",
+        "/tmp/neurx-runtime-safety-cuda-probe"
+      ],
+      "exit_code": 0,
+      "duration_s": 0.38844571000117867,
+      "stdout": "========= COMPUTE-SANITIZER\nallocation, kernel, synchronization, copy, and free passed\n========= ERROR SUMMARY: 0 errors\n",
+      "stderr": "",
+      "status": "PASS"
+    }
+  ],
+  "status": "PASS",
+  "startup_root_cause": "Toolkit package installs TreeLauncherSubreaper in /usr/bin but the injection path lacks it; the traced execve returned ENOENT. Temporary symlink layout from same installed package resolved minimal target startup.",
+  "minimal_probe_status": "PASS",
+  "real_model_status": "PASS",
+  "no_fortify_override_probe": {
+    "build_command": "nvcc -O0 -lineinfo reports/v1_acceptance_20261218_runtime_safety/cuda_probe.cu -o /tmp/neurx-runtime-safety-cuda-probe-o0",
+    "command": [
+      "compute-sanitizer",
+      "--tool",
+      "memcheck",
+      "--target-processes",
+      "all",
+      "--injection-path",
+      "/tmp/neurx-runtime-safety-sanitizer",
+      "--error-exitcode",
+      "99",
+      "/tmp/neurx-runtime-safety-cuda-probe-o0"
+    ],
+    "exit_code": 0,
+    "stdout": "========= COMPUTE-SANITIZER\nallocation, kernel, synchronization, copy, and free passed\n========= ERROR SUMMARY: 0 errors\n",
+    "stderr": "",
+    "duration_s": 0.3238888079995377,
+    "status": "PASS"
+  },
+  "real_model_memcheck": {
+    "status": "PASS",
+    "evidence": "compute_real_memcheck.json",
+    "duration_s": 275.2866444150004,
+    "leak_check": "not enabled in this run"
+  },
+  "real_model_memcheck_full_leak": {
+    "status": "PASS",
+    "evidence": "compute_real_memcheck_leak.json",
+    "duration_s": 274.81690518399955
+  },
+  "real_model_initcheck": {
+    "status": "PASS",
+    "evidence": "compute_real_initcheck.json",
+    "duration_s": 281.21111472600023
+  },
+  "real_model_racecheck": {
+    "status": "PASS",
+    "evidence": "compute_real_racecheck.json",
+    "duration_s": 23.77236598199852
+  },
+  "real_model_synccheck": {
+    "status": "PASS",
+    "evidence": "compute_real_synccheck.json",
+    "duration_s": 30.685681872000714
+  },
+  "scope": "One minimal kernel probe plus one inference and one active cancellation per real-model mode; no kernel-name inventory was emitted; no claim of full coverage."
+}

@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "scope": "100 direct registry method calls, host-only; verifies shared stream nonempty and existing accounting checks, not actual HTTP",
+  "execution": {
+    "command": [
+      "/tmp/neurx-phase46-host/neurx_serve"
+    ],
+    "exit_code": 0,
+    "stdout": "PASS 100 real Runtime registry completions; detected duplicate terminal, duplicate unregister, missing unregister\n",
+    "stderr": "",
+    "duration_s": 0.06475735400090343,
+    "timestamp_utc": "2026-12-17T07:08:14.889766+00:00"
+  }
+}

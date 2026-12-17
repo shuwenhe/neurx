@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "scope": "40 concurrent scheduler calls with unique request IDs and two synthetic owners; no gateway events or CUDA",
+  "execution": {
+    "command": [
+      "/tmp/neurx-phase46-concurrency"
+    ],
+    "exit_code": 0,
+    "stdout": "PASS 40 concurrent requests; 121 unique globally ordered events; ownership preserved\n",
+    "stderr": "",
+    "duration_s": 0.00747250700078439,
+    "timestamp_utc": "2026-12-17T07:08:15.001176+00:00"
+  }
+}

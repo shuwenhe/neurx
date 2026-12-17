@@ -1,0 +1,25 @@
+{
+  "status": "PENDING",
+  "scope": "Diagnostic gateway links with scheduler hooks; direct registry harness only, no complete request through the integrated HTTP handler",
+  "build_command": [
+    "bash",
+    "reports/v1_acceptance_20261220_phase4_5/build_host.sh"
+  ],
+  "registry_test": {
+    "command": [
+      "/tmp/neurx-phase45-host/neurx_serve"
+    ],
+    "exit_code": 0,
+    "stdout": "PASS 100 real Runtime registry completions; detected duplicate terminal, duplicate unregister, missing unregister\n",
+    "stderr": "",
+    "duration_s": 0.0671,
+    "timestamp_utc": "2026-12-17T07:03:41.660424+00:00"
+  },
+  "pending": [
+    "active and queued cancellation through actual handler",
+    "client disconnect",
+    "completion race",
+    "worker shutdown with active requests",
+    "integrated checker export"
+  ]
+}

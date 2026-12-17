@@ -1,0 +1,30 @@
+{
+  "status": "PENDING",
+  "executed_through_registry_hooks": [
+    "duplicate terminal",
+    "duplicate unregistration",
+    "missing unregistration"
+  ],
+  "execution": {
+    "command": [
+      "/tmp/neurx-phase44-host/neurx_serve"
+    ],
+    "exit_code": 0,
+    "stdout": "PASS 100 real Runtime registry completions; detected duplicate terminal, duplicate unregister, missing unregister\n",
+    "stderr": "",
+    "duration_s": 0.0645,
+    "time_utc": "2026-12-17T06:57:31.404504+00:00"
+  },
+  "not_executed": [
+    "duplicate worker release",
+    "duplicate CUDA release",
+    "missing CUDA release",
+    "wrong-owner release",
+    "unknown resource release",
+    "checker-disabled controls"
+  ],
+  "limitations": [
+    "The checker is not yet wired to real CUDA operations",
+    "Checking absence of terminal and cancellation paths remains incomplete"
+  ]
+}

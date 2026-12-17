@@ -1,0 +1,33 @@
+{
+  "scheduler_unit_asan_ubsan": {
+    "status": "PASS",
+    "compile": "g++ -std=c++17 -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer -pthread tests/inference_server/request_scheduler_test.cpp -o /tmp/neurx-scheduler-asan-ubsan",
+    "run": "ASAN_OPTIONS=detect_leaks=1:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 /tmp/neurx-scheduler-asan-ubsan",
+    "exit_code": 0,
+    "output": "",
+    "scope": "host scheduler unit test only; no gateway, model, or CUDA execution"
+  },
+  "compute_sanitizer": {
+    "status": "BLOCKED",
+    "reason": "exit 255 before readiness and before first instrumented API call",
+    "evidence": "compute_sanitizer_result.json and compute_sanitizer.log"
+  },
+  "real_model_asan": {
+    "status": "BLOCKED",
+    "reason": "model load returned HTTP 503 model_not_ready: out of memory",
+    "evidence": "asan_real_result.json and asan_real_server.log",
+    "build_status": "PASS",
+    "build_log": "asan_build.log"
+  },
+  "real_model_ubsan": {
+    "status": "PASS for one host-instrumented inference",
+    "http_status": 200,
+    "generated_text": "5",
+    "exit_code": 0,
+    "diagnostics": "No UBSan runtime error in server log",
+    "limitations": [
+      "Single request only. CUDA device code is not thereby proven safe."
+    ],
+    "evidence": "ubsan_real_result.json and ubsan_real_server.log"
+  }
+}

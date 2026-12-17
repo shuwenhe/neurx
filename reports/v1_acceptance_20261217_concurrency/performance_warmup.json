@@ -1,0 +1,16 @@
+{
+  "id": "perf-warm",
+  "submitted_utc": "2026-12-17T01:42:33.281324+00:00",
+  "chunks": [],
+  "status": 200,
+  "error": null,
+  "body": "{\"choices\":[{\"finish_reason\":\"length\",\"index\":0,\"message\":{\"content\":\"1, 2, 3, 4\",\"role\":\"assistant\"}}],\"created\":1797471777,\"id\":\"chatcmpl-neurx-1\",\"model\":\"Qwen3.6-35B-A3B\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":10,\"prompt_tokens\":30,\"total_tokens\":40}}",
+  "generated_text": "1, 2, 3, 4",
+  "usage": {
+    "completion_tokens": 10,
+    "prompt_tokens": 30,
+    "total_tokens": 40
+  },
+  "completed_utc": "2026-12-17T01:43:04.877777+00:00",
+  "latency_s": 31.59647645699988
+}

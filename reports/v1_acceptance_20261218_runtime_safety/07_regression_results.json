@@ -1,0 +1,331 @@
+{
+  "concurrent_10": [
+    {
+      "status": 200,
+      "body": "{\"choices\":[{\"finish_reason\":\"length\",\"index\":0,\"message\":{\"content\":\"5\",\"role\":\"assistant\"}}],\"created\":1797476803,\"id\":\"chatcmpl-neurx-23\",\"model\":\"Qwen3.6-35B-A3B\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":1,\"prompt_tokens\":26,\"total_tokens\":27}}",
+      "latency_s": 14.665834504001396,
+      "text": "5"
+    },
+    {
+      "status": 200,
+      "body": "{\"choices\":[{\"finish_reason\":\"length\",\"index\":0,\"message\":{\"content\":\"5\",\"role\":\"assistant\"}}],\"created\":1797476832,\"id\":\"chatcmpl-neurx-27\",\"model\":\"Qwen3.6-35B-A3B\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":1,\"prompt_tokens\":26,\"total_tokens\":27}}",
+      "latency_s": 43.77857151099852,
+      "text": "5"
+    },
+    {
+      "status": 200,
+      "body": "{\"choices\":[{\"finish_reason\":\"length\",\"index\":0,\"message\":{\"content\":\"5\",\"role\":\"assistant\"}}],\"created\":1797476825,\"id\":\"chatcmpl-neurx-26\",\"model\":\"Qwen3.6-35B-A3B\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":1,\"prompt_tokens\":26,\"total_tokens\":27}}",
+      "latency_s": 36.46318280300147,
+      "text": "5"
+    },
+    {
+      "status": 200,
+      "body": "{\"choices\":[{\"finish_reason\":\"length\",\"index\":0,\"message\":{\"content\":\"5\",\"role\":\"assistant\"}}],\"created\":1797476839,\"id\":\"chatcmpl-neurx-28\",\"model\":\"Qwen3.6-35B-A3B\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":1,\"prompt_tokens\":26,\"total_tokens\":27}}",
+      "latency_s": 51.0464873810015,
+      "text": "5"
+    },
+    {
+      "status": 200,
+      "body": "{\"choices\":[{\"finish_reason\":\"length\",\"index\":0,\"message\":{\"content\":\"5\",\"role\":\"assistant\"}}],\"created\":1797476846,\"id\":\"chatcmpl-neurx-29\",\"model\":\"Qwen3.6-35B-A3B\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":1,\"prompt_tokens\":26,\"total_tokens\":27}}",
+      "latency_s": 58.30977220500063,
+      "text": "5"
+    },
+    {
+      "status": 200,
+      "body": "{\"choices\":[{\"finish_reason\":\"length\",\"index\":0,\"message\":{\"content\":\"5\",\"role\":\"assistant\"}}],\"created\":1797476854,\"id\":\"chatcmpl-neurx-30\",\"model\":\"Qwen3.6-35B-A3B\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":1,\"prompt_tokens\":26,\"total_tokens\":27}}",
+      "latency_s": 65.57020095100052,
+      "text": "5"
+    },
+    {
+      "status": 200,
+      "body": "{\"choices\":[{\"finish_reason\":\"length\",\"index\":0,\"message\":{\"content\":\"5\",\"role\":\"assistant\"}}],\"created\":1797476817,\"id\":\"chatcmpl-neurx-25\",\"model\":\"Qwen3.6-35B-A3B\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":1,\"prompt_tokens\":26,\"total_tokens\":27}}",
+      "latency_s": 29.196440325000367,
+      "text": "5"
+    },
+    {
+      "status": 200,
+      "body": "{\"choices\":[{\"finish_reason\":\"length\",\"index\":0,\"message\":{\"content\":\"5\",\"role\":\"assistant\"}}],\"created\":1797476810,\"id\":\"chatcmpl-neurx-24\",\"model\":\"Qwen3.6-35B-A3B\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":1,\"prompt_tokens\":26,\"total_tokens\":27}}",
+      "latency_s": 21.947354622001512,
+      "text": "5"
+    },
+    {
+      "status": 200,
+      "body": "{\"choices\":[{\"finish_reason\":\"length\",\"index\":0,\"message\":{\"content\":\"5\",\"role\":\"assistant\"}}],\"created\":1797476861,\"id\":\"chatcmpl-neurx-31\",\"model\":\"Qwen3.6-35B-A3B\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":1,\"prompt_tokens\":26,\"total_tokens\":27}}",
+      "latency_s": 72.82700088099955,
+      "text": "5"
+    },
+    {
+      "status": 200,
+      "body": "{\"choices\":[{\"finish_reason\":\"length\",\"index\":0,\"message\":{\"content\":\"5\",\"role\":\"assistant\"}}],\"created\":1797476796,\"id\":\"chatcmpl-neurx-22\",\"model\":\"Qwen3.6-35B-A3B\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":1,\"prompt_tokens\":26,\"total_tokens\":27}}",
+      "latency_s": 7.356254395001088,
+      "text": "5"
+    }
+  ],
+  "metrics_after": {
+    "neurx_test_kv_free_failures": 0.0,
+    "neurx_test_kv_live_bytes": 83886080.0,
+    "neurx_test_kv_live_allocations": 20.0,
+    "neurx_test_registry_entries": 0.0,
+    "neurx_test_owner_entries": 0.0,
+    "neurx_test_model_cache_tokens": 26.0,
+    "neurx_test_model_allocated_bytes": 12143819552.0,
+    "neurx_requests_total": 31.0,
+    "neurx_requests_failed_total": 6.0,
+    "neurx_cancelled_requests_total": 6.0,
+    "neurx_queue_wait_seconds_count": 31.0,
+    "neurx_queue_wait_seconds_sum": 328.323,
+    "neurx_queue_wait_seconds_max": 65.5546,
+    "neurx_queue_wait_seconds_average": 10.5911,
+    "neurx_active_requests": 0.0,
+    "neurx_queued_requests": 0.0,
+    "neurx_prompt_tokens_total": 650.0,
+    "neurx_generated_tokens_total": 25.0,
+    "neurx_model_load_count": 1.0
+  },
+  "sdk": {
+    "sdk_version": "3.72.0",
+    "base_url": "http://127.0.0.1:54005/v1",
+    "models": {
+      "result": {
+        "data": [
+          {
+            "id": "Qwen3.6-35B-A3B",
+            "created": 0,
+            "object": "model",
+            "owned_by": "neurx",
+            "shutdown_date": null
+          }
+        ],
+        "object": "list"
+      }
+    },
+    "completion": {
+      "result": {
+        "id": "chatcmpl-neurx-32",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "content": "5",
+              "refusal": null,
+              "role": "assistant",
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": null
+            }
+          }
+        ],
+        "created": 1797476870,
+        "model": "Qwen3.6-35B-A3B",
+        "object": "chat.completion",
+        "metadata": null,
+        "moderation": null,
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "completion_tokens": 1,
+          "prompt_tokens": 26,
+          "total_tokens": 27,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": null
+        }
+      }
+    },
+    "stream": {
+      "result": [
+        {
+          "id": "chatcmpl-neurx-33",
+          "choices": [
+            {
+              "delta": {
+                "audio": null,
+                "content": null,
+                "function_call": null,
+                "refusal": null,
+                "role": "assistant",
+                "tool_calls": null
+              },
+              "index": 0,
+              "finish_reason": null,
+              "logprobs": null
+            }
+          ],
+          "created": 1797476878,
+          "model": "Qwen3.6-35B-A3B",
+          "object": "chat.completion.chunk",
+          "moderation": null,
+          "obfuscation": null,
+          "service_tier": null,
+          "system_fingerprint": null,
+          "usage": null
+        },
+        {
+          "id": "chatcmpl-neurx-33",
+          "choices": [
+            {
+              "delta": {
+                "audio": null,
+                "content": "7",
+                "function_call": null,
+                "refusal": null,
+                "role": null,
+                "tool_calls": null
+              },
+              "index": 0,
+              "finish_reason": null,
+              "logprobs": null
+            }
+          ],
+          "created": 1797476878,
+          "model": "Qwen3.6-35B-A3B",
+          "object": "chat.completion.chunk",
+          "moderation": null,
+          "obfuscation": null,
+          "service_tier": null,
+          "system_fingerprint": null,
+          "usage": null
+        },
+        {
+          "id": "chatcmpl-neurx-33",
+          "choices": [
+            {
+              "delta": {
+                "audio": null,
+                "content": null,
+                "function_call": null,
+                "refusal": null,
+                "role": null,
+                "tool_calls": null
+              },
+              "index": 0,
+              "finish_reason": "stop",
+              "logprobs": null
+            }
+          ],
+          "created": 1797476878,
+          "model": "Qwen3.6-35B-A3B",
+          "object": "chat.completion.chunk",
+          "moderation": null,
+          "obfuscation": null,
+          "service_tier": null,
+          "system_fingerprint": null,
+          "usage": null
+        }
+      ]
+    },
+    "invalid_temperature": {
+      "result": {
+        "status_code": 400,
+        "body": {
+          "code": "invalid_request_error",
+          "message": "unsupported parameter: temperature (only 0 is supported)",
+          "param": null,
+          "type": "invalid_request_error"
+        }
+      }
+    },
+    "bad_auth": {
+      "result": {
+        "status_code": 401
+      }
+    },
+    "concurrent": [
+      {
+        "result": {
+          "id": "chatcmpl-neurx-36",
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "logprobs": null,
+              "message": {
+                "content": "3",
+                "refusal": null,
+                "role": "assistant",
+                "annotations": null,
+                "audio": null,
+                "function_call": null,
+                "tool_calls": null
+              }
+            }
+          ],
+          "created": 1797476895,
+          "model": "Qwen3.6-35B-A3B",
+          "object": "chat.completion",
+          "metadata": null,
+          "moderation": null,
+          "service_tier": null,
+          "system_fingerprint": null,
+          "usage": {
+            "completion_tokens": 1,
+            "prompt_tokens": 26,
+            "total_tokens": 27,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": null
+          }
+        }
+      },
+      {
+        "result": {
+          "id": "chatcmpl-neurx-35",
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "logprobs": null,
+              "message": {
+                "content": "4",
+                "refusal": null,
+                "role": "assistant",
+                "annotations": null,
+                "audio": null,
+                "function_call": null,
+                "tool_calls": null
+              }
+            }
+          ],
+          "created": 1797476887,
+          "model": "Qwen3.6-35B-A3B",
+          "object": "chat.completion",
+          "metadata": null,
+          "moderation": null,
+          "service_tier": null,
+          "system_fingerprint": null,
+          "usage": {
+            "completion_tokens": 1,
+            "prompt_tokens": 26,
+            "total_tokens": 27,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": null
+          }
+        }
+      }
+    ],
+    "cancellation": "PENDING: SDK has no server-specific cancellation operation tested here"
+  },
+  "checks": {
+    "concurrent_10": true,
+    "sdk_nonstream": true,
+    "sdk_stream": true,
+    "sdk_auth_401": true,
+    "sdk_invalid_temp_400": true,
+    "sdk_two_concurrent": true
+  },
+  "status": "PASS",
+  "additional_checks": {
+    "sequential_100": true,
+    "queue_overflow_timeout": true,
+    "cross_tenant_cancel": true,
+    "active_cancel": true,
+    "streaming_cancel": true,
+    "scheduler_original": true,
+    "disconnect": true
+  },
+  "limitations": [
+    "Regression passes are for individual exercised cases; prefill timing is inferred, not explicitly hooked.",
+    "The 2-second queue configuration intentionally yields a 408 for one concurrent SDK call; default-queue SDK concurrency passed."
+  ]
+}

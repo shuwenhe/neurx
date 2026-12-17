@@ -1,0 +1,44 @@
+{
+  "command": [
+    "compute-sanitizer",
+    "--tool",
+    "synccheck",
+    "--target-processes",
+    "all",
+    "--injection-path",
+    "/tmp/neurx-runtime-safety-sanitizer",
+    "--error-exitcode",
+    "99",
+    "--log-file",
+    "/app/shuwen/neurx/reports/v1_acceptance_20261218_runtime_safety/compute_real_synccheck.log",
+    "/app/shuwen/neurx/artifact/build/serving_native/neurx_serve",
+    "--model",
+    "/app/shuwen/model/Qwen3.6-35B-A3B",
+    "--port",
+    "47277"
+  ],
+  "status": "PASS",
+  "readiness": 200,
+  "inference": {
+    "status": 200,
+    "body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"5\",\"role\":\"assistant\"}}],\"created\":1797478148,\"id\":\"chatcmpl-neurx-1\",\"model\":\"Qwen3.6-35B-A3B\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":1,\"prompt_tokens\":17,\"total_tokens\":18}}"
+  },
+  "cancel": {
+    "status": 202,
+    "body": "{\"id\":\"sanitizer-cancel\",\"status\":\"cancel_requested\"}"
+  },
+  "cancelled_inference": {
+    "status": 409,
+    "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+  },
+  "target_pids": [
+    176864
+  ],
+  "exit_code": 0,
+  "duration_s": 30.685681872000714,
+  "sanitizer_log": "========= COMPUTE-SANITIZER\n========= ERROR SUMMARY: 0 errors\n",
+  "limitations": [
+    "One real-model inference and one active cancellation, not all request lifecycles.",
+    "No kernel-name inventory emitted."
+  ]
+}

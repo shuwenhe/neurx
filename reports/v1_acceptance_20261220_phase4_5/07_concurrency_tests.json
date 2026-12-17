@@ -1,0 +1,20 @@
+{
+  "status": "PENDING",
+  "native_scheduler_run": {
+    "command": [
+      "/tmp/neurx-phase45-scheduler"
+    ],
+    "exit_code": 0,
+    "stdout": "EVENT 1 22763160842117 admitted 1 11 0\nEVENT 2 22763160858416 acquired 1 11 0\nEVENT 3 22763161017755 admitted 2 22 1\nEVENT 4 22763261147297 cancelled 2 22 1\nEVENT 5 22763261283893 release 1 11 0\nEVENT 6 22763261296133 shutdown 0 0 0\nEVENT 7 22763261296849 shutdown 0 0 0\nPASS 100 native scheduler acquisition/cancel/release/shutdown event sequences\n",
+    "stderr": "",
+    "duration_s": 10.0541,
+    "timestamp_utc": "2026-12-17T07:03:41.589257+00:00"
+  },
+  "limitations": [
+    "one queued cancellation interleaving only",
+    "no deterministic cancellation/dequeue race",
+    "no integrated HTTP tests",
+    "no complete event sequence validation across registry and scheduler",
+    "ThreadSanitizer remains blocked in Phase 4.4"
+  ]
+}

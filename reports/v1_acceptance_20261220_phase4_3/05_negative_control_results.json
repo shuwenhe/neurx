@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "scope": "standalone host ledger, not gateway or CUDA operation sites",
+  "results": [
+    "duplicate_terminal DETECTED",
+    "duplicate_unregister DETECTED",
+    "duplicate_worker_release DETECTED",
+    "duplicate_cuda_release DETECTED",
+    "unknown_release DETECTED",
+    "missing_unregister DETECTED",
+    "missing_cuda_release DETECTED",
+    "wrong_owner DETECTED"
+  ],
+  "execution": {
+    "command": [
+      "/tmp/neurx-phase43-ledger-test"
+    ],
+    "exit_code": 0,
+    "stdout": "duplicate_terminal DETECTED\nduplicate_unregister DETECTED\nduplicate_worker_release DETECTED\nduplicate_cuda_release DETECTED\nunknown_release DETECTED\nmissing_unregister DETECTED\nmissing_cuda_release DETECTED\nwrong_owner DETECTED\nallocation_failure PASS\nrelease_failure PASS\nconcurrent_allocation_release_pointer_reuse PASS\nrepeated_cleanup DETECTED\ntenant_id_reuse PASS\n",
+    "stderr": "",
+    "duration_s": 0.008571177000703756
+  }
+}

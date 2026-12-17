@@ -1,0 +1,269 @@
+[
+  {
+    "point": "terminal",
+    "command": [
+      "/tmp/neurx-phase4-diag/neurx_serve",
+      "--model",
+      "/app/shuwen/model/Qwen3.6-35B-A3B",
+      "--port",
+      "42129"
+    ],
+    "status": "PASS",
+    "barrier_hit": true,
+    "cancellations": [
+      {
+        "status": 202,
+        "body": "{\"id\":\"phase4-terminal\",\"status\":\"cancel_requested\"}"
+      },
+      {
+        "status": 202,
+        "body": "{\"id\":\"phase4-terminal\",\"status\":\"cancel_requested\"}"
+      }
+    ],
+    "response": {
+      "status": 409,
+      "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+    },
+    "metrics": {
+      "neurx_test_kv_free_failures": "0",
+      "neurx_test_kv_live_bytes": "83886080",
+      "neurx_test_kv_live_allocations": "20",
+      "neurx_test_registry_entries": "0",
+      "neurx_test_owner_entries": "0",
+      "neurx_test_model_cache_tokens": "0",
+      "neurx_test_model_allocated_bytes": "12143819552",
+      "neurx_active_requests": "0",
+      "neurx_queued_requests": "0"
+    },
+    "server_exit_code": 0,
+    "duration_s": 18.65
+  },
+  {
+    "point": "unregister",
+    "command": [
+      "/tmp/neurx-phase4-diag/neurx_serve",
+      "--model",
+      "/app/shuwen/model/Qwen3.6-35B-A3B",
+      "--port",
+      "33791"
+    ],
+    "status": "PASS",
+    "barrier_hit": true,
+    "cancellations": [
+      {
+        "status": 404,
+        "body": "{\"error\":{\"code\":\"not_found\",\"message\":\"request not found or already finished\",\"param\":null,\"type\":\"not_found\"}}"
+      }
+    ],
+    "response": {
+      "status": 200,
+      "body": "{\"choices\":[{\"finish_reason\":\"length\",\"index\":0,\"message\":{\"content\":\"5\",\"role\":\"assistant\"}}],\"created\":1797479088,\"id\":\"chatcmpl-neurx-1\",\"model\":\"Qwen3.6-35B-A3B\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":1,\"prompt_tokens\":17,\"total_tokens\":18}}"
+    },
+    "metrics": {
+      "neurx_test_kv_free_failures": "0",
+      "neurx_test_kv_live_bytes": "83886080",
+      "neurx_test_kv_live_allocations": "20",
+      "neurx_test_registry_entries": "0",
+      "neurx_test_owner_entries": "0",
+      "neurx_test_model_cache_tokens": "17",
+      "neurx_test_model_allocated_bytes": "12143819552",
+      "neurx_active_requests": "0",
+      "neurx_queued_requests": "0"
+    },
+    "server_exit_code": 0,
+    "duration_s": 18.9
+  },
+  {
+    "point": "before_token",
+    "command": [
+      "/tmp/neurx-phase4-diag/neurx_serve",
+      "--model",
+      "/app/shuwen/model/Qwen3.6-35B-A3B",
+      "--port",
+      "41749"
+    ],
+    "status": "PASS",
+    "barrier_hit": true,
+    "cancellations": [
+      {
+        "status": 202,
+        "body": "{\"id\":\"phase4-before_token\",\"status\":\"cancel_requested\"}"
+      }
+    ],
+    "response": {
+      "status": 200,
+      "body": "data: {\"choices\":[{\"delta\":{\"role\":\"assistant\"},\"finish_reason\":null,\"index\":0}],\"created\":1797479107,\"id\":\"chatcmpl-neurx-1\",\"model\":\"Qwen3.6-35B-A3B\",\"object\":\"chat.completion.chunk\"}\n\ndata: {\"choices\":[{\"delta\":{\"content\":\"5\"},\"finish_reason\":null,\"index\":0}],\"created\":1797479107,\"id\":\"chatcmpl-neurx-1\",\"model\":\"Qwen3.6-35B-A3B\",\"object\":\"chat.completion.chunk\"}\n\ndata: {\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}\n\ndata: [DONE]\n\n"
+    },
+    "metrics": {
+      "neurx_test_kv_free_failures": "0",
+      "neurx_test_kv_live_bytes": "83886080",
+      "neurx_test_kv_live_allocations": "20",
+      "neurx_test_registry_entries": "0",
+      "neurx_test_owner_entries": "0",
+      "neurx_test_model_cache_tokens": "0",
+      "neurx_test_model_allocated_bytes": "12143819552",
+      "neurx_active_requests": "0",
+      "neurx_queued_requests": "0"
+    },
+    "events": [
+      "{\"choices\":[{\"delta\":{\"role\":\"assistant\"},\"finish_reason\":null,\"index\":0}],\"created\":1797479107,\"id\":\"chatcmpl-neurx-1\",\"model\":\"Qwen3.6-35B-A3B\",\"object\":\"chat.completion.chunk\"}",
+      "{\"choices\":[{\"delta\":{\"content\":\"5\"},\"finish_reason\":null,\"index\":0}],\"created\":1797479107,\"id\":\"chatcmpl-neurx-1\",\"model\":\"Qwen3.6-35B-A3B\",\"object\":\"chat.completion.chunk\"}",
+      "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}",
+      "[DONE]"
+    ],
+    "server_exit_code": 0,
+    "duration_s": 19.15
+  },
+  {
+    "point": "before_done",
+    "command": [
+      "/tmp/neurx-phase4-diag/neurx_serve",
+      "--model",
+      "/app/shuwen/model/Qwen3.6-35B-A3B",
+      "--port",
+      "33467"
+    ],
+    "status": "PASS",
+    "barrier_hit": true,
+    "cancellations": [
+      {
+        "status": 404,
+        "body": "{\"error\":{\"code\":\"not_found\",\"message\":\"request not found or already finished\",\"param\":null,\"type\":\"not_found\"}}"
+      }
+    ],
+    "response": {
+      "status": 200,
+      "body": "data: {\"choices\":[{\"delta\":{\"role\":\"assistant\"},\"finish_reason\":null,\"index\":0}],\"created\":1797479125,\"id\":\"chatcmpl-neurx-1\",\"model\":\"Qwen3.6-35B-A3B\",\"object\":\"chat.completion.chunk\"}\n\ndata: {\"choices\":[{\"delta\":{\"content\":\"5\"},\"finish_reason\":null,\"index\":0}],\"created\":1797479125,\"id\":\"chatcmpl-neurx-1\",\"model\":\"Qwen3.6-35B-A3B\",\"object\":\"chat.completion.chunk\"}\n\ndata: {\"choices\":[{\"delta\":{},\"finish_reason\":\"length\",\"index\":0}],\"created\":1797479125,\"id\":\"chatcmpl-neurx-1\",\"model\":\"Qwen3.6-35B-A3B\",\"object\":\"chat.completion.chunk\"}\n\ndata: [DONE]\n\n"
+    },
+    "metrics": {
+      "neurx_test_kv_free_failures": "0",
+      "neurx_test_kv_live_bytes": "83886080",
+      "neurx_test_kv_live_allocations": "20",
+      "neurx_test_registry_entries": "0",
+      "neurx_test_owner_entries": "0",
+      "neurx_test_model_cache_tokens": "17",
+      "neurx_test_model_allocated_bytes": "12143819552",
+      "neurx_active_requests": "0",
+      "neurx_queued_requests": "0"
+    },
+    "events": [
+      "{\"choices\":[{\"delta\":{\"role\":\"assistant\"},\"finish_reason\":null,\"index\":0}],\"created\":1797479125,\"id\":\"chatcmpl-neurx-1\",\"model\":\"Qwen3.6-35B-A3B\",\"object\":\"chat.completion.chunk\"}",
+      "{\"choices\":[{\"delta\":{\"content\":\"5\"},\"finish_reason\":null,\"index\":0}],\"created\":1797479125,\"id\":\"chatcmpl-neurx-1\",\"model\":\"Qwen3.6-35B-A3B\",\"object\":\"chat.completion.chunk\"}",
+      "{\"choices\":[{\"delta\":{},\"finish_reason\":\"length\",\"index\":0}],\"created\":1797479125,\"id\":\"chatcmpl-neurx-1\",\"model\":\"Qwen3.6-35B-A3B\",\"object\":\"chat.completion.chunk\"}",
+      "[DONE]"
+    ],
+    "server_exit_code": 0,
+    "duration_s": 18.1
+  },
+  {
+    "point": "after_done",
+    "command": [
+      "/tmp/neurx-phase4-diag/neurx_serve",
+      "--model",
+      "/app/shuwen/model/Qwen3.6-35B-A3B",
+      "--port",
+      "32931"
+    ],
+    "status": "PASS",
+    "barrier_hit": true,
+    "cancellations": [
+      {
+        "status": 404,
+        "body": "{\"error\":{\"code\":\"not_found\",\"message\":\"request not found or already finished\",\"param\":null,\"type\":\"not_found\"}}"
+      }
+    ],
+    "response": {
+      "status": 200,
+      "body": "data: {\"choices\":[{\"delta\":{\"role\":\"assistant\"},\"finish_reason\":null,\"index\":0}],\"created\":1797479143,\"id\":\"chatcmpl-neurx-1\",\"model\":\"Qwen3.6-35B-A3B\",\"object\":\"chat.completion.chunk\"}\n\ndata: {\"choices\":[{\"delta\":{\"content\":\"5\"},\"finish_reason\":null,\"index\":0}],\"created\":1797479143,\"id\":\"chatcmpl-neurx-1\",\"model\":\"Qwen3.6-35B-A3B\",\"object\":\"chat.completion.chunk\"}\n\ndata: {\"choices\":[{\"delta\":{},\"finish_reason\":\"length\",\"index\":0}],\"created\":1797479143,\"id\":\"chatcmpl-neurx-1\",\"model\":\"Qwen3.6-35B-A3B\",\"object\":\"chat.completion.chunk\"}\n\ndata: [DONE]\n\n"
+    },
+    "metrics": {
+      "neurx_test_kv_free_failures": "0",
+      "neurx_test_kv_live_bytes": "83886080",
+      "neurx_test_kv_live_allocations": "20",
+      "neurx_test_registry_entries": "0",
+      "neurx_test_owner_entries": "0",
+      "neurx_test_model_cache_tokens": "17",
+      "neurx_test_model_allocated_bytes": "12143819552",
+      "neurx_active_requests": "0",
+      "neurx_queued_requests": "0"
+    },
+    "events": [
+      "{\"choices\":[{\"delta\":{\"role\":\"assistant\"},\"finish_reason\":null,\"index\":0}],\"created\":1797479143,\"id\":\"chatcmpl-neurx-1\",\"model\":\"Qwen3.6-35B-A3B\",\"object\":\"chat.completion.chunk\"}",
+      "{\"choices\":[{\"delta\":{\"content\":\"5\"},\"finish_reason\":null,\"index\":0}],\"created\":1797479143,\"id\":\"chatcmpl-neurx-1\",\"model\":\"Qwen3.6-35B-A3B\",\"object\":\"chat.completion.chunk\"}",
+      "{\"choices\":[{\"delta\":{},\"finish_reason\":\"length\",\"index\":0}],\"created\":1797479143,\"id\":\"chatcmpl-neurx-1\",\"model\":\"Qwen3.6-35B-A3B\",\"object\":\"chat.completion.chunk\"}",
+      "[DONE]"
+    ],
+    "server_exit_code": 0,
+    "duration_s": 17.97
+  },
+  {
+    "point": "worker_acquired",
+    "command": [
+      "/tmp/neurx-phase4-diag/neurx_serve",
+      "--model",
+      "/app/shuwen/model/Qwen3.6-35B-A3B",
+      "--port",
+      "45615"
+    ],
+    "status": "PASS",
+    "barrier_hit": true,
+    "cancellations": [
+      {
+        "status": 202,
+        "body": "{\"id\":\"phase4-worker_acquired\",\"status\":\"cancel_requested\"}"
+      }
+    ],
+    "response": {
+      "status": 409,
+      "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+    },
+    "metrics": {
+      "neurx_test_kv_free_failures": "0",
+      "neurx_test_kv_live_bytes": "0",
+      "neurx_test_kv_live_allocations": "0",
+      "neurx_test_registry_entries": "0",
+      "neurx_test_owner_entries": "0",
+      "neurx_test_model_cache_tokens": "-1",
+      "neurx_test_model_allocated_bytes": "-1",
+      "neurx_active_requests": "0",
+      "neurx_queued_requests": "0"
+    },
+    "server_exit_code": 0,
+    "duration_s": 0.42
+  },
+  {
+    "point": "before_acquire",
+    "command": [
+      "/tmp/neurx-phase4-diag/neurx_serve",
+      "--model",
+      "/app/shuwen/model/Qwen3.6-35B-A3B",
+      "--port",
+      "42227"
+    ],
+    "status": "PASS",
+    "barrier_hit": true,
+    "cancellations": [
+      {
+        "status": 202,
+        "body": "{\"id\":\"phase4-before_acquire\",\"status\":\"cancel_requested\"}"
+      }
+    ],
+    "response": {
+      "status": 409,
+      "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+    },
+    "metrics": {
+      "neurx_test_kv_free_failures": "0",
+      "neurx_test_kv_live_bytes": "0",
+      "neurx_test_kv_live_allocations": "0",
+      "neurx_test_registry_entries": "0",
+      "neurx_test_owner_entries": "0",
+      "neurx_test_model_cache_tokens": "-1",
+      "neurx_test_model_allocated_bytes": "-1",
+      "neurx_active_requests": "0",
+      "neurx_queued_requests": "0"
+    },
+    "server_exit_code": 0,
+    "duration_s": 0.42
+  }
+]

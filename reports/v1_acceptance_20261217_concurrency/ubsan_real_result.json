@@ -1,0 +1,18 @@
+{
+  "command": [
+    "/tmp/neurx-acceptance-20261217-ubsan/neurx_serve",
+    "--model",
+    "/app/shuwen/model/Qwen3.6-35B-A3B",
+    "--port",
+    "49499"
+  ],
+  "ubsan_options": "halt_on_error=1:print_stacktrace=1",
+  "status": "PASS (single host-instrumented inference)",
+  "readiness": 200,
+  "inference": {
+    "status": 200,
+    "body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"5\",\"role\":\"assistant\"}}],\"created\":1797474469,\"id\":\"chatcmpl-neurx-1\",\"model\":\"Qwen3.6-35B-A3B\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":1,\"prompt_tokens\":17,\"total_tokens\":18}}"
+  },
+  "reason": "Expected output, clean exit and no UBSan diagnostics; CUDA device coverage not established",
+  "exit_code": 0
+}

@@ -1,0 +1,40 @@
+{
+  "command": [
+    "compute-sanitizer",
+    "--tool",
+    "racecheck",
+    "--target-processes",
+    "all",
+    "--injection-path",
+    "/tmp/neurx-runtime-safety-sanitizer",
+    "--error-exitcode",
+    "99",
+    "--log-file",
+    "/app/shuwen/neurx/reports/v1_acceptance_20261219_phase3/compute_real_racecheck.log",
+    "/app/shuwen/neurx/artifact/build/serving_native/neurx_serve",
+    "--model",
+    "/app/shuwen/model/Qwen3.6-35B-A3B",
+    "--port",
+    "34385"
+  ],
+  "status": "PENDING",
+  "readiness": 200,
+  "inference": {
+    "status": 200,
+    "body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"5\",\"role\":\"assistant\"}}],\"created\":1797478723,\"id\":\"chatcmpl-neurx-1\",\"model\":\"Qwen3.6-35B-A3B\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":1,\"prompt_tokens\":17,\"total_tokens\":18}}"
+  },
+  "cancel": {
+    "status": 202,
+    "body": "{\"id\":\"sanitizer-cancel\",\"status\":\"cancel_requested\"}"
+  },
+  "cancelled_inference": {
+    "status": 409,
+    "body": "{\"error\":{\"code\":\"request_cancelled\",\"message\":\"request cancelled\",\"param\":null,\"type\":\"request_cancelled\"}}"
+  },
+  "target_pids": [
+    190529
+  ],
+  "exit_code": 0,
+  "duration_s": 30.869025649999458,
+  "sanitizer_log": "========= COMPUTE-SANITIZER\n========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)\n"
+}

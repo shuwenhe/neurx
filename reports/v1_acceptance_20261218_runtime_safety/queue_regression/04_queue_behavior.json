@@ -1,0 +1,60 @@
+{
+  "configured_capacity": 2,
+  "configured_queue_timeout_ms": 2000,
+  "observed_full_metrics": {
+    "neurx_requests_total": 4.0,
+    "neurx_requests_failed_total": 0.0,
+    "neurx_cancelled_requests_total": 0.0,
+    "neurx_queue_wait_seconds_count": 2.0,
+    "neurx_queue_wait_seconds_sum": 3.319e-06,
+    "neurx_queue_wait_seconds_max": 2.202e-06,
+    "neurx_queue_wait_seconds_average": 1.6595e-06,
+    "neurx_active_requests": 1.0,
+    "neurx_queued_requests": 2.0,
+    "neurx_prompt_tokens_total": 26.0,
+    "neurx_generated_tokens_total": 1.0,
+    "neurx_model_load_count": 1.0
+  },
+  "overflow": {
+    "status": 429,
+    "body": "{\"error\":{\"code\":\"queue_full\",\"message\":\"request queue is full\",\"param\":null,\"type\":\"queue_full\"}}",
+    "latency_s": 0.0009943219993147068
+  },
+  "queued": [
+    {
+      "status": 408,
+      "body": "{\"error\":{\"code\":\"queue_timeout\",\"message\":\"request queue timeout\",\"param\":null,\"type\":\"queue_timeout\"}}",
+      "latency_s": 2.0008343570007128
+    },
+    {
+      "status": 408,
+      "body": "{\"error\":{\"code\":\"queue_timeout\",\"message\":\"request queue timeout\",\"param\":null,\"type\":\"queue_timeout\"}}",
+      "latency_s": 2.0146741150001617
+    }
+  ],
+  "active": {
+    "status": 200,
+    "body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"5\",\"role\":\"assistant\"}}],\"created\":1797477025,\"id\":\"chatcmpl-neurx-2\",\"model\":\"Qwen3.6-35B-A3B\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":1,\"prompt_tokens\":26,\"total_tokens\":27}}",
+    "latency_s": 7.599499305000791
+  },
+  "after": {
+    "neurx_requests_total": 5.0,
+    "neurx_requests_failed_total": 3.0,
+    "neurx_cancelled_requests_total": 0.0,
+    "neurx_queue_wait_seconds_count": 5.0,
+    "neurx_queue_wait_seconds_sum": 4.00026,
+    "neurx_queue_wait_seconds_max": 2.00015,
+    "neurx_queue_wait_seconds_average": 0.800053,
+    "neurx_active_requests": 0.0,
+    "neurx_queued_requests": 0.0,
+    "neurx_prompt_tokens_total": 52.0,
+    "neurx_generated_tokens_total": 2.0,
+    "neurx_model_load_count": 1.0
+  },
+  "checks": {
+    "overflow_429": true,
+    "queued_408": true,
+    "active_200": true,
+    "queue_drained": true
+  }
+}

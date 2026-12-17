@@ -1,0 +1,24 @@
+{
+  "command": [
+    "compute-sanitizer",
+    "--tool",
+    "memcheck",
+    "--target-processes",
+    "all",
+    "--injection-path",
+    "/usr/lib/nvidia-cuda-toolkit/compute-sanitizer",
+    "--error-exitcode",
+    "99",
+    "--log-file",
+    "/app/shuwen/neurx/reports/v1_acceptance_20261217_concurrency/compute_sanitizer.log",
+    "/app/shuwen/neurx/artifact/build/serving_native/neurx_serve",
+    "--model",
+    "/app/shuwen/model/Qwen3.6-35B-A3B",
+    "--port",
+    "56449"
+  ],
+  "status": "BLOCKED",
+  "reason": "sanitizer exited before server readiness",
+  "exit_code": 255,
+  "sanitizer_log": "========= COMPUTE-SANITIZER\n========= Error: Target application terminated before first instrumented API call\n========= Error: couldn't find exit code.\n"
+}

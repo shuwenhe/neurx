@@ -1,0 +1,66 @@
+--- src/serving/native/openai_gateway.cpp	2026-12-16 17:45:28.747867733 +0800
++++ reports/v1_acceptance_20261220_phase4_4/diagnostic_gateway.cpp	2026-12-17 14:55:50.933862798 +0800
+@@ -1,3 +1,5 @@
++#include "ledger.h"
++static phase43::Ledger phase44_ledger;
+ #include "serving_socket.h"
+ #include "request_scheduler.h"
+ #include "../../../backend/platform/cuda/qwen35_model_session.h"
+@@ -216,6 +218,7 @@
+ }
+ 
+ struct RequestContext {
++  phase43::Id ledger_id = 0;
+   std::string id;
+   std::string owner;
+   std::atomic<bool> cancel_requested{false};
+@@ -257,6 +260,9 @@
+   Metrics metrics;
+   std::mutex model_mutex;
+   std::mutex requests_mutex;
++  std::map<std::string, uint64_t> diagnostic_owners;
++  uint64_t diagnostic_next_owner = 1;
++  std::string diagnostic_owner(const std::string& owner) { auto it=diagnostic_owners.find(owner); if(it==diagnostic_owners.end()) it=diagnostic_owners.emplace(owner,diagnostic_next_owner++).first; return std::to_string(it->second); }
+   std::map<std::pair<std::string, std::string>, std::shared_ptr<RequestContext>> requests;
+   std::unique_ptr<bpe_tokenizer> tokenizer;
+   std::unique_ptr<Qwen35ModelSession> model;
+@@ -267,9 +273,11 @@
+   explicit Runtime(Config c) : config(std::move(c)), scheduler(config.queue_capacity) {}
+ 
+   bool register_request(const std::shared_ptr<RequestContext>& request) {
+-    if (request->id.empty()) return true;
+     std::lock_guard<std::mutex> lock(requests_mutex);
+-    return requests.emplace(std::make_pair(request->owner, request->id), request).second;
++    if (request->id.empty()) { request->ledger_id=phase44_ledger.request(diagnostic_owner(request->owner), ""); return true; }
++    bool inserted=requests.emplace(std::make_pair(request->owner, request->id), request).second;
++    if (inserted) request->ledger_id=phase44_ledger.request(diagnostic_owner(request->owner), "registered");
++    return inserted;
+   }
+   void unregister_request(const std::shared_ptr<RequestContext>& request) {
+     std::lock_guard<std::mutex> lock(requests_mutex);
+@@ -278,6 +286,7 @@
+       auto it = requests.find(std::make_pair(request->owner, request->id));
+       if (it != requests.end() && it->second == request) requests.erase(it);
+     }
++    if (request->ledger_id) { phase44_ledger.unreg(request->ledger_id); phase44_ledger.cleanup(request->ledger_id); }
+   }
+   bool cancel_request(const std::string& owner, const std::string& id) {
+     std::lock_guard<std::mutex> lock(requests_mutex);
+@@ -293,6 +302,7 @@
+     std::lock_guard<std::mutex> lock(requests_mutex);
+     if (request->cancel_requested) return false;
+     request->terminal = true;
++    if (request->ledger_id) phase44_ledger.terminal(request->ledger_id);
+     return true;
+   }
+ 
+@@ -628,7 +638,8 @@
+       neurx_net_close(fd);
+       return;
+     }
+-    struct Release { RequestScheduler& scheduler; ~Release() { scheduler.release(); } } release{runtime.scheduler};
++    if (context->ledger_id) phase44_ledger.acquire(context->ledger_id);
++    struct Release { RequestScheduler& scheduler; phase43::Id id; ~Release() { scheduler.release(); if(id) phase44_ledger.worker_release(id); } } release{runtime.scheduler,context->ledger_id};
+     const auto queue_start = std::chrono::steady_clock::now();
+     request_log("request=", request_number, " queue_enter_ms=",
+                 std::chrono::duration_cast<std::chrono::milliseconds>(queue_enter.time_since_epoch()).count(),

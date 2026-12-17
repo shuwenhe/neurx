@@ -1,0 +1,11 @@
+{
+  "command": [
+    "/tmp/neurx-phase45-tsan"
+  ],
+  "build_flags": "-fsanitize=thread -fno-pie -no-pie",
+  "exit_code": 66,
+  "stdout": "",
+  "stderr": "FATAL: ThreadSanitizer: unexpected memory mapping 0x74d0f58ae000-0x74d0f5d00000\n",
+  "duration_s": 0.008484443998895586,
+  "status": "BLOCKED"
+}

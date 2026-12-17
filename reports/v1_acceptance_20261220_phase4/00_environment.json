@@ -1,0 +1,45 @@
+{
+  "timestamp_utc": "2026-12-17T05:14:41.644524+00:00",
+  "head": {
+    "command": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit_code": 0,
+    "stdout": "e80a74b8e613ffd27442d798f051958409e3ec16\n",
+    "stderr": ""
+  },
+  "status": {
+    "command": [
+      "git",
+      "status",
+      "--short"
+    ],
+    "exit_code": 0,
+    "stdout": " M tests/inference_server/task3_1/run_phase2_phase3_model_load.py\n?? reports/v1_acceptance_20261216_task3_2/05_fixed_100_requests.json\n?? reports/v1_acceptance_20261216_task3_2/FINAL_ROOT_CAUSE_ANALYSIS.md\n?? reports/v1_acceptance_20261217_concurrency/\n?? reports/v1_acceptance_20261218_runtime_safety/\n?? reports/v1_acceptance_20261219_phase3/\n?? reports/v1_acceptance_20261220_phase4/\n",
+    "stderr": ""
+  },
+  "production_gateway_diff": {
+    "command": [
+      "git",
+      "diff",
+      "--",
+      "src/serving/native/openai_gateway.cpp"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "gpu": {
+    "command": [
+      "nvidia-smi",
+      "--query-gpu=name,driver_version,memory.total,memory.free",
+      "--format=csv"
+    ],
+    "exit_code": 0,
+    "stdout": "name, driver_version, memory.total [MiB], memory.free [MiB]\nNVIDIA GeForce RTX 4060 Ti, 580.196.07, 16380 MiB, 2779 MiB\n",
+    "stderr": ""
+  },
+  "binary_sha256": "df4261ff2bfc32defa784a254892e25d06b14d473820769932002b4f0ef03e53"
+}

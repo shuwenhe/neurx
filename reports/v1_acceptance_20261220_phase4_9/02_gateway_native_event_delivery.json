@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "scope": "actual diagnostic Runtime registry operation events through native socket and stop-and-wait bridge; no HTTP, scheduler events, reconnect or complete loss accounting",
+  "command": [
+    "/tmp/neurx-phase47-host/neurx_serve"
+  ],
+  "native_received": 415,
+  "controller_persisted": 415,
+  "max_bridge_native_frame_bytes": 128,
+  "transport": {
+    "generated": 415,
+    "sent": 415,
+    "acked": 415,
+    "pending": 0,
+    "eos_ack": true,
+    "max_in_flight": 1
+  },
+  "controller_errors": [],
+  "gateway_exit_code": 0,
+  "gateway_stdout": "PASS 100 real Runtime registry completions; detected duplicate terminal, duplicate unregister, missing unregister\n",
+  "gateway_stderr": "",
+  "duration_s": 0.8266655830011587
+}

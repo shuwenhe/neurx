@@ -1,0 +1,29 @@
+{
+  "status": "PENDING",
+  "native_scheduler_executed": {
+    "command": [
+      "/tmp/neurx-phase45-negative"
+    ],
+    "exit_code": 0,
+    "stdout": "release_before_acquire DETECTED invalid_release checker_disabled_misses=1\nduplicate_release DETECTED invalid_release checker_disabled_misses=1\nwrong_owner DETECTED wrong_owner_release checker_disabled_misses=1\nmissing_release DETECTED counts checker_disabled_misses=1\nvalid_control PASS\n",
+    "stderr": "",
+    "duration_s": 0.004,
+    "timestamp_utc": "2026-12-17T07:03:41.593284+00:00"
+  },
+  "covered": [
+    "duplicate worker release",
+    "missing worker release",
+    "release before acquisition",
+    "wrong owner release"
+  ],
+  "checker_disabled_control": "covered for those four",
+  "not_covered": [
+    "duplicate terminal",
+    "duplicate registry unregistration",
+    "missing registry unregistration",
+    "duplicate worker acquisition",
+    "duplicate CUDA release",
+    "missing CUDA release",
+    "unknown CUDA resource release"
+  ]
+}

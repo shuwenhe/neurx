@@ -1,0 +1,1562 @@
+[
+  {
+    "utc": "2026-12-17T01:43:42.357529+00:00",
+    "monotonic": 3573.309640399,
+    "gpu": "13193, 79",
+    "rss_kib": "291996",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 7\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 7\nneurx_queue_wait_seconds_sum 8.69509\nneurx_queue_wait_seconds_max 8.69507\nneurx_queue_wait_seconds_average 1.24216\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 134\nneurx_generated_tokens_total 14\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T01:43:57.427417+00:00",
+    "monotonic": 3588.379546573,
+    "gpu": "13168, 42",
+    "rss_kib": "293060",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 7\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 7\nneurx_queue_wait_seconds_sum 8.69509\nneurx_queue_wait_seconds_max 8.69507\nneurx_queue_wait_seconds_average 1.24216\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 134\nneurx_generated_tokens_total 14\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T01:44:12.495334+00:00",
+    "monotonic": 3603.447446479,
+    "gpu": "13323, 46",
+    "rss_kib": "293060",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 9\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 8\nneurx_queue_wait_seconds_sum 8.69509\nneurx_queue_wait_seconds_max 8.69507\nneurx_queue_wait_seconds_average 1.08689\nneurx_active_requests 1\nneurx_queued_requests 1\nneurx_prompt_tokens_total 164\nneurx_generated_tokens_total 24\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T01:44:27.549513+00:00",
+    "monotonic": 3618.501617666,
+    "gpu": "13277, 57",
+    "rss_kib": "293116",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 9\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 9\nneurx_queue_wait_seconds_sum 29.9929\nneurx_queue_wait_seconds_max 21.2978\nneurx_queue_wait_seconds_average 3.33254\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 194\nneurx_generated_tokens_total 34\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T01:44:42.611070+00:00",
+    "monotonic": 3633.563181845,
+    "gpu": "13299, 35",
+    "rss_kib": "293116",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 9\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 9\nneurx_queue_wait_seconds_sum 29.9929\nneurx_queue_wait_seconds_max 21.2978\nneurx_queue_wait_seconds_average 3.33254\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 194\nneurx_generated_tokens_total 34\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T01:44:57.668425+00:00",
+    "monotonic": 3648.620531297,
+    "gpu": "13167, 57",
+    "rss_kib": "293172",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 13\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 10\nneurx_queue_wait_seconds_sum 29.9929\nneurx_queue_wait_seconds_max 21.2978\nneurx_queue_wait_seconds_average 2.99929\nneurx_active_requests 1\nneurx_queued_requests 3\nneurx_prompt_tokens_total 224\nneurx_generated_tokens_total 44\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T01:45:12.715970+00:00",
+    "monotonic": 3663.668066185,
+    "gpu": "13204, 60",
+    "rss_kib": "293236",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 13\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 11\nneurx_queue_wait_seconds_sum 50.8198\nneurx_queue_wait_seconds_max 21.2978\nneurx_queue_wait_seconds_average 4.61998\nneurx_active_requests 1\nneurx_queued_requests 2\nneurx_prompt_tokens_total 254\nneurx_generated_tokens_total 54\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T01:45:27.781089+00:00",
+    "monotonic": 3678.733198582,
+    "gpu": "13177, 68",
+    "rss_kib": "301156",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 13\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 12\nneurx_queue_wait_seconds_sum 92.3531\nneurx_queue_wait_seconds_max 41.5334\nneurx_queue_wait_seconds_average 7.6961\nneurx_active_requests 1\nneurx_queued_requests 1\nneurx_prompt_tokens_total 284\nneurx_generated_tokens_total 64\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T01:45:42.835076+00:00",
+    "monotonic": 3693.787184989,
+    "gpu": "13129, 54",
+    "rss_kib": "302136",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 13\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 12\nneurx_queue_wait_seconds_sum 92.3531\nneurx_queue_wait_seconds_max 41.5334\nneurx_queue_wait_seconds_average 7.6961\nneurx_active_requests 1\nneurx_queued_requests 1\nneurx_prompt_tokens_total 284\nneurx_generated_tokens_total 64\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T01:45:57.888008+00:00",
+    "monotonic": 3708.840108525,
+    "gpu": "13061, 53",
+    "rss_kib": "310116",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 13\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 13\nneurx_queue_wait_seconds_sum 154.848\nneurx_queue_wait_seconds_max 62.4945\nneurx_queue_wait_seconds_average 11.9114\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 314\nneurx_generated_tokens_total 74\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T01:46:12.922519+00:00",
+    "monotonic": 3723.874619896,
+    "gpu": "12960, 66",
+    "rss_kib": "311216",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 21\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 14\nneurx_queue_wait_seconds_sum 154.848\nneurx_queue_wait_seconds_max 62.4945\nneurx_queue_wait_seconds_average 11.0605\nneurx_active_requests 1\nneurx_queued_requests 7\nneurx_prompt_tokens_total 344\nneurx_generated_tokens_total 84\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T01:46:27.981555+00:00",
+    "monotonic": 3738.933662633,
+    "gpu": "12948, 40",
+    "rss_kib": "311272",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 21\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 14\nneurx_queue_wait_seconds_sum 154.848\nneurx_queue_wait_seconds_max 62.4945\nneurx_queue_wait_seconds_average 11.0605\nneurx_active_requests 1\nneurx_queued_requests 7\nneurx_prompt_tokens_total 344\nneurx_generated_tokens_total 84\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T01:46:43.027535+00:00",
+    "monotonic": 3753.979640767,
+    "gpu": "12922, 47",
+    "rss_kib": "311272",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 21\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 15\nneurx_queue_wait_seconds_sum 176.021\nneurx_queue_wait_seconds_max 62.4945\nneurx_queue_wait_seconds_average 11.7347\nneurx_active_requests 1\nneurx_queued_requests 6\nneurx_prompt_tokens_total 374\nneurx_generated_tokens_total 94\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T01:46:58.092645+00:00",
+    "monotonic": 3769.044756835,
+    "gpu": "12962, 37",
+    "rss_kib": "311280",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 21\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 16\nneurx_queue_wait_seconds_sum 218.402\nneurx_queue_wait_seconds_max 62.4945\nneurx_queue_wait_seconds_average 13.6501\nneurx_active_requests 1\nneurx_queued_requests 5\nneurx_prompt_tokens_total 404\nneurx_generated_tokens_total 104\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T01:47:13.163604+00:00",
+    "monotonic": 3784.115715976,
+    "gpu": "12961, 50",
+    "rss_kib": "311280",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 21\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 17\nneurx_queue_wait_seconds_sum 281.959\nneurx_queue_wait_seconds_max 63.5571\nneurx_queue_wait_seconds_average 16.5858\nneurx_active_requests 1\nneurx_queued_requests 4\nneurx_prompt_tokens_total 434\nneurx_generated_tokens_total 114\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T01:47:28.225178+00:00",
+    "monotonic": 3799.177290235,
+    "gpu": "12946, 47",
+    "rss_kib": "311280",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 21\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 17\nneurx_queue_wait_seconds_sum 281.959\nneurx_queue_wait_seconds_max 63.5571\nneurx_queue_wait_seconds_average 16.5858\nneurx_active_requests 1\nneurx_queued_requests 4\nneurx_prompt_tokens_total 434\nneurx_generated_tokens_total 114\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T01:47:43.281610+00:00",
+    "monotonic": 3814.233718392,
+    "gpu": "12935, 56",
+    "rss_kib": "319216",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 21\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 18\nneurx_queue_wait_seconds_sum 366.42\nneurx_queue_wait_seconds_max 84.4611\nneurx_queue_wait_seconds_average 20.3567\nneurx_active_requests 1\nneurx_queued_requests 3\nneurx_prompt_tokens_total 464\nneurx_generated_tokens_total 124\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T01:47:58.337450+00:00",
+    "monotonic": 3829.289558765,
+    "gpu": "12935, 56",
+    "rss_kib": "328068",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 21\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 19\nneurx_queue_wait_seconds_sum 471.675\nneurx_queue_wait_seconds_max 105.255\nneurx_queue_wait_seconds_average 24.825\nneurx_active_requests 1\nneurx_queued_requests 2\nneurx_prompt_tokens_total 494\nneurx_generated_tokens_total 134\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T01:48:13.397866+00:00",
+    "monotonic": 3844.349977714,
+    "gpu": "12929, 51",
+    "rss_kib": "328992",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 21\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 19\nneurx_queue_wait_seconds_sum 471.675\nneurx_queue_wait_seconds_max 105.255\nneurx_queue_wait_seconds_average 24.825\nneurx_active_requests 1\nneurx_queued_requests 2\nneurx_prompt_tokens_total 494\nneurx_generated_tokens_total 134\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T01:48:28.460221+00:00",
+    "monotonic": 3859.412328056,
+    "gpu": "13278, 51",
+    "rss_kib": "336912",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 21\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 20\nneurx_queue_wait_seconds_sum 598.145\nneurx_queue_wait_seconds_max 126.47\nneurx_queue_wait_seconds_average 29.9072\nneurx_active_requests 1\nneurx_queued_requests 1\nneurx_prompt_tokens_total 524\nneurx_generated_tokens_total 144\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T01:48:43.516664+00:00",
+    "monotonic": 3874.468775133,
+    "gpu": "13047, 27",
+    "rss_kib": "345764",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 21\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 21\nneurx_queue_wait_seconds_sum 745.724\nneurx_queue_wait_seconds_max 147.579\nneurx_queue_wait_seconds_average 35.5107\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 554\nneurx_generated_tokens_total 154\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T01:48:58.574749+00:00",
+    "monotonic": 3889.526857929,
+    "gpu": "13062, 67",
+    "rss_kib": "346932",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 31\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 22\nneurx_queue_wait_seconds_sum 745.724\nneurx_queue_wait_seconds_max 147.579\nneurx_queue_wait_seconds_average 33.8965\nneurx_active_requests 1\nneurx_queued_requests 9\nneurx_prompt_tokens_total 584\nneurx_generated_tokens_total 164\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T01:49:13.632464+00:00",
+    "monotonic": 3904.584570284,
+    "gpu": "13308, 45",
+    "rss_kib": "346988",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 31\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 22\nneurx_queue_wait_seconds_sum 745.724\nneurx_queue_wait_seconds_max 147.579\nneurx_queue_wait_seconds_average 33.8965\nneurx_active_requests 1\nneurx_queued_requests 9\nneurx_prompt_tokens_total 584\nneurx_generated_tokens_total 164\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T01:49:28.664762+00:00",
+    "monotonic": 3919.616853316,
+    "gpu": "13080, 50",
+    "rss_kib": "346988",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 31\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 23\nneurx_queue_wait_seconds_sum 766.53\nneurx_queue_wait_seconds_max 147.579\nneurx_queue_wait_seconds_average 33.3274\nneurx_active_requests 1\nneurx_queued_requests 8\nneurx_prompt_tokens_total 614\nneurx_generated_tokens_total 174\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T01:49:43.719620+00:00",
+    "monotonic": 3934.671727483,
+    "gpu": "13123, 41",
+    "rss_kib": "346988",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 31\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 24\nneurx_queue_wait_seconds_sum 808.419\nneurx_queue_wait_seconds_max 147.579\nneurx_queue_wait_seconds_average 33.6841\nneurx_active_requests 1\nneurx_queued_requests 7\nneurx_prompt_tokens_total 644\nneurx_generated_tokens_total 184\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T01:49:58.777286+00:00",
+    "monotonic": 3949.729401106,
+    "gpu": "13382, 53",
+    "rss_kib": "346988",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 31\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 24\nneurx_queue_wait_seconds_sum 808.419\nneurx_queue_wait_seconds_max 147.579\nneurx_queue_wait_seconds_average 33.6841\nneurx_active_requests 1\nneurx_queued_requests 7\nneurx_prompt_tokens_total 644\nneurx_generated_tokens_total 184\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T01:50:13.834192+00:00",
+    "monotonic": 3964.786301344,
+    "gpu": "13217, 52",
+    "rss_kib": "346988",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 31\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 25\nneurx_queue_wait_seconds_sum 871.392\nneurx_queue_wait_seconds_max 147.579\nneurx_queue_wait_seconds_average 34.8557\nneurx_active_requests 1\nneurx_queued_requests 6\nneurx_prompt_tokens_total 674\nneurx_generated_tokens_total 194\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T01:50:28.885616+00:00",
+    "monotonic": 3979.837718787,
+    "gpu": "13160, 57",
+    "rss_kib": "346948",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 31\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 26\nneurx_queue_wait_seconds_sum 954.954\nneurx_queue_wait_seconds_max 147.579\nneurx_queue_wait_seconds_average 36.729\nneurx_active_requests 1\nneurx_queued_requests 5\nneurx_prompt_tokens_total 704\nneurx_generated_tokens_total 204\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T01:50:43.918714+00:00",
+    "monotonic": 3994.870807761,
+    "gpu": "13145, 46",
+    "rss_kib": "346900",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 31\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 27\nneurx_queue_wait_seconds_sum 1059.27\nneurx_queue_wait_seconds_max 147.579\nneurx_queue_wait_seconds_average 39.2321\nneurx_active_requests 1\nneurx_queued_requests 4\nneurx_prompt_tokens_total 734\nneurx_generated_tokens_total 214\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T01:50:58.979576+00:00",
+    "monotonic": 4009.931684398,
+    "gpu": "13091, 32",
+    "rss_kib": "346900",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 31\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 27\nneurx_queue_wait_seconds_sum 1059.27\nneurx_queue_wait_seconds_max 147.579\nneurx_queue_wait_seconds_average 39.2321\nneurx_active_requests 1\nneurx_queued_requests 4\nneurx_prompt_tokens_total 734\nneurx_generated_tokens_total 214\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T01:51:14.006226+00:00",
+    "monotonic": 4024.958318805,
+    "gpu": "12979, 53",
+    "rss_kib": "346852",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 31\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 28\nneurx_queue_wait_seconds_sum 1184.36\nneurx_queue_wait_seconds_max 147.579\nneurx_queue_wait_seconds_average 42.2984\nneurx_active_requests 1\nneurx_queued_requests 3\nneurx_prompt_tokens_total 764\nneurx_generated_tokens_total 224\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T01:51:29.052119+00:00",
+    "monotonic": 4040.004223073,
+    "gpu": "13123, 55",
+    "rss_kib": "346804",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 31\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 29\nneurx_queue_wait_seconds_sum 1330.08\nneurx_queue_wait_seconds_max 147.579\nneurx_queue_wait_seconds_average 45.8649\nneurx_active_requests 1\nneurx_queued_requests 2\nneurx_prompt_tokens_total 794\nneurx_generated_tokens_total 234\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T01:51:44.120796+00:00",
+    "monotonic": 4055.072906515,
+    "gpu": "13145, 40",
+    "rss_kib": "346804",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 31\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 29\nneurx_queue_wait_seconds_sum 1330.08\nneurx_queue_wait_seconds_max 147.579\nneurx_queue_wait_seconds_average 45.8649\nneurx_active_requests 1\nneurx_queued_requests 2\nneurx_prompt_tokens_total 794\nneurx_generated_tokens_total 234\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T01:51:59.152681+00:00",
+    "monotonic": 4070.104773647,
+    "gpu": "13130, 65",
+    "rss_kib": "354732",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 31\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 30\nneurx_queue_wait_seconds_sum 1496.96\nneurx_queue_wait_seconds_max 166.876\nneurx_queue_wait_seconds_average 49.8986\nneurx_active_requests 1\nneurx_queued_requests 1\nneurx_prompt_tokens_total 824\nneurx_generated_tokens_total 244\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T01:52:14.215334+00:00",
+    "monotonic": 4085.167445358,
+    "gpu": "13125, 39",
+    "rss_kib": "363580",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 31\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 31\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 54.3511\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 854\nneurx_generated_tokens_total 254\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T01:52:29.274823+00:00",
+    "monotonic": 4100.226930096,
+    "gpu": "13281, 37",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 32\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 32\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 52.6526\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 884\nneurx_generated_tokens_total 264\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T01:52:44.348179+00:00",
+    "monotonic": 4115.300294707,
+    "gpu": "13265, 59",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 32\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 32\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 52.6526\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 884\nneurx_generated_tokens_total 264\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T01:52:59.416318+00:00",
+    "monotonic": 4130.36842938,
+    "gpu": "13039, 49",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 33\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 33\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 51.0571\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 914\nneurx_generated_tokens_total 274\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T01:53:14.478109+00:00",
+    "monotonic": 4145.430245455,
+    "gpu": "13121, 91",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 34\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 34\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 49.5554\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 944\nneurx_generated_tokens_total 284\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T01:53:29.504449+00:00",
+    "monotonic": 4160.456541145,
+    "gpu": "13095, 32",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 35\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 35\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 48.1396\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 974\nneurx_generated_tokens_total 294\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T01:53:44.567328+00:00",
+    "monotonic": 4175.519437887,
+    "gpu": "13212, 29",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 35\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 35\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 48.1396\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 974\nneurx_generated_tokens_total 294\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T01:53:59.619740+00:00",
+    "monotonic": 4190.571851939,
+    "gpu": "13097, 54",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 36\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 36\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 46.8024\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 1004\nneurx_generated_tokens_total 304\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T01:54:14.674303+00:00",
+    "monotonic": 4205.626407081,
+    "gpu": "13093, 46",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 37\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 37\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 45.5374\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 1034\nneurx_generated_tokens_total 314\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T01:54:29.729530+00:00",
+    "monotonic": 4220.681644242,
+    "gpu": "13073, 26",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 37\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 37\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 45.5374\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 1034\nneurx_generated_tokens_total 314\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T01:54:44.791536+00:00",
+    "monotonic": 4235.74364622,
+    "gpu": "13026, 46",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 38\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 38\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 44.3391\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 1064\nneurx_generated_tokens_total 324\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T01:54:59.848508+00:00",
+    "monotonic": 4250.800615088,
+    "gpu": "13034, 73",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 39\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 39\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 43.2022\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 1094\nneurx_generated_tokens_total 334\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T01:55:14.913174+00:00",
+    "monotonic": 4265.865282222,
+    "gpu": "12910, 51",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 40\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 40\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 42.1221\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 1124\nneurx_generated_tokens_total 344\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T01:55:29.975091+00:00",
+    "monotonic": 4280.927200899,
+    "gpu": "13090, 45",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 40\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 40\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 42.1221\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 1124\nneurx_generated_tokens_total 344\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T01:55:45.018425+00:00",
+    "monotonic": 4295.970525904,
+    "gpu": "12957, 54",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 41\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 41\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 41.0947\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 1154\nneurx_generated_tokens_total 354\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T01:56:00.077417+00:00",
+    "monotonic": 4311.029525976,
+    "gpu": "13259, 66",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 42\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 42\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 40.1163\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 1184\nneurx_generated_tokens_total 364\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T01:56:15.110160+00:00",
+    "monotonic": 4326.062256136,
+    "gpu": "12967, 42",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 42\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 42\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 40.1163\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 1184\nneurx_generated_tokens_total 364\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T01:56:30.178781+00:00",
+    "monotonic": 4341.13088981,
+    "gpu": "12963, 59",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 43\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 43\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 39.1834\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 1214\nneurx_generated_tokens_total 374\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T01:56:45.240381+00:00",
+    "monotonic": 4356.192488861,
+    "gpu": "13078, 41",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 44\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 44\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 38.2928\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 1244\nneurx_generated_tokens_total 384\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T01:57:00.302977+00:00",
+    "monotonic": 4371.255088766,
+    "gpu": "13019, 41",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 45\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 45\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 37.4419\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 1274\nneurx_generated_tokens_total 394\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T01:57:15.366411+00:00",
+    "monotonic": 4386.318523016,
+    "gpu": "13085, 35",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 45\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 45\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 37.4419\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 1274\nneurx_generated_tokens_total 394\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T01:57:30.423660+00:00",
+    "monotonic": 4401.37576367,
+    "gpu": "13050, 77",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 46\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 46\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 36.6279\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 1304\nneurx_generated_tokens_total 404\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T01:57:45.481395+00:00",
+    "monotonic": 4416.4335074,
+    "gpu": "13033, 59",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 47\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 47\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 35.8486\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 1334\nneurx_generated_tokens_total 414\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T01:58:00.539300+00:00",
+    "monotonic": 4431.491412859,
+    "gpu": "13219, 47",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 47\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 47\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 35.8486\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 1334\nneurx_generated_tokens_total 414\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T01:58:15.594937+00:00",
+    "monotonic": 4446.547061949,
+    "gpu": "13129, 66",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 48\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 48\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 35.1018\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 1364\nneurx_generated_tokens_total 424\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T01:58:30.654685+00:00",
+    "monotonic": 4461.606795213,
+    "gpu": "13141, 64",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 49\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 49\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 34.3854\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 1394\nneurx_generated_tokens_total 434\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T01:58:45.717624+00:00",
+    "monotonic": 4476.669731909,
+    "gpu": "13099, 60",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 50\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 50\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 33.6977\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 1424\nneurx_generated_tokens_total 444\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T01:59:00.775455+00:00",
+    "monotonic": 4491.727563834,
+    "gpu": "13102, 33",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 50\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 50\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 33.6977\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 1424\nneurx_generated_tokens_total 444\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T01:59:15.833290+00:00",
+    "monotonic": 4506.785398525,
+    "gpu": "13156, 59",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 51\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 51\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 33.037\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 1454\nneurx_generated_tokens_total 454\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T01:59:30.897122+00:00",
+    "monotonic": 4521.849231762,
+    "gpu": "13017, 54",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 52\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 52\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 32.4016\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 1484\nneurx_generated_tokens_total 464\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T01:59:45.963005+00:00",
+    "monotonic": 4536.915115035,
+    "gpu": "13249, 39",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 52\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 52\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 32.4016\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 1484\nneurx_generated_tokens_total 464\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:00:01.030702+00:00",
+    "monotonic": 4551.982810365,
+    "gpu": "13149, 68",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 53\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 53\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 31.7903\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 1514\nneurx_generated_tokens_total 474\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:00:16.089735+00:00",
+    "monotonic": 4567.041850059,
+    "gpu": "13133, 55",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 54\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 54\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 31.2016\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 1544\nneurx_generated_tokens_total 484\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:00:31.154049+00:00",
+    "monotonic": 4582.106158205,
+    "gpu": "13176, 52",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 55\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 55\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 30.6343\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 1574\nneurx_generated_tokens_total 494\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:00:46.222913+00:00",
+    "monotonic": 4597.175044773,
+    "gpu": "13154, 59",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 55\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 55\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 30.6343\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 1574\nneurx_generated_tokens_total 494\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:01:01.264557+00:00",
+    "monotonic": 4612.216658703,
+    "gpu": "13355, 79",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 56\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 56\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 30.0872\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 1604\nneurx_generated_tokens_total 504\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:01:16.317291+00:00",
+    "monotonic": 4627.269419593,
+    "gpu": "13189, 51",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 57\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 57\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 29.5594\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 1634\nneurx_generated_tokens_total 514\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:01:31.384583+00:00",
+    "monotonic": 4642.336700985,
+    "gpu": "13189, 52",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 57\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 57\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 29.5594\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 1634\nneurx_generated_tokens_total 514\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:01:46.449431+00:00",
+    "monotonic": 4657.40154162,
+    "gpu": "13116, 41",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 58\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 58\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 29.0497\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 1664\nneurx_generated_tokens_total 524\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:02:01.507502+00:00",
+    "monotonic": 4672.459613673,
+    "gpu": "13049, 69",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 59\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 59\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 28.5574\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 1694\nneurx_generated_tokens_total 534\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:02:16.550745+00:00",
+    "monotonic": 4687.502851354,
+    "gpu": "12999, 31",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 60\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 60\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 28.0814\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 1724\nneurx_generated_tokens_total 544\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:02:31.601378+00:00",
+    "monotonic": 4702.55348319,
+    "gpu": "12996, 46",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 60\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 60\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 28.0814\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 1724\nneurx_generated_tokens_total 544\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:02:46.657455+00:00",
+    "monotonic": 4717.609561971,
+    "gpu": "12990, 52",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 61\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 61\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 27.6211\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 1754\nneurx_generated_tokens_total 554\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:03:01.701416+00:00",
+    "monotonic": 4732.65352215,
+    "gpu": "12903, 61",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 62\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 62\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 27.1756\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 1784\nneurx_generated_tokens_total 564\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:03:16.728333+00:00",
+    "monotonic": 4747.680426382,
+    "gpu": "13268, 58",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 62\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 62\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 27.1756\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 1784\nneurx_generated_tokens_total 564\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:03:31.759823+00:00",
+    "monotonic": 4762.71191446,
+    "gpu": "13024, 47",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 63\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 63\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 26.7442\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 1814\nneurx_generated_tokens_total 574\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:03:46.811996+00:00",
+    "monotonic": 4777.764094458,
+    "gpu": "12984, 63",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 64\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 64\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 26.3263\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 1844\nneurx_generated_tokens_total 584\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:04:01.866326+00:00",
+    "monotonic": 4792.818431607,
+    "gpu": "12969, 49",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 65\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 65\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 25.9213\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 1874\nneurx_generated_tokens_total 594\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:04:16.923001+00:00",
+    "monotonic": 4807.875122893,
+    "gpu": "12993, 51",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 65\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 65\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 25.9213\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 1874\nneurx_generated_tokens_total 594\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:04:31.961106+00:00",
+    "monotonic": 4822.913206882,
+    "gpu": "12974, 61",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 66\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 66\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 25.5286\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 1904\nneurx_generated_tokens_total 604\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:04:47.022504+00:00",
+    "monotonic": 4837.974613139,
+    "gpu": "12985, 45",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 67\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 67\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 25.1475\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 1934\nneurx_generated_tokens_total 614\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:05:02.088480+00:00",
+    "monotonic": 4853.040596721,
+    "gpu": "13055, 33",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 67\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 67\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 25.1475\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 1934\nneurx_generated_tokens_total 614\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:05:17.131191+00:00",
+    "monotonic": 4868.083288619,
+    "gpu": "13036, 61",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 68\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 68\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 24.7777\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 1964\nneurx_generated_tokens_total 624\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:05:32.190695+00:00",
+    "monotonic": 4883.142804537,
+    "gpu": "13027, 76",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 69\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 69\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 24.4186\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 1994\nneurx_generated_tokens_total 634\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:05:47.256609+00:00",
+    "monotonic": 4898.208719653,
+    "gpu": "13021, 41",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 69\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 69\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 24.4186\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 1994\nneurx_generated_tokens_total 634\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:06:02.318214+00:00",
+    "monotonic": 4913.270314387,
+    "gpu": "13205, 72",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 70\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 70\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 24.0698\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 2024\nneurx_generated_tokens_total 644\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:06:17.375271+00:00",
+    "monotonic": 4928.327378654,
+    "gpu": "12949, 70",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 71\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 71\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 23.7308\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 2054\nneurx_generated_tokens_total 654\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:06:32.438150+00:00",
+    "monotonic": 4943.390280016,
+    "gpu": "13215, 48",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 72\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 72\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 23.4012\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 2084\nneurx_generated_tokens_total 664\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:06:47.502181+00:00",
+    "monotonic": 4958.454291501,
+    "gpu": "13019, 26",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 72\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 72\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 23.4012\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 2084\nneurx_generated_tokens_total 664\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:07:02.557195+00:00",
+    "monotonic": 4973.509293293,
+    "gpu": "12964, 45",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 73\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 73\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 23.0806\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 2114\nneurx_generated_tokens_total 674\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:07:17.588111+00:00",
+    "monotonic": 4988.540207741,
+    "gpu": "13032, 58",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 74\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 74\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 22.7687\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 2144\nneurx_generated_tokens_total 684\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:07:32.625642+00:00",
+    "monotonic": 5003.577737687,
+    "gpu": "12955, 65",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 74\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 74\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 22.7687\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 2144\nneurx_generated_tokens_total 684\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:07:47.650774+00:00",
+    "monotonic": 5018.602865451,
+    "gpu": "12979, 37",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 75\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 75\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 22.4651\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 2174\nneurx_generated_tokens_total 694\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:08:02.709876+00:00",
+    "monotonic": 5033.66198597,
+    "gpu": "12962, 49",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 76\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 76\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 22.1695\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 2204\nneurx_generated_tokens_total 704\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:08:17.771705+00:00",
+    "monotonic": 5048.723814249,
+    "gpu": "13011, 49",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 77\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 77\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 21.8816\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 2234\nneurx_generated_tokens_total 714\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:08:32.833818+00:00",
+    "monotonic": 5063.785927129,
+    "gpu": "12981, 37",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 77\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 77\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 21.8816\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 2234\nneurx_generated_tokens_total 714\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:08:47.899839+00:00",
+    "monotonic": 5078.851948584,
+    "gpu": "12970, 65",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 78\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 78\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 21.6011\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 2264\nneurx_generated_tokens_total 724\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:09:02.961272+00:00",
+    "monotonic": 5093.913381521,
+    "gpu": "13154, 69",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 79\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 79\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 21.3277\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 2294\nneurx_generated_tokens_total 734\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:09:18.024917+00:00",
+    "monotonic": 5108.977050993,
+    "gpu": "12994, 52",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 79\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 79\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 21.3277\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 2294\nneurx_generated_tokens_total 734\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:09:33.081621+00:00",
+    "monotonic": 5124.033727249,
+    "gpu": "13049, 50",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 80\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 80\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 21.0611\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 2324\nneurx_generated_tokens_total 744\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:09:48.156026+00:00",
+    "monotonic": 5139.108140426,
+    "gpu": "12995, 73",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 81\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 81\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 20.801\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 2354\nneurx_generated_tokens_total 754\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:10:03.217593+00:00",
+    "monotonic": 5154.169711152,
+    "gpu": "13002, 53",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 82\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 82\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 20.5474\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 2384\nneurx_generated_tokens_total 764\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:10:18.281868+00:00",
+    "monotonic": 5169.233974802,
+    "gpu": "13100, 51",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 82\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 82\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 20.5474\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 2384\nneurx_generated_tokens_total 764\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:10:33.308313+00:00",
+    "monotonic": 5184.260419649,
+    "gpu": "13047, 54",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 83\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 83\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 20.2998\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 2414\nneurx_generated_tokens_total 774\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:10:48.361860+00:00",
+    "monotonic": 5199.313964258,
+    "gpu": "13051, 52",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 84\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 84\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 20.0582\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 2444\nneurx_generated_tokens_total 784\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:11:03.423523+00:00",
+    "monotonic": 5214.375634397,
+    "gpu": "13082, 29",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 84\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 84\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 20.0582\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 2444\nneurx_generated_tokens_total 784\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:11:18.487246+00:00",
+    "monotonic": 5229.439366028,
+    "gpu": "13001, 48",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 85\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 85\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 19.8222\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 2474\nneurx_generated_tokens_total 794\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:11:33.549575+00:00",
+    "monotonic": 5244.501691086,
+    "gpu": "13054, 61",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 86\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 86\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 19.5917\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 2504\nneurx_generated_tokens_total 804\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:11:48.610774+00:00",
+    "monotonic": 5259.562884104,
+    "gpu": "13041, 49",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 86\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 86\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 19.5917\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 2504\nneurx_generated_tokens_total 804\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:12:03.669555+00:00",
+    "monotonic": 5274.621663167,
+    "gpu": "13039, 71",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 87\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 87\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 19.3665\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 2534\nneurx_generated_tokens_total 814\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:12:18.725334+00:00",
+    "monotonic": 5289.677441622,
+    "gpu": "13022, 38",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 88\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 88\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 19.1464\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 2564\nneurx_generated_tokens_total 824\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:12:33.773280+00:00",
+    "monotonic": 5304.725375963,
+    "gpu": "13010, 59",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 89\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 89\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 18.9313\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 2594\nneurx_generated_tokens_total 834\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:12:48.831659+00:00",
+    "monotonic": 5319.783768285,
+    "gpu": "13121, 43",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 89\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 89\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 18.9313\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 2594\nneurx_generated_tokens_total 834\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:13:03.876709+00:00",
+    "monotonic": 5334.828803034,
+    "gpu": "12988, 88",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 90\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 90\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 18.7209\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 2624\nneurx_generated_tokens_total 844\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:13:18.933890+00:00",
+    "monotonic": 5349.88599738,
+    "gpu": "13002, 59",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 91\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 91\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 18.5152\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 2654\nneurx_generated_tokens_total 854\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:13:33.994605+00:00",
+    "monotonic": 5364.946714223,
+    "gpu": "12981, 43",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 91\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 91\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 18.5152\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 2654\nneurx_generated_tokens_total 854\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:13:49.056560+00:00",
+    "monotonic": 5380.00867167,
+    "gpu": "12981, 56",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 92\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 92\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 18.314\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 2684\nneurx_generated_tokens_total 864\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:14:04.114355+00:00",
+    "monotonic": 5395.066464755,
+    "gpu": "12981, 52",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 93\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 93\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 18.117\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 2714\nneurx_generated_tokens_total 874\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:14:19.173585+00:00",
+    "monotonic": 5410.125694227,
+    "gpu": "12982, 40",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 94\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 94\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 17.9243\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 2744\nneurx_generated_tokens_total 884\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:14:34.223735+00:00",
+    "monotonic": 5425.175834321,
+    "gpu": "12982, 33",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 94\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 94\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 17.9243\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 2744\nneurx_generated_tokens_total 884\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:14:49.279510+00:00",
+    "monotonic": 5440.231617747,
+    "gpu": "12982, 57",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 95\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 95\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 17.7356\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 2774\nneurx_generated_tokens_total 894\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:15:04.323360+00:00",
+    "monotonic": 5455.275460631,
+    "gpu": "12982, 63",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 96\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 96\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 17.5509\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 2804\nneurx_generated_tokens_total 904\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:15:19.385058+00:00",
+    "monotonic": 5470.337166287,
+    "gpu": "12841, 42",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 96\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 96\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 17.5509\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 2804\nneurx_generated_tokens_total 904\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:15:34.446368+00:00",
+    "monotonic": 5485.39847644,
+    "gpu": "12915, 59",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 97\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 97\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 17.3699\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 2834\nneurx_generated_tokens_total 914\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:15:49.506015+00:00",
+    "monotonic": 5500.458123131,
+    "gpu": "13186, 39",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 98\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 98\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 17.1927\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 2864\nneurx_generated_tokens_total 924\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:16:04.563001+00:00",
+    "monotonic": 5515.515106589,
+    "gpu": "13038, 35",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 99\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 99\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 17.019\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 2894\nneurx_generated_tokens_total 934\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:16:19.589669+00:00",
+    "monotonic": 5530.541761026,
+    "gpu": "13025, 60",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 99\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 99\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 17.019\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 2894\nneurx_generated_tokens_total 934\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:16:34.644488+00:00",
+    "monotonic": 5545.596603148,
+    "gpu": "12970, 51",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 100\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 100\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 16.8488\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 2924\nneurx_generated_tokens_total 944\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:16:49.699272+00:00",
+    "monotonic": 5560.651376984,
+    "gpu": "12930, 52",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 101\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 101\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 16.682\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 2954\nneurx_generated_tokens_total 954\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:17:04.755839+00:00",
+    "monotonic": 5575.707948792,
+    "gpu": "12930, 30",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 101\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 101\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 16.682\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 2954\nneurx_generated_tokens_total 954\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:17:19.813822+00:00",
+    "monotonic": 5590.765930659,
+    "gpu": "12929, 53",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 102\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 102\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 16.5185\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 2984\nneurx_generated_tokens_total 964\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:17:34.876141+00:00",
+    "monotonic": 5605.828244998,
+    "gpu": "12924, 68",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 103\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 103\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 16.3581\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 3014\nneurx_generated_tokens_total 974\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:17:49.938985+00:00",
+    "monotonic": 5620.891093596,
+    "gpu": "12924, 35",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 104\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 104\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 16.2008\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 3044\nneurx_generated_tokens_total 984\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:18:04.997440+00:00",
+    "monotonic": 5635.949551441,
+    "gpu": "12926, 49",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 104\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 104\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 16.2008\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 3044\nneurx_generated_tokens_total 984\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:18:20.033780+00:00",
+    "monotonic": 5650.98588356,
+    "gpu": "12924, 85",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 105\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 105\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 16.0465\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 3074\nneurx_generated_tokens_total 994\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:18:35.063840+00:00",
+    "monotonic": 5666.015933052,
+    "gpu": "12937, 65",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 106\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 106\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 15.8951\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 3104\nneurx_generated_tokens_total 1004\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:18:50.121590+00:00",
+    "monotonic": 5681.073697847,
+    "gpu": "12926, 39",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 106\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 106\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 15.8951\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 3104\nneurx_generated_tokens_total 1004\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:19:05.187901+00:00",
+    "monotonic": 5696.140034504,
+    "gpu": "12925, 53",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 107\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 107\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 15.7466\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 3134\nneurx_generated_tokens_total 1014\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:19:20.250202+00:00",
+    "monotonic": 5711.202318474,
+    "gpu": "12929, 52",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 108\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 108\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 15.6008\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 3164\nneurx_generated_tokens_total 1024\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:19:35.279798+00:00",
+    "monotonic": 5726.231909275,
+    "gpu": "13357, 41",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 109\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 109\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 15.4577\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 3194\nneurx_generated_tokens_total 1034\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:19:50.342675+00:00",
+    "monotonic": 5741.29478671,
+    "gpu": "13242, 79",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 109\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 109\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 15.4577\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 3194\nneurx_generated_tokens_total 1034\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:20:05.391487+00:00",
+    "monotonic": 5756.343593995,
+    "gpu": "13143, 46",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 110\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 110\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 15.3171\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 3224\nneurx_generated_tokens_total 1044\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:20:20.432348+00:00",
+    "monotonic": 5771.384442332,
+    "gpu": "13137, 56",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 111\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 111\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 15.1791\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 3254\nneurx_generated_tokens_total 1054\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:20:35.498228+00:00",
+    "monotonic": 5786.450342831,
+    "gpu": "13075, 40",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 111\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 111\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 15.1791\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 3254\nneurx_generated_tokens_total 1054\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:20:50.559409+00:00",
+    "monotonic": 5801.511518241,
+    "gpu": "13020, 45",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 112\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 112\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 15.0436\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 3284\nneurx_generated_tokens_total 1064\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:21:05.611916+00:00",
+    "monotonic": 5816.564036567,
+    "gpu": "13080, 45",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 113\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 113\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 14.9105\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 3314\nneurx_generated_tokens_total 1074\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:21:20.673494+00:00",
+    "monotonic": 5831.625602413,
+    "gpu": "12983, 34",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 114\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 114\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 14.7797\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 3344\nneurx_generated_tokens_total 1084\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:21:35.730435+00:00",
+    "monotonic": 5846.682542641,
+    "gpu": "12980, 36",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 114\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 114\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 14.7797\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 3344\nneurx_generated_tokens_total 1084\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:21:50.779700+00:00",
+    "monotonic": 5861.731804151,
+    "gpu": "12980, 72",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 115\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 115\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 14.6512\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 3374\nneurx_generated_tokens_total 1094\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:22:05.846231+00:00",
+    "monotonic": 5876.798341673,
+    "gpu": "13113, 69",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 116\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 116\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 14.5249\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 3404\nneurx_generated_tokens_total 1104\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:22:20.909372+00:00",
+    "monotonic": 5891.861482491,
+    "gpu": "13087, 28",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 116\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 116\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 14.5249\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 3404\nneurx_generated_tokens_total 1104\nneurx_model_load_count 1\n"
+    }
+  },
+  {
+    "utc": "2026-12-17T02:22:35.968232+00:00",
+    "monotonic": 5906.920339516,
+    "gpu": "13128, 39",
+    "rss_kib": "364508",
+    "metrics": {
+      "status": 200,
+      "body": "neurx_requests_total 117\nneurx_requests_failed_total 1\nneurx_cancelled_requests_total 0\nneurx_queue_wait_seconds_count 117\nneurx_queue_wait_seconds_sum 1684.88\nneurx_queue_wait_seconds_max 187.927\nneurx_queue_wait_seconds_average 14.4007\nneurx_active_requests 1\nneurx_queued_requests 0\nneurx_prompt_tokens_total 3434\nneurx_generated_tokens_total 1114\nneurx_model_load_count 1\n"
+    }
+  }
+]

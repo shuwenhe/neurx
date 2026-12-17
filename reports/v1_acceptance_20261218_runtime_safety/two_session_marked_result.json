@@ -1,0 +1,45 @@
+{
+  "command": [
+    "/tmp/neurx-runtime-safety-two-session-marked/neurx_serve",
+    "/app/shuwen/model/Qwen3.6-35B-A3B"
+  ],
+  "exit_code": -6,
+  "stdout": "",
+  "stderr": "constructing A\nA constructed, bytes=11931400992\nterminate called after throwing an instance of 'std::runtime_error'\n  what():  GPU memory admission rejected\n",
+  "duration_s": 15.768752817999484,
+  "status": "FAIL",
+  "gpu_samples": [
+    {
+      "elapsed_s": 0.033662956000625854,
+      "gpu_global_mib": "1206, 14735"
+    },
+    {
+      "elapsed_s": 2.0484490060007374,
+      "gpu_global_mib": "1929, 14011"
+    },
+    {
+      "elapsed_s": 4.0640573740001855,
+      "gpu_global_mib": "2957, 12983"
+    },
+    {
+      "elapsed_s": 6.079923494000468,
+      "gpu_global_mib": "3994, 11946"
+    },
+    {
+      "elapsed_s": 8.113018799000201,
+      "gpu_global_mib": "5989, 9952"
+    },
+    {
+      "elapsed_s": 10.13614464300008,
+      "gpu_global_mib": "13289, 2651"
+    },
+    {
+      "elapsed_s": 12.15673541599972,
+      "gpu_global_mib": "14265, 1676"
+    },
+    {
+      "elapsed_s": 14.1733899080009,
+      "gpu_global_mib": "15323, 617"
+    }
+  ]
+}

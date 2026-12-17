@@ -1,0 +1,11 @@
+{
+  "status": "BLOCKED",
+  "command": [
+    "/tmp/neurx-phase44-ledger-tsan"
+  ],
+  "exit_code": 66,
+  "stdout": "",
+  "stderr": "FATAL: ThreadSanitizer: unexpected memory mapping 0x5fd4a13d9000-0x5fd4a13db000\n",
+  "duration_s": 0.002693341000849614,
+  "reason": "ThreadSanitizer cannot start in this environment"
+}

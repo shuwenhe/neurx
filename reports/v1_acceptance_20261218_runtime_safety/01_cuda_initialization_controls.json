@@ -1,0 +1,53 @@
+[
+  {
+    "name": "normal",
+    "command": [
+      "/tmp/neurx-cuda-init-probe"
+    ],
+    "exit_code": 0,
+    "stdout": "cudaGetDevice status=0 text=no error device=0\n",
+    "stderr": "",
+    "duration_s": 0.012902831000246806
+  },
+  {
+    "name": "asan_static_cudart",
+    "command": [
+      "/tmp/neurx-cuda-init-probe-asan"
+    ],
+    "exit_code": 1,
+    "stdout": "cudaGetDevice status=2 text=out of memory device=-1\n",
+    "stderr": "",
+    "duration_s": 0.018844547999833594
+  },
+  {
+    "name": "asan_shared_cudart",
+    "command": [
+      "/tmp/neurx-cuda-init-shared-asan"
+    ],
+    "exit_code": 1,
+    "stdout": "cudaGetDevice status=2 text=out of memory device=-1\n",
+    "stderr": "",
+    "duration_s": 0.021914594000008947
+  },
+  {
+    "name": "asan_ubsan",
+    "command": [
+      "/tmp/neurx-cuda-init-asan-ubsan"
+    ],
+    "exit_code": 1,
+    "stdout": "cudaGetDevice status=2 text=out of memory device=-1\n",
+    "stderr": "",
+    "duration_s": 0.01889522700002999
+  },
+  {
+    "name": "clang18_asan_ubsan_shared_cudart",
+    "command": [
+      "/tmp/neurx-cuda-init-clang-asan-ubsan"
+    ],
+    "exit_code": 1,
+    "stdout": "cudaGetDevice status=2 text=out of memory device=-1\n",
+    "stderr": "",
+    "duration_s": 0.019372883998585166,
+    "build_command": "clang++-18 -x c++ -O1 -fsanitize=address,undefined -fno-omit-frame-pointer reports/v1_acceptance_20261218_runtime_safety/cuda_init_probe.cu -L/usr/lib/x86_64-linux-gnu -lcudart -o /tmp/neurx-cuda-init-clang-asan-ubsan"
+  }
+]

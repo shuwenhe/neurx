@@ -1,0 +1,105 @@
+{
+  "groups": [
+    {
+      "concurrency": 1,
+      "successful": 1,
+      "total": 1,
+      "mean_latency_s": 20.356701387999692,
+      "p50_s": 20.356701387999692,
+      "p95_s": 20.356701387999692,
+      "p99_s": 20.356701387999692,
+      "max_latency_s": 20.356701387999692,
+      "mean_ttft_s": 13.676756269999714,
+      "mean_tpot_s": 0.7422050851111331,
+      "output_tokens_per_second_aggregate": 0.4912269624465824,
+      "requests_per_second": 0.04912269624465824,
+      "output_texts": [
+        "1, 2, 3, 4"
+      ],
+      "sampled_gpu_peak_mib_global": 13193,
+      "gpu_sample_count": 2
+    },
+    {
+      "concurrency": 2,
+      "successful": 2,
+      "total": 2,
+      "mean_latency_s": 31.75237680200007,
+      "p50_s": 31.75237680200007,
+      "p95_s": 42.20616724799993,
+      "p99_s": 42.20616724799993,
+      "max_latency_s": 42.20616724799993,
+      "mean_ttft_s": 25.27331188999983,
+      "mean_tpot_s": 0.7198850074444687,
+      "output_tokens_per_second_aggregate": 0.4738474423698829,
+      "requests_per_second": 0.04738474423698829,
+      "output_texts": [
+        "1, 2, 3, 4"
+      ],
+      "sampled_gpu_peak_mib_global": 13323,
+      "gpu_sample_count": 3
+    },
+    {
+      "concurrency": 4,
+      "successful": 4,
+      "total": 4,
+      "mean_latency_s": 52.165463960500006,
+      "p50_s": 52.02191878250005,
+      "p95_s": 83.7892554709997,
+      "p99_s": 83.7892554709997,
+      "max_latency_s": 83.7892554709997,
+      "mean_ttft_s": 45.69955805900008,
+      "mean_tpot_s": 0.7184240692777671,
+      "output_tokens_per_second_aggregate": 0.477368478378889,
+      "requests_per_second": 0.047736847837888896,
+      "output_texts": [
+        "1, 2, 3, 4"
+      ],
+      "sampled_gpu_peak_mib_global": 13204,
+      "gpu_sample_count": 5
+    },
+    {
+      "concurrency": 8,
+      "successful": 8,
+      "total": 8,
+      "mean_latency_s": 94.97105207000004,
+      "p50_s": 94.86161351200008,
+      "p95_s": 168.8710214759999,
+      "p99_s": 168.8710214759999,
+      "max_latency_s": 168.8710214759999,
+      "mean_ttft_s": 88.47789440000003,
+      "mean_tpot_s": 0.721452563861097,
+      "output_tokens_per_second_aggregate": 0.47372059912138237,
+      "requests_per_second": 0.047372059912138234,
+      "output_texts": [
+        "1, 2, 3, 4"
+      ],
+      "sampled_gpu_peak_mib_global": 13278,
+      "gpu_sample_count": 11
+    },
+    {
+      "concurrency": 10,
+      "successful": 10,
+      "total": 10,
+      "mean_latency_s": 114.80689971660004,
+      "p50_s": 114.70210655999995,
+      "p95_s": 208.88970456699963,
+      "p99_s": 208.88970456699963,
+      "max_latency_s": 208.88970456699963,
+      "mean_ttft_s": 108.4195311516,
+      "mean_tpot_s": 0.7096963198000089,
+      "output_tokens_per_second_aggregate": 0.4787150130941186,
+      "requests_per_second": 0.04787150130941186,
+      "output_texts": [
+        "1, 2, 3, 4"
+      ],
+      "sampled_gpu_peak_mib_global": 13382,
+      "gpu_sample_count": 14
+    }
+  ],
+  "limitations": [
+    "Small sample sizes: p95 and p99 are nearest-rank maximum for most groups.",
+    "All 25 outputs were capped at 10 tokens and text stopped at 1, 2, 3, 4; they are not complete answers to the counting prompt.",
+    "TTFT and TPOT include queueing as appropriate and use content-chunk times.",
+    "GPU peak is available only as a periodic sampled maximum after sampling ends."
+  ]
+}

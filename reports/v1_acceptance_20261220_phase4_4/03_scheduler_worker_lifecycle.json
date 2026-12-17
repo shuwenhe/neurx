@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "scope": "100 real scheduler queue cancellations, acquisitions/releases and repeated shutdown; ledger calls made by test wrapper, not inside scheduler",
+  "execution": {
+    "command": [
+      "/tmp/neurx-phase44-scheduler-test"
+    ],
+    "exit_code": 0,
+    "stdout": "PASS 100 scheduler acquisition/release, queued cancellation and repeated shutdown; wrapper ledger calls\n",
+    "stderr": "",
+    "duration_s": 10.0512,
+    "time_utc": "2026-12-17T06:57:41.455750+00:00"
+  }
+}

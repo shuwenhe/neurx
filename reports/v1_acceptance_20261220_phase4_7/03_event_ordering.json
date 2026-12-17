@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "scope": "standalone diagnostic host test, no HTTP inference",
+  "execution": {
+    "command": [
+      "/tmp/neurx-phase47-scheduler-export"
+    ],
+    "exit_code": 0,
+    "stdout": "1 scheduler admitted 55 7\n2 scheduler acquired 55 7\n3 scheduler release 55 7\n4 scheduler shutdown 0 0\nPASS four native scheduler events exported\n",
+    "stderr": "",
+    "duration_s": 0.005501427000126569
+  }
+}
