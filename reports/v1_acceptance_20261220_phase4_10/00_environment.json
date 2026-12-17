@@ -1,0 +1,54 @@
+{
+  "head": {
+    "command": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit_code": 0,
+    "stdout": "a4a39c3ea680b089166675b65fcde070a917fea6\n",
+    "stderr": ""
+  },
+  "status": {
+    "command": [
+      "git",
+      "status",
+      "--short"
+    ],
+    "exit_code": 0,
+    "stdout": "?? reports/v1_acceptance_20261220_phase4_10/\n",
+    "stderr": ""
+  },
+  "gpu": {
+    "command": [
+      "nvidia-smi",
+      "--query-gpu=name,driver_version,memory.used,memory.free",
+      "--format=csv"
+    ],
+    "exit_code": 0,
+    "stdout": "name, driver_version, memory.used [MiB], memory.free [MiB]\nNVIDIA GeForce RTX 4060 Ti, 580.196.07, 13064 MiB, 2876 MiB\n",
+    "stderr": ""
+  },
+  "commit": {
+    "command": [
+      "git",
+      "log",
+      "-1",
+      "--format=%ci %s"
+    ],
+    "exit_code": 0,
+    "stdout": "2026-12-17 15:33:02 +0800 fix:neurx\n",
+    "stderr": ""
+  },
+  "compiler": {
+    "command": [
+      "g++",
+      "--version"
+    ],
+    "exit_code": 0,
+    "stdout": "g++ (Ubuntu 11.5.0-1ubuntu1~24.04.3) 11.5.0\nCopyright (C) 2021 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+    "stderr": ""
+  },
+  "utc": "2026-12-17T07:34:32.223658+00:00",
+  "diagnostic_binary_sha256": "d35a7358a0fc9b7d5ddbe147f43900bc5bac73558c793df2431fee8314ec390f"
+}

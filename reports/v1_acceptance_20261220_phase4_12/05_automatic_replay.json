@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "scope": "diagnostic scheduler native events through SQLite spool and separate SQLite controller; disconnect after controller commit before ACK; no gateway inference",
+  "native_generated": 4,
+  "controller_acceptance": [
+    "duplicate",
+    "accepted",
+    "accepted",
+    "accepted"
+  ],
+  "remaining_pending": 0,
+  "database_sizes": {
+    "sp.db-shm": 32768,
+    "sp.db": 8192,
+    "controller.db": 8192,
+    "sp.db-wal": 16512
+  },
+  "native_stdout": "generated=4 sent=4 rejected=0 durable_ack=4\n"
+}

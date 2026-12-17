@@ -1,0 +1,5 @@
+{
+  "status": "BLOCKED",
+  "scope": "integrated negative controls",
+  "reason": "The required S-native pipeline is not implemented and the SQLite handle ABI has not been established. No execution or passing result is claimed."
+}

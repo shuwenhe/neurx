@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "scope": "actual diagnostic Runtime registry events, 1000-record SQLite spool plus separate SQLite controller; no native sender counters, no HTTP, no reconnect",
+  "command": [
+    "/tmp/neurx-phase47-host/neurx_serve"
+  ],
+  "stats": {
+    "native_received": 415,
+    "spooled": 415,
+    "sent": 415,
+    "acked": 415,
+    "controller_persisted": 415,
+    "duplicates": 0,
+    "errors": []
+  },
+  "max_total_sqlite_bytes_sampled": 139264,
+  "exit_code": 0,
+  "stdout": "PASS 100 real Runtime registry completions; detected duplicate terminal, duplicate unregister, missing unregister\n",
+  "stderr": "",
+  "duration_s": 3.0247673519988894
+}

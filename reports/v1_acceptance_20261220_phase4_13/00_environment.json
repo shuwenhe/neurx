@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "neurx_head": "a4a39c3ea680b089166675b65fcde070a917fea6",
+  "prior_head_ancestor": true,
+  "s_repository_head": "88c2b6c6f298d392c5e5c1566983d2941378b228",
+  "s_compiler_version": "dev-88c2b6c6f; working-tree modified",
+  "details": ["neurx_git_status.log", "s_git_status.log", "s_compiler_version.log", "gpu.log"],
+  "note": "The installed compiler binary predates existing uncommitted compiler-source changes; source-to-binary equivalence is not established."
+}

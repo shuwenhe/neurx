@@ -1,0 +1,5 @@
+# CUDA accounting preparation
+
+`qwen35_model_session.cu` owns model allocations across requests and frees them in session destruction. `hybrid_attention_cuda.cu` owns its weights, working buffers and K/V capacity in a session allocation vector; reset synchronizes and resets logical length, but does not physically free or erase K/V. A separate temporary `DevicePositions` allocation may exist for multimodal inference and is released by a local destructor. `hybrid_moe_bf16.cu` has both session allocations and temporary allocations in a local cleanup vector. DeltaNet session allocations persist until destruction; its reset clears state/history and synchronizes. These examples are not an exhaustive inventory.
+
+Future hooks must record successful/failed cudaMalloc and cudaFree results at the actual call, include generation-based identity, bytes, device and ownership, and correctly handle failure/exception paths and synchronization. Session-owned K/V capacity retained across requests must not be reported as a request leak or as physically freed after logical reset. No CUDA allocation/free hook or GPU lifecycle test was added in this phase.

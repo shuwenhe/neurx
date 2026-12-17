@@ -1,0 +1,5 @@
+# Proposed S interoperability boundary — not implemented
+
+A future S component can expose an opaque `neurx_ledger*` behind versioned C functions, for example `int neurx_ledger_admit_v1(neurx_ledger*, const neurx_event_v1*, uint64_t *out_sequence)`, `int neurx_ledger_transition_v1(neurx_ledger*, uint64_t sequence, uint32_t state)`, `int neurx_ledger_check_v1(neurx_ledger*, uint64_t request_id, uint64_t owner_id, neurx_error_v1*)`, and `void neurx_ledger_destroy_v1(neurx_ledger*)`. A versioned fixed-width event record must carry run/event identity, owner kind and owner ID, request/resource IDs, state and explicit payload pointer/length. Caller retains input ownership during the call; implementation owns opaque handles and any storage it allocates. Errors and buffer sizes must be explicit; no exceptions or language-managed pointers cross the ABI.
+
+This is a proposed boundary only. C layout/alignment, lifetime, atomics, synchronization, socket behavior, SQLite interoperability and error semantics need an actual executable S/C interoperability test before any integration claim. Phase 4.11's assessment remains preserved.

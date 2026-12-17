@@ -1,0 +1,11 @@
+--- /app/shuwen/s/src/cmd/compile/internal/ir/program_lower.s	2026-12-04 16:41:44.054725750 +0800
++++ /tmp/neurx-phase413-s-build/src/cmd/compile/internal/ir/program_lower.s	2026-12-17 15:53:46.377882895 +0800
+@@ -151,7 +151,7 @@
+             }
+             position = position + 1
+         }
+-        if library == "libc" || library == "c" { convention = "c" }
++        if library == "libc" || library == "c" || library == "sqlite3" { convention = "c" }
+         if library == "intrinsic" { convention = "intrinsic" }
+     }
+     return mir_program_function {

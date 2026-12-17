@@ -1,0 +1,16 @@
+{
+  "status": "PENDING",
+  "cases": [
+    {
+      "status": "PASS",
+      "scope": "native scheduler host event with injected SQLite trigger failure; no disk full or persistent failure ledger",
+      "seq": 1,
+      "spool_error": "injected admission failure",
+      "spool_pending": [],
+      "producer_stdout": "generated=4 sent=4 rejected=0 durable_ack=0\n",
+      "producer_stderr": "",
+      "producer_exit_code": 1
+    }
+  ],
+  "remaining": "all other requested integrated negative controls"
+}

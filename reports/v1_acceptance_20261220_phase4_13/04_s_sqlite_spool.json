@@ -1,0 +1,12 @@
+{
+  "status": "BLOCKED",
+  "executed_scope": "Linux amd64 isolated S compiler prototype links SQLite and runs sqlite3_libversion_number, sqlite3_initialize, sqlite3_shutdown",
+  "source": "sqlite_init_probe/main.s",
+  "build_command": "/tmp/neurx-phase413-s-build/bin/s build reports/v1_acceptance_20261220_phase4_13/sqlite_init_probe/main.s -o /tmp/neurx-phase413-sqlite-init",
+  "build_exit_code": 0,
+  "run_command": "/tmp/neurx-phase413-sqlite-init",
+  "run_exit_code": 0,
+  "pointer_probe_build_exit_code": 1,
+  "pointer_probe_log": "sqlite_pointer_build.log",
+  "reason": "External pointer-handle ABI is not validated and the minimal reference parameter is rejected; no database open, transaction or spool was executed."
+}

@@ -1,0 +1,20 @@
+{
+  "status": "PENDING",
+  "scope": "isolated SQLite fixture; no native sender or network",
+  "cases": [
+    {
+      "test": "payload_byte_limit",
+      "status": "PASS",
+      "error": "capacity"
+    },
+    {
+      "test": "injected_transaction_failure",
+      "status": "PASS",
+      "error": "injected commit error"
+    }
+  ],
+  "limitations": [
+    "payload quota does not bound SQLite database or WAL bytes",
+    "actual filesystem full, process crash and corruption not tested"
+  ]
+}

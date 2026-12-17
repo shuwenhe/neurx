@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "scope": "actual diagnostic scheduler host events, native socket then SQLite commit then admission ACK; not gateway, end-to-end controller or crash durability",
+  "command": [
+    "/tmp/neurx-phase412-native"
+  ],
+  "native_events": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "spooled_pending": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "sizes_while_open": {
+    "spool.db-wal": 24752,
+    "spool.db-shm": 32768,
+    "spool.db": 4096
+  },
+  "stdout": "generated=4 sent=4 rejected=0 durable_ack=4\n",
+  "stderr": "",
+  "exit_code": 0,
+  "duration_s": 0.02005989899771521
+}

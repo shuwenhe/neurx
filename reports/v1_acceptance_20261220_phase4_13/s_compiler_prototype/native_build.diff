@@ -1,0 +1,43 @@
+--- /app/shuwen/s/src/cmd/compile/internal/core/native_build.s	2026-12-10 18:02:48.686325810 +0800
++++ /tmp/neurx-phase413-s-build/src/cmd/compile/internal/core/native_build.s	2026-12-17 15:53:46.387381758 +0800
+@@ -150,23 +150,25 @@
+     emitted := native_program_assembly(program, executable)
+     if emitted.error != "" { eprintln(emitted.error); return 1 }
+     external_libc := false
++    external_sqlite := false
+     f := 0
+     for f < len(program.functions) {
+         if program.functions[f].external && (program.functions[f].external_library == "libc" || program.functions[f].external_library == "c") {
+             external_libc = true
+         }
++        if program.functions[f].external && program.functions[f].external_library == "sqlite3" { external_sqlite = true }
+         f = f + 1
+     }
+-    return native_install_assembly_with_libc(emitted.assembly, input, output, executable, external_libc)
++    return native_install_assembly_with_libc(emitted.assembly, input, output, executable, external_libc, external_sqlite)
+ }
+ 
+ // Assembly is a separate artifact boundary: emission does not re-read source
+ // or invoke the seed compiler. Only the selected assembler and linker run here.
+ func native_install_assembly(string assembly, string input, string output, bool executable) int {
+-    return native_install_assembly_with_libc(assembly, input, output, executable, false)
++    return native_install_assembly_with_libc(assembly, input, output, executable, false, false)
+ }
+ 
+-func native_install_assembly_with_libc(string assembly, string input, string output, bool executable, bool external_libc) int {
++func native_install_assembly_with_libc(string assembly, string input, string output, bool executable, bool external_libc, bool external_sqlite) int {
+     if output == "" || input == output || __host_same_file(input, output) {
+         eprintln("native compiler: output must not overwrite input artifact")
+         return 2
+@@ -215,7 +217,10 @@
+         linker := runtime_env_get("S_LD", "ld")
+         link_status := 1
+         if native_target_arch() == "amd64" {
+-            if external_libc {
++            if external_sqlite {
++                dynamic_linker := runtime_env_get("S_DYNAMIC_LINKER", "/lib64/ld-linux-x86-64.so.2")
++                link_status = __host_run_argv([linker, "-m", "elf_x86_64", "-dynamic-linker", dynamic_linker, "-o", binary_path, object_path, "-lsqlite3", "-lc"])
++            } else if external_libc {
+                 dynamic_linker := runtime_env_get("S_DYNAMIC_LINKER", "/lib64/ld-linux-x86-64.so.2")
+                 link_status = __host_run_argv([linker, "-m", "elf_x86_64", "-dynamic-linker", dynamic_linker, "-o", binary_path, object_path, "-lc"])
+             } else {

@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "command": [
+    "python3",
+    "/app/shuwen/neurx/reports/v1_acceptance_20261220_phase4_11/native_counter_controller.py"
+  ],
+  "scope": "native scheduler host process; counters are socket send results, not durable persistence or ACK",
+  "cases": [
+    {
+      "scenario": "controller_open",
+      "status": "PASS",
+      "stdout": "generated=4 sent=4 rejected=0 first_rejected=0 last_rejected=0\n",
+      "stderr": "",
+      "exit_code": 0,
+      "records_received": 4
+    },
+    {
+      "scenario": "controller_disconnected",
+      "status": "PASS",
+      "stdout": "generated=4 sent=0 rejected=4 first_rejected=1 last_rejected=4\n",
+      "stderr": "",
+      "exit_code": 0,
+      "records_received": 0
+    }
+  ]
+}

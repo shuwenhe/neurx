@@ -1,0 +1,5 @@
+# Future S-language boundary — assessment only
+
+A stable, versioned event schema and C ABI could be a migration boundary: keep ownership of opaque ledger handles explicit (create/destroy and caller-owned or copy-out buffers), use fixed-width fields and documented struct size/alignment/endianness, and return explicit error codes. A candidate S implementation must prove C calling convention and struct ABI compatibility on the target platform; memory lifetime and allocator ownership; atomic ordering and safe synchronization; POSIX socket/nonblocking behavior; SQLite C API interoperability including transactions and failure paths; and error/exception containment across the ABI.
+
+Repository `src/serving/web_chat_server.s` and `src/inference/llm/chat/production_chat.s` contain socket intrinsic declarations; source examples alone do not prove executable POSIX or C ABI interoperability. No executable S ledger, ABI test, SQLite interop test, or migration was performed. S integration is PENDING.

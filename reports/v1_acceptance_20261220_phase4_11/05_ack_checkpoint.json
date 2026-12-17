@@ -1,0 +1,41 @@
+{
+  "status": "PASS",
+  "scope": "isolated SQLite host fixture, not connected to native events or controller",
+  "cases": [
+    {
+      "case": "restart_pending_replay",
+      "status": "PASS",
+      "pending": 2
+    },
+    {
+      "case": "conflict",
+      "status": "PASS",
+      "observed": "conflicting identity"
+    },
+    {
+      "case": "gap",
+      "status": "PASS",
+      "observed": "gap"
+    },
+    {
+      "case": "unknown_ack",
+      "status": "PASS",
+      "observed": "unknown ack"
+    },
+    {
+      "case": "oversize",
+      "status": "PASS",
+      "observed": "oversize"
+    }
+  ],
+  "sizes_before_checkpoint": {
+    "spool.db-wal": 4152,
+    "spool.db-shm": 32768,
+    "spool.db": 8192
+  },
+  "sizes_after_checkpoint": {
+    "spool.db-wal": 0,
+    "spool.db-shm": 32768,
+    "spool.db": 8192
+  }
+}

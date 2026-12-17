@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "scope": "isolated S event-state transition and in-memory identity classification; no persistent or gateway lifecycle",
+  "source": ["s_event_model/model.s", "s_event_model/model_test.s"],
+  "build_command": "/tmp/neurx-phase413-s-build/bin/s build reports/v1_acceptance_20261220_phase4_13/s_event_model/model_test.s -o /tmp/neurx-phase413-event-isolated",
+  "build_exit_code": 0,
+  "run_command": "/tmp/neurx-phase413-event-isolated",
+  "run_exit_code": 0,
+  "transition_pairs_exercised": 64,
+  "identity_checks": ["identical in-memory identity", "conflicting owner", "new identity", "invalid zero identity"],
+  "limitations": ["IDs are caller supplied and not globally unique", "No payload comparison, concurrency, persistence, native gateway integration, network or CUDA operations"]
+}

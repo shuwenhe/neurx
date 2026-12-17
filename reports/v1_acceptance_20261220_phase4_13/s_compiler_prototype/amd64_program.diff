@@ -1,0 +1,11 @@
+--- /app/shuwen/s/src/cmd/compile/internal/codegen/amd64_program.s	2026-12-04 10:37:51.542669413 +0800
++++ /tmp/neurx-phase413-s-build/src/cmd/compile/internal/codegen/amd64_program.s	2026-12-17 15:53:46.382666140 +0800
+@@ -381,7 +381,7 @@
+ 
+ // Initial C ABI subset: signed C int arguments/results only; no pointers or floats.
+ func amd64_external_error(function_ssa_function f) string {
+-    if f.calling_convention != "c" || (f.external_library != "c" && f.external_library != "libc") { return "amd64: unsupported external calling convention: " + f.symbol }
++    if f.calling_convention != "c" || (f.external_library != "c" && f.external_library != "libc" && f.external_library != "sqlite3") { return "amd64: unsupported external calling convention: " + f.symbol }
+     name := f.external_symbol
+     if len(name) == 0 { return "amd64: empty external symbol: " + f.symbol }
+     i := 0

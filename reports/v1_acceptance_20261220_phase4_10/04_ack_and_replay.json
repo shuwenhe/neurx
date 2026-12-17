@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "scope": "replay one already persisted actual native event from prior spool after reopening controller; not unacknowledged replay or crash recovery",
+  "sequence": 1,
+  "controller_result": {
+    "deduplication": "duplicate"
+  },
+  "ack_kind": 2,
+  "ack_sequence": 1,
+  "errors": []
+}
