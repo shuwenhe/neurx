@@ -1,0 +1,6 @@
+# Vision temporary-buffer safety
+
+HEAD `fb87d220c60c88f7c6e261c3b53f5432d2c1a126`; modified/untracked working tree `phase544_moe_source_status.txt`; diff `phase544_moe_tracked.diff`; selected source hashes `phase544_moe_source.sha256`. Production SHA256 `da8c864d8ff1b97e8f6ad2d436bbe61de3040d1e1561ef8d9420ed74a1336933`, test gateway `856cee2d57610720cdd44611ca5e9feba673a3cbdf686ec1e8acc0cc37901431`, component binary `/tmp/neurx544_moe_test` hash `b729ef657ee36ce5a6191986878626d267eed3d988932bd610324f5ffe403cce`; RTX 4060 Ti 16 GiB, driver 580.196.07. `make build-openai-gateway` and `python3 tests/inference_server/phase53_build_injection.py` each exit 0; `phase544_moe_production_build.log`, `phase544_moe_injection_build.log`, expanded command `phase544_moe_build_command.txt`.
+
+PASS: `make qwen35-vision-components-test CHAT_MODEL_PATH=/app/shuwen/model/Qwen3.6-35B-A3B` exit 0, `phase544_vision_components.log`. Normal-operation component checks only; they do not verify exceptional cleanup or complete image inference.
+PENDING: `qwen35_vision_patch.cu`, `qwen35_vision_attention.cu` and `qwen35_vision_norm.cu` use local CUDA buffer destructors that call cudaFree; `qwen35_vision_mlp.cu` and `qwen35_vision_merger.cu` call cudaFree in exception handlers. Their cleanup after unresolved GPU work remains unprotected and unverified.

@@ -2,6 +2,12 @@
 #include <cuda_bf16.h>
 #include <cuda_runtime.h>
 #include <cmath>
+#include <string>
+#ifdef NEURX_TEST_FAILURE_INJECTION
+#include <atomic>
+namespace { std::atomic<bool> phase541_sync_failure{false}; }
+extern "C" void neurx_test_arm_reset_sync_failure() { phase541_sync_failure.store(true); }
+#endif
 #include <climits>
 #include <mutex>
 #include <stdexcept>
@@ -9,6 +15,13 @@ namespace neurx::cuda::hybrid {
 namespace {
 using B=__nv_bfloat16;
 void ck(cudaError_t e){if(e!=cudaSuccess)throw std::runtime_error(cudaGetErrorString(e));}
+void reset_sync() {
+  cudaError_t result = cudaDeviceSynchronize();
+#ifdef NEURX_TEST_FAILURE_INJECTION
+  if (result == cudaSuccess && phase541_sync_failure.exchange(false)) result = cudaErrorUnknown;
+#endif
+  if (result != cudaSuccess) throw std::runtime_error("cudaDeviceSynchronize failed code=" + std::to_string(static_cast<int>(result)) + " message=" + cudaGetErrorString(result));
+}
 __device__ float f(B x){return __bfloat162float(x);}
 __device__ B b(float x){return __float2bfloat16_rn(x);}
 __device__ float sig(float x){return 1.f/(1.f+expf(-x));}
@@ -96,7 +109,7 @@ void DeltaNetBF16Session::reset(const std::vector<float>& state,const std::vecto
  for(float x:state)if(!std::isfinite(x))throw std::invalid_argument("nonfinite state");
  s.valid=false;if(state.empty())ck(cudaMemset(s.state,0,s.sc*sizeof(float)));else ck(cudaMemcpy(s.state,state.data(),s.sc*sizeof(float),cudaMemcpyHostToDevice));
  if(history.empty())ck(cudaMemset(s.history,0,s.hc*sizeof(B)));else s.upload(s.history,history);
- ck(cudaDeviceSynchronize());s.past=0;s.valid=true;
+ reset_sync();s.past=0;s.valid=true;
 }
 DeltaNetBF16Session::Trace DeltaNetBF16Session::forward(const std::vector<float>& input,int position,bool collect_trace){
  auto& s=*impl_;std::lock_guard<std::mutex> lock(s.mutex);s.same();auto& c=s.c;

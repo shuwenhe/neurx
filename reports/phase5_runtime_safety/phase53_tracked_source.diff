@@ -1,0 +1,428 @@
+diff --git a/makefile b/makefile
+index 66e90bcc..e9c17b89 100644
+--- a/makefile
++++ b/makefile
+@@ -3909,3 +3909,10 @@ qwen36-chunked-prefill-acceptance:
+ .PHONY: qwen36-native-runtime-acceptance
+ qwen36-native-runtime-acceptance:
+ 	@python3 scripts/qwen36_phase4_1_acceptance.py --gate native-runtime
++
++# Runs the currently available production probes and returns nonzero while the
++# full Phase 5.2 acceptance gate remains incomplete.
++.PHONY: phase5-2-production-acceptance
++phase5-2-production-acceptance:
++	@mkdir -p "$${NEURX_PHASE52_LOG_ROOT:-reports/phase5_2_production_runtime}"
++	@bash scripts/phase5_2_production_acceptance.sh
+diff --git a/src/serving/native/openai_gateway.cpp b/src/serving/native/openai_gateway.cpp
+index c701ac4b..3d5ca0fe 100644
+--- a/src/serving/native/openai_gateway.cpp
++++ b/src/serving/native/openai_gateway.cpp
+@@ -1,5 +1,8 @@
+ #include "serving_socket.h"
+ #include "request_scheduler.h"
++#include "request_lifecycle.h"
++#include "resource_ledger.h"
++#include "session_health.h"
+ #include "../../../backend/platform/cuda/qwen35_model_session.h"
+ #include "../../../backend/platform/cuda/qwen35_vision_encoder.h"
+ #include "../../../src/runtime/model/bpe_tokenizer.h"
+@@ -216,11 +219,18 @@ bool parse_request(const std::string& request, std::string& method,
+ }
+ 
+ struct RequestContext {
+-  std::string id;
+-  std::string owner;
+-  std::atomic<bool> cancel_requested{false};
++  const std::string id;
++  const std::string owner;
++  RequestLifecycle lifecycle;
++  ResourceLedger resources;
+   std::atomic<int64_t> cancel_requested_ms{0};
+-  bool terminal = false;  // guarded by Runtime::requests_mutex
++  RequestContext(std::string owner_value, std::string id_value)
++      : id(std::move(id_value)), owner(std::move(owner_value)),
++        lifecycle(owner, id, [this](RequestLifecycle::State state) {
++          request_log("lifecycle timestamp_ms=", neurx_net_monotonic_ms(),
++                      " request_id=", id, " owner=", owner,
++                      " state=", RequestLifecycle::name(state));
++        }) {}
+ };
+ 
+ std::optional<std::string> request_header(const std::string& raw, const std::string& wanted) {
+@@ -262,49 +272,52 @@ struct Runtime {
+   std::unique_ptr<Qwen35ModelSession> model;
+   std::string model_error;
+   RequestScheduler scheduler;
+-  std::atomic<bool> model_loaded{false};
++  SessionHealth health{[](SessionHealth::State state) {
++    request_log("session timestamp_ms=", neurx_net_monotonic_ms(), " state=", SessionHealth::name(state));
++  }};
+ 
+   explicit Runtime(Config c) : config(std::move(c)), scheduler(config.queue_capacity) {}
+ 
+   bool register_request(const std::shared_ptr<RequestContext>& request) {
+-    if (request->id.empty()) return true;
+     std::lock_guard<std::mutex> lock(requests_mutex);
+     return requests.emplace(std::make_pair(request->owner, request->id), request).second;
+   }
+   void unregister_request(const std::shared_ptr<RequestContext>& request) {
+     std::lock_guard<std::mutex> lock(requests_mutex);
+-    request->terminal = true;
+-    if (!request->id.empty()) {
+-      auto it = requests.find(std::make_pair(request->owner, request->id));
+-      if (it != requests.end() && it->second == request) requests.erase(it);
++    if (request->resources.outstanding(request->id) != 0)
++      request_log("resource invariant violation request_id=", request->id, " outstanding=", request->resources.outstanding(request->id));
++    auto state = request->lifecycle.state();
++    if (!RequestLifecycle::terminal(state)) {
++      // An unexpected exit is not proof that cancellation cleanup succeeded.
++      request->lifecycle.transition(RequestLifecycle::State::FAILED);
+     }
++    auto it = requests.find(std::make_pair(request->owner, request->id));
++    if (it != requests.end() && it->second == request) requests.erase(it);
+   }
+   bool cancel_request(const std::string& owner, const std::string& id) {
+     std::lock_guard<std::mutex> lock(requests_mutex);
+     auto it = requests.find(std::make_pair(owner, id));
+-    if (it == requests.end() || it->second->terminal) return false;
+-    if (!it->second->cancel_requested) {
+-      it->second->cancel_requested_ms = neurx_net_monotonic_ms();
+-      it->second->cancel_requested = true;
+-    }
++    if (it == requests.end() || !it->second->lifecycle.cancel(owner)) return false;
++    int64_t expected = 0;
++    it->second->cancel_requested_ms.compare_exchange_strong(expected, neurx_net_monotonic_ms());
+     return true;
+   }
+-  bool complete_request(const std::shared_ptr<RequestContext>& request) {
++  bool complete_request(const std::shared_ptr<RequestContext>& request,
++                        RequestLifecycle::State terminal = RequestLifecycle::State::COMPLETED) {
+     std::lock_guard<std::mutex> lock(requests_mutex);
+-    if (request->cancel_requested) return false;
+-    request->terminal = true;
+-    return true;
++    return request->lifecycle.transition(terminal);
+   }
+ 
+   bool ensure_model() {
+     std::lock_guard<std::mutex> lock(model_mutex);
+-    if (model_loaded) return true;
++    if (health.state() == SessionHealth::State::READY) return true;
++    if (health.state() != SessionHealth::State::INITIALIZING) return false;
+     try {
+       tokenizer = std::make_unique<bpe_tokenizer>(bpe_tokenizer::from_directory(config.model));
+       model = std::make_unique<Qwen35ModelSession>(
+           config.model, 2048, 64, 12ULL << 30, 512ULL << 20);
+       model_error.clear();
+-      model_loaded = true;
++      if (!health.initialized()) throw std::logic_error("invalid session initialization transition");
+       {
+         std::lock_guard<std::mutex> metric_lock(metrics.mutex);
+         ++metrics.model_load_count;
+@@ -314,6 +327,8 @@ struct Runtime {
+       model.reset();
+       tokenizer.reset();
+       model_error = error.what();
++      request_log("model_initialization_failed=", model_error);
++      health.initialization_failed();
+       return false;
+     }
+   }
+@@ -529,13 +544,13 @@ void handle_client(int fd, Runtime& runtime) {
+     return;
+   }
+   if (method == "GET" && target == "/health") {
+-    json health{{"status","healthy"},{"service","neurx-inference"},{"ready",runtime.model_loaded.load()}};
++    json health{{"status","healthy"},{"service","neurx-inference"},{"ready",(runtime.health.state() == SessionHealth::State::READY)}};
+     send_all(fd, http_response(200, "OK", "application/json", health.dump()));
+   } else if (method == "GET" && target == "/ready") {
+-    if (runtime.model_loaded.load()) {
++    if ((runtime.health.state() == SessionHealth::State::READY)) {
+       send_all(fd, http_response(200, "OK", "application/json", R"({"ready":true})"));
+     } else {
+-      std::string detail = runtime.model_error.empty() ? "model not loaded" : runtime.model_error;
++      std::string detail = std::string("session state: ") + SessionHealth::name(runtime.health.state());
+       send_all(fd, http_response(503, "Service Unavailable", "application/json",
+                                   openai_error(detail, "model_not_ready", 503)));
+     }
+@@ -567,18 +582,18 @@ void handle_client(int fd, Runtime& runtime) {
+     if (accepted) send_all(fd, http_response(202, "Accepted", "application/json", json{{"id",id},{"status","cancel_requested"}}.dump()));
+     else send_all(fd, http_response(404, "Not Found", "application/json", openai_error("request not found or already finished", "not_found", 404)));
+   } else if (method == "POST" && target == "/v1/chat/completions") {
+-    auto context = std::make_shared<RequestContext>();
+-    context->owner = *owner;
++    static std::atomic<uint64_t> identity_sequence{0};
++    std::string request_id;
+     try {
+       auto id = request_header(raw, "x-neurx-request-id");
+-      if (id) {
+-        if (!valid_request_id(*id)) throw std::invalid_argument("invalid request id");
+-        context->id = *id;
+-      }
++      if (id && !valid_request_id(*id)) throw std::invalid_argument("invalid request id");
++      request_id = id ? *id : "auto-" + std::to_string(++identity_sequence);
+     } catch (const std::invalid_argument& error) {
+       send_all(fd, http_response(400, "Bad Request", "application/json", openai_error(error.what(), "invalid_request_error", 400)));
+       neurx_net_close(fd); return;
+     }
++    auto context = std::make_shared<RequestContext>(*owner, request_id);
++    context->lifecycle.transition(RequestLifecycle::State::AUTHENTICATED);
+     if (!runtime.register_request(context)) {
+       send_all(fd, http_response(409, "Conflict", "application/json", openai_error("request id already active", "request_id_conflict", 409)));
+       neurx_net_close(fd); return;
+@@ -587,15 +602,19 @@ void handle_client(int fd, Runtime& runtime) {
+     static std::atomic<uint64_t> sequence{0};
+     const auto request_number = ++sequence;
+     increment(runtime.metrics, runtime.metrics.requests_total);
++    context->lifecycle.transition(RequestLifecycle::State::QUEUED);
+     const auto queue_enter = std::chrono::steady_clock::now();
+     auto admission = runtime.scheduler.acquire(
+         std::chrono::milliseconds(runtime.config.queue_timeout_ms),
+-        [fd, context] { return context->cancel_requested || neurx_net_has_error(fd) != 0; });
++        [fd, context] {
++          if (neurx_net_has_error(fd)) context->lifecycle.cancel(context->owner);
++          return context->lifecycle.cancellation_pending();
++        });
+     // Resolve timeout/full/shutdown and explicit cancellation under the same
+     // registry lock used by cancel_request, before emitting a terminal reply.
+     if (admission != RequestScheduler::Result::acquired &&
+         admission != RequestScheduler::Result::cancelled &&
+-        !runtime.complete_request(context))
++        !runtime.complete_request(context, RequestLifecycle::State::FAILED))
+       admission = RequestScheduler::Result::cancelled;
+     const auto queue_end = std::chrono::steady_clock::now();
+     const auto queue_ns = static_cast<uint64_t>(std::chrono::duration_cast<std::chrono::nanoseconds>(queue_end - queue_enter).count());
+@@ -608,8 +627,9 @@ void handle_client(int fd, Runtime& runtime) {
+     if (admission != RequestScheduler::Result::acquired) {
+       increment(runtime.metrics, runtime.metrics.requests_failed);
+       if (admission == RequestScheduler::Result::cancelled) {
++        context->lifecycle.transition(RequestLifecycle::State::CANCELLED);
+         increment(runtime.metrics, runtime.metrics.requests_cancelled);
+-        const bool explicit_cancel = context->cancel_requested;
++        const bool explicit_cancel = context->cancel_requested_ms.load() != 0;
+         request_log("request=", request_number, " request_id=", context->id,
+                     " cancelled reason=", (explicit_cancel ? "explicit" : "socket_error"),
+                     " phase=queued cancel_requested_ms=", context->cancel_requested_ms.load(),
+@@ -628,6 +648,12 @@ void handle_client(int fd, Runtime& runtime) {
+       neurx_net_close(fd);
+       return;
+     }
++    if (!context->lifecycle.transition(RequestLifecycle::State::RUNNING)) {
++      runtime.scheduler.release();
++      context->lifecycle.transition(RequestLifecycle::State::CANCELLED);
++      neurx_net_close(fd);
++      return;
++    }
+     struct Release { RequestScheduler& scheduler; ~Release() { scheduler.release(); } } release{runtime.scheduler};
+     const auto queue_start = std::chrono::steady_clock::now();
+     request_log("request=", request_number, " queue_enter_ms=",
+@@ -643,32 +669,108 @@ void handle_client(int fd, Runtime& runtime) {
+     } clear_active{runtime.metrics};
+     bool stream_started = false;
+     bool model_touched = false;
++    bool lease_failure = false;
++    struct ReleaseModelReference {
++      std::shared_ptr<RequestContext> context;
++      bool acquired = false;
++#ifdef NEURX_TEST_FAILURE_INJECTION
++      bool inject_release_failure = false;
++#endif
++      bool release() {
++        if (!acquired) return true;
++        bool released = false;
++#ifdef NEURX_TEST_FAILURE_INJECTION
++        if (!inject_release_failure)
++#endif
++          released = context->resources.release(context->id, "model-session-reference");
++        request_log("resource timestamp_ms=", neurx_net_monotonic_ms(), " request_id=", context->id, " owner=", context->owner, " session=shared-model-session resource_id=model-session-reference type=MODEL_SESSION_REFERENCE event=", released ? "RELEASED" : "RELEASE_ERROR");
++        // Never retry a failed accounting release: the session is quarantined,
++        // and the outstanding entry remains available for diagnostics.
++        acquired = false;
++        return released;
++      }
++      ~ReleaseModelReference() { if (acquired) release(); }
++    } model_reference{context};
+     auto check_cancelled = [fd, context] {
+-      if (context->cancel_requested || neurx_net_has_error(fd)) throw RequestCancelled();
++      if (neurx_net_has_error(fd)) context->lifecycle.cancel(context->owner);
++      if (context->lifecycle.cancellation_pending()) throw RequestCancelled();
++    };
++    auto release_session = [&](bool quarantine) {
++      if (!model_touched) return true;
++      if (quarantine) runtime.health.quarantine();
++      const bool released = model_reference.release();
++      if (!released) { lease_failure = true; runtime.health.quarantine(); }
++      if (!quarantine && released && !runtime.health.release()) {
++        lease_failure = true;
++        runtime.health.quarantine();
++        model_touched = false;
++        return false;
++      }
++      model_touched = false;
++      return released;
++    };
++    struct LeaseCleanup {
++      std::function<bool(bool)> release;
++      ~LeaseCleanup() { release(true); }
++    } lease_cleanup{release_session};
++    auto fail_request = [&] {
++      std::lock_guard<std::mutex> lock(runtime.requests_mutex);
++      if (context->lifecycle.cancellation_pending() && !model_touched && !lease_failure) return false;
++      release_session(true);
++      return context->lifecycle.transition(RequestLifecycle::State::FAILED);
+     };
+-    auto complete = [&runtime, context] {
+-      if (!runtime.complete_request(context)) throw RequestCancelled();
++    auto complete = [&] {
++      // The registry lock prevents cancellation between releasing the lease and
++      // deciding the terminal state.
++      std::lock_guard<std::mutex> lock(runtime.requests_mutex);
++      if (context->lifecycle.cancellation_pending()) throw RequestCancelled();
++      if (!release_session(false)) throw std::runtime_error("session reference release failed");
++      if (!context->lifecycle.transition(RequestLifecycle::State::COMPLETED)) throw RequestCancelled();
+     };
+     auto finish_cancel = [&] {
++      if (!context->lifecycle.cancel(context->owner)) return;
+       increment(runtime.metrics, runtime.metrics.requests_failed);
+-      increment(runtime.metrics, runtime.metrics.requests_cancelled);
++      bool cleanup_ok = true;
+       if (model_touched) {
+-        try {
+-          std::lock_guard<std::mutex> model_lock(runtime.model_mutex);
+-          runtime.model->reset();
+-        } catch (const std::exception& error) {
+-          request_log("request=", request_number, " cancel_reset_failed=", error.what());
++        if (!runtime.health.begin_reset()) cleanup_ok = false;
++        else {
++          try {
++            std::lock_guard<std::mutex> model_lock(runtime.model_mutex);
++#ifdef NEURX_TEST_FAILURE_INJECTION
++            if (std::getenv("NEURX_TEST_CANCEL_RESET_FAILURE"))
++              throw std::runtime_error("injected cancellation reset failure");
++#endif
++            runtime.model->reset();
++            if (!runtime.health.reset_succeeded()) throw std::logic_error("invalid reset completion");
++          } catch (const std::exception& error) {
++            cleanup_ok = false;
++            runtime.health.quarantine();
++            request_log("request=", request_number, " cancel_reset_failed=", error.what());
++          } catch (...) {
++            cleanup_ok = false;
++            runtime.health.quarantine();
++            request_log("request=", request_number, " cancel_reset_failed=unknown");
++          }
+         }
++#ifdef NEURX_TEST_FAILURE_INJECTION
++        if (std::getenv("NEURX_TEST_CANCEL_RELEASE_FAILURE"))
++          model_reference.inject_release_failure = true;
++#endif
++        if (!release_session(!cleanup_ok)) cleanup_ok = false;
+       }
+-      const bool explicit_cancel = context->cancel_requested;
++      if (cleanup_ok) increment(runtime.metrics, runtime.metrics.requests_cancelled);
++      context->lifecycle.transition(cleanup_ok ? RequestLifecycle::State::CANCELLED : RequestLifecycle::State::FAILED);
++      const bool explicit_cancel = context->cancel_requested_ms.load() != 0;
+       request_log("request=", request_number, " request_id=", context->id,
+-                  " cancelled reason=", (explicit_cancel ? "explicit" : "socket_error"),
++                  " cancellation_result=", (cleanup_ok ? "cancelled" : "cleanup_failed"),
+                   " cancel_requested_ms=", context->cancel_requested_ms.load(),
+                   " cancel_completed_ms=", neurx_net_monotonic_ms());
+       if (explicit_cancel) {
+         try {
+-          if (stream_started) send_all(fd, "data: " + openai_error("request cancelled", "request_cancelled", 409) + "\n\ndata: [DONE]\n\n");
+-          else send_all(fd, http_response(409, "Conflict", "application/json", openai_error("request cancelled", "request_cancelled", 409)));
++          const auto error = cleanup_ok ? openai_error("request cancelled", "request_cancelled", 409)
++                                        : openai_error("cancellation cleanup failed; session quarantined", "cancellation_cleanup_failed", 500);
++          if (stream_started) send_all(fd, "data: " + error + "\n\ndata: [DONE]\n\n");
++          else send_all(fd, http_response(cleanup_ok ? 409 : 500, cleanup_ok ? "Conflict" : "Internal Server Error", "application/json", error));
+         } catch (...) {}
+       }
+     };
+@@ -699,15 +801,32 @@ void handle_client(int fd, Runtime& runtime) {
+ 
+       check_cancelled();
+       if (!runtime.ensure_model()) {
+-        complete();
++        if (!runtime.complete_request(context, RequestLifecycle::State::FAILED)) throw RequestCancelled();
+         increment(runtime.metrics, runtime.metrics.requests_failed);
++        const auto state = runtime.health.state();
++        const bool quarantined = state == SessionHealth::State::QUARANTINED;
++        const std::string detail = state == SessionHealth::State::FAILED && !runtime.model_error.empty()
++            ? "model not ready: " + runtime.model_error
++            : std::string("model session ") + SessionHealth::name(state);
+         send_all(fd, http_response(503, "Service Unavailable", "application/json",
+-                                    openai_error("model not ready: " + runtime.model_error, "model_not_ready", 503)));
++                                    openai_error(detail, quarantined ? "session_quarantined" : "model_not_ready", 503)));
+       } else {
+         check_cancelled();
+         std::lock_guard<std::mutex> model_lock(runtime.model_mutex);
++        if (!runtime.health.acquire()) throw std::runtime_error("model session unavailable");
+         model_touched = true;
+-        runtime.model->reset();
++        if (!context->resources.acquire({context->id, context->owner, "shared-model-session", context->id}, "model-session-reference", "MODEL_SESSION_REFERENCE"))
++          throw std::logic_error("duplicate model session reference");
++        request_log("resource timestamp_ms=", neurx_net_monotonic_ms(), " request_id=", context->id, " owner=", context->owner, " session=shared-model-session resource_id=model-session-reference type=MODEL_SESSION_REFERENCE event=ACQUIRED");
++        model_reference.acquired = true;
++        if (!runtime.health.begin_reset()) throw std::logic_error("invalid session reset transition");
++        try {
++          runtime.model->reset();
++          if (!runtime.health.reset_succeeded()) throw std::logic_error("invalid reset completion");
++        } catch (...) {
++          runtime.health.quarantine();
++          throw;
++        }
+         std::vector<neurx::cuda::hybrid::Qwen35ImageSpan> images;
+         bool multimodal = false;
+         for (const auto& message : request.at("messages")) {
+@@ -810,21 +929,27 @@ void handle_client(int fd, Runtime& runtime) {
+     } catch (const RequestCancelled&) {
+       finish_cancel();
+     } catch (const json::exception& error) {
+-      if (!runtime.complete_request(context)) finish_cancel();
++      if (!fail_request()) {
++        if (context->lifecycle.cancellation_pending()) finish_cancel();
++      }
+       else {
+         increment(runtime.metrics, runtime.metrics.requests_failed);
+         if (!stream_started) send_all(fd, http_response(400, "Bad Request", "application/json",
+                                     openai_error(error.what(), "invalid_request_error", 400)));
+       }
+     } catch (const std::invalid_argument& error) {
+-      if (!runtime.complete_request(context)) finish_cancel();
++      if (!fail_request()) {
++        if (context->lifecycle.cancellation_pending()) finish_cancel();
++      }
+       else {
+         increment(runtime.metrics, runtime.metrics.requests_failed);
+         if (!stream_started) send_all(fd, http_response(400, "Bad Request", "application/json",
+                                     openai_error(error.what(), "invalid_request_error", 400)));
+       }
+     } catch (const std::exception& error) {
+-      if (!runtime.complete_request(context)) finish_cancel();
++      if (!fail_request()) {
++        if (context->lifecycle.cancellation_pending()) finish_cancel();
++      }
+       else {
+         increment(runtime.metrics, runtime.metrics.requests_failed);
+         try {
+@@ -876,6 +1001,7 @@ int main(int argc, char** argv) {
+     neurx_net_close(listener);
+     runtime.scheduler.shutdown();
+     for (auto& worker : workers) worker.first.join();
++    runtime.health.shutdown();
+     return 0;
+   } catch (const std::exception& error) {
+     std::cerr << "NeurX serve: " << error.what() << "\n";
+diff --git a/src/serving/native/serving_socket.c b/src/serving/native/serving_socket.c
+index f1d64237..d78d9ba9 100644
+--- a/src/serving/native/serving_socket.c
++++ b/src/serving/native/serving_socket.c
+@@ -94,7 +94,7 @@ int neurx_net_has_error(int fd) {
+   int result;
+   do { result = poll(&item, 1, 0); } while (result < 0 && errno == EINTR);
+   if (result < 0) return 1;
+-  return result > 0 && (item.revents & (POLLERR | POLLNVAL));
++  return result > 0 && (item.revents & (POLLERR | POLLHUP | POLLNVAL));
+ }
+ long long neurx_net_read(int fd, void* buffer, size_t capacity) {
+   ssize_t result;

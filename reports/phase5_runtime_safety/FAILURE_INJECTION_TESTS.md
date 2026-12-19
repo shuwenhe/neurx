@@ -1,0 +1,11 @@
+# Failure injection tests
+
+Implemented: PENDING. Unit tested: PASS (scoped). Production integration tested: PASS (test-only reset failure). Real-model tested: PASS (test-only reset failure). GPU validated: PENDING. Production accepted: PENDING.
+
+`python3 tests/inference_server/phase53_build_injection.py` built the separate test binary. `python3 tests/inference_server/phase53_reset_failure.py artifact/build/serving_native/neurx_serve_phase53_injection /app/shuwen/model/Qwen3.6-35B-A3B reports/phase5_runtime_safety/phase53_injection_queue_server.log` exited 0; raw stdout `phase53_injection_queue_probe.log`. The compiled test hook throws at the cancellation reset boundary. A queued and a later request got 503; neither acquired the session. The failed request had exactly one FAILED state in the recorded run and no CANCELLED state. `phase53_cpu_regression.log` covers a combined scheduler/lifecycle/ledger state scenario.
+
+Independent deterministic injections for synchronization failure, recovery failure and shutdown races are NOT RUN. The reference-release injection on the final binary is described below. The current tests are not exhaustive proof of production race freedom or actual device error behavior.
+
+Final test binary `de33b63bc6f4705320c687a217a123e7a064fa35bcba3917462cf96eb1233d9c`: `python3 tests/inference_server/phase53_nonstream_failure.py artifact/build/serving_native/neurx_serve_phase53_injection /app/shuwen/model/Qwen3.6-35B-A3B reports/phase5_runtime_safety/phase53_verified_nonstream_server.log` exited 0. It injected reset failure and observed 202 acceptance, HTTP 500 `cancellation_cleanup_failed`, FAILED, and queued B's 503. `phase53_verified_nonstream_probe.log` is raw output.
+
+`python3 tests/inference_server/phase53_reset_failure.py artifact/build/serving_native/neurx_serve_phase53_injection /app/shuwen/model/Qwen3.6-35B-A3B reports/phase5_runtime_safety/phase53_verified_release_server.log release` exited 0. The injected reference accounting failure logged RELEASE_ERROR and an outstanding ledger entry before unregistration, quarantined, failed the request and rejected queued and later requests; raw output `phase53_verified_release_probe.log`. This does not exercise a true CUDA synchronization error, a concurrent release/cancel race, in-process recovery failure or active-request shutdown.

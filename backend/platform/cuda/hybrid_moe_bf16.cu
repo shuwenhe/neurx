@@ -112,6 +112,8 @@ void launch_router_bf16(const void* input,const void* weight,float* output,
 }
 
 struct MoESession::Impl {
+  enum class State { READY, QUARANTINED };
+  State state = State::READY;
   MoEConfig c;
   uint64_t budget=0,headroom=0,used=0;
   int device=0;
@@ -276,7 +278,12 @@ MoESession::MoESession(const MoEConfig& config,const MoEWeights& weights,uint64_
   if (config.decode_cache_entries && !try_enable_decode_cache(config.decode_cache_entries))
     throw std::runtime_error("decode expert cache failed GPU memory admission");
 }
-MoESession::~MoESession()=default;
+MoESession::~MoESession(){
+  if (impl_ && impl_->state == Impl::State::QUARANTINED) {
+    std::fputs("moe_session_retained_for_process_teardown\n", stderr);
+    (void)impl_.release();
+  }
+}
 uint64_t MoESession::allocated_bytes() const {
   std::lock_guard<std::mutex> lock(impl_->mutex);
   return impl_->used;
@@ -289,6 +296,7 @@ size_t MoESession::decode_cache_slots() const {
 bool MoESession::try_enable_decode_cache(int entries) {
   auto& s = *impl_;
   std::lock_guard<std::mutex> lock(s.mutex);
+  if (s.state != Impl::State::READY) throw std::runtime_error("quarantined MoE session");
   s.same();
   if (!s.c.immutable_experts || entries < s.c.top_k || entries > s.c.experts)
     throw std::invalid_argument("invalid immutable expert cache configuration");
@@ -305,7 +313,9 @@ bool MoESession::try_enable_decode_cache(int entries) {
 }
 
 MoETrace MoESession::forward(const std::vector<float>& input,const std::function<ExpertWeights(int32_t)>& expert_loader,bool collect_trace){
-  auto& s=*impl_;std::lock_guard<std::mutex> lock(s.mutex);s.same();
+  auto& s=*impl_;std::lock_guard<std::mutex> lock(s.mutex);
+  if (s.state != Impl::State::READY) throw std::runtime_error("quarantined MoE session");
+  s.same();
   const auto& c=s.c;
   if(input.empty() || input.size()%size_t(c.hidden))throw std::invalid_argument("input shape mismatch");
   const size_t rows=input.size()/size_t(c.hidden);
@@ -314,13 +324,22 @@ MoETrace MoESession::forward(const std::vector<float>& input,const std::function
     throw std::invalid_argument("MoE token count exceeds workspace limit");
   int tokens=static_cast<int>(rows);
   finite(input,"input");
-  std::vector<void*> tmp;
+  std::vector<std::pair<void*, size_t>> tmp;
   auto dalloc=[&](size_t bytes){
-    void* p=nullptr;ck(cudaMalloc(&p,bytes));
-    try { tmp.push_back(p); } catch (...) { cudaFree(p); throw; }
+    void* p=s.alloc<unsigned char>(bytes);
+    tmp.emplace_back(p, bytes);
     return p;
   };
-  auto cleanup=[&](){for(void* p:tmp)cudaFree(p);tmp.clear();};
+  auto cleanup=[&](){
+    for (const auto& item:tmp) {
+      ck(cudaFree(item.first));
+      auto it=std::find(s.allocations.begin(),s.allocations.end(),item.first);
+      if (it==s.allocations.end()) throw std::logic_error("missing MoE temporary allocation");
+      s.allocations.erase(it);
+      s.used-=item.second;
+    }
+    tmp.clear();
+  };
   try{
   auto* top_indices=s.top_indices;
   auto* top_weights=s.top_weights;
@@ -466,6 +485,10 @@ MoETrace MoESession::forward(const std::vector<float>& input,const std::function
     bf16_round_inplace<<<blocks(c.hidden),256>>>(s.final_output+size_t(t)*c.hidden,c.hidden);
   }
   ck(cudaDeviceSynchronize());
+#ifdef NEURX_TEST_FAILURE_INJECTION
+  if (std::getenv("NEURX_TEST_MOE_SYNC_FAILURE"))
+    throw std::runtime_error("injected MoE synchronization failure after real sync");
+#endif
   if (collect_trace) {
     s.read(s.router_logits,trace.router_logits,tokens*c.experts);
     s.read(top_indices,trace.top_indices,tokens*c.top_k);
@@ -477,7 +500,9 @@ MoETrace MoESession::forward(const std::vector<float>& input,const std::function
   cleanup();
   return trace;
   }catch(...){
-    cleanup();
+    // Work may still reference any session or temporary allocation. Keep the
+    // owner and every remaining allocation intact until process teardown.
+    s.state=Impl::State::QUARANTINED;
     throw;
   }
 }

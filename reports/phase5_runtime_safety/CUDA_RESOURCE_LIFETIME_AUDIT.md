@@ -1,0 +1,13 @@
+# CUDA resource lifetime audit
+
+PENDING — HEAD `fb87d220c60c88f7c6e261c3b53f5432d2c1a126`; modified and untracked workspace; initial production binary SHA256 `f808caa20e52c9fd1f759b335565948835a9c0f73ed8853cbaa3ebb75fcf0c35`. Audit commands: `rg -n 'cudaMalloc|cudaFree|cudaStream|cudaEvent|cudaMemcpyAsync|~Impl|~.*Session|reset\(' backend/platform/cuda/{qwen35_model_session.cu,hybrid_deltanet_bf16.cu,hybrid_attention_cuda.cu,qwen35_weight_session.cu,qwen35_async_upload.cu,hybrid_complete_stack.cu,hybrid_complete_layer.cu}` (exit 0); `sed -n '220,350p;650,780p;965,1020p' src/serving/native/openai_gateway.cpp` (exit 0). Source-level audit, no GPU test; no raw log captured for these reads.
+
+| Resource | Allocation and owner | Dependencies and release |
+| --- | --- | --- |
+| Model head and shared weights | `Qwen35ModelSession::Impl::allocate` and layer-owned CUDA allocations, session owns them | Model and layer destructors call `cudaFree` after workers are joined. Safe only if dependent operations have finished. |
+| KV cache and DeltaNet state/history | Attention and BF16 DeltaNet session `alloc` functions; layer owned | Reset synchronizes and rewrites state; layer destructors free allocation vectors. Synchronization error does not prove work complete. |
+| Layer scratch and request temporaries | Layer-owned buffers persist across requests; e.g. attention position buffer and MoE temporary allocations are scoped to a call | Scoped destructors or cleanup functions free these, including exception paths; dependency safety on exceptional paths is unproven. |
+| Weight leases, events and async upload | `qwen35_weight_session.cu` owns CUDA buffers and events; `qwen35_async_upload.cu` owns pinned host/device buffers, events and reclaim stream | Event/stream ordering is implemented in those components; destructors ignore or suppress some errors. Use of these paths in this serving configuration needs further verification. |
+| Borrowed model reference | `RequestContext::resources` existing `ResourceLedger`, acquired after session admission | Released after reset attempt, including reset failure. This is logical accounting only, not an allocation ledger or proof that GPU dependencies completed. |
+
+Gateway joins workers before normal model destruction; no verified safe destruction boundary exists after a genuine CUDA synchronization failure. The existing ledger tracks a logical reference only, not individual allocations or CUDA dependencies. Outstanding ledger entries are logged at unregistration but not retained centrally. Allocation-level integration, exception-path CUDA safety, and shutdown after real hardware failure remain PENDING.

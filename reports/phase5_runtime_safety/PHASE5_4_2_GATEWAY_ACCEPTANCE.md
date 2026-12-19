@@ -1,0 +1,5 @@
+# Gateway acceptance
+
+HEAD `fb87d220c60c88f7c6e261c3b53f5432d2c1a126`; modified/untracked workspace `phase542_source_status.txt`; selected hashes `phase542_source.sha256`; tracked diff `phase542_tracked.diff`. Production SHA256 `f7975df9f56335b78083887b29ea41fd2ebda061d0026e09a685e727039b061e`; test-only SHA256 `8af414605261938672f3e13da409e814a2211a2d41316e0b29d1ea9fd516cb29`; RTX 4060 Ti 16 GiB driver 580.196.07. Build commands `make build-openai-gateway` and `python3 tests/inference_server/phase53_build_injection.py`, both exit 0; logs `phase542_production_build.log`, `phase542_injection_build.log`; expanded production command `phase542_build_command.txt`.
+
+PASS: Active cleanup and multi-request commands and raw logs are in `ACTIVE_CUDA_SHUTDOWN_TESTS.md` and `MULTI_REQUEST_QUARANTINE_RACE.md`. PASS: `python3 tests/inference_server/phase53_model_load_failure.py artifact/build/serving_native/neurx_serve` exit 0, `phase542_model_load_failure.log`; model initialization failure remained unavailable. PENDING: full recovery failure, current tenant isolation testing, true hardware error, and CUDA resource destruction safety.

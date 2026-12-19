@@ -1,0 +1,2 @@
+# Regression
+Status: PENDING. CPU scheduler test: PASS, command `g++ -std=c++17 -O2 -pthread -Wall -Wextra -Werror tests/inference_server/request_scheduler_test.cpp -o /tmp/neurx_phase5_scheduler_test && /tmp/neurx_phase5_scheduler_test` (exit 0, no output). This tests scheduler behavior only. All requested real-model, API, SSE, authentication, ownership, cancellation, image, CUDA, S and C++ regressions: NOT RUN in this run.

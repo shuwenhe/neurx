@@ -1,0 +1,7 @@
+# TCP disconnect
+
+Implemented: PENDING. Unit tested: PASS (RST and half-close). Integration tested: PASS (scoped RST and half-close). Real-model tested: PASS (scoped). GPU validated: PENDING. Production accepted: PENDING.
+
+2026-12-18 09:49 Asia/Shanghai: `python3 tests/inference_server/phase52_tcp_model.py artifact/build/serving_native/neurx_serve /app/shuwen/model/Qwen3.6-35B-A3B reports/phase5_runtime_safety/phase52_tcp_server.log` exited 0. `phase52_tcp_probe.log` contains HTTP outputs; server log records active `tcp-rst-active` and queued `tcp-rst-queued` reaching CANCELLED after RST, active borrowed reference release, and `tcp-after-rst` returning `hello`. A write-half-closed client received HTTP 200 and `hello`; its lifecycle reached COMPLETED. Before GPU use 1192 MiB, after 1193 MiB; no peak sampled. Server exit 0. Binary and model hashes, GPU, configuration and admission policy are in PHASE5_2_REAL_MODEL_CANCELLATION.md and FINAL_PHASE5_REPORT.md.
+
+Graceful FIN cannot reliably be distinguished from a valid write half-close in this HTTP connection model. FIN cancellation, disconnect after completion, decode-specific and shutdown scenarios remain NOT RUN or PENDING; no complete disconnect acceptance is claimed. CPU TCP test command: `cc -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Werror tests/inference_server/tcp_disconnect_test.c src/serving/native/serving_socket.c -o /tmp/neurx_tcp_test && /tmp/neurx_tcp_test`, exit 0.

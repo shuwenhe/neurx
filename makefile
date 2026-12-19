@@ -3909,3 +3909,10 @@ qwen36-chunked-prefill-acceptance:
 .PHONY: qwen36-native-runtime-acceptance
 qwen36-native-runtime-acceptance:
 	@python3 scripts/qwen36_phase4_1_acceptance.py --gate native-runtime
+
+# Runs the currently available production probes and returns nonzero while the
+# full Phase 5.2 acceptance gate remains incomplete.
+.PHONY: phase5-2-production-acceptance
+phase5-2-production-acceptance:
+	@mkdir -p "$${NEURX_PHASE52_LOG_ROOT:-reports/phase5_2_production_runtime}"
+	@bash scripts/phase5_2_production_acceptance.sh

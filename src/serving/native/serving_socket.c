@@ -94,7 +94,7 @@ int neurx_net_has_error(int fd) {
   int result;
   do { result = poll(&item, 1, 0); } while (result < 0 && errno == EINTR);
   if (result < 0) return 1;
-  return result > 0 && (item.revents & (POLLERR | POLLNVAL));
+  return result > 0 && (item.revents & (POLLERR | POLLHUP | POLLNVAL));
 }
 long long neurx_net_read(int fd, void* buffer, size_t capacity) {
   ssize_t result;

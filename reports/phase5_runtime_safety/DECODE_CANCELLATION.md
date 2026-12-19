@@ -1,0 +1,9 @@
+# Streaming cancellation
+
+Implemented: PENDING. Unit tested: PASS (scoped). Production integration tested: PASS (scoped). Real-model tested: PASS (streamed-token cancellation). GPU validated: PENDING. Production accepted: PENDING.
+
+The following historical run used production binary `33604d28...`: `python3 tests/inference_server/phase53_decode_cancel.py artifact/build/serving_native/neurx_serve /app/shuwen/model/Qwen3.6-35B-A3B reports/phase5_runtime_safety/phase53_decode_server.log` exited 0. In PID 185328 a streamed `1` was received, explicit cancellation returned 202, the stream reported `request_cancelled`, the session reset and reference release preceded CANCELLED, and a subsequent request returned `hello`; raw output `phase53_decode_probe.log`. A test-only injected reset failure after a streamed token is recorded in `phase53_injection_queue_probe.log`.
+
+The gateway sends a token before scheduling the next decode call, but these logs do not directly mark CUDA decode start or completion. Thus the exact kernel boundary, no post-observation scheduling, CUDA synchronization correctness, disconnect-driven decode cancellation, and repeated decode cancellation remain PENDING. Do not interpret the streamed-token result as full decode-phase CUDA acceptance.
+
+Final production binary `817ebf0605574f7c9253fe3913e3b47d8bbd4f9ece9940a1f967b107c389d516`: `python3 tests/inference_server/phase53_decode_cancel.py artifact/build/serving_native/neurx_serve /app/shuwen/model/Qwen3.6-35B-A3B reports/phase5_runtime_safety/phase53_verified_decode_server.log` exited 0. PID 205691 produced a token, returned the cancellation error, released the borrow before CANCELLED, then returned `hello` after reset; raw `phase53_verified_decode_probe.log`. The boundary and CUDA limitations above still apply.

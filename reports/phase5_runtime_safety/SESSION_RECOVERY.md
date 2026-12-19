@@ -1,0 +1,9 @@
+# Session recovery
+
+Implemented: PASS (restart policy). Unit tested: PENDING. Production integration tested: PASS (scoped). Real-model tested: PASS (scoped restart and normal cancellation). GPU validated: PENDING. Production accepted: PENDING.
+
+In-place recovery after failed reset is not enabled. A reset iterates layers and may stop after only some layers have reset; stream status, pending CUDA work, recurrent/KV state, and weights cannot be certified after an actual CUDA failure. The service keeps the quarantined session alive and rejects new inference; an operator stops and restarts the server to create a new process and session. It does not destroy weights as part of request cancellation. Whether all failure modes drain safely on shutdown remains unproven.
+
+Following the first injected-failure server's clean exit, the independently rebuilt production server PID 183572 started a fresh session and the scoped production probe returned `hello`, cancelled a request, and returned `hello` twice afterward; see `phase53_production_probe.log`, `phase53_production_server.log`, and `phase53_production_processes.log`. This verifies restart after a synthetic exception, not recovery from a hardware CUDA failure or a persistent device fault.
+
+Final production binary `817ebf0605574f7c9253fe3913e3b47d8bbd4f9ece9940a1f967b107c389d516`: after the final test-only failure servers exited, production PID 203876 served the four-response baseline and cancellation recovery (`phase53_verified_production_probe.log`, `phase53_verified_production_server.log`, `phase53_verified_processes.log`), exit 0. Production PID 205691 then performed streamed-token cancellation and returned `hello` afterward (`phase53_verified_decode_probe.log`, `phase53_verified_decode_server.log`), exit 0. Both are scoped synthetic-failure/restart evidence, not proof of recovery from an actual device failure.

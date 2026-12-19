@@ -1,0 +1,2 @@
+PENDING: scoped probes completed; full Phase 5.2 acceptance is not implemented or proven.
+See reports/phase5_2_production_runtime/FINAL_PHASE5_2_REPORT.md.

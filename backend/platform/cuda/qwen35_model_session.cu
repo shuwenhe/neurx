@@ -11,6 +11,9 @@
 #include <algorithm>
 #include <cmath>
 #include <chrono>
+#ifdef NEURX_TEST_FAILURE_INJECTION
+#include <cstdio>
+#endif
 #include <limits>
 #include <mutex>
 #include <sstream>
@@ -281,7 +284,12 @@ Qwen35ModelSession::Qwen35ModelSession(const std::string& directory, int context
     : impl_(std::make_unique<Impl>(directory, context, chunk)) {
   impl_->initialize(budget, headroom, cache_budget);
 }
-Qwen35ModelSession::~Qwen35ModelSession() = default;
+Qwen35ModelSession::~Qwen35ModelSession() {
+#ifdef NEURX_TEST_FAILURE_INJECTION
+  std::fputs("test_model_destructor_entered\n", stderr);
+  std::fflush(stderr);
+#endif
+}
 
 const runtime::model::HybridDecoderConfig& Qwen35ModelSession::config() const {
   return impl_->checkpoint.config();

@@ -9,15 +9,21 @@
 #include <stdexcept>
 #include <string>
 #include <algorithm>
+#include <cstdio>
+#ifdef NEURX_TEST_FAILURE_INJECTION
+#include <cstdlib>
+#endif
 namespace neurx::cuda::hybrid {
 namespace {
-void check(cudaError_t e){if(e!=cudaSuccess)throw std::runtime_error(cudaGetErrorString(e));}
+struct CudaFailure : std::runtime_error { using std::runtime_error::runtime_error; };
+void check(cudaError_t e){if(e!=cudaSuccess)throw CudaFailure(cudaGetErrorString(e));}
 uint64_t mul(uint64_t a,uint64_t b){if(b&&a>std::numeric_limits<uint64_t>::max()/b)throw std::invalid_argument("size overflow");return a*b;}
 void finite(const std::vector<float>& v){for(float x:v)if(!std::isfinite(x))throw std::invalid_argument("nonfinite tensor");}
 int blocks(int n){return (n+255)/256;}
 }
 struct FullAttentionSession::Impl {
-  AttentionConfig c;uint64_t budget,headroom,used=0;int past=0;bool valid=true;
+  enum class State { READY, RESET_REQUIRED, QUARANTINED };
+  AttentionConfig c;uint64_t budget,headroom,used=0;int past=0;State state=State::READY;
   int device=0;std::mutex mutex;std::vector<float*> allocations;
   float *wq=nullptr,*wk=nullptr,*wv=nullptr,*wo=nullptr,*qn=nullptr,*kn=nullptr;
   float *x=nullptr,*qg=nullptr,*q=nullptr,*gate=nullptr,*k=nullptr,*v=nullptr,*att=nullptr,*out=nullptr,*keys=nullptr,*values=nullptr;
@@ -53,18 +59,25 @@ FullAttentionSession::FullAttentionSession(const AttentionConfig& c,const Attent
   s.q=s.alloc(mul(c.max_chunk,qw));s.gate=s.alloc(mul(c.max_chunk,qw));s.k=s.alloc(mul(c.max_chunk,kw));s.v=s.alloc(mul(c.max_chunk,kw));
   s.att=s.alloc(mul(c.max_chunk,qw));s.out=s.alloc(mul(c.max_chunk,c.hidden));
 }
-FullAttentionSession::~FullAttentionSession()=default;
+FullAttentionSession::~FullAttentionSession(){
+  if (impl_ && impl_->state == Impl::State::QUARANTINED) {
+    // Device completion is unknown: keep all session-owned allocations alive
+    // rather than running Impl's cudaFree loop during exception unwinding.
+    std::fputs("attention_session_retained_for_process_teardown\n", stderr);
+    (void)impl_.release();
+  }
+}
 int FullAttentionSession::length()const{std::lock_guard<std::mutex> lock(impl_->mutex);return impl_->past;}
 uint64_t FullAttentionSession::allocated_bytes()const{return impl_->used;}
-void FullAttentionSession::reset(){auto& s=*impl_;std::lock_guard<std::mutex> lock(s.mutex);s.same_device();check(cudaDeviceSynchronize());s.past=0;s.valid=true;}
+void FullAttentionSession::reset(){auto& s=*impl_;std::lock_guard<std::mutex> lock(s.mutex);s.same_device();if(s.state==Impl::State::QUARANTINED)throw std::runtime_error("quarantined attention session");s.state=Impl::State::QUARANTINED;check(cudaDeviceSynchronize());s.past=0;s.state=Impl::State::READY;}
 AttentionTrace FullAttentionSession::forward(const std::vector<float>& input,int position,bool trace,const Qwen35MropePositions* mrope){
   auto& s=*impl_;std::lock_guard<std::mutex> lock(s.mutex);s.same_device();const auto& c=s.c;
-  if(!s.valid)throw std::runtime_error("invalid session: reset required");
+  if(s.state!=Impl::State::READY)throw std::runtime_error("invalid session: reset required");
   if(input.empty()||input.size()%c.hidden)throw std::invalid_argument("input shape mismatch");
   uint64_t rows64=input.size()/c.hidden;
   if(position!=s.past||rows64>uint64_t(c.max_chunk)||rows64>uint64_t(c.context-s.past))throw std::invalid_argument("position/chunk/context mismatch");
   finite(input);int rows=int(rows64),qw=c.query_heads*c.head_dim,kw=c.kv_heads*c.head_dim;
-  struct DevicePositions { int* p=nullptr; ~DevicePositions(){if(p)cudaFree(p);} } positions;
+  int* positions=nullptr;
   if(mrope) {
     if(mrope->time.size()!=rows64||mrope->height.size()!=rows64||mrope->width.size()!=rows64||
        c.mrope_height_section<0||c.mrope_width_section<0||
@@ -72,14 +85,18 @@ AttentionTrace FullAttentionSession::forward(const std::vector<float>& input,int
       throw std::invalid_argument("invalid multimodal positions or sections");
     for(const auto* axis:{&mrope->time,&mrope->height,&mrope->width})
       for(int value:*axis)if(value<0)throw std::invalid_argument("negative multimodal position");
+  }
+  bool dependencies_complete=false;
+  try{
+  if(mrope) {
     uint64_t bytes=rows64*3*sizeof(int);size_t free=0,total=0;check(cudaMemGetInfo(&free,&total));
     if(bytes>s.budget-s.used||s.headroom>free||bytes>free-s.headroom)throw std::runtime_error("mrope GPU memory admission rejected");
-    check(cudaMalloc(&positions.p,bytes));
-    check(cudaMemcpy(positions.p,mrope->time.data(),rows64*sizeof(int),cudaMemcpyHostToDevice));
-    check(cudaMemcpy(positions.p+rows,mrope->height.data(),rows64*sizeof(int),cudaMemcpyHostToDevice));
-    check(cudaMemcpy(positions.p+2*rows,mrope->width.data(),rows64*sizeof(int),cudaMemcpyHostToDevice));
+    static_assert(sizeof(int)==sizeof(float), "position allocation requires 32-bit int");
+    positions=reinterpret_cast<int*>(s.alloc(rows64*3));
+    check(cudaMemcpy(positions,mrope->time.data(),rows64*sizeof(int),cudaMemcpyHostToDevice));
+    check(cudaMemcpy(positions+rows,mrope->height.data(),rows64*sizeof(int),cudaMemcpyHostToDevice));
+    check(cudaMemcpy(positions+2*rows,mrope->width.data(),rows64*sizeof(int),cudaMemcpyHostToDevice));
   }
-  try{
     check(cudaMemcpy(s.x,input.data(),input.size()*sizeof(float),cudaMemcpyHostToDevice));
     kernels::linear<<<blocks(rows*2*qw),256>>>(s.x,s.wq,s.qg,rows,c.hidden,2*qw,c.bf16);
     kernels::linear<<<blocks(rows*kw),256>>>(s.x,s.wk,s.k,rows,c.hidden,kw,c.bf16);
@@ -87,8 +104,8 @@ AttentionTrace FullAttentionSession::forward(const std::vector<float>& input,int
     kernels::normalize_qg<<<blocks(rows*c.query_heads),256>>>(s.qg,s.qn,s.q,s.gate,rows,c.query_heads,c.head_dim,float(c.epsilon),c.bf16);
     kernels::normalize_k<<<blocks(rows*c.kv_heads),256>>>(s.k,s.kn,rows*c.kv_heads,c.head_dim,float(c.epsilon),c.bf16);
     if(mrope){
-      kernels::multimodal_partial_rope<<<blocks(rows*c.query_heads*c.rotary_dim/2),256>>>(s.q,rows,c.query_heads,c.head_dim,c.rotary_dim,positions.p,positions.p+rows,positions.p+2*rows,c.mrope_height_section,c.mrope_width_section,float(c.theta),c.bf16);
-      kernels::multimodal_partial_rope<<<blocks(rows*c.kv_heads*c.rotary_dim/2),256>>>(s.k,rows,c.kv_heads,c.head_dim,c.rotary_dim,positions.p,positions.p+rows,positions.p+2*rows,c.mrope_height_section,c.mrope_width_section,float(c.theta),c.bf16);
+      kernels::multimodal_partial_rope<<<blocks(rows*c.query_heads*c.rotary_dim/2),256>>>(s.q,rows,c.query_heads,c.head_dim,c.rotary_dim,positions,positions+rows,positions+2*rows,c.mrope_height_section,c.mrope_width_section,float(c.theta),c.bf16);
+      kernels::multimodal_partial_rope<<<blocks(rows*c.kv_heads*c.rotary_dim/2),256>>>(s.k,rows,c.kv_heads,c.head_dim,c.rotary_dim,positions,positions+rows,positions+2*rows,c.mrope_height_section,c.mrope_width_section,float(c.theta),c.bf16);
     }else{
       kernels::partial_rope<<<blocks(rows*c.query_heads*c.rotary_dim/2),256>>>(s.q,rows,c.query_heads,c.head_dim,c.rotary_dim,position,float(c.theta),c.bf16);
       kernels::partial_rope<<<blocks(rows*c.kv_heads*c.rotary_dim/2),256>>>(s.k,rows,c.kv_heads,c.head_dim,c.rotary_dim,position,float(c.theta),c.bf16);
@@ -98,9 +115,22 @@ AttentionTrace FullAttentionSession::forward(const std::vector<float>& input,int
     kernels::gated_gqa<<<blocks(rows*qw),256>>>(s.q,s.gate,s.keys,s.values,s.att,rows,position,c.query_heads,c.kv_heads,c.head_dim,c.bf16);
     kernels::linear<<<blocks(rows*c.hidden),256>>>(s.att,s.wo,s.out,rows,qw,c.hidden,c.bf16);
     check(cudaGetLastError());check(cudaDeviceSynchronize());
+#ifdef NEURX_TEST_FAILURE_INJECTION
+    if (mrope && std::getenv("NEURX_TEST_MROPE_SYNC_FAILURE"))
+      throw CudaFailure("injected attention synchronization failure after real sync");
+#endif
+    dependencies_complete=true;
     AttentionTrace t;t.output=s.read(s.out,rows*c.hidden);
     if(trace){t.q=s.read(s.q,rows*qw);t.k=s.read(s.k,rows*kw);t.v=s.read(s.v,rows*kw);t.attention=s.read(s.att,rows*qw);}
+    if (positions) {
+      check(cudaFree(positions));
+      auto it=std::find(s.allocations.begin(),s.allocations.end(),reinterpret_cast<float*>(positions));
+      if (it==s.allocations.end()) throw std::logic_error("missing position allocation");
+      s.allocations.erase(it);
+      s.used-=rows64*3*sizeof(int);
+    }
     s.past+=rows;return t;
-  }catch(...){s.valid=false;throw;}
+  } catch(const CudaFailure&) { s.state=Impl::State::QUARANTINED; throw; }
+    catch(...) { s.state=dependencies_complete ? Impl::State::RESET_REQUIRED : Impl::State::QUARANTINED; throw; }
 }
 }
