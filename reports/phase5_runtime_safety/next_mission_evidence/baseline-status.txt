@@ -1,0 +1,44 @@
+## main...origin/main
+ M backend/platform/cuda/hybrid_attention_cuda.cu
+ M makefile
+ M src/serving/native/resource_ledger.h
+?? backend/platform/cuda/cuda_resource_use.cuh
+?? reports/phase5_runtime_safety/FINAL_ACCEPTANCE_REPORT.md
+?? reports/phase5_runtime_safety/P0_PHASE0_5_1_S_NATIVE_ABI.md
+?? reports/phase5_runtime_safety/P0_PHASE0_5_2_NATIVE_IMPORT_POINTER_ABI.md
+?? reports/phase5_runtime_safety/P0_PHASE1_ALLOCATION_LEDGER.md
+?? reports/phase5_runtime_safety/PHASE5_10_EXECUTION_BOUNDARY_AUDIT.md
+?? reports/phase5_runtime_safety/PHASE5_10_IMPLEMENTATION_REPORT.md
+?? reports/phase5_runtime_safety/PHASE5_11_IMPLEMENTATION_REPORT.md
+?? reports/phase5_runtime_safety/PHASE5_11_POINTER_ESCAPE_AUDIT.md
+?? reports/phase5_runtime_safety/PHASE5_7_IMPLEMENTATION_REPORT.md
+?? reports/phase5_runtime_safety/PHASE5_8_IMPLEMENTATION_REPORT.md
+?? reports/phase5_runtime_safety/PHASE5_8_RESOURCE_LIFECYCLE_MATRIX.md
+?? reports/phase5_runtime_safety/PHASE5_9_IMPLEMENTATION_REPORT.md
+?? reports/phase5_runtime_safety/PHASE5_9_MULTI_STREAM_VALIDATION.md
+?? reports/phase5_runtime_safety/PRODUCTION_ALLOCATION_INVENTORY.md
+?? reports/phase5_runtime_safety/acceptance_20261219/
+?? reports/phase5_runtime_safety/next_mission_evidence/
+?? reports/phase5_runtime_safety/phase510/
+?? reports/phase5_runtime_safety/phase511/
+?? reports/phase5_runtime_safety/phase57/
+?? reports/phase5_runtime_safety/phase58/
+?? reports/phase5_runtime_safety/phase59/
+?? tests/inference_server/phase510_attention_event_failure.cu
+?? tests/inference_server/phase510_cuda_lease.cu
+?? tests/inference_server/phase510_lease_race_test.cpp
+?? tests/inference_server/phase510_run.sh
+?? tests/inference_server/phase511_attention_leases.cu
+?? tests/inference_server/phase511_legacy_guard.sh
+?? tests/inference_server/phase511_multilease.cu
+?? tests/inference_server/phase511_run.sh
+?? tests/inference_server/phase57_attention_ownership.cu
+?? tests/inference_server/phase57_attention_run.sh
+?? tests/inference_server/phase57_build_isolated.py
+?? tests/inference_server/phase58_allocation_ledger_test.cpp
+?? tests/inference_server/phase58_attention_ledger.cu
+?? tests/inference_server/phase58_run.sh
+?? tests/inference_server/phase59_multimodal_probe.py
+?? tests/inference_server/phase59_multistream_cuda.cu
+?? tests/inference_server/phase59_multistream_test.cpp
+?? tests/inference_server/phase59_run.sh

@@ -2862,7 +2862,7 @@ build-openai-gateway:
 	@$(CC) -O2 -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Werror -c \
 		src/serving/native/serving_socket.c \
 		-o artifact/build/serving_native/serving_socket.o
-	@$(CUDA_NVCC) -O2 -std=c++17 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0 --fmad=false \
+	@$(CUDA_NVCC) -O2 -std=c++17 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0 --fmad=false -DNEURX_PRODUCTION_LEDGER_ENFORCEMENT \
 		src/serving/native/openai_gateway.cpp \
 		src/runtime/model/json.cpp src/runtime/model/bpe_tokenizer.cpp \
 		src/runtime/model/qwen35_native_image.cpp \

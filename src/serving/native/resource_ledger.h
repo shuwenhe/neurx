@@ -5,6 +5,7 @@
 #include <mutex>
 #include <optional>
 #include <string>
+#include <utility>
 
 class ResourceLedger {
  public:
@@ -43,3 +44,218 @@ class ResourceLedger {
   mutable std::mutex mutex_;
   std::map<std::string, Resource> resources_;
 };
+
+#if defined(NEURX_TEST_LEGACY_LEDGER_APIS) && defined(NEURX_PRODUCTION_LEDGER_ENFORCEMENT)
+#error "Legacy ledger APIs cannot be enabled in production mode"
+#endif
+
+// GPU allocation authority. Unlike the request-reference ledger above, this
+// controls actual release and must outlive every registered CUDA allocation.
+class CudaAllocationLedger {
+ public:
+  enum class State { REGISTERED, IN_USE, COMPLETION_PENDING, COMPLETED, RELEASED, QUARANTINED };
+  using Id = uint64_t;
+  using LeaseId = uint64_t;
+  struct Dependency { uintptr_t event = 0; bool completed = false; };
+  struct LeaseDependency { uintptr_t stream = 0, event = 0; bool completed = false; };
+  struct Entry {
+    uintptr_t address, owner, stream, event;
+    int device;
+    size_t bytes;
+    State state;
+    std::string reason;
+    std::map<uintptr_t, Dependency> consumers;
+    bool enforced = false;
+    std::map<LeaseId, LeaseDependency> leases;
+  };
+
+  Id register_allocation(uintptr_t address, uintptr_t owner, int device, size_t bytes, bool enforce_leases = false) {
+    std::lock_guard<std::mutex> lock(mutex_);
+#ifndef NEURX_TEST_LEGACY_LEDGER_APIS
+    enforce_leases = true;
+#endif
+    if (!address || !owner || !bytes || next_ == 0) return 0;
+    for (const auto& item : entries_)
+      if (item.second.address == address && item.second.state != State::RELEASED) return 0;
+    const Id id = next_++;
+    entries_.emplace(id, Entry{address, owner, 0, 0, device, bytes, State::REGISTERED, {}, {}, enforce_leases, {}});
+    return id;
+  }
+  bool transfer(Id id, uintptr_t owner, uintptr_t next_owner) {
+    std::lock_guard<std::mutex> lock(mutex_);
+    auto it = entries_.find(id);
+    if (!next_owner || it == entries_.end() || it->second.owner != owner ||
+        (it->second.state != State::REGISTERED && it->second.state != State::COMPLETED)) return false;
+    it->second.owner = next_owner;
+    return true;
+  }
+#ifdef NEURX_TEST_LEGACY_LEDGER_APIS
+  // Historical tests only: these methods trust caller-reported completion.
+  bool begin_use(Id id, uintptr_t owner, uintptr_t stream) {
+    return begin_use_checked(id, owner, stream, 0, -1);
+  }
+  bool begin_use_checked(Id id, uintptr_t owner, uintptr_t stream, uintptr_t address, int device) {
+    std::lock_guard<std::mutex> lock(mutex_);
+    auto it = entries_.find(id);
+    if (it == entries_.end() || it->second.enforced || it->second.owner != owner ||
+        (it->second.state != State::REGISTERED && it->second.state != State::COMPLETED) ||
+        (address && (it->second.address != address || it->second.device != device))) return false;
+    it->second.stream = stream;
+    it->second.event = 0;
+    it->second.consumers.clear();
+    it->second.consumers.emplace(stream, Dependency{});
+    it->second.state = State::IN_USE;
+    return true;
+  }
+  bool add_consumer(Id id, uintptr_t owner, uintptr_t stream) {
+    std::lock_guard<std::mutex> lock(mutex_);
+    auto it = entries_.find(id);
+    if (it == entries_.end() || it->second.enforced || it->second.owner != owner || it->second.state != State::IN_USE) return false;
+    return it->second.consumers.emplace(stream, Dependency{}).second;
+  }
+  bool record_consumer_event(Id id, uintptr_t owner, uintptr_t stream, uintptr_t event) {
+    std::lock_guard<std::mutex> lock(mutex_);
+    auto it = entries_.find(id);
+    if (!event || it == entries_.end() || it->second.enforced || it->second.owner != owner || it->second.state != State::IN_USE) return false;
+    auto dep = it->second.consumers.find(stream);
+    if (dep == it->second.consumers.end() || dep->second.event) return false;
+    for (const auto& item : it->second.consumers) if (item.second.event == event) return false;
+    dep->second.event = event;
+    return true;
+  }
+  bool seal_consumers(Id id, uintptr_t owner) {
+    std::lock_guard<std::mutex> lock(mutex_);
+    auto it = entries_.find(id);
+    if (it == entries_.end() || it->second.enforced || it->second.owner != owner || it->second.state != State::IN_USE || it->second.consumers.empty()) return false;
+    for (const auto& dep : it->second.consumers) if (!dep.second.event) return false;
+    it->second.state = State::COMPLETION_PENDING;
+    return true;
+  }
+  bool consumer_completed(Id id, uintptr_t owner, uintptr_t stream, uintptr_t event) {
+    std::lock_guard<std::mutex> lock(mutex_);
+    auto it = entries_.find(id);
+    if (it == entries_.end() || it->second.enforced || it->second.owner != owner || it->second.state != State::COMPLETION_PENDING) return false;
+    auto dep = it->second.consumers.find(stream);
+    if (dep == it->second.consumers.end() || dep->second.event != event || dep->second.completed) return false;
+    dep->second.completed = true;
+    for (const auto& item : it->second.consumers) if (!item.second.completed) return true;
+    it->second.state = State::COMPLETED;
+    return true;
+  }
+  bool completion_pending(Id id, uintptr_t owner, uintptr_t event) {
+    std::lock_guard<std::mutex> lock(mutex_);
+    auto it = entries_.find(id);
+    if (!event || it == entries_.end() || it->second.enforced || it->second.owner != owner || it->second.state != State::IN_USE || it->second.consumers.size()!=1 || it->second.consumers.begin()->second.event) return false;
+    it->second.consumers.begin()->second.event = event;
+    it->second.event = event;
+    it->second.state = State::COMPLETION_PENDING;
+    return true;
+  }
+  bool completed(Id id, uintptr_t owner) {
+    std::lock_guard<std::mutex> lock(mutex_);
+    auto it = entries_.find(id);
+    if (it == entries_.end() || it->second.enforced || it->second.owner != owner || it->second.state != State::COMPLETION_PENDING || it->second.consumers.size()!=1) return false;
+    it->second.consumers.begin()->second.completed = true;
+    it->second.state = State::COMPLETED;
+    return true;
+  }
+#endif
+  bool quarantine(Id id, uintptr_t owner, const std::string& reason) {
+    std::lock_guard<std::mutex> lock(mutex_);
+    auto it = entries_.find(id);
+    if (it == entries_.end() || it->second.owner != owner || it->second.state == State::RELEASED) return false;
+    it->second.state = State::QUARANTINED;
+    it->second.reason = reason;
+    return true;
+  }
+  template<class Release> bool release(Id id, uintptr_t owner, Release&& release_fn) {
+    std::lock_guard<std::mutex> lock(mutex_);
+    auto it = entries_.find(id);
+    if (it == entries_.end() || it->second.owner != owner || it->second.state != State::COMPLETED) return false;
+    try {
+      if (std::forward<Release>(release_fn)()) { it->second.state = State::RELEASED; return true; }
+    } catch (...) { it->second.state = State::QUARANTINED; throw; }
+    it->second.state = State::QUARANTINED;
+    return false;
+  }
+  State state(Id id) const {
+    std::lock_guard<std::mutex> lock(mutex_);
+    auto it = entries_.find(id);
+    return it == entries_.end() ? State::QUARANTINED : it->second.state;
+  }
+  Id last_for_address(uintptr_t address) const {
+    std::lock_guard<std::mutex> lock(mutex_);
+    for (auto it = entries_.rbegin(); it != entries_.rend(); ++it)
+      if (it->second.address == address) return it->first;
+    return 0;
+  }
+  size_t outstanding(uintptr_t owner) const {
+    std::lock_guard<std::mutex> lock(mutex_);
+    size_t n = 0;
+    for (const auto& item : entries_)
+      if (item.second.owner == owner && item.second.state != State::RELEASED) ++n;
+    return n;
+  }
+  size_t lease_count(Id id) const {
+    std::lock_guard<std::mutex> lock(mutex_);
+    auto it=entries_.find(id);
+    return it==entries_.end() ? 0 : it->second.leases.size();
+  }
+ private:
+  friend class CudaResourceUse;
+  LeaseId acquire_lease(Id id, uintptr_t owner, uintptr_t stream, uintptr_t address, int device, size_t& bytes) {
+    std::lock_guard<std::mutex> lock(mutex_);
+    auto it=entries_.find(id);
+    if (it==entries_.end() || it->second.owner!=owner || it->second.address!=address || it->second.device!=device || !next_lease_) return 0;
+    auto& e=it->second;
+    if (!e.enforced) {
+      if (e.state!=State::REGISTERED || !e.consumers.empty()) return 0;
+      e.enforced=true;
+    }
+    if (e.state!=State::REGISTERED && e.state!=State::IN_USE && e.state!=State::COMPLETED) return 0;
+    const LeaseId lease=next_lease_++;
+    e.leases.emplace(lease,LeaseDependency{stream,0,false});
+    bytes=e.bytes;
+    e.state=State::IN_USE;
+    return lease;
+  }
+  template<class Submit> bool submit_lease(Id id, uintptr_t owner, LeaseId lease, Submit&& submit) {
+    std::lock_guard<std::mutex> lock(mutex_);
+    auto it=entries_.find(id);
+    if (it==entries_.end() || !it->second.enforced || it->second.owner!=owner || it->second.state!=State::IN_USE) return false;
+    auto dep=it->second.leases.find(lease);
+    if (dep==it->second.leases.end() || dep->second.completed || dep->second.event) return false;
+    std::forward<Submit>(submit)();
+    return true;
+  }
+  bool attach_lease_event(Id id, uintptr_t owner, LeaseId lease, uintptr_t stream, uintptr_t event) {
+    std::lock_guard<std::mutex> lock(mutex_);
+    auto it=entries_.find(id);
+    if (!event || it==entries_.end() || !it->second.enforced || it->second.owner!=owner || it->second.state!=State::IN_USE) return false;
+    auto dep=it->second.leases.find(lease);
+    if (dep==it->second.leases.end() || dep->second.stream!=stream || dep->second.event || dep->second.completed) return false;
+    dep->second.event=event;
+    return true;
+  }
+  bool finish_lease(Id id, uintptr_t owner, LeaseId lease, uintptr_t stream, uintptr_t event) {
+    std::lock_guard<std::mutex> lock(mutex_);
+    auto it=entries_.find(id);
+    if (it==entries_.end() || !it->second.enforced || it->second.owner!=owner || it->second.state!=State::IN_USE) return false;
+    auto dep=it->second.leases.find(lease);
+    if (dep==it->second.leases.end() || dep->second.stream!=stream || dep->second.event!=event || !event || dep->second.completed) return false;
+    dep->second.completed=true;
+    for (const auto& item:it->second.leases) if (!item.second.completed) return true;
+    it->second.state=State::COMPLETED;
+    return true;
+  }
+  mutable std::mutex mutex_;
+  std::map<Id, Entry> entries_;
+  Id next_ = 1;
+  LeaseId next_lease_ = 1;
+};
+
+inline CudaAllocationLedger& cuda_allocation_ledger() {
+  // Quarantined device objects remain owned through process teardown.
+  static auto* ledger = new CudaAllocationLedger;
+  return *ledger;
+}

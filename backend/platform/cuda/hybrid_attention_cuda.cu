@@ -1,11 +1,14 @@
 #include "hybrid_attention_cuda.h"
 #include "gated_attention_kernels.cuh"
 #include "qwen35_mrope.cuh"
+#include "cuda_resource_use.cuh"
+#include "../../../src/serving/native/resource_ledger.h"
 #include <cuda_runtime.h>
 #include <cmath>
 #include <climits>
 #include <limits>
 #include <mutex>
+#include <memory>
 #include <stdexcept>
 #include <string>
 #include <algorithm>
@@ -14,6 +17,10 @@
 #include <cstdlib>
 #endif
 namespace neurx::cuda::hybrid {
+#ifdef NEURX_TEST_FAILURE_INJECTION
+static void* phase57_last_positions = nullptr;
+void* neurx_test_last_attention_positions() { return phase57_last_positions; }
+#endif
 namespace {
 struct CudaFailure : std::runtime_error { using std::runtime_error::runtime_error; };
 void check(cudaError_t e){if(e!=cudaSuccess)throw CudaFailure(cudaGetErrorString(e));}
@@ -78,6 +85,10 @@ AttentionTrace FullAttentionSession::forward(const std::vector<float>& input,int
   if(position!=s.past||rows64>uint64_t(c.max_chunk)||rows64>uint64_t(c.context-s.past))throw std::invalid_argument("position/chunk/context mismatch");
   finite(input);int rows=int(rows64),qw=c.query_heads*c.head_dim,kw=c.kv_heads*c.head_dim;
   int* positions=nullptr;
+  CudaAllocationLedger::Id position_id=0;
+  std::unique_ptr<CudaResourceUse> position_use;
+  std::unique_ptr<CudaResourceUse> position_key_use;
+  const uintptr_t position_owner=reinterpret_cast<uintptr_t>(&s);
   if(mrope) {
     if(mrope->time.size()!=rows64||mrope->height.size()!=rows64||mrope->width.size()!=rows64||
        c.mrope_height_section<0||c.mrope_width_section<0||
@@ -92,10 +103,23 @@ AttentionTrace FullAttentionSession::forward(const std::vector<float>& input,int
     uint64_t bytes=rows64*3*sizeof(int);size_t free=0,total=0;check(cudaMemGetInfo(&free,&total));
     if(bytes>s.budget-s.used||s.headroom>free||bytes>free-s.headroom)throw std::runtime_error("mrope GPU memory admission rejected");
     static_assert(sizeof(int)==sizeof(float), "position allocation requires 32-bit int");
-    positions=reinterpret_cast<int*>(s.alloc(rows64*3));
-    check(cudaMemcpy(positions,mrope->time.data(),rows64*sizeof(int),cudaMemcpyHostToDevice));
-    check(cudaMemcpy(positions+rows,mrope->height.data(),rows64*sizeof(int),cudaMemcpyHostToDevice));
-    check(cudaMemcpy(positions+2*rows,mrope->width.data(),rows64*sizeof(int),cudaMemcpyHostToDevice));
+    check(cudaMalloc(&positions,bytes));
+    s.used+=bytes;
+    // A failed registration never authorizes cleanup: retain the allocation
+    // through process teardown if its ownership cannot be established.
+    position_id=cuda_allocation_ledger().register_allocation(
+        reinterpret_cast<uintptr_t>(positions),position_owner,s.device,bytes,true);
+    if (!position_id) throw CudaFailure("position registration failed");
+#ifdef NEURX_TEST_FAILURE_INJECTION
+    phase57_last_positions = positions;
+#endif
+    position_use=std::make_unique<CudaResourceUse>(cuda_allocation_ledger(),position_id,position_owner,positions,s.device,nullptr);
+    position_key_use=std::make_unique<CudaResourceUse>(cuda_allocation_ledger(),position_id,position_owner,positions,s.device,nullptr);
+    position_use->submit_scoped([&](CudaScopedAccess& access) {
+      access.copy_from_host(0,mrope->time.data(),rows64*sizeof(int));
+      access.copy_from_host(rows64*sizeof(int),mrope->height.data(),rows64*sizeof(int));
+      access.copy_from_host(2*rows64*sizeof(int),mrope->width.data(),rows64*sizeof(int));
+    });
   }
     check(cudaMemcpy(s.x,input.data(),input.size()*sizeof(float),cudaMemcpyHostToDevice));
     kernels::linear<<<blocks(rows*2*qw),256>>>(s.x,s.wq,s.qg,rows,c.hidden,2*qw,c.bf16);
@@ -104,8 +128,18 @@ AttentionTrace FullAttentionSession::forward(const std::vector<float>& input,int
     kernels::normalize_qg<<<blocks(rows*c.query_heads),256>>>(s.qg,s.qn,s.q,s.gate,rows,c.query_heads,c.head_dim,float(c.epsilon),c.bf16);
     kernels::normalize_k<<<blocks(rows*c.kv_heads),256>>>(s.k,s.kn,rows*c.kv_heads,c.head_dim,float(c.epsilon),c.bf16);
     if(mrope){
-      kernels::multimodal_partial_rope<<<blocks(rows*c.query_heads*c.rotary_dim/2),256>>>(s.q,rows,c.query_heads,c.head_dim,c.rotary_dim,positions,positions+rows,positions+2*rows,c.mrope_height_section,c.mrope_width_section,float(c.theta),c.bf16);
-      kernels::multimodal_partial_rope<<<blocks(rows*c.kv_heads*c.rotary_dim/2),256>>>(s.k,rows,c.kv_heads,c.head_dim,c.rotary_dim,positions,positions+rows,positions+2*rows,c.mrope_height_section,c.mrope_width_section,float(c.theta),c.bf16);
+      position_use->submit_scoped([&](CudaScopedAccess& access) {
+        access.launch([&](void* resource,cudaStream_t stream){
+          auto* p=static_cast<int*>(resource);
+          kernels::multimodal_partial_rope<<<blocks(rows*c.query_heads*c.rotary_dim/2),256,0,stream>>>(s.q,rows,c.query_heads,c.head_dim,c.rotary_dim,p,p+rows,p+2*rows,c.mrope_height_section,c.mrope_width_section,float(c.theta),c.bf16);
+        });
+      });
+      position_key_use->submit_scoped([&](CudaScopedAccess& access) {
+        access.launch([&](void* resource,cudaStream_t stream){
+          auto* p=static_cast<int*>(resource);
+          kernels::multimodal_partial_rope<<<blocks(rows*c.kv_heads*c.rotary_dim/2),256,0,stream>>>(s.k,rows,c.kv_heads,c.head_dim,c.rotary_dim,p,p+rows,p+2*rows,c.mrope_height_section,c.mrope_width_section,float(c.theta),c.bf16);
+        });
+      });
     }else{
       kernels::partial_rope<<<blocks(rows*c.query_heads*c.rotary_dim/2),256>>>(s.q,rows,c.query_heads,c.head_dim,c.rotary_dim,position,float(c.theta),c.bf16);
       kernels::partial_rope<<<blocks(rows*c.kv_heads*c.rotary_dim/2),256>>>(s.k,rows,c.kv_heads,c.head_dim,c.rotary_dim,position,float(c.theta),c.bf16);
@@ -114,23 +148,43 @@ AttentionTrace FullAttentionSession::forward(const std::vector<float>& input,int
     check(cudaMemcpy(s.values+position*kw,s.v,rows*kw*sizeof(float),cudaMemcpyDeviceToDevice));
     kernels::gated_gqa<<<blocks(rows*qw),256>>>(s.q,s.gate,s.keys,s.values,s.att,rows,position,c.query_heads,c.kv_heads,c.head_dim,c.bf16);
     kernels::linear<<<blocks(rows*c.hidden),256>>>(s.att,s.wo,s.out,rows,qw,c.hidden,c.bf16);
-    check(cudaGetLastError());check(cudaDeviceSynchronize());
+    check(cudaGetLastError());
+    check(cudaDeviceSynchronize());
 #ifdef NEURX_TEST_FAILURE_INJECTION
     if (mrope && std::getenv("NEURX_TEST_MROPE_SYNC_FAILURE"))
       throw CudaFailure("injected attention synchronization failure after real sync");
 #endif
+    if (position_use) position_use->complete();
+    if (position_key_use) position_key_use->complete();
     dependencies_complete=true;
     AttentionTrace t;t.output=s.read(s.out,rows*c.hidden);
     if(trace){t.q=s.read(s.q,rows*qw);t.k=s.read(s.k,rows*kw);t.v=s.read(s.v,rows*kw);t.attention=s.read(s.att,rows*qw);}
     if (positions) {
-      check(cudaFree(positions));
-      auto it=std::find(s.allocations.begin(),s.allocations.end(),reinterpret_cast<float*>(positions));
-      if (it==s.allocations.end()) throw std::logic_error("missing position allocation");
-      s.allocations.erase(it);
+      bool owned = position_id != 0;
+#ifdef NEURX_TEST_FAILURE_INJECTION
+      if (std::getenv("NEURX_TEST_MROPE_OWNERSHIP_FAILURE")) owned = false;
+#endif
+      if (!owned) {
+        s.state=Impl::State::QUARANTINED;
+        throw std::logic_error("missing position allocation");
+      }
+      if (!cuda_allocation_ledger().release(position_id,position_owner,[&]{return cudaFree(positions)==cudaSuccess;}))
+        throw CudaFailure("position release denied or failed");
       s.used-=rows64*3*sizeof(int);
     }
     s.past+=rows;return t;
-  } catch(const CudaFailure&) { s.state=Impl::State::QUARANTINED; throw; }
-    catch(...) { s.state=dependencies_complete ? Impl::State::RESET_REQUIRED : Impl::State::QUARANTINED; throw; }
+  } catch(const CudaFailure&) {
+      s.state=Impl::State::QUARANTINED;
+      if (position_id) cuda_allocation_ledger().quarantine(position_id,position_owner,"attention CUDA failure");
+      throw;
+    } catch(...) {
+      if (s.state!=Impl::State::QUARANTINED) s.state=dependencies_complete ? Impl::State::RESET_REQUIRED : Impl::State::QUARANTINED;
+      // An unreleased temporary remains owned on every exceptional path.
+      if (position_id) {
+        s.state=Impl::State::QUARANTINED;
+        cuda_allocation_ledger().quarantine(position_id,position_owner,"attention exceptional cleanup");
+      }
+      throw;
+    }
 }
 }

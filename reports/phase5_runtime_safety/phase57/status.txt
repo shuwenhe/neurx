@@ -1,0 +1,11 @@
+ M backend/platform/cuda/hybrid_attention_cuda.cu
+?? reports/phase5_runtime_safety/FINAL_ACCEPTANCE_REPORT.md
+?? reports/phase5_runtime_safety/P0_PHASE0_5_1_S_NATIVE_ABI.md
+?? reports/phase5_runtime_safety/P0_PHASE0_5_2_NATIVE_IMPORT_POINTER_ABI.md
+?? reports/phase5_runtime_safety/P0_PHASE1_ALLOCATION_LEDGER.md
+?? reports/phase5_runtime_safety/PRODUCTION_ALLOCATION_INVENTORY.md
+?? reports/phase5_runtime_safety/acceptance_20261219/
+?? reports/phase5_runtime_safety/phase57/
+?? tests/inference_server/phase57_attention_ownership.cu
+?? tests/inference_server/phase57_attention_run.sh
+?? tests/inference_server/phase57_build_isolated.py

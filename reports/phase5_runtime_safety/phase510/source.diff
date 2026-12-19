@@ -1,0 +1,297 @@
+diff --git a/backend/platform/cuda/hybrid_attention_cuda.cu b/backend/platform/cuda/hybrid_attention_cuda.cu
+index 997d1e4f..70c0b60d 100644
+--- a/backend/platform/cuda/hybrid_attention_cuda.cu
++++ b/backend/platform/cuda/hybrid_attention_cuda.cu
+@@ -1,11 +1,14 @@
+ #include "hybrid_attention_cuda.h"
+ #include "gated_attention_kernels.cuh"
+ #include "qwen35_mrope.cuh"
++#include "cuda_resource_use.cuh"
++#include "../../../src/serving/native/resource_ledger.h"
+ #include <cuda_runtime.h>
+ #include <cmath>
+ #include <climits>
+ #include <limits>
+ #include <mutex>
++#include <memory>
+ #include <stdexcept>
+ #include <string>
+ #include <algorithm>
+@@ -14,6 +17,10 @@
+ #include <cstdlib>
+ #endif
+ namespace neurx::cuda::hybrid {
++#ifdef NEURX_TEST_FAILURE_INJECTION
++static void* phase57_last_positions = nullptr;
++void* neurx_test_last_attention_positions() { return phase57_last_positions; }
++#endif
+ namespace {
+ struct CudaFailure : std::runtime_error { using std::runtime_error::runtime_error; };
+ void check(cudaError_t e){if(e!=cudaSuccess)throw CudaFailure(cudaGetErrorString(e));}
+@@ -78,6 +85,9 @@ AttentionTrace FullAttentionSession::forward(const std::vector<float>& input,int
+   if(position!=s.past||rows64>uint64_t(c.max_chunk)||rows64>uint64_t(c.context-s.past))throw std::invalid_argument("position/chunk/context mismatch");
+   finite(input);int rows=int(rows64),qw=c.query_heads*c.head_dim,kw=c.kv_heads*c.head_dim;
+   int* positions=nullptr;
++  CudaAllocationLedger::Id position_id=0;
++  std::unique_ptr<CudaResourceUse> position_use;
++  const uintptr_t position_owner=reinterpret_cast<uintptr_t>(&s);
+   if(mrope) {
+     if(mrope->time.size()!=rows64||mrope->height.size()!=rows64||mrope->width.size()!=rows64||
+        c.mrope_height_section<0||c.mrope_width_section<0||
+@@ -92,10 +102,23 @@ AttentionTrace FullAttentionSession::forward(const std::vector<float>& input,int
+     uint64_t bytes=rows64*3*sizeof(int);size_t free=0,total=0;check(cudaMemGetInfo(&free,&total));
+     if(bytes>s.budget-s.used||s.headroom>free||bytes>free-s.headroom)throw std::runtime_error("mrope GPU memory admission rejected");
+     static_assert(sizeof(int)==sizeof(float), "position allocation requires 32-bit int");
+-    positions=reinterpret_cast<int*>(s.alloc(rows64*3));
+-    check(cudaMemcpy(positions,mrope->time.data(),rows64*sizeof(int),cudaMemcpyHostToDevice));
+-    check(cudaMemcpy(positions+rows,mrope->height.data(),rows64*sizeof(int),cudaMemcpyHostToDevice));
+-    check(cudaMemcpy(positions+2*rows,mrope->width.data(),rows64*sizeof(int),cudaMemcpyHostToDevice));
++    check(cudaMalloc(&positions,bytes));
++    s.used+=bytes;
++    // A failed registration never authorizes cleanup: retain the allocation
++    // through process teardown if its ownership cannot be established.
++    position_id=cuda_allocation_ledger().register_allocation(
++        reinterpret_cast<uintptr_t>(positions),position_owner,s.device,bytes);
++    if (!position_id) throw CudaFailure("position registration failed");
++#ifdef NEURX_TEST_FAILURE_INJECTION
++    phase57_last_positions = positions;
++#endif
++    position_use=std::make_unique<CudaResourceUse>(cuda_allocation_ledger(),position_id,position_owner,positions,s.device,nullptr);
++    position_use->submit([&](void* resource,cudaStream_t) {
++      auto* p=static_cast<int*>(resource);
++      check(cudaMemcpy(p,mrope->time.data(),rows64*sizeof(int),cudaMemcpyHostToDevice));
++      check(cudaMemcpy(p+rows,mrope->height.data(),rows64*sizeof(int),cudaMemcpyHostToDevice));
++      check(cudaMemcpy(p+2*rows,mrope->width.data(),rows64*sizeof(int),cudaMemcpyHostToDevice));
++    });
+   }
+     check(cudaMemcpy(s.x,input.data(),input.size()*sizeof(float),cudaMemcpyHostToDevice));
+     kernels::linear<<<blocks(rows*2*qw),256>>>(s.x,s.wq,s.qg,rows,c.hidden,2*qw,c.bf16);
+@@ -104,8 +127,11 @@ AttentionTrace FullAttentionSession::forward(const std::vector<float>& input,int
+     kernels::normalize_qg<<<blocks(rows*c.query_heads),256>>>(s.qg,s.qn,s.q,s.gate,rows,c.query_heads,c.head_dim,float(c.epsilon),c.bf16);
+     kernels::normalize_k<<<blocks(rows*c.kv_heads),256>>>(s.k,s.kn,rows*c.kv_heads,c.head_dim,float(c.epsilon),c.bf16);
+     if(mrope){
+-      kernels::multimodal_partial_rope<<<blocks(rows*c.query_heads*c.rotary_dim/2),256>>>(s.q,rows,c.query_heads,c.head_dim,c.rotary_dim,positions,positions+rows,positions+2*rows,c.mrope_height_section,c.mrope_width_section,float(c.theta),c.bf16);
+-      kernels::multimodal_partial_rope<<<blocks(rows*c.kv_heads*c.rotary_dim/2),256>>>(s.k,rows,c.kv_heads,c.head_dim,c.rotary_dim,positions,positions+rows,positions+2*rows,c.mrope_height_section,c.mrope_width_section,float(c.theta),c.bf16);
++      position_use->submit([&](void* resource,cudaStream_t stream) {
++        auto* p=static_cast<int*>(resource);
++        kernels::multimodal_partial_rope<<<blocks(rows*c.query_heads*c.rotary_dim/2),256,0,stream>>>(s.q,rows,c.query_heads,c.head_dim,c.rotary_dim,p,p+rows,p+2*rows,c.mrope_height_section,c.mrope_width_section,float(c.theta),c.bf16);
++        kernels::multimodal_partial_rope<<<blocks(rows*c.kv_heads*c.rotary_dim/2),256,0,stream>>>(s.k,rows,c.kv_heads,c.head_dim,c.rotary_dim,p,p+rows,p+2*rows,c.mrope_height_section,c.mrope_width_section,float(c.theta),c.bf16);
++      });
+     }else{
+       kernels::partial_rope<<<blocks(rows*c.query_heads*c.rotary_dim/2),256>>>(s.q,rows,c.query_heads,c.head_dim,c.rotary_dim,position,float(c.theta),c.bf16);
+       kernels::partial_rope<<<blocks(rows*c.kv_heads*c.rotary_dim/2),256>>>(s.k,rows,c.kv_heads,c.head_dim,c.rotary_dim,position,float(c.theta),c.bf16);
+@@ -114,23 +140,42 @@ AttentionTrace FullAttentionSession::forward(const std::vector<float>& input,int
+     check(cudaMemcpy(s.values+position*kw,s.v,rows*kw*sizeof(float),cudaMemcpyDeviceToDevice));
+     kernels::gated_gqa<<<blocks(rows*qw),256>>>(s.q,s.gate,s.keys,s.values,s.att,rows,position,c.query_heads,c.kv_heads,c.head_dim,c.bf16);
+     kernels::linear<<<blocks(rows*c.hidden),256>>>(s.att,s.wo,s.out,rows,qw,c.hidden,c.bf16);
+-    check(cudaGetLastError());check(cudaDeviceSynchronize());
++    check(cudaGetLastError());
++    check(cudaDeviceSynchronize());
+ #ifdef NEURX_TEST_FAILURE_INJECTION
+     if (mrope && std::getenv("NEURX_TEST_MROPE_SYNC_FAILURE"))
+       throw CudaFailure("injected attention synchronization failure after real sync");
+ #endif
++    if (position_use) position_use->complete();
+     dependencies_complete=true;
+     AttentionTrace t;t.output=s.read(s.out,rows*c.hidden);
+     if(trace){t.q=s.read(s.q,rows*qw);t.k=s.read(s.k,rows*kw);t.v=s.read(s.v,rows*kw);t.attention=s.read(s.att,rows*qw);}
+     if (positions) {
+-      check(cudaFree(positions));
+-      auto it=std::find(s.allocations.begin(),s.allocations.end(),reinterpret_cast<float*>(positions));
+-      if (it==s.allocations.end()) throw std::logic_error("missing position allocation");
+-      s.allocations.erase(it);
++      bool owned = position_id != 0;
++#ifdef NEURX_TEST_FAILURE_INJECTION
++      if (std::getenv("NEURX_TEST_MROPE_OWNERSHIP_FAILURE")) owned = false;
++#endif
++      if (!owned) {
++        s.state=Impl::State::QUARANTINED;
++        throw std::logic_error("missing position allocation");
++      }
++      if (!cuda_allocation_ledger().release(position_id,position_owner,[&]{return cudaFree(positions)==cudaSuccess;}))
++        throw CudaFailure("position release denied or failed");
+       s.used-=rows64*3*sizeof(int);
+     }
+     s.past+=rows;return t;
+-  } catch(const CudaFailure&) { s.state=Impl::State::QUARANTINED; throw; }
+-    catch(...) { s.state=dependencies_complete ? Impl::State::RESET_REQUIRED : Impl::State::QUARANTINED; throw; }
++  } catch(const CudaFailure&) {
++      s.state=Impl::State::QUARANTINED;
++      if (position_id) cuda_allocation_ledger().quarantine(position_id,position_owner,"attention CUDA failure");
++      throw;
++    } catch(...) {
++      if (s.state!=Impl::State::QUARANTINED) s.state=dependencies_complete ? Impl::State::RESET_REQUIRED : Impl::State::QUARANTINED;
++      // An unreleased temporary remains owned on every exceptional path.
++      if (position_id) {
++        s.state=Impl::State::QUARANTINED;
++        cuda_allocation_ledger().quarantine(position_id,position_owner,"attention exceptional cleanup");
++      }
++      throw;
++    }
+ }
+ }
+diff --git a/src/serving/native/resource_ledger.h b/src/serving/native/resource_ledger.h
+index 40797000..79355a69 100644
+--- a/src/serving/native/resource_ledger.h
++++ b/src/serving/native/resource_ledger.h
+@@ -5,6 +5,7 @@
+ #include <mutex>
+ #include <optional>
+ #include <string>
++#include <utility>
+ 
+ class ResourceLedger {
+  public:
+@@ -43,3 +44,152 @@ class ResourceLedger {
+   mutable std::mutex mutex_;
+   std::map<std::string, Resource> resources_;
+ };
++
++// GPU allocation authority. Unlike the request-reference ledger above, this
++// controls actual release and must outlive every registered CUDA allocation.
++class CudaAllocationLedger {
++ public:
++  enum class State { REGISTERED, IN_USE, COMPLETION_PENDING, COMPLETED, RELEASED, QUARANTINED };
++  using Id = uint64_t;
++  struct Dependency { uintptr_t event = 0; bool completed = false; };
++  struct Entry {
++    uintptr_t address, owner, stream, event;
++    int device;
++    size_t bytes;
++    State state;
++    std::string reason;
++    std::map<uintptr_t, Dependency> consumers;
++  };
++
++  Id register_allocation(uintptr_t address, uintptr_t owner, int device, size_t bytes) {
++    std::lock_guard<std::mutex> lock(mutex_);
++    if (!address || !owner || !bytes || next_ == 0) return 0;
++    for (const auto& item : entries_)
++      if (item.second.address == address && item.second.state != State::RELEASED) return 0;
++    const Id id = next_++;
++    entries_.emplace(id, Entry{address, owner, 0, 0, device, bytes, State::REGISTERED, {}, {}});
++    return id;
++  }
++  bool transfer(Id id, uintptr_t owner, uintptr_t next_owner) {
++    std::lock_guard<std::mutex> lock(mutex_);
++    auto it = entries_.find(id);
++    if (!next_owner || it == entries_.end() || it->second.owner != owner ||
++        (it->second.state != State::REGISTERED && it->second.state != State::COMPLETED)) return false;
++    it->second.owner = next_owner;
++    return true;
++  }
++  bool begin_use(Id id, uintptr_t owner, uintptr_t stream) {
++    return begin_use_checked(id, owner, stream, 0, -1);
++  }
++  bool begin_use_checked(Id id, uintptr_t owner, uintptr_t stream, uintptr_t address, int device) {
++    std::lock_guard<std::mutex> lock(mutex_);
++    auto it = entries_.find(id);
++    if (it == entries_.end() || it->second.owner != owner ||
++        (it->second.state != State::REGISTERED && it->second.state != State::COMPLETED) ||
++        (address && (it->second.address != address || it->second.device != device))) return false;
++    it->second.stream = stream;
++    it->second.event = 0;
++    it->second.consumers.clear();
++    it->second.consumers.emplace(stream, Dependency{});
++    it->second.state = State::IN_USE;
++    return true;
++  }
++  bool add_consumer(Id id, uintptr_t owner, uintptr_t stream) {
++    std::lock_guard<std::mutex> lock(mutex_);
++    auto it = entries_.find(id);
++    if (it == entries_.end() || it->second.owner != owner || it->second.state != State::IN_USE) return false;
++    return it->second.consumers.emplace(stream, Dependency{}).second;
++  }
++  bool record_consumer_event(Id id, uintptr_t owner, uintptr_t stream, uintptr_t event) {
++    std::lock_guard<std::mutex> lock(mutex_);
++    auto it = entries_.find(id);
++    if (!event || it == entries_.end() || it->second.owner != owner || it->second.state != State::IN_USE) return false;
++    auto dep = it->second.consumers.find(stream);
++    if (dep == it->second.consumers.end() || dep->second.event) return false;
++    for (const auto& item : it->second.consumers) if (item.second.event == event) return false;
++    dep->second.event = event;
++    return true;
++  }
++  bool seal_consumers(Id id, uintptr_t owner) {
++    std::lock_guard<std::mutex> lock(mutex_);
++    auto it = entries_.find(id);
++    if (it == entries_.end() || it->second.owner != owner || it->second.state != State::IN_USE || it->second.consumers.empty()) return false;
++    for (const auto& dep : it->second.consumers) if (!dep.second.event) return false;
++    it->second.state = State::COMPLETION_PENDING;
++    return true;
++  }
++  bool consumer_completed(Id id, uintptr_t owner, uintptr_t stream, uintptr_t event) {
++    std::lock_guard<std::mutex> lock(mutex_);
++    auto it = entries_.find(id);
++    if (it == entries_.end() || it->second.owner != owner || it->second.state != State::COMPLETION_PENDING) return false;
++    auto dep = it->second.consumers.find(stream);
++    if (dep == it->second.consumers.end() || dep->second.event != event || dep->second.completed) return false;
++    dep->second.completed = true;
++    for (const auto& item : it->second.consumers) if (!item.second.completed) return true;
++    it->second.state = State::COMPLETED;
++    return true;
++  }
++  bool completion_pending(Id id, uintptr_t owner, uintptr_t event) {
++    std::lock_guard<std::mutex> lock(mutex_);
++    auto it = entries_.find(id);
++    if (!event || it == entries_.end() || it->second.owner != owner || it->second.state != State::IN_USE || it->second.consumers.size()!=1 || it->second.consumers.begin()->second.event) return false;
++    it->second.consumers.begin()->second.event = event;
++    it->second.event = event;
++    it->second.state = State::COMPLETION_PENDING;
++    return true;
++  }
++  bool completed(Id id, uintptr_t owner) {
++    std::lock_guard<std::mutex> lock(mutex_);
++    auto it = entries_.find(id);
++    if (it == entries_.end() || it->second.owner != owner || it->second.state != State::COMPLETION_PENDING || it->second.consumers.size()!=1) return false;
++    it->second.consumers.begin()->second.completed = true;
++    it->second.state = State::COMPLETED;
++    return true;
++  }
++  bool quarantine(Id id, uintptr_t owner, const std::string& reason) {
++    std::lock_guard<std::mutex> lock(mutex_);
++    auto it = entries_.find(id);
++    if (it == entries_.end() || it->second.owner != owner || it->second.state == State::RELEASED) return false;
++    it->second.state = State::QUARANTINED;
++    it->second.reason = reason;
++    return true;
++  }
++  template<class Release> bool release(Id id, uintptr_t owner, Release&& release_fn) {
++    std::lock_guard<std::mutex> lock(mutex_);
++    auto it = entries_.find(id);
++    if (it == entries_.end() || it->second.owner != owner || it->second.state != State::COMPLETED) return false;
++    try {
++      if (std::forward<Release>(release_fn)()) { it->second.state = State::RELEASED; return true; }
++    } catch (...) { it->second.state = State::QUARANTINED; throw; }
++    it->second.state = State::QUARANTINED;
++    return false;
++  }
++  State state(Id id) const {
++    std::lock_guard<std::mutex> lock(mutex_);
++    auto it = entries_.find(id);
++    return it == entries_.end() ? State::QUARANTINED : it->second.state;
++  }
++  Id last_for_address(uintptr_t address) const {
++    std::lock_guard<std::mutex> lock(mutex_);
++    for (auto it = entries_.rbegin(); it != entries_.rend(); ++it)
++      if (it->second.address == address) return it->first;
++    return 0;
++  }
++  size_t outstanding(uintptr_t owner) const {
++    std::lock_guard<std::mutex> lock(mutex_);
++    size_t n = 0;
++    for (const auto& item : entries_)
++      if (item.second.owner == owner && item.second.state != State::RELEASED) ++n;
++    return n;
++  }
++ private:
++  mutable std::mutex mutex_;
++  std::map<Id, Entry> entries_;
++  Id next_ = 1;
++};
++
++inline CudaAllocationLedger& cuda_allocation_ledger() {
++  // Quarantined device objects remain owned through process teardown.
++  static auto* ledger = new CudaAllocationLedger;
++  return *ledger;
++}

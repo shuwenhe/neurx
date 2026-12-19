@@ -1,0 +1,50 @@
+diff --git a/backend/platform/cuda/hybrid_attention_cuda.cu b/backend/platform/cuda/hybrid_attention_cuda.cu
+index 997d1e4f..97306e3f 100644
+--- a/backend/platform/cuda/hybrid_attention_cuda.cu
++++ b/backend/platform/cuda/hybrid_attention_cuda.cu
+@@ -14,6 +14,10 @@
+ #include <cstdlib>
+ #endif
+ namespace neurx::cuda::hybrid {
++#ifdef NEURX_TEST_FAILURE_INJECTION
++static void* phase57_last_positions = nullptr;
++void* neurx_test_last_attention_positions() { return phase57_last_positions; }
++#endif
+ namespace {
+ struct CudaFailure : std::runtime_error { using std::runtime_error::runtime_error; };
+ void check(cudaError_t e){if(e!=cudaSuccess)throw CudaFailure(cudaGetErrorString(e));}
+@@ -93,6 +97,9 @@ AttentionTrace FullAttentionSession::forward(const std::vector<float>& input,int
+     if(bytes>s.budget-s.used||s.headroom>free||bytes>free-s.headroom)throw std::runtime_error("mrope GPU memory admission rejected");
+     static_assert(sizeof(int)==sizeof(float), "position allocation requires 32-bit int");
+     positions=reinterpret_cast<int*>(s.alloc(rows64*3));
++#ifdef NEURX_TEST_FAILURE_INJECTION
++    phase57_last_positions = positions;
++#endif
+     check(cudaMemcpy(positions,mrope->time.data(),rows64*sizeof(int),cudaMemcpyHostToDevice));
+     check(cudaMemcpy(positions+rows,mrope->height.data(),rows64*sizeof(int),cudaMemcpyHostToDevice));
+     check(cudaMemcpy(positions+2*rows,mrope->width.data(),rows64*sizeof(int),cudaMemcpyHostToDevice));
+@@ -123,14 +130,21 @@ AttentionTrace FullAttentionSession::forward(const std::vector<float>& input,int
+     AttentionTrace t;t.output=s.read(s.out,rows*c.hidden);
+     if(trace){t.q=s.read(s.q,rows*qw);t.k=s.read(s.k,rows*kw);t.v=s.read(s.v,rows*kw);t.attention=s.read(s.att,rows*qw);}
+     if (positions) {
+-      check(cudaFree(positions));
+       auto it=std::find(s.allocations.begin(),s.allocations.end(),reinterpret_cast<float*>(positions));
+-      if (it==s.allocations.end()) throw std::logic_error("missing position allocation");
++      bool owned = it != s.allocations.end();
++#ifdef NEURX_TEST_FAILURE_INJECTION
++      if (std::getenv("NEURX_TEST_MROPE_OWNERSHIP_FAILURE")) owned = false;
++#endif
++      if (!owned) {
++        s.state=Impl::State::QUARANTINED;
++        throw std::logic_error("missing position allocation");
++      }
++      check(cudaFree(positions));
+       s.allocations.erase(it);
+       s.used-=rows64*3*sizeof(int);
+     }
+     s.past+=rows;return t;
+   } catch(const CudaFailure&) { s.state=Impl::State::QUARANTINED; throw; }
+-    catch(...) { s.state=dependencies_complete ? Impl::State::RESET_REQUIRED : Impl::State::QUARANTINED; throw; }
++    catch(...) { if (s.state!=Impl::State::QUARANTINED) s.state=dependencies_complete ? Impl::State::RESET_REQUIRED : Impl::State::QUARANTINED; throw; }
+ }
+ }

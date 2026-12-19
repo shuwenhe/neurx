@@ -1,0 +1,397 @@
+USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+root           1  0.0  0.0  24180 15268 ?        Ss   Dec18   1:22 /sbin/init splash
+root           2  0.0  0.0      0     0 ?        S    Dec18   0:00 [kthreadd]
+root           3  0.0  0.0      0     0 ?        S    Dec18   0:00 [pool_workqueue_release]
+root           4  0.0  0.0      0     0 ?        I<   Dec18   0:00 [kworker/R-rcu_gp]
+root           5  0.0  0.0      0     0 ?        I<   Dec18   0:00 [kworker/R-sync_wq]
+root           6  0.0  0.0      0     0 ?        I<   Dec18   0:00 [kworker/R-kvfree_rcu_reclaim]
+root           7  0.0  0.0      0     0 ?        I<   Dec18   0:00 [kworker/R-slub_flushwq]
+root           8  0.0  0.0      0     0 ?        I<   Dec18   0:00 [kworker/R-netns]
+root          10  0.0  0.0      0     0 ?        I<   Dec18   0:00 [kworker/0:0H-kblockd]
+root          13  0.0  0.0      0     0 ?        I<   Dec18   0:00 [kworker/R-mm_percpu_wq]
+root          14  0.0  0.0      0     0 ?        S    Dec18   0:01 [ksoftirqd/0]
+root          15  0.0  0.0      0     0 ?        I    Dec18   1:28 [rcu_preempt]
+root          16  0.0  0.0      0     0 ?        S    Dec18   0:00 [rcu_exp_par_gp_kthread_worker/0]
+root          17  0.0  0.0      0     0 ?        S    Dec18   0:00 [rcu_exp_gp_kthread_worker]
+root          18  0.0  0.0      0     0 ?        S    Dec18   0:00 [migration/0]
+root          19  0.0  0.0      0     0 ?        S    Dec18   0:00 [kprobe-optimizer]
+root          20  0.0  0.0      0     0 ?        S    Dec18   0:00 [idle_inject/0]
+root          21  0.0  0.0      0     0 ?        S    Dec18   0:00 [cpuhp/0]
+root          22  0.0  0.0      0     0 ?        S    Dec18   0:00 [cpuhp/2]
+root          23  0.0  0.0      0     0 ?        S    Dec18   0:00 [idle_inject/2]
+root          24  0.0  0.0      0     0 ?        S    Dec18   0:00 [migration/2]
+root          25  0.0  0.0      0     0 ?        S    Dec18   0:00 [ksoftirqd/2]
+root          27  0.0  0.0      0     0 ?        I<   Dec18   0:00 [kworker/2:0H-kblockd]
+root          28  0.0  0.0      0     0 ?        S    Dec18   0:00 [cpuhp/4]
+root          29  0.0  0.0      0     0 ?        S    Dec18   0:00 [idle_inject/4]
+root          30  0.0  0.0      0     0 ?        S    Dec18   0:00 [migration/4]
+root          31  0.0  0.0      0     0 ?        S    Dec18   0:00 [ksoftirqd/4]
+root          33  0.0  0.0      0     0 ?        I<   Dec18   0:00 [kworker/4:0H-kblockd]
+root          34  0.0  0.0      0     0 ?        S    Dec18   0:00 [cpuhp/6]
+root          35  0.0  0.0      0     0 ?        S    Dec18   0:00 [idle_inject/6]
+root          36  0.0  0.0      0     0 ?        S    Dec18   0:00 [migration/6]
+root          37  0.0  0.0      0     0 ?        S    Dec18   0:00 [ksoftirqd/6]
+root          39  0.0  0.0      0     0 ?        I<   Dec18   0:00 [kworker/6:0H-kblockd]
+root          40  0.0  0.0      0     0 ?        S    Dec18   0:00 [cpuhp/8]
+root          41  0.0  0.0      0     0 ?        S    Dec18   0:00 [idle_inject/8]
+root          42  0.0  0.0      0     0 ?        S    Dec18   0:00 [migration/8]
+root          43  0.0  0.0      0     0 ?        S    Dec18   0:00 [ksoftirqd/8]
+root          45  0.0  0.0      0     0 ?        I<   Dec18   0:00 [kworker/8:0H-kblockd]
+root          46  0.0  0.0      0     0 ?        S    Dec18   0:00 [cpuhp/10]
+root          47  0.0  0.0      0     0 ?        S    Dec18   0:00 [idle_inject/10]
+root          48  0.0  0.0      0     0 ?        S    Dec18   0:00 [migration/10]
+root          49  0.0  0.0      0     0 ?        S    Dec18   0:00 [ksoftirqd/10]
+root          51  0.0  0.0      0     0 ?        I<   Dec18   0:00 [kworker/10:0H-kblockd]
+root          52  0.0  0.0      0     0 ?        S    Dec18   0:00 [cpuhp/1]
+root          53  0.0  0.0      0     0 ?        S    Dec18   0:00 [idle_inject/1]
+root          54  0.0  0.0      0     0 ?        S    Dec18   0:00 [migration/1]
+root          55  0.0  0.0      0     0 ?        S    Dec18   0:01 [ksoftirqd/1]
+root          57  0.0  0.0      0     0 ?        I<   Dec18   0:00 [kworker/1:0H-kblockd]
+root          58  0.0  0.0      0     0 ?        S    Dec18   0:00 [cpuhp/3]
+root          59  0.0  0.0      0     0 ?        S    Dec18   0:00 [idle_inject/3]
+root          60  0.0  0.0      0     0 ?        S    Dec18   0:00 [migration/3]
+root          61  0.0  0.0      0     0 ?        S    Dec18   0:00 [ksoftirqd/3]
+root          63  0.0  0.0      0     0 ?        I<   Dec18   0:00 [kworker/3:0H-kblockd]
+root          64  0.0  0.0      0     0 ?        S    Dec18   0:00 [cpuhp/5]
+root          65  0.0  0.0      0     0 ?        S    Dec18   0:00 [idle_inject/5]
+root          66  0.0  0.0      0     0 ?        S    Dec18   0:00 [migration/5]
+root          67  0.0  0.0      0     0 ?        S    Dec18   0:00 [ksoftirqd/5]
+root          69  0.0  0.0      0     0 ?        I<   Dec18   0:00 [kworker/5:0H-kblockd]
+root          70  0.0  0.0      0     0 ?        S    Dec18   0:00 [cpuhp/7]
+root          71  0.0  0.0      0     0 ?        S    Dec18   0:00 [idle_inject/7]
+root          72  0.0  0.0      0     0 ?        S    Dec18   0:00 [migration/7]
+root          73  0.0  0.0      0     0 ?        S    Dec18   0:00 [ksoftirqd/7]
+root          75  0.0  0.0      0     0 ?        I<   Dec18   0:00 [kworker/7:0H-kblockd]
+root          76  0.0  0.0      0     0 ?        S    Dec18   0:00 [cpuhp/9]
+root          77  0.0  0.0      0     0 ?        S    Dec18   0:00 [idle_inject/9]
+root          78  0.0  0.0      0     0 ?        S    Dec18   0:00 [migration/9]
+root          79  0.0  0.0      0     0 ?        S    Dec18   0:00 [ksoftirqd/9]
+root          81  0.0  0.0      0     0 ?        I<   Dec18   0:00 [kworker/9:0H-kblockd]
+root          82  0.0  0.0      0     0 ?        S    Dec18   0:00 [cpuhp/11]
+root          83  0.0  0.0      0     0 ?        S    Dec18   0:00 [idle_inject/11]
+root          84  0.0  0.0      0     0 ?        S    Dec18   0:00 [migration/11]
+root          85  0.0  0.0      0     0 ?        S    Dec18   0:00 [ksoftirqd/11]
+root          87  0.0  0.0      0     0 ?        I<   Dec18   0:00 [kworker/11:0H-kblockd]
+root          88  0.0  0.0      0     0 ?        S    Dec18   0:00 [kdevtmpfs]
+root          89  0.0  0.0      0     0 ?        I<   Dec18   0:00 [kworker/R-inet_frag_wq]
+root          90  0.0  0.0      0     0 ?        I    Dec18   0:00 [rcu_tasks_kthread]
+root          91  0.0  0.0      0     0 ?        I    Dec18   0:00 [rcu_tasks_rude_kthread]
+root          92  0.0  0.0      0     0 ?        S    Dec18   0:00 [kauditd]
+root          93  0.0  0.0      0     0 ?        S    Dec18   0:00 [khungtaskd]
+root          95  0.0  0.0      0     0 ?        S    Dec18   0:00 [oom_reaper]
+root          97  0.0  0.0      0     0 ?        I<   Dec18   0:00 [kworker/R-writeback]
+root          99  0.2  0.0      0     0 ?        S    Dec18   4:45 [kcompactd0]
+root         100  0.0  0.0      0     0 ?        SN   Dec18   0:00 [ksmd]
+root         101  0.0  0.0      0     0 ?        SN   Dec18   0:00 [khugepaged]
+root         102  0.0  0.0      0     0 ?        I<   Dec18   0:00 [kworker/R-kblockd]
+root         103  0.0  0.0      0     0 ?        I<   Dec18   0:00 [kworker/R-blkcg_punt_bio]
+root         104  0.0  0.0      0     0 ?        I<   Dec18   0:00 [kworker/R-kintegrityd]
+root         105  0.0  0.0      0     0 ?        S    Dec18   0:00 [irq/9-acpi]
+root         108  0.0  0.0      0     0 ?        I<   Dec18   0:00 [kworker/R-tpm_dev_wq]
+root         109  0.0  0.0      0     0 ?        I<   Dec18   0:00 [kworker/R-ata_sff]
+root         110  0.0  0.0      0     0 ?        I<   Dec18   0:00 [kworker/R-md_bitmap]
+root         111  0.0  0.0      0     0 ?        I<   Dec18   0:00 [kworker/R-md_llbitmap_io]
+root         112  0.0  0.0      0     0 ?        I<   Dec18   0:00 [kworker/R-md_llbitmap_unplug]
+root         113  0.0  0.0      0     0 ?        I<   Dec18   0:00 [kworker/R-edac-poller]
+root         114  0.0  0.0      0     0 ?        I<   Dec18   0:00 [kworker/R-devfreq_wq]
+root         115  0.0  0.0      0     0 ?        S    Dec18   0:00 [watchdogd]
+root         116  0.0  0.0      0     0 ?        I<   Dec18   0:00 [kworker/R-quota_events_unbound]
+root         117  0.0  0.0      0     0 ?        S    Dec18   0:44 [kswapd0]
+root         118  0.0  0.0      0     0 ?        S    Dec18   0:00 [ecryptfs-kthread]
+root         119  0.0  0.0      0     0 ?        I<   Dec18   0:00 [kworker/R-kthrotld]
+root         120  0.0  0.0      0     0 ?        S    Dec18   0:00 [irq/121-aerdrv]
+root         121  0.0  0.0      0     0 ?        S    Dec18   0:00 [irq/122-aerdrv]
+root         122  0.0  0.0      0     0 ?        I<   Dec18   0:00 [kworker/R-acpi_thermal_pm]
+root         126  0.0  0.0      0     0 ?        S    Dec18   0:06 [hwrng]
+root         128  0.0  0.0      0     0 ?        I<   Dec18   0:00 [kworker/R-hfi-updates]
+root         129  0.0  0.0      0     0 ?        I<   Dec18   0:00 [kworker/R-mld]
+root         130  0.0  0.0      0     0 ?        I<   Dec18   0:00 [kworker/R-ipv6_addrconf]
+root         131  0.0  0.0      0     0 ?        I<   Dec18   0:00 [kworker/R-kstrp]
+root         148  0.0  0.0      0     0 ?        I<   Dec18   0:00 [kworker/R-charger_manager]
+root         254  0.0  0.0      0     0 ?        S    Dec18   0:00 [spi0]
+root         256  0.0  0.0      0     0 ?        S    Dec18   0:00 [irq/151-aerdrv]
+root         257  0.0  0.0      0     0 ?        I<   Dec18   0:00 [kworker/R-nvme-wq]
+root         258  0.0  0.0      0     0 ?        I<   Dec18   0:00 [kworker/R-nvme-reset-wq]
+root         259  0.0  0.0      0     0 ?        I<   Dec18   0:00 [kworker/R-nvme-delete-wq]
+root         260  0.0  0.0      0     0 ?        I<   Dec18   0:00 [kworker/R-nvme-auth-wq]
+root         261  0.0  0.0      0     0 ?        S    Dec18   0:00 [scsi_eh_0]
+root         262  0.0  0.0      0     0 ?        I<   Dec18   0:00 [kworker/R-scsi_tmf_0]
+root         263  0.0  0.0      0     0 ?        S    Dec18   0:00 [scsi_eh_1]
+root         264  0.0  0.0      0     0 ?        I<   Dec18   0:00 [kworker/R-scsi_tmf_1]
+root         265  0.0  0.0      0     0 ?        S    Dec18   0:00 [scsi_eh_2]
+root         266  0.0  0.0      0     0 ?        I<   Dec18   0:00 [kworker/R-scsi_tmf_2]
+root         267  0.0  0.0      0     0 ?        S    Dec18   0:00 [scsi_eh_3]
+root         268  0.0  0.0      0     0 ?        I<   Dec18   0:00 [kworker/R-scsi_tmf_3]
+root         269  0.0  0.0      0     0 ?        S    Dec18   0:00 [scsi_eh_4]
+root         270  0.0  0.0      0     0 ?        I<   Dec18   0:00 [kworker/R-scsi_tmf_4]
+root         271  0.0  0.0      0     0 ?        S    Dec18   0:00 [scsi_eh_5]
+root         272  0.0  0.0      0     0 ?        I<   Dec18   0:00 [kworker/R-scsi_tmf_5]
+root         273  0.0  0.0      0     0 ?        S    Dec18   0:00 [scsi_eh_6]
+root         274  0.0  0.0      0     0 ?        I<   Dec18   0:00 [kworker/R-scsi_tmf_6]
+root         275  0.0  0.0      0     0 ?        S    Dec18   0:00 [scsi_eh_7]
+root         276  0.0  0.0      0     0 ?        I<   Dec18   0:00 [kworker/R-scsi_tmf_7]
+root         327  0.0  0.0      0     0 ?        I<   Dec18   0:00 [kworker/6:1H-kblockd]
+root         329  0.0  0.0      0     0 ?        S    Dec18   0:10 [jbd2/nvme0n1p2-8]
+root         330  0.0  0.0      0     0 ?        I<   Dec18   0:00 [kworker/R-ext4-rsv-conversion]
+root         348  0.0  0.0      0     0 ?        I<   Dec18   0:00 [kworker/2:1H-kblockd]
+root         383  0.0  0.4 239524 147948 ?       S<s  Dec18   1:38 /usr/lib/systemd/systemd-journald
+root         416  0.0  0.0      0     0 ?        I<   Dec18   0:00 [kworker/5:1H-kblockd]
+root         417  0.0  0.0      0     0 ?        I<   Dec18   0:00 [kworker/3:1H-kblockd]
+root         429  0.0  0.0      0     0 ?        I<   Dec18   0:00 [kworker/4:1H-kblockd]
+root         431  0.0  0.0      0     0 ?        I<   Dec18   0:00 [kworker/9:1H-kblockd]
+root         432  0.0  0.0      0     0 ?        I<   Dec18   0:00 [kworker/10:1H-kblockd]
+root         434  0.0  0.0      0     0 ?        I<   Dec18   0:00 [kworker/1:1H-kblockd]
+root         436  0.0  0.0      0     0 ?        I<   Dec18   0:00 [kworker/8:1H-kblockd]
+root         437  0.0  0.0      0     0 ?        I<   Dec18   0:00 [kworker/0:1H-kblockd]
+root         452  0.0  0.0      0     0 ?        I<   Dec18   0:00 [kworker/7:1H-kblockd]
+root         455  0.0  0.0      0     0 ?        I<   Dec18   0:00 [kworker/11:1H-kblockd]
+root         471  0.0  0.0  31532  9236 ?        Ss   Dec18   0:00 /usr/lib/systemd/systemd-udevd
+root         537  0.0  0.0      0     0 ?        S    Dec18   0:00 [psimon]
+root         590  0.0  0.0      0     0 ?        S    Dec18   0:00 [irq/162-mei_me]
+root         600  0.0  0.0      0     0 ?        I<   Dec18   0:00 [kworker/R-cfg80211]
+root         663  0.0  0.0      0     0 ?        S    Dec18   1:28 [irq/163-iwlwifi:default_queue]
+root         664  0.0  0.0      0     0 ?        S    Dec18   0:14 [irq/164-iwlwifi:queue_1]
+root         665  0.0  0.0      0     0 ?        S    Dec18   0:16 [irq/165-iwlwifi:queue_2]
+root         666  0.0  0.0      0     0 ?        S    Dec18   0:10 [irq/166-iwlwifi:queue_3]
+root         667  0.0  0.0      0     0 ?        S    Dec18   0:19 [irq/167-iwlwifi:queue_4]
+root         668  0.0  0.0      0     0 ?        S    Dec18   0:17 [irq/168-iwlwifi:queue_5]
+root         669  0.0  0.0      0     0 ?        S    Dec18   0:14 [irq/169-iwlwifi:queue_6]
+root         670  0.0  0.0      0     0 ?        S    Dec18   0:12 [irq/170-iwlwifi:queue_7]
+root         671  0.0  0.0      0     0 ?        S    Dec18   0:23 [irq/171-iwlwifi:queue_8]
+root         672  0.0  0.0      0     0 ?        S    Dec18   0:19 [irq/172-iwlwifi:queue_9]
+root         673  0.0  0.0      0     0 ?        S    Dec18   0:14 [irq/173-iwlwifi:queue_10]
+root         674  0.0  0.0      0     0 ?        S    Dec18   0:14 [irq/174-iwlwifi:queue_11]
+root         675  0.0  0.0      0     0 ?        S    Dec18   0:21 [irq/175-iwlwifi:queue_12]
+root         676  0.0  0.0      0     0 ?        S    Dec18   0:00 [irq/176-iwlwifi:exception]
+root         710  0.0  0.0      0     0 ?        S    Dec18   0:00 [nv_queue]
+root         711  0.0  0.0      0     0 ?        S    Dec18   0:00 [nv_queue]
+root         712  0.0  0.0      0     0 ?        S    Dec18   0:00 [nv_open_q]
+root         718  0.0  0.0      0     0 ?        S    Dec18   1:04 [nvidia-modeset/kthread_q]
+root         719  0.0  0.0      0     0 ?        S    Dec18   0:00 [nvidia-modeset/deferred_close_kthread_q]
+root         723  0.0  0.0      0     0 ?        S    Dec18   0:00 [irq/178-nvidia]
+root         724  0.0  0.0      0     0 ?        S    Dec18   0:00 [nvidia]
+root         725  0.0  0.0      0     0 ?        S    Dec18   0:00 [nv_queue]
+systemd+     900  0.0  0.0  17576  7564 ?        Ss   Dec18   1:12 /usr/lib/systemd/systemd-oomd
+systemd+     901  0.0  0.0  23240 14504 ?        Ss   Dec18   0:11 /usr/lib/systemd/systemd-resolved
+systemd+     902  0.0  0.0  91064  7896 ?        Ssl  Dec18   0:00 /usr/lib/systemd/systemd-timesyncd
+avahi        966  0.2  0.0  10512  6200 ?        Ss   Dec18   4:33 avahi-daemon: running [shuwen.local]
+root         967  0.0  0.0  13532  6548 ?        Ss   Dec18   0:00 /usr/libexec/bluetooth/bluetoothd
+message+     968  0.0  0.0  12516  7776 ?        Ss   Dec18   0:31 @dbus-daemon --system --address=systemd: --nofork --nopidfile --systemd-activation --syslog-only
+gnome-r+     971  0.0  0.0 365964 19084 ?        Ssl  Dec18   0:00 /usr/libexec/gnome-remote-desktop-daemon --system
+root         975  0.0  0.0 824124 10296 ?        Ssl  Dec18   0:00 /usr/bin/lttng-sessiond
+polkitd      988  0.0  0.0 392160 13032 ?        Ssl  Dec18   0:07 /usr/lib/polkit-1/polkitd --no-debug
+root         996  0.0  0.0 314348  8008 ?        Ssl  Dec18   0:00 /usr/libexec/power-profiles-daemon
+root        1000  0.0  0.0  89572  8064 ?        Ssl  Dec18   0:06 /usr/local/sunlogin/bin/oray_rundaemon -m server
+root        1005  0.0  0.1 2594576 42232 ?       Ssl  Dec18   0:13 /usr/lib/snapd/snapd
+root        1016  0.0  0.0 314612  8404 ?        Ssl  Dec18   0:12 /usr/libexec/accounts-daemon
+root        1017  0.0  0.0  10252  2916 ?        Ss   Dec18   0:00 /usr/sbin/cron -f -P
+root        1018  0.0  0.0 310656  7064 ?        Ssl  Dec18   0:00 /usr/libexec/switcheroo-control
+root        1020  0.0  0.0  18148  9096 ?        Ss   Dec18   0:01 /usr/lib/systemd/systemd-logind
+root        1021  0.0  0.0 425708 10992 ?        Ssl  Dec18   0:09 /usr/sbin/thermald --systemd --dbus-enable --adaptive
+root        1022  0.0  0.0 470276 15172 ?        Ssl  Dec18   0:03 /usr/libexec/udisks2/udisksd
+avahi       1028  0.0  0.0   8504  1456 ?        S    Dec18   0:00 avahi-daemon: chroot helper
+syslog      1062  0.0  0.0 222576  6372 ?        Ssl  Dec18   0:30 /usr/sbin/rsyslogd -n -iNONE
+root        1191  0.0  0.0  49580  2064 ?        S    Dec18   0:00 /usr/bin/lttng-sessiond
+root        1343  0.0  0.0      0     0 ?        S    Dec18   0:00 [UVM global queue]
+root        1344  0.0  0.0      0     0 ?        S    Dec18   0:00 [UVM deferred release queue]
+root        1345  0.0  0.0      0     0 ?        S    Dec18   0:00 [UVM Tools Event Queue]
+nvidia-+    1363  0.0  0.0   3336  2268 ?        Ss   Dec18   0:00 /usr/bin/nvidia-persistenced --user nvidia-persistenced --no-persistence-mode --verbose
+root        1379  0.0  0.0 624828 20260 ?        Ssl  Dec18   0:41 /usr/sbin/NetworkManager --no-daemon
+root        1382  0.0  0.0  18416 11772 ?        Ss   Dec18   0:51 /usr/sbin/wpa_supplicant -u -s -O DIR=/run/wpa_supplicant GROUP=netdev
+shuwen      1388  0.0  0.0  10768  3716 ?        S    Dec18   0:20 bash /home/shuwen/emr/scripts/auto_git_push_daemon.sh
+root        1438  0.0  0.0 392108 12272 ?        Ssl  Dec18   0:00 /usr/sbin/ModemManager
+root        1559  0.0  0.0 113168 22236 ?        Ssl  Dec18   0:00 /usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal
+root        1569  0.1  0.0   9544  5764 ?        Ss   Dec18   2:31 /usr/share/sangfor/EasyConnect/resources/bin/EasyMonitor
+root        1578  0.5  0.0 184488  8280 ?        Sl   Dec18  11:54 /usr/share/sangfor/EasyConnect/resources/bin/ECAgent
+root        1580  0.0  0.0  12032  7760 ?        Ss   Dec18   0:00 sshd: /usr/sbin/sshd -D [listener] 0 of 10-100 startups
+root        1583  0.0  0.0 315652  9352 ?        Ssl  Dec18   0:00 /usr/sbin/gdm3
+colord      1589  0.0  0.0 321052 14856 ?        Ssl  Dec18   0:00 /usr/libexec/colord
+rtkit       1657  0.0  0.0  22952  3448 ?        SNsl Dec18   0:01 /usr/libexec/rtkit-daemon
+root        1707  0.0  0.0      0     0 ?        S<   Dec18   0:00 [krfcommd]
+neo4j       1816  0.2  0.6 3671016 200136 ?      Ssl  Dec18   5:09 /usr/bin/java -Xmx128m -classpath /usr/share/neo4j/lib/*:/usr/share/neo4j/etc:/usr/share/neo4j/repo/* -Dapp.name=neo4j -Dapp.pid=1816 -Dapp.repo=/usr/share/neo4j/repo -Dapp.home=/usr/share/neo4j -Dbasedir=/usr/share/neo4j org.neo4j.server.startup.Neo4jBoot console
+ollama      1817  0.0  0.0 2081736 28804 ?       Ssl  Dec18   0:05 /usr/local/bin/ollama serve
+shuwen      1818  0.0  0.0  18048  8320 ?        Ss   Dec18   0:00 /usr/bin/ssh -NR 2222:localhost:22 -i ~/.ssh/id_ed25519 root@8.140.241.141
+kernoops    1820  0.0  0.0  12756  2332 ?        Ss   Dec18   0:00 /usr/sbin/kerneloops --test
+kernoops    1823  0.0  0.0  12756  2440 ?        Ss   Dec18   0:00 /usr/sbin/kerneloops
+root        1872  0.0  0.0 318140  9988 ?        Ssl  Dec18   0:00 /usr/libexec/upowerd
+neo4j       2254  1.0  1.5 14851164 513856 ?     Sl   Dec18  22:52 /usr/lib/jvm/java-21-openjdk-amd64/bin/java -cp /var/lib/neo4j/plugins/*:/etc/neo4j/*:/usr/share/neo4j/lib/* -XX:+UseG1GC -XX:-OmitStackTraceInFastThrow -XX:+AlwaysPreTouch -XX:+UnlockExperimentalVMOptions -XX:+TrustFinalNonStaticFields -XX:+DisableExplicitGC -Djdk.nio.maxCachedBufferSize=1024 -Dio.netty.tryReflectionSetAccessible=true -Djdk.tls.ephemeralDHKeySize=2048 -Djdk.tls.rejectClientInitiatedRenegotiation=true -XX:FlightRecorderOptions=stackdepth=256 -XX:+UnlockDiagnosticVMOptions -XX:+DebugNonSafepoints --add-opens=java.base/java.nio=ALL-UNNAMED --add-opens=java.base/java.io=ALL-UNNAMED --add-opens=java.base/sun.nio.ch=ALL-UNNAMED --enable-native-access=ALL-UNNAMED -Dlog4j2.disable.jmx=true -Dlog4j.layout.jsonTemplate.maxStringLength=32768 -Dfile.encoding=UTF-8 org.neo4j.server.CommunityEntryPoint --home-dir=/var/lib/neo4j --config-dir=/etc/neo4j --console-mode
+root        2326  0.0  0.0 391052 11516 ?        Sl   Dec18   0:00 gdm-session-worker [pam/gdm-password]
+shuwen      2355  0.1  0.0  22012 13156 ?        Ss   Dec18   3:06 /usr/lib/systemd/systemd --user
+shuwen      2359  0.0  0.0  21484  3600 ?        S    Dec18   0:00 (sd-pam)
+shuwen      2371  0.0  0.0   2808  1908 ?        Ss   Dec18   0:59 sh /home/shuwen/aistudy/scripts/auto-sync.sh
+shuwen      2372  0.0  0.0  10900  3752 ?        Ss   Dec18   0:11 bash /home/shuwen/emr/scripts/auto_update_deploy_daemon.sh
+shuwen      2374  0.0  0.0  10768  3736 ?        Ss   Dec18   0:18 bash /home/shuwen/emr/scripts/auto_git_push_daemon.sh
+shuwen      2376  0.1  0.3 772520 129932 ?       Ssl  Dec18   4:17 /home/shuwen/emr/.venv/bin/python -m uvicorn route.main:app --host 0.0.0.0 --port 8000
+shuwen      2383  0.0  0.0  10768  3692 ?        Ss   Dec18   0:24 /usr/bin/bash /home/shuwen/fto/scripts/auto_commit_on_change.sh
+shuwen      2384  0.0  0.0  10768  3700 ?        Ss   Dec18   0:21 /usr/bin/bash /home/shuwen/fto/scripts/auto_pull_on_update.sh
+shuwen      2390  0.0  0.0 115864 13896 ?        S<sl Dec18   0:00 /usr/bin/pipewire
+shuwen      2399  0.0  0.0  98568  5972 ?        Ssl  Dec18   0:00 /usr/bin/pipewire -c filter-chain.conf
+shuwen      2413  0.0  0.0 407940 17768 ?        S<sl Dec18   0:00 /usr/bin/wireplumber
+shuwen      2419  0.0  0.0 125664 17760 ?        S<sl Dec18   0:00 /usr/bin/pipewire-pulse
+shuwen      2422  0.0  0.0 465032 10464 ?        SLsl Dec18   0:00 /usr/bin/gnome-keyring-daemon --foreground --components=pkcs11,secrets --control-directory=/run/user/1000/keyring
+shuwen      2436  0.0  0.0  11220  6768 ?        Ss   Dec18   0:24 /usr/bin/dbus-daemon --session --address=systemd: --nofork --nopidfile --systemd-activation --syslog-only
+shuwen      2511  0.0  0.0 684856  7652 ?        Ssl  Dec18   0:00 /usr/libexec/xdg-document-portal
+shuwen      2518  0.0  0.0 310136  6408 ?        Ssl  Dec18   0:00 /usr/libexec/xdg-permission-store
+root        2525  0.0  0.0   2712  2020 ?        Ss   Dec18   0:00 fusermount3 -o rw,nosuid,nodev,fsname=portal,auto_unmount,subtype=portal -- /run/user/1000/doc
+shuwen      2547  0.0  0.1 11798564 46912 ?      Ssl  Dec18   0:01 next-server (v16.1.6)
+shuwen      2548  0.0  0.0  10900  3748 ?        Ss   Dec18   1:55 /usr/bin/bash /home/shuwen/emr/scripts/kb_jsonl_watch_sync.sh
+shuwen      2583  0.0  0.0 236540  6352 tty2     Ssl+ Dec18   0:00 /usr/libexec/gdm-x-session --run-script env GNOME_SHELL_SESSION_MODE=ubuntu /usr/bin/gnome-session --session=ubuntu
+shuwen      2587  0.1  0.2 25443996 88368 tty2   Sl+  Dec18   3:40 /usr/lib/xorg/Xorg vt2 -displayfd 3 -auth /run/user/1000/gdm/Xauthority -nolisten tcp -background none -noreset -keeptty -novtswitch -verbose 3
+root        2653  0.0  0.0      0     0 ?        S    Dec18   0:00 [nvidia-drm/timeline-9]
+shuwen      2688  0.0  0.0 299092 15492 tty2     Sl+  Dec18   0:00 /usr/libexec/gnome-session-binary --session=ubuntu
+shuwen      2711  0.0  0.1 355776 33704 ?        Sl   Dec18   0:05 fcitx -d
+shuwen      2730  0.0  0.0   9640  4168 ?        Ss   Dec18   0:01 /usr/bin/dbus-daemon --syslog --fork --print-pid 5 --print-address 7 --config-file /usr/share/fcitx/dbus/daemon.conf
+shuwen      2742  0.0  0.0   6600  1676 ?        SN   Dec18   0:00 /usr/bin/fcitx-dbus-watcher unix:path=/tmp/dbus-y6NIgbIOpz,guid=581aff1529607135be607c6a6b24a49d 2730
+shuwen      2805  0.0  0.0 382960  8332 ?        Ssl  Dec18   0:00 /usr/libexec/at-spi-bus-launcher
+shuwen      2812  0.0  0.0   9640  5160 ?        S    Dec18   0:00 /usr/bin/dbus-daemon --config-file=/usr/share/defaults/at-spi2/accessibility.conf --nofork --print-address 11 --address=unix:path=/run/user/1000/at-spi/bus_1
+shuwen      2822  0.0  0.0 162664  6840 ?        Ssl  Dec18   0:00 /usr/libexec/gcr-ssh-agent --base-dir /run/user/1000/gcr
+shuwen      2823  0.1  0.6 5676400 199656 ?      SLsl Dec18   3:08 /usr/libexec/gnome-remote-desktop-daemon
+shuwen      2824  0.0  0.0  92380  5868 ?        Ssl  Dec18   0:00 /usr/libexec/gnome-session-ctl --monitor
+shuwen      2838  0.0  0.0 315092  8236 ?        Ssl  Dec18   0:02 /usr/libexec/gvfsd
+shuwen      2853  0.0  0.0 460536  7308 ?        Sl   Dec18   0:00 /usr/libexec/gvfsd-fuse /run/user/1000/gvfs -f
+shuwen      2856  0.0  0.0 595144 17516 ?        Ssl  Dec18   0:00 /usr/libexec/gnome-session-binary --systemd-service --session=ubuntu
+shuwen      2901  0.6  2.4 5066952 803224 ?      Ssl  Dec18  15:01 /usr/bin/gnome-shell
+root        2926  0.0  0.0      0     0 ?        S    Dec18   0:00 [nvidia-drm/timeline-b]
+shuwen      2931  0.0  0.3 977524 129852 ?       Sl   Dec18   0:02 /usr/libexec/mutter-x11-frames
+shuwen      2934  0.0  0.0 236064  8428 ?        Sl   Dec18   0:01 /usr/libexec/at-spi2-registryd --use-gnome-session
+root        2944  0.0  0.0      0     0 ?        S    Dec18   0:00 [nvidia-drm/timeline-c]
+root        2946  0.0  0.0      0     0 ?        S    Dec18   0:00 [vidmem lazy free]
+root        2947  0.0  0.0      0     0 ?        S    Dec18   0:00 [UVM GPU1 BH]
+root        2948  0.0  0.0      0     0 ?        S    Dec18   0:00 [UVM GPU1 KC]
+shuwen      2969  0.0  0.0 654792 16984 ?        Sl   Dec18   0:00 /usr/libexec/gnome-shell-calendar-server
+shuwen      2981  0.0  0.0 2925672 26552 ?       Sl   Dec18   0:00 /usr/bin/gjs -m /usr/share/gnome-shell/org.gnome.Shell.Notifications
+shuwen      3002  0.0  0.0 384352  6808 ?        Ssl  Dec18   0:00 /usr/libexec/gsd-a11y-settings
+shuwen      3003  0.0  0.0 416316 24512 ?        Ssl  Dec18   0:00 /usr/libexec/gsd-color
+shuwen      3006  0.0  0.0 432508 11864 ?        Ssl  Dec18   0:00 /usr/libexec/gsd-datetime
+shuwen      3008  0.0  0.0 459696  8096 ?        Ssl  Dec18   0:06 /usr/libexec/gsd-housekeeping
+shuwen      3010  0.0  0.0 415164 23884 ?        Ssl  Dec18   0:00 /usr/libexec/gsd-keyboard
+shuwen      3022  0.0  0.0 744976 28888 ?        Ssl  Dec18   0:00 /usr/libexec/gsd-media-keys
+shuwen      3023  0.0  0.0 600644 27248 ?        Ssl  Dec18   0:00 /usr/libexec/gsd-power
+shuwen      3027  0.0  0.0 324792 11832 ?        Ssl  Dec18   0:00 /usr/libexec/gsd-print-notifications
+shuwen      3031  0.0  0.0 597448  7012 ?        Ssl  Dec18   0:00 /usr/libexec/gsd-rfkill
+shuwen      3034  0.0  0.0 310388  6488 ?        Ssl  Dec18   0:00 /usr/libexec/gsd-screensaver-proxy
+shuwen      3037  0.0  0.0 544156 11872 ?        Ssl  Dec18   0:17 /usr/libexec/gsd-sharing
+shuwen      3038  0.0  0.0 386652  8168 ?        Ssl  Dec18   0:00 /usr/libexec/gsd-smartcard
+shuwen      3039  0.0  0.0 394484  9872 ?        Ssl  Dec18   0:00 /usr/libexec/gsd-sound
+shuwen      3041  0.0  0.0 489740 24612 ?        Ssl  Dec18   0:00 /usr/libexec/gsd-wacom
+shuwen      3043  0.0  0.0 305632  8084 ?        Sl   Dec18   0:00 /usr/libexec/gsd-disk-utility-notify
+shuwen      3045  0.0  0.0 421800 28600 ?        Ssl  Dec18   0:04 /usr/libexec/gsd-xsettings
+shuwen      3052  0.0  0.1 907240 59888 ?        Sl   Dec18   0:00 /usr/libexec/evolution-data-server/evolution-alarm-notify
+shuwen      3072  0.0  0.1 1215208 38052 ?       Ssl  Dec18   0:00 /usr/libexec/evolution-source-registry
+shuwen      3114  0.0  0.0 537980 12580 ?        Ssl  Dec18   0:09 /usr/libexec/gvfs-udisks2-volume-monitor
+shuwen      3184  0.0  0.0 390208  8248 ?        Ssl  Dec18   0:07 /usr/libexec/gvfs-afc-volume-monitor
+shuwen      3200  0.0  0.0 311588  7180 ?        Ssl  Dec18   0:00 /usr/libexec/gvfs-gphoto2-volume-monitor
+shuwen      3204  0.0  0.0 490828 14768 ?        Sl   Dec18   0:00 /usr/libexec/gsd-printer
+shuwen      3217  0.0  0.0 310620  6832 ?        Ssl  Dec18   0:00 /usr/libexec/gvfs-mtp-volume-monitor
+shuwen      3225  0.0  0.0 310600  6720 ?        Ssl  Dec18   0:00 /usr/libexec/gvfs-goa-volume-monitor
+shuwen      3231  0.0  0.0 547544 22552 ?        Sl   Dec18   0:00 /usr/libexec/goa-daemon
+shuwen      3242  0.0  0.0 389952  9448 ?        Sl   Dec18   0:13 /usr/libexec/goa-identity-service
+shuwen      3260  0.0  0.0 2925572 26420 ?       Sl   Dec18   0:00 /usr/bin/gjs -m /usr/share/gnome-shell/org.gnome.ScreenSaver
+shuwen      3281  0.0  0.1 1021760 43360 ?       SNsl Dec18   0:25 /usr/libexec/tracker-miner-fs-3
+shuwen      3317  0.0  0.0 230368  6224 ?        Ssl  Dec18   0:00 /usr/libexec/dconf-service
+shuwen      3323  0.0  0.0 891596 23148 ?        Ssl  Dec18   0:00 /usr/libexec/evolution-calendar-factory
+shuwen      3342  0.0  0.0 826284 27868 ?        Ssl  Dec18   0:00 /usr/libexec/evolution-addressbook-factory
+shuwen      3379  0.0  0.0 768124 14668 ?        Ssl  Dec18   0:05 /usr/libexec/xdg-desktop-portal
+shuwen      3382  0.0  0.0 610408  9408 ?        Sl   Dec18   0:00 /usr/libexec/gvfsd-trash --spawner :1.30 /org/gtk/gvfs/exec_spaw/0
+shuwen      3420  0.0  0.7 1673364 256664 ?      Ssl  Dec18   0:24 /usr/libexec/xdg-desktop-portal-gnome
+shuwen      3455  0.0  0.0 420432 27388 ?        Ssl  Dec18   0:04 /usr/libexec/xdg-desktop-portal-gtk
+shuwen      3594  0.0  0.0 237168  6792 ?        Ssl  Dec18   0:00 /usr/libexec/gvfsd-metadata
+shuwen      3810  0.0  0.0 303928  4532 ?        Ssl  Dec18   0:00 /snap/snapd-desktop-integration/391/usr/bin/user-session-helper /snap/snapd-desktop-integration/391/usr/bin/snapd-desktop-integration
+shuwen      3870  0.0  0.3 1145908 98688 ?       SNl  Dec18   0:26 /usr/libexec/tracker-extract-3 --socket-fd 3
+shuwen      3879  0.0  0.1 779788 59504 ?        Sl   Dec18   0:01 /snap/snapd-desktop-integration/391/usr/bin/snapd-desktop-integration
+shuwen      4968  0.0  0.1 495884 36636 ?        Sl   Dec18   0:43 /opt/sogoupinyin/files/bin/sogoupinyin-watchdog
+shuwen      4976  0.0  0.7 1357172 232016 ?      Sl   Dec18   1:17 /opt/sogoupinyin/files/bin/sogoupinyin-service
+shuwen      6624  0.0  0.0 158544  3564 ?        SLsl Dec18   0:13 /usr/bin/gpg-agent --supervised
+shuwen      7043  0.0  0.1 615916 42272 ?        Sl   Dec18   0:06 /usr/bin/update-notifier
+shuwen     53356  0.0  0.0 282436  6988 ?        Ssl  Dec18   0:01 /snap/firmware-updater/293/bin/firmware-notifier
+root       53438  0.0  0.1 581192 45384 ?        Ssl  Dec18   0:10 /usr/libexec/fwupd/fwupd
+shuwen    212587  0.0  0.0   8444  6108 ?        S    Dec18   0:00 /usr/bin/ssh-agent -D -a /run/user/1000/keyring/.ssh
+shuwen    269086  0.0  0.0 320888  9812 ?        Sl   Dec18   0:00 /usr/libexec/gvfsd-http --spawner :1.30 /org/gtk/gvfs/exec_spaw/1
+root      292921  0.0  0.0      0     0 ?        S    Dec18   0:00 [nvidia-drm/timeline-18]
+shuwen    292930  0.0  0.0 463288  9528 ?        Sl   Dec18   0:02 /usr/libexec/gvfsd-network --spawner :1.30 /org/gtk/gvfs/exec_spaw/2
+shuwen    292947  0.0  0.0 391500  9448 ?        Sl   Dec18   0:00 /usr/libexec/gvfsd-dnssd --spawner :1.30 /org/gtk/gvfs/exec_spaw/3
+root      301416  0.0  0.0      0     0 ?        I<   Dec18   0:00 [kworker/R-uas]
+shuwen    302484  0.0  0.0 389720  9444 ?        Sl   Dec18   0:00 /usr/libexec/gvfsd-recent --spawner :1.30 /org/gtk/gvfs/exec_spaw/18
+shuwen    414092  0.2  0.8 2491836 289408 ?      Sl   Dec18   3:49 /usr/bin/FlClash
+root      414114  0.0  0.0      0     0 ?        S    Dec18   0:00 [nvidia-drm/timeline-1a]
+root      414136  0.0  0.0      0     0 ?        S    Dec18   0:00 [nvidia-drm/timeline-1b]
+root      414137  0.0  0.0      0     0 ?        S    Dec18   0:00 [nvidia-drm/timeline-1c]
+root      414145  0.0  0.0      0     0 ?        S    Dec18   0:00 [nvidia-drm/timeline-1d]
+root      414162  0.3  0.2 1345412 83140 ?       Sl   Dec18   6:40 /usr/share/FlClash/FlClashCore /tmp/FlClashSocket_6413.sock
+shuwen    476007  0.0  0.0  18272  8980 ?        Ss   Dec18   0:13 /usr/bin/ssh -N -T -i /home/shuwen/.ssh/id_ed25519 -o IdentitiesOnly=yes -o BatchMode=yes -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 -o ServerAliveCountMax=3 -R 127.0.0.1:2222:127.0.0.1:22 root@8.140.241.141
+root      701986  0.0  0.0      0     0 ?        I<   Dec18   0:00 [kworker/R-tls-strp]
+root     1007342  0.0  0.0      0     0 ?        S    Dec19   0:00 [psimon]
+shuwen   1450345  0.0  0.0   2808  1808 ?        S    Dec19   0:00 sh /home/shuwen/.vscode-server/cli/servers/Stable-5333c1dd678257d8b3d71cbd683e0923ad2d3d0d/server/bin/code-server --connection-token=remotessh --accept-server-license-terms --start-server --enable-remote-auto-shutdown --socket-path=/tmp/code-47e1e70f-f182-4c79-b2a1-6054df3bd02c
+shuwen   1450349  0.1  0.5 1836224 173616 ?      Sl   Dec19   0:37 /home/shuwen/.vscode-server/cli/servers/Stable-5333c1dd678257d8b3d71cbd683e0923ad2d3d0d/server/node /home/shuwen/.vscode-server/cli/servers/Stable-5333c1dd678257d8b3d71cbd683e0923ad2d3d0d/server/out/server-main.js --connection-token=remotessh --accept-server-license-terms --start-server --enable-remote-auto-shutdown --socket-path=/tmp/code-47e1e70f-f182-4c79-b2a1-6054df3bd02c
+shuwen   1450660  0.4  0.4 18581552 149288 ?     Sl   Dec19   2:10 /home/shuwen/.vscode-server/cli/servers/Stable-5333c1dd678257d8b3d71cbd683e0923ad2d3d0d/server/node /home/shuwen/.vscode-server/cli/servers/Stable-5333c1dd678257d8b3d71cbd683e0923ad2d3d0d/server/out/bootstrap-fork --type=agentHost --logsPath /home/shuwen/.vscode-server/data/logs/20261219T163742 --user-data-dir /home/shuwen/.vscode-server/data --telemetry-level all
+shuwen   1450791  0.0  0.2 1560956 69972 ?       Sl   Dec19   0:07 /home/shuwen/.vscode-server/cli/servers/Stable-5333c1dd678257d8b3d71cbd683e0923ad2d3d0d/server/node /home/shuwen/.vscode-server/cli/servers/Stable-5333c1dd678257d8b3d71cbd683e0923ad2d3d0d/server/out/bootstrap-fork --type=ptyHost --logsPath /home/shuwen/.vscode-server/data/logs/20261219T163742
+root     1701828  0.0  0.0      0     0 ?        I    Dec19   0:00 [kworker/7:0-mm_percpu_wq]
+root     1759896  0.0  0.0      0     0 ?        I    Dec19   0:00 [kworker/4:0-events]
+root     1760565  0.0  0.0      0     0 ?        I    Dec19   0:01 [kworker/0:2-events]
+shuwen   1765652  0.0  0.3 2877124 119144 ?      Sl   Dec19   0:03 /home/shuwen/.vscode-server/cli/servers/Stable-5333c1dd678257d8b3d71cbd683e0923ad2d3d0d/server/node_modules/@microsoft/copilot-sdk-linux-x64/prebuilds/linux-x64/copilot-runtime --headless --no-auto-update --log-level info --stdio --no-auto-login
+root     1776759  0.0  0.0      0     0 ?        I    Dec19   0:00 [kworker/u48:3-events_unbound]
+root     1788976  0.0  0.0      0     0 ?        I    Dec19   0:00 [kworker/8:2-events]
+root     1795353  0.0  0.0  15184 10624 ?        Ss   Dec19   0:00 sshd: shuwen [priv]
+shuwen   1795419  0.0  0.0  15780  7720 ?        S    Dec19   0:01 sshd: shuwen@notty
+shuwen   1795420  0.0  0.0  10900  4168 ?        Ss   Dec19   0:00 -bash
+shuwen   1795433  0.0  0.0   2808  2020 ?        S    Dec19   0:00 sh
+shuwen   1795451  0.1  0.0  49520 15376 ?        Sl   Dec19   0:06 /home/shuwen/.vscode-server/code-5333c1dd678257d8b3d71cbd683e0923ad2d3d0d command-shell --cli-data-dir /home/shuwen/.vscode-server/cli --parent-process-id 1795433 --on-host=127.0.0.1 --on-port
+shuwen   1795530  0.9  1.6 18973480 553372 ?     Sl   Dec19   0:39 /home/shuwen/.vscode-server/cli/servers/Stable-5333c1dd678257d8b3d71cbd683e0923ad2d3d0d/server/node --dns-result-order=ipv4first /home/shuwen/.vscode-server/cli/servers/Stable-5333c1dd678257d8b3d71cbd683e0923ad2d3d0d/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+shuwen   1795541  0.0  0.3 1663772 108564 ?      Sl   Dec19   0:02 /home/shuwen/.vscode-server/cli/servers/Stable-5333c1dd678257d8b3d71cbd683e0923ad2d3d0d/server/node /home/shuwen/.vscode-server/cli/servers/Stable-5333c1dd678257d8b3d71cbd683e0923ad2d3d0d/server/out/bootstrap-fork --type=fileWatcher
+shuwen   1795816  0.2  0.7 806484 246596 ?       Sl   Dec19   0:08 /home/shuwen/.vscode-server/extensions/openai.chatgpt-26.1120.50957-linux-x64/bin/linux-x86_64/codex -c features.code_mode_host=true -c features.windows_sandbox_service=true app-server --analytics-default-enabled
+shuwen   1795884  0.0  0.2 1495960 66488 ?       Sl   Dec19   0:00 /home/shuwen/.vscode-server/cli/servers/Stable-5333c1dd678257d8b3d71cbd683e0923ad2d3d0d/server/node /home/shuwen/.vscode-server/cli/servers/Stable-5333c1dd678257d8b3d71cbd683e0923ad2d3d0d/server/extensions/json-language-features/server/dist/node/jsonServerMain --node-ipc --clientProcessId=1795530
+shuwen   1795912  0.0  0.0  16816 10456 pts/3    Ss+  Dec19   0:00 /bin/bash --init-file /home/shuwen/.vscode-server/cli/servers/Stable-5333c1dd678257d8b3d71cbd683e0923ad2d3d0d/server/out/vs/workbench/contrib/terminal/common/scripts/shellIntegration-bash.sh
+shuwen   1795919  0.0  0.0   2808  1912 ?        S    Dec19   0:00 /bin/sh
+shuwen   1796533  0.0  0.0   2808  1912 ?        S    Dec19   0:00 /bin/sh
+root     1801426  0.0  0.0      0     0 ?        I    Dec19   0:00 [kworker/3:2-events]
+root     1804271  0.0  0.0      0     0 ?        I<   Dec19   0:00 [kworker/u49:2-rb_allocator]
+root     1807931  0.0  0.0      0     0 ?        I    Dec19   0:00 [kworker/u48:4-events_power_efficient]
+root     1824839  0.0  0.0      0     0 ?        I    Dec19   0:00 [kworker/11:1-events]
+root     1828116  0.0  0.0      0     0 ?        I    Dec19   0:00 [kworker/9:2-events]
+root     1829016  0.0  0.0  41320 14940 ?        Ss   00:00   0:00 /usr/sbin/cupsd -l
+cups-br+ 1829028  0.0  0.0 498100 27332 ?        Ssl  00:00   0:00 /usr/sbin/cups-browsed
+root     1829070  0.0  0.0      0     0 ?        I    00:00   0:00 [kworker/10:2-events]
+lp       1829332  0.0  0.0  16848  7112 ?        S    00:00   0:00 /usr/lib/cups/notifier/dbus dbus://
+lp       1829333  0.0  0.0  16848  7096 ?        S    00:00   0:00 /usr/lib/cups/notifier/dbus dbus://
+root     1829483  0.0  0.0      0     0 ?        I    00:00   0:00 [kworker/u48:2-events_unbound]
+root     1829658  0.0  0.0      0     0 ?        I    00:00   0:00 [kworker/6:0-events]
+root     1831923  0.0  0.0      0     0 ?        I    00:03   0:00 [kworker/1:2-mm_percpu_wq]
+root     1833449  0.0  0.0      0     0 ?        I    00:06   0:00 [kworker/8:1-events]
+root     1834119  0.0  0.0      0     0 ?        I    00:07   0:00 [kworker/9:1-mm_percpu_wq]
+root     1836076  0.0  0.0      0     0 ?        I<   00:09   0:00 [kworker/u49:1-rb_allocator]
+root     1836230  0.0  0.0      0     0 ?        I    00:10   0:00 [kworker/6:1-events]
+root     1838604  0.0  0.0      0     0 ?        I    00:13   0:00 [kworker/2:1-events]
+root     1838886  0.0  0.0      0     0 ?        I    00:13   0:00 [kworker/7:1-events]
+root     1839027  0.0  0.0      0     0 ?        I    00:13   0:00 [kworker/5:2-events]
+root     1840147  0.0  0.0      0     0 ?        I    00:15   0:00 [kworker/1:0-events]
+root     1842187  0.0  0.0      0     0 ?        I    00:18   0:00 [kworker/11:2-events]
+root     1842818  0.0  0.0      0     0 ?        I    00:19   0:00 [kworker/5:0-events]
+root     1843334  0.0  0.0      0     0 ?        I    00:20   0:00 [kworker/4:2-events]
+root     1844053  0.0  0.0      0     0 ?        I    00:21   0:00 [kworker/2:0-events]
+root     1845741  0.0  0.0      0     0 ?        I    00:23   0:00 [kworker/0:0-events]
+root     1845959  0.0  0.0      0     0 ?        I    00:23   0:00 [kworker/u48:0-flush-259:0]
+root     1846032  0.0  0.0      0     0 ?        I    00:23   0:00 [kworker/3:0-mm_percpu_wq]
+root     1846121  0.0  0.0      0     0 ?        I    00:23   0:00 [kworker/10:1-events]
+root     1846659  0.0  0.0      0     0 ?        I    00:24   0:00 [kworker/7:2-events]
+root     1846781  0.0  0.0      0     0 ?        I    00:24   0:00 [kworker/5:1-events]
+root     1846803  0.0  0.0      0     0 ?        I    00:24   0:00 [kworker/1:1-events]
+root     1847729  0.0  0.0      0     0 ?        I    00:26   0:00 [kworker/9:0-events]
+root     1848840  0.0  0.0      0     0 ?        I    00:27   0:00 [kworker/11:0-events]
+shuwen   1849018  0.0  0.0   9112  2184 ?        S    00:28   0:00 sleep 180
+shuwen   1849484  0.0  0.1 1411372 50268 ?       Sl   00:28   0:00 /usr/lib/chatgpt/resources/cua_node/bin/node /usr/lib/chatgpt/resources/cua_node/lib/node_modules/@oai/cua-repl/bin/cua-repl.mjs
+shuwen   1849485  0.0  0.0  59872 11308 ?        Sl   00:28   0:00 /usr/lib/chatgpt/resources/cua_node/bin/node_repl
+shuwen   1849560  0.0  0.0  59904 11308 ?        Sl   00:28   0:00 /usr/lib/chatgpt/resources/cua_node/bin/node_repl
+shuwen   1849754  0.1  0.0 1450787052 20996 ?    Sl   00:28   0:00 /home/shuwen/.vscode-server/extensions/openai.chatgpt-26.1120.50957-linux-x64/bin/linux-x86_64/codex-code-mode-host --listen grpc+stdio://
+root     1849776  0.0  0.0      0     0 ?        I    00:28   0:00 [kworker/6:2-events]
+root     1850092  0.0  0.0      0     0 ?        I<   00:29   0:00 [kworker/u49:0-rb_allocator]
+root     1850107  0.0  0.0      0     0 ?        I    00:29   0:00 [kworker/3:1-events]
+shuwen   1850658  0.0  0.0   9112  2188 ?        S    00:29   0:00 sleep 20
+shuwen   1850860  0.0  0.0   9112  2180 ?        S    00:30   0:00 sleep 12
+shuwen   1850861  0.0  0.0   9112  2188 ?        S    00:30   0:00 sleep 12
+shuwen   1850883  0.0  0.0   9112  2184 ?        S    00:30   0:00 sleep 2
+shuwen   1850885  0.0  0.0   9112  2188 ?        S    00:30   0:00 sleep 2
+shuwen   1850886  0.0  0.0   9112  2184 ?        S    00:30   0:00 sleep 5
+shuwen   1850900  0.0  0.0  16368  6340 ?        S    00:30   0:00 git fetch origin main
+shuwen   1850901 15.1  0.0  17812  8192 ?        S    00:30   0:00 /usr/bin/ssh -o SendEnv=GIT_PROTOCOL git@github.com git-upload-pack 'shuwenhe/fto.git'
+shuwen   1850903  4.7  0.0  11304  3760 ?        Ss   00:30   0:00 /bin/bash -lc mkdir -p reports/phase5_runtime_safety/next_mission_evidence; git status --short --branch > reports/phase5_runtime_safety/next_mission_evidence/baseline-status.txt; git diff > reports/phase5_runtime_safety/next_mission_evidence/baseline-tracked.diff; sha256sum artifact/build/serving_native/neurx_serve /tmp/neurx-phase511-final/neurx_serve > reports/phase5_runtime_safety/next_mission_evidence/baseline-binaries.sha256; nvidia-smi > reports/phase5_runtime_safety/next_mission_evidence/baseline-gpu.txt; ps aux > reports/phase5_runtime_safety/next_mission_evidence/baseline-processes.txt; cat > reports/phase5_runtime_safety/NEXT_MISSION_BASELINE.md <<'EOF' # Next mission baseline  Captured 2026-12-20 Asia/Shanghai, before mission source modifications. HEAD `cc3f871be29d976aa6105eb41419c9e2df1557f0`, branch main. The pre-existing tracked diff and complete status are preserved in `next_mission_evidence/baseline-tracked.diff` and `baseline-status.txt`; untracked Phase 5 source, tests and evidence were present and are not assumed to be committed.  The makefile production gateway target is `artifact/build/serving_native/neurx_serve`, SHA-256 `da8c864d8ff1b97e8f6ad2d436bbe61de3040d1e1561ef8d9420ed74a1336933`. Its source provenance relative to this dirty tree is not established. The prior isolated Phase 5.11 build at `/tmp/neurx-phase511-final/neurx_serve` hashes to `15a098280696519ee32f7f19e29d04eb73ed88eaef67a5b156fb2a736b95a3fe`. It is not the installed production target. Hashes are recorded in `baseline-binaries.sha256`.  One NVIDIA RTX 4060 Ti, CUDA driver 580.196.07, was visible; desktop processes occupied GPU memory but no separate compute test runner was identified. Raw snapshots are in `baseline-gpu.txt` and `baseline-processes.txt`. `nvcc` and `compute-sanitizer` exist; availability of an executable does not prove instrumentation works.  Phase 5.1–5.11 reports and inventories reside in this directory. Phase 5.11 describes two independently event-tracked leases for the mRoPE position temporary, with quarantine on uncertain completion. The separate request ledger tracks logical borrowed references. Other attention tensors, KV cache, model workspaces, MoE, vision and library allocations do not share the CUDA allocation authority. Initialization failure may retain an unregistered allocation. Quarantine generally retains device memory until process teardown. See `PRODUCTION_ALLOCATION_INVENTORY.md`, `PHASE5_8_RESOURCE_LIFECYCLE_MATRIX.md`, `PHASE5_10_EXECUTION_BOUNDARY_AUDIT.md`, and `PHASE5_11_POINTER_ESCAPE_AUDIT.md` for scoped paths and limitations; these are not a proof of exhaustive dynamic coverage.  The mRoPE CUDA launch callback receives a raw pointer and stream and can retain the pointer or launch on another stream. Only the gateway make target defines `NEURX_PRODUCTION_LEDGER_ENFORCEMENT`; alternate builds expose caller-reported completion methods and the raw submit callback. Session destruction, cancellation and gateway shutdown are not reconciled end to end with all allocation owners. Legacy reports explicitly mark device sanitizer startup blocked, and do not establish overall readiness. No test evidence in those reports is treated as a fresh acceptance result. EOF
+shuwen   1850932  0.0  0.0  15020  4824 ?        R    00:30   0:00 ps aux
