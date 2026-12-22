@@ -1,0 +1,27 @@
+## main...origin/main
+ M backend/platform/cuda/cuda_resource_use.cuh
+ M backend/platform/cuda/hybrid_attention_cuda.cu
+ M src/serving/native/resource_ledger.h
+ M tests/inference_server/phase511_attention_leases.cu
+?? reports/phase5_runtime_safety/PHASE5_14_4_1_EVENT_LIFETIME_DEPENDENCY_REPORT.md
+?? reports/phase5_runtime_safety/PHASE5_14_4_2_ATOMIC_GROUP_PENDING_WORK_REPORT.md
+?? reports/phase5_runtime_safety/PHASE5_14_4_3_PRODUCTION_ATTENTION_INTEGRATION_REPORT.md
+?? reports/phase5_runtime_safety/phase51441_evidence/
+?? reports/phase5_runtime_safety/phase51442_evidence/
+?? reports/phase5_runtime_safety/phase51443_evidence/
+?? reports/phase5_runtime_safety/phase5144_evidence/
+?? tests/inference_server/phase51441_auto_wait.cu
+?? tests/inference_server/phase51441_chain.cu
+?? tests/inference_server/phase51441_event_race.cu
+?? tests/inference_server/phase51441_partial_wait.cu
+?? tests/inference_server/phase51441_readers_writer.cu
+?? tests/inference_server/phase51442_failures.cu
+?? tests/inference_server/phase51442_multi_dependency.cu
+?? tests/inference_server/phase51442_opposite_order.cu
+?? tests/inference_server/phase51442_pending.cu
+?? tests/inference_server/phase51442_pending_dependency.cu
+?? tests/inference_server/phase51442_record_failure.cu
+?? tests/inference_server/phase51442_transaction.cu
+?? tests/inference_server/phase51443_attention_transaction_failure.cu
+?? tests/inference_server/phase51443_gate_diagnostic.cu
+?? tests/inference_server/phase5144_access_modes.cu

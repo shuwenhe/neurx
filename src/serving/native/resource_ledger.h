@@ -3,6 +3,8 @@
 #include <cstdint>
 #include <map>
 #include <mutex>
+#include <memory>
+#include <limits>
 #include <optional>
 #include <string>
 #include <utility>
@@ -57,8 +59,18 @@ class CudaAllocationLedger {
   enum class State { REGISTERED, IN_USE, COMPLETION_PENDING, COMPLETED, RELEASED, QUARANTINED };
   using Id = uint64_t;
   using LeaseId = uint64_t;
+  enum class AccessMode { UNSPECIFIED, READ, WRITE };
+  // Event records are shared with dependency registrants; CUDA operations on
+  // the handle are serialized by this per-event mutex, never the ledger lock.
+  struct OwnedEvent {
+    enum class Status { CREATED, PUBLISHED, COMPLETED, FAILED };
+    std::mutex mutex;
+    Id allocation; LeaseId consumer; int device; uintptr_t handle;
+    Status status=Status::CREATED;
+    OwnedEvent(Id a,LeaseId c,int d,uintptr_t h):allocation(a),consumer(c),device(d),handle(h){}
+  };
   struct Dependency { uintptr_t event = 0; bool completed = false; };
-  struct LeaseDependency { uintptr_t stream = 0, event = 0; bool completed = false; };
+  struct LeaseDependency { uintptr_t stream = 0, event = 0; bool completed = false; AccessMode mode = AccessMode::UNSPECIFIED; std::shared_ptr<OwnedEvent> owned_event; };
   struct Entry {
     uintptr_t address, owner, stream, event;
     int device;
@@ -204,7 +216,8 @@ class CudaAllocationLedger {
   }
  private:
   friend class CudaResourceUse;
-  LeaseId acquire_lease(Id id, uintptr_t owner, uintptr_t stream, uintptr_t address, int device, size_t& bytes) {
+  friend class CudaResourceTransaction;
+  LeaseId acquire_lease(Id id, uintptr_t owner, uintptr_t stream, uintptr_t address, int device, size_t& bytes, AccessMode mode, std::vector<std::shared_ptr<OwnedEvent>>& dependencies) {
     std::lock_guard<std::mutex> lock(mutex_);
     auto it=entries_.find(id);
     if (it==entries_.end() || it->second.owner!=owner || it->second.address!=address || it->second.device!=device || !next_lease_) return 0;
@@ -214,11 +227,93 @@ class CudaAllocationLedger {
       e.enforced=true;
     }
     if (e.state!=State::REGISTERED && e.state!=State::IN_USE && e.state!=State::COMPLETED) return 0;
+    // Strict users may share only READ/READ. Legacy unspecified users may
+    // coexist with each other, but cannot bypass an active strict lease.
+    for (const auto& item:e.leases) {
+      const auto& prior=item.second;
+      if (prior.completed) continue;
+      if (mode==AccessMode::UNSPECIFIED && prior.mode==AccessMode::UNSPECIFIED) continue;
+      if (mode==AccessMode::READ && prior.mode==AccessMode::READ) continue;
+      if (mode==AccessMode::UNSPECIFIED || prior.mode==AccessMode::UNSPECIFIED || !prior.owned_event) return 0;
+      dependencies.push_back(prior.owned_event);
+    }
     const LeaseId lease=next_lease_++;
-    e.leases.emplace(lease,LeaseDependency{stream,0,false});
+    e.leases.emplace(lease,LeaseDependency{stream,0,false,mode,{}});
     bytes=e.bytes;
     e.state=State::IN_USE;
     return lease;
+  }
+  struct ReservationRequest { Id id; uintptr_t owner, address; int device; AccessMode mode; };
+  struct Reservation { LeaseId lease=0; size_t bytes=0; std::vector<std::shared_ptr<OwnedEvent>> dependencies; };
+  bool reserve_group(const std::vector<ReservationRequest>& requests, uintptr_t stream, std::vector<Reservation>& result) {
+    if (requests.empty()) return false;
+    result.clear(); result.resize(requests.size());
+    std::lock_guard<std::mutex> lock(mutex_);
+    if (!next_lease_ || requests.size()>std::numeric_limits<LeaseId>::max()-next_lease_) return false;
+    for(size_t i=0;i<requests.size();++i) {
+      const auto& r=requests[i];
+      if(r.mode==AccessMode::UNSPECIFIED) return false;
+      for(size_t j=0;j<i;++j) if(requests[j].id==r.id) return false;
+      auto it=entries_.find(r.id);
+      if(it==entries_.end() || !it->second.enforced || it->second.owner!=r.owner || it->second.address!=r.address || it->second.device!=r.device ||
+         (it->second.state!=State::REGISTERED && it->second.state!=State::IN_USE && it->second.state!=State::COMPLETED)) return false;
+      for(const auto& item:it->second.leases) {
+        const auto& prior=item.second;
+        if(prior.completed || (r.mode==AccessMode::UNSPECIFIED && prior.mode==AccessMode::UNSPECIFIED) || (r.mode==AccessMode::READ && prior.mode==AccessMode::READ)) continue;
+        if(r.mode==AccessMode::UNSPECIFIED || prior.mode==AccessMode::UNSPECIFIED || !prior.owned_event) return false;
+        result[i].dependencies.push_back(prior.owned_event);
+      }
+      result[i].bytes=it->second.bytes;
+    }
+    size_t inserted=0;
+    try {
+      for(size_t i=0;i<requests.size();++i) {
+        const auto lease=next_lease_++;
+        entries_.find(requests[i].id)->second.leases.emplace(lease,LeaseDependency{stream,0,false,requests[i].mode,{}});
+        result[i].lease=lease; ++inserted;
+      }
+    } catch (...) {
+      for(size_t i=0;i<inserted;++i) entries_.find(requests[i].id)->second.leases.erase(result[i].lease);
+      throw;
+    }
+    for(const auto& r:requests) entries_.find(r.id)->second.state=State::IN_USE;
+    return true;
+  }
+  void quarantine_group(const std::vector<ReservationRequest>& requests) noexcept {
+    try {
+      std::lock_guard<std::mutex> lock(mutex_);
+      for(const auto& r:requests) {
+        auto it=entries_.find(r.id);
+        if(it!=entries_.end() && it->second.owner==r.owner && it->second.state!=State::RELEASED) it->second.state=State::QUARANTINED;
+      }
+    } catch (...) {}
+  }
+  struct EventPublication { Id id; uintptr_t owner; LeaseId lease; uintptr_t stream; std::shared_ptr<OwnedEvent> event; };
+  bool publish_group(const std::vector<EventPublication>& pubs) {
+    std::lock_guard<std::mutex> lock(mutex_);
+    for(const auto& p:pubs) {
+      auto it=entries_.find(p.id);
+      if(it==entries_.end() || it->second.owner!=p.owner || it->second.state!=State::IN_USE || !p.event || !p.event->handle || p.event->allocation!=p.id || p.event->consumer!=p.lease || p.event->device!=it->second.device) return false;
+      auto dep=it->second.leases.find(p.lease);
+      if(dep==it->second.leases.end() || dep->second.stream!=p.stream || dep->second.event || dep->second.completed) return false;
+    }
+    for(const auto& p:pubs) { auto& dep=entries_.find(p.id)->second.leases.find(p.lease)->second; dep.event=p.event->handle; dep.owned_event=p.event; }
+    return true;
+  }
+  bool finish_group(const std::vector<EventPublication>& pubs) {
+    std::lock_guard<std::mutex> lock(mutex_);
+    for(const auto& p:pubs) {
+      auto it=entries_.find(p.id);
+      if(it==entries_.end() || it->second.owner!=p.owner || it->second.state!=State::IN_USE || !p.event) return false;
+      auto dep=it->second.leases.find(p.lease);
+      if(dep==it->second.leases.end() || dep->second.stream!=p.stream || dep->second.event!=p.event->handle || dep->second.completed) return false;
+    }
+    for(const auto& p:pubs) {
+      auto& e=entries_.find(p.id)->second; e.leases.find(p.lease)->second.completed=true;
+      bool all=true; for(const auto& item:e.leases) if(!item.second.completed) { all=false; break; }
+      if(all) e.state=State::COMPLETED;
+    }
+    return true;
   }
   template<class Submit> bool submit_lease(Id id, uintptr_t owner, LeaseId lease, Submit&& submit) {
     std::lock_guard<std::mutex> lock(mutex_);
@@ -255,13 +350,14 @@ class CudaAllocationLedger {
     }
     return true;
   }
-  bool attach_lease_event(Id id, uintptr_t owner, LeaseId lease, uintptr_t stream, uintptr_t event) {
+  bool attach_lease_event(Id id, uintptr_t owner, LeaseId lease, uintptr_t stream, uintptr_t event, const std::shared_ptr<OwnedEvent>& owned) {
     std::lock_guard<std::mutex> lock(mutex_);
     auto it=entries_.find(id);
-    if (!event || it==entries_.end() || !it->second.enforced || it->second.owner!=owner || it->second.state!=State::IN_USE) return false;
+    if (!event || !owned || owned->allocation!=id || owned->consumer!=lease || owned->handle!=event || it==entries_.end() || owned->device!=it->second.device || !it->second.enforced || it->second.owner!=owner || it->second.state!=State::IN_USE) return false;
     auto dep=it->second.leases.find(lease);
     if (dep==it->second.leases.end() || dep->second.stream!=stream || dep->second.event || dep->second.completed) return false;
     dep->second.event=event;
+    dep->second.owned_event=owned;
     return true;
   }
   bool finish_lease(Id id, uintptr_t owner, LeaseId lease, uintptr_t stream, uintptr_t event) {

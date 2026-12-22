@@ -1,0 +1,1 @@
+PASS bitwise fixture match

@@ -1,0 +1,190 @@
+diff --git a/backend/platform/cuda/cuda_resource_use.cuh b/backend/platform/cuda/cuda_resource_use.cuh
+index ec9624b6..3f845e8c 100644
+--- a/backend/platform/cuda/cuda_resource_use.cuh
++++ b/backend/platform/cuda/cuda_resource_use.cuh
+@@ -50,18 +50,33 @@ class CudaScopedGroupAccess {
+ class CudaResourceUse {
+  public:
+   CudaResourceUse(CudaAllocationLedger& ledger, CudaAllocationLedger::Id id,
+-                  uintptr_t owner, void* pointer, int device, cudaStream_t stream, bool inject_test_failure=true)
++                  uintptr_t owner, void* pointer, int device, cudaStream_t stream, bool inject_test_failure=true,
++                  CudaAllocationLedger::AccessMode mode=CudaAllocationLedger::AccessMode::UNSPECIFIED)
+       : ledger_(ledger), id_(id), owner_(owner), pointer_(pointer), device_(device), stream_(stream), inject_test_failure_(inject_test_failure) {
+     int current=-1;
+     if (!pointer_ || cudaGetDevice(&current)!=cudaSuccess || current!=device_)
+       throw std::runtime_error("CUDA resource lease denied");
+-    lease_id_=ledger_.acquire_lease(id_,owner_,reinterpret_cast<uintptr_t>(stream_),reinterpret_cast<uintptr_t>(pointer_),device_,bytes_);
++    std::vector<std::shared_ptr<CudaAllocationLedger::OwnedEvent>> dependencies;
++    lease_id_=ledger_.acquire_lease(id_,owner_,reinterpret_cast<uintptr_t>(stream_),reinterpret_cast<uintptr_t>(pointer_),device_,bytes_,mode,dependencies);
+     if (!lease_id_) throw std::runtime_error("CUDA resource lease denied");
+     try {
++      for (const auto& dep:dependencies) {
++        std::lock_guard<std::mutex> lock(dep->mutex);
++        if (dep->device!=device_ || dep->status==CudaAllocationLedger::OwnedEvent::Status::FAILED || dep->status==CudaAllocationLedger::OwnedEvent::Status::CREATED)
++          throw std::runtime_error("CUDA dependency event unavailable");
++        if (dep->status==CudaAllocationLedger::OwnedEvent::Status::PUBLISHED) {
++          check(cudaStreamWaitEvent(stream_,reinterpret_cast<cudaEvent_t>(dep->handle),0));
++#ifdef NEURX_TEST_FAILURE_INJECTION
++          if (std::getenv("NEURX_TEST_AUTO_WAIT_PARTIAL_FAILURE"))
++            throw std::runtime_error("simulated partial dependency insertion failure");
++#endif
++        }
++      }
+ #ifdef NEURX_TEST_FAILURE_INJECTION
+       if (inject_test_failure_ && std::getenv("NEURX_TEST_MROPE_EVENT_CREATE_FAILURE")) throw std::runtime_error("simulated CUDA event creation failure");
+ #endif
+       check(cudaEventCreateWithFlags(&event_,cudaEventDisableTiming));
++      event_owner_=std::make_shared<CudaAllocationLedger::OwnedEvent>(id_,lease_id_,device_,reinterpret_cast<uintptr_t>(event_));
+     } catch (...) { quarantine(); throw; }
+   }
+   CudaResourceUse(const CudaResourceUse&)=delete;
+@@ -123,7 +138,8 @@ class CudaResourceUse {
+       if (inject_test_failure_ && std::getenv("NEURX_TEST_MROPE_EVENT_RECORD_FAILURE")) throw std::runtime_error("simulated CUDA event recording failure");
+ #endif
+       check(cudaEventRecord(event_,stream_));
+-      if (!ledger_.attach_lease_event(id_,owner_,lease_id_,reinterpret_cast<uintptr_t>(stream_),reinterpret_cast<uintptr_t>(event_)))
++      event_owner_->status=CudaAllocationLedger::OwnedEvent::Status::PUBLISHED;
++      if (!ledger_.attach_lease_event(id_,owner_,lease_id_,reinterpret_cast<uintptr_t>(stream_),reinterpret_cast<uintptr_t>(event_),event_owner_))
+         throw std::runtime_error("CUDA lease event registration denied");
+       recorded_=true;
+     } catch (...) { failed_=true; quarantine(); throw; }
+@@ -134,9 +150,21 @@ class CudaResourceUse {
+     try {
+       const auto stream=reinterpret_cast<uintptr_t>(stream_);
+       const auto event=reinterpret_cast<uintptr_t>(event_);
+-      check(cudaEventSynchronize(event_));
+-      check(cudaEventDestroy(event_));
+-      event_=nullptr;
++      const auto sync_status=cudaEventSynchronize(event_);
++      {
++        std::lock_guard<std::mutex> lock(event_owner_->mutex);
++        if (sync_status!=cudaSuccess) {
++          event_owner_->status=CudaAllocationLedger::OwnedEvent::Status::FAILED;
++          check(sync_status);
++        }
++        const auto destroy_status=cudaEventDestroy(event_);
++        if (destroy_status!=cudaSuccess) {
++          event_owner_->status=CudaAllocationLedger::OwnedEvent::Status::FAILED;
++          check(destroy_status);
++        }
++        event_owner_->status=CudaAllocationLedger::OwnedEvent::Status::COMPLETED;
++        event_=nullptr;
++      }
+       if (!ledger_.finish_lease(id_,owner_,lease_id_,stream,event))
+         throw std::runtime_error("CUDA lease completion denied");
+       completed_=true;
+@@ -159,6 +187,7 @@ class CudaResourceUse {
+   int device_;
+   cudaStream_t stream_;
+   cudaEvent_t event_=nullptr;
++  std::shared_ptr<CudaAllocationLedger::OwnedEvent> event_owner_;
+   bool inject_test_failure_=true;
+   bool submitted_=false, recorded_=false, completed_=false, failed_=false;
+ };
+diff --git a/backend/platform/cuda/hybrid_attention_cuda.cu b/backend/platform/cuda/hybrid_attention_cuda.cu
+index a244e877..079c0627 100644
+--- a/backend/platform/cuda/hybrid_attention_cuda.cu
++++ b/backend/platform/cuda/hybrid_attention_cuda.cu
+@@ -73,13 +73,13 @@ struct FullAttentionSession::Impl {
+     catch (...) { try { cuda_allocation_ledger().quarantine(id,owner(),"attention bookkeeping failed"); } catch (...) {} throw; }
+     // An event-backed empty use establishes that an otherwise unused allocation
+     // can be safely reconciled by the same completion-only release path.
+-    CudaResourceUse initial(cuda_allocation_ledger(),id,owner(),p,device,nullptr,false);
++    CudaResourceUse initial(cuda_allocation_ledger(),id,owner(),p,device,nullptr,false,CudaAllocationLedger::AccessMode::WRITE);
+     initial.submit_scoped([](CudaScopedAccess&){}); initial.complete();
+     used+=bytes;return p;
+   }
+   float* weight(const std::vector<float>& v,uint64_t n){
+     if(v.size()!=n)throw std::invalid_argument("weight shape mismatch");finite(v);auto p=alloc(n);
+-    CudaResourceUse upload(cuda_allocation_ledger(),allocations.back().id,owner(),p,device,nullptr,false);
++    CudaResourceUse upload(cuda_allocation_ledger(),allocations.back().id,owner(),p,device,nullptr,false,CudaAllocationLedger::AccessMode::WRITE);
+     upload.submit_scoped([&](CudaScopedAccess& access){ access.launch([&](void* pointer,cudaStream_t){check(cudaMemcpy(pointer,v.data(),n*sizeof(float),cudaMemcpyHostToDevice));}); });
+     upload.complete();
+ #ifdef NEURX_TEST_FAILURE_INJECTION
+@@ -160,7 +160,7 @@ AttentionTrace FullAttentionSession::forward(const std::vector<float>& input,int
+     // reuse. Every persistent operand stays leased until readbacks complete.
+     persistent_uses.reserve(s.allocations.size());
+     for(const auto& a:s.allocations) {
+-      auto use=std::make_unique<CudaResourceUse>(cuda_allocation_ledger(),a.id,s.owner(),a.pointer,s.device,nullptr,false);
++      auto use=std::make_unique<CudaResourceUse>(cuda_allocation_ledger(),a.id,s.owner(),a.pointer,s.device,nullptr,false,CudaAllocationLedger::AccessMode::WRITE);
+       use->submit_scoped([](CudaScopedAccess&){});
+       persistent_uses.push_back(std::move(use));
+     }
+diff --git a/src/serving/native/resource_ledger.h b/src/serving/native/resource_ledger.h
+index 03a9a4c7..61a7bbd1 100644
+--- a/src/serving/native/resource_ledger.h
++++ b/src/serving/native/resource_ledger.h
+@@ -3,6 +3,7 @@
+ #include <cstdint>
+ #include <map>
+ #include <mutex>
++#include <memory>
+ #include <optional>
+ #include <string>
+ #include <utility>
+@@ -57,8 +58,18 @@ class CudaAllocationLedger {
+   enum class State { REGISTERED, IN_USE, COMPLETION_PENDING, COMPLETED, RELEASED, QUARANTINED };
+   using Id = uint64_t;
+   using LeaseId = uint64_t;
++  enum class AccessMode { UNSPECIFIED, READ, WRITE };
++  // Event records are shared with dependency registrants; CUDA operations on
++  // the handle are serialized by this per-event mutex, never the ledger lock.
++  struct OwnedEvent {
++    enum class Status { CREATED, PUBLISHED, COMPLETED, FAILED };
++    std::mutex mutex;
++    Id allocation; LeaseId consumer; int device; uintptr_t handle;
++    Status status=Status::CREATED;
++    OwnedEvent(Id a,LeaseId c,int d,uintptr_t h):allocation(a),consumer(c),device(d),handle(h){}
++  };
+   struct Dependency { uintptr_t event = 0; bool completed = false; };
+-  struct LeaseDependency { uintptr_t stream = 0, event = 0; bool completed = false; };
++  struct LeaseDependency { uintptr_t stream = 0, event = 0; bool completed = false; AccessMode mode = AccessMode::UNSPECIFIED; std::shared_ptr<OwnedEvent> owned_event; };
+   struct Entry {
+     uintptr_t address, owner, stream, event;
+     int device;
+@@ -204,7 +215,7 @@ class CudaAllocationLedger {
+   }
+  private:
+   friend class CudaResourceUse;
+-  LeaseId acquire_lease(Id id, uintptr_t owner, uintptr_t stream, uintptr_t address, int device, size_t& bytes) {
++  LeaseId acquire_lease(Id id, uintptr_t owner, uintptr_t stream, uintptr_t address, int device, size_t& bytes, AccessMode mode, std::vector<std::shared_ptr<OwnedEvent>>& dependencies) {
+     std::lock_guard<std::mutex> lock(mutex_);
+     auto it=entries_.find(id);
+     if (it==entries_.end() || it->second.owner!=owner || it->second.address!=address || it->second.device!=device || !next_lease_) return 0;
+@@ -214,8 +225,18 @@ class CudaAllocationLedger {
+       e.enforced=true;
+     }
+     if (e.state!=State::REGISTERED && e.state!=State::IN_USE && e.state!=State::COMPLETED) return 0;
++    // Strict users may share only READ/READ. Legacy unspecified users may
++    // coexist with each other, but cannot bypass an active strict lease.
++    for (const auto& item:e.leases) {
++      const auto& prior=item.second;
++      if (prior.completed) continue;
++      if (mode==AccessMode::UNSPECIFIED && prior.mode==AccessMode::UNSPECIFIED) continue;
++      if (mode==AccessMode::READ && prior.mode==AccessMode::READ) continue;
++      if (mode==AccessMode::UNSPECIFIED || prior.mode==AccessMode::UNSPECIFIED || !prior.owned_event) return 0;
++      dependencies.push_back(prior.owned_event);
++    }
+     const LeaseId lease=next_lease_++;
+-    e.leases.emplace(lease,LeaseDependency{stream,0,false});
++    e.leases.emplace(lease,LeaseDependency{stream,0,false,mode,{}});
+     bytes=e.bytes;
+     e.state=State::IN_USE;
+     return lease;
+@@ -255,13 +276,14 @@ class CudaAllocationLedger {
+     }
+     return true;
+   }
+-  bool attach_lease_event(Id id, uintptr_t owner, LeaseId lease, uintptr_t stream, uintptr_t event) {
++  bool attach_lease_event(Id id, uintptr_t owner, LeaseId lease, uintptr_t stream, uintptr_t event, const std::shared_ptr<OwnedEvent>& owned) {
+     std::lock_guard<std::mutex> lock(mutex_);
+     auto it=entries_.find(id);
+-    if (!event || it==entries_.end() || !it->second.enforced || it->second.owner!=owner || it->second.state!=State::IN_USE) return false;
++    if (!event || !owned || owned->allocation!=id || owned->consumer!=lease || owned->handle!=event || it==entries_.end() || owned->device!=it->second.device || !it->second.enforced || it->second.owner!=owner || it->second.state!=State::IN_USE) return false;
+     auto dep=it->second.leases.find(lease);
+     if (dep==it->second.leases.end() || dep->second.stream!=stream || dep->second.event || dep->second.completed) return false;
+     dep->second.event=event;
++    dep->second.owned_event=owned;
+     return true;
+   }
+   bool finish_lease(Id id, uintptr_t owner, LeaseId lease, uintptr_t stream, uintptr_t event) {

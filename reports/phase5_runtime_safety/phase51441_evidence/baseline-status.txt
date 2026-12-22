@@ -1,0 +1,7 @@
+## main...origin/main
+ M backend/platform/cuda/cuda_resource_use.cuh
+ M backend/platform/cuda/hybrid_attention_cuda.cu
+ M src/serving/native/resource_ledger.h
+?? reports/phase5_runtime_safety/phase51441_evidence/
+?? reports/phase5_runtime_safety/phase5144_evidence/
+?? tests/inference_server/phase5144_access_modes.cu

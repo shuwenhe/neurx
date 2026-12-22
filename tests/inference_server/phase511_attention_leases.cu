@@ -10,6 +10,6 @@ int main(){
  Qwen35MropePositions p{{0},{0},{0}};
  FullAttentionSession s(c,w,1ULL<<20,0);s.forward(std::vector<float>(4,.1f),0,false,&p);
  auto id=cuda_allocation_ledger().last_for_address(reinterpret_cast<uintptr_t>(neurx_test_last_attention_positions()));
- if(!id || cuda_allocation_ledger().lease_count(id)!=2 || cuda_allocation_ledger().state(id)!=CudaAllocationLedger::State::RELEASED){std::cerr<<"FAIL production attention did not release after two leases\n";return 1;}
- std::cout<<"PASS production mRoPE allocation released after two independent leases\n";
+ if(!id || cuda_allocation_ledger().lease_count(id)!=3 || cuda_allocation_ledger().state(id)!=CudaAllocationLedger::State::RELEASED){std::cerr<<"FAIL production attention did not release after position upload and two readers\n";return 1;}
+ std::cout<<"PASS production mRoPE allocation released after position upload and two independent readers\n";
 }

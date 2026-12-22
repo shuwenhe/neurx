@@ -1,0 +1,45 @@
+# Phase 5.14.4.5 — cancellation and lifecycle acceptance
+
+**Status: PARTIAL; production acceptance BLOCKED.** Deterministic test-only instrumentation now observes production attention reset and destructor entry while CUDA consumers are held at a device gate. Tests cover one reader, one writer, and two independent pending readers during reset, and one reader or writer during destructor entry. This phase does not implement propagation of request cancellation into attention transactions; the complete failure/race matrix and multiple destruction scenarios remain untested. The attention source changes in this phase are test-only observers under `NEURX_TEST_FAILURE_INJECTION`, not new production lifecycle or cancellation behavior.
+
+## Baseline and provenance
+
+Actual HEAD `7543e1c58e507e3dcf0bfa4dfefc8295c742458b`. Existing tracked and untracked modifications from Phase 5.14.4.4 remain present. `phase51445_evidence/baseline-status.txt`, `baseline.diff`, `baseline-hashes.txt`, `final-status.txt`, `final.diff`, `final-hashes.txt`, `build.sh`, `build.log`, `nvcc.txt`, and GPU snapshots record the local state, exact expanded build command, selected hashes, compiler and GPU. The status lists untracked files, but is not an immutable archive of all untracked inputs or external build dependencies. Changes since Phase 5.14.4.4 consist of the test-only atomic reset/destructor observers in `backend/platform/cuda/hybrid_attention_cuda.cu`, the new tests and this phase's report/evidence. No installed production binary was overwritten. Installed gateway baseline SHA-256 `b2d4ce05385aba7779c38516657456b36fa77f687ffbb6b5f3602844eb499385`. Isolated gateway `/tmp/neurx-phase51445-gateway/neurx_serve` SHA-256 `c934e65741f6050a5a8cd63b81401bb6d4f2735bdaded602090a9fa642f69aa9`; its expanded build command is `bash reports/phase5_runtime_safety/phase51445_evidence/build.sh`, generated from `make -n build-openai-gateway` with its output directory changed. GPU: RTX 4060 Ti, driver 580.196.07. GPU tests do not terminate unrelated processes; inference probes check process identity and at least 13,824 MiB free before launching.
+
+## Cancellation, reset and destruction state machines
+
+Gateway cancellation sets request lifecycle state and is polled at scheduling, prompt/prefill boundaries and decode boundaries. On cancellation after model use, the gateway attempts model reset under `model_mutex`; reset failure quarantines session health. Cancellation acknowledgment does not itself prove CUDA completion. Attention `forward` has no request cancellation token and `CudaResourceTransaction` does not poll cancellation during preparation, after waits or before submission. No new propagation or state transition was implemented in this phase. Cancellation while a forward executes cannot stop its already queued operations; complete cancellation integration is BLOCKED. The prior phase's isolated binary passed a scoped streamed-decode cancellation and same-process recovery; this does not prove cancellation during an active transaction or GPU execution.
+
+Attention forward and reset serialize on the session mutex. Reset checks for QUARANTINED, sets QUARANTINED before `cudaDeviceSynchronize`, then resets cache length and sets READY only after synchronization succeeds. The intermediate state is conservative QUARANTINED rather than a dedicated RESETTING enum. Errors leave the session quarantined. The destructor retains an already-quarantined Impl. Otherwise the Impl release loop calls the ledger for each allocation and quarantines any whose release is denied or CUDA free fails; quarantined resources can be retained until process teardown. Destruction concurrent with a method on the same C++ object is not proven safe; destructor invocation, destruction completion, and allocation release are distinct.
+
+## Pending GPU work
+
+The real CUDA tests use the actual session key-cache allocation and an externally created ledger lease, nonblocking streams, CUDA events recorded before `cuStreamWaitValue32`, and mapped host gates. They prewarm kernels before gating. Test-only atomic observers are set inside reset after its state transition and at Impl destructor entry, respectively. The tests wait for the CUDA start event and observer, then verify stream-not-ready, before releasing gates. An outer `timeout` bounds each run. These are independent externally created consumers, not simultaneous production attention forward calls; observer globals are for single-session tests only.
+
+| Test | Result and limitation |
+|---|---|
+| Reset, one reader | PASS: actual reset transition observed while the started reader stream was pending; cache pointer remained device memory; reset, lease completion and reuse succeeded. `reset-reader.log`. |
+| Reset, one writer | PASS under the same conditions. `reset-writer.log`. |
+| Reset, two independent readers | PASS: both start events observed and streams pending at reset transition; first consumer completed while second remained pending and reset had not returned; after second gate, reset and cache reuse succeeded. `reset-two.log`. |
+| Destructor entry, one reader / writer | PASS scoped tests: Impl destructor entered while the started consumer was pending; afterward the cache was quarantined and `cudaPointerGetAttributes` confirmed device memory remained allocated. `destroy-reader.log`, `destroy-writer.log`. The observer is at entry, not inside the later release decision; event-reference lifetime and all possible release interleavings are not proven. |
+| Multiple-stream destruction, concurrent method/destruction, failure and completion races | NOT TESTED / BLOCKED. |
+
+Commands: for each `phase51445_attention_reset_transition.cu`, `phase51445_attention_reset_two_streams.cu` and `phase51445_attention_destroy_transition.cu`, use `nvcc -std=c++17 --fmad=false -DNEURX_TEST_FAILURE_INJECTION -Xcompiler=-pthread tests/inference_server/<test>.cu backend/platform/cuda/hybrid_attention_cuda.cu -lcuda -o /tmp/<binary>`, then `timeout 25 /tmp/<binary>`; set `NEURX_TEST_PENDING_WRITER=1` for the one-consumer writer variants. The two-stream test uses `timeout 30`. Initial test link failures for missing observers are recorded in `reset-red.log` and `destroy-red.log`.
+
+## Failure injection and concurrency matrix
+
+| Failure or race | Evidence and status |
+|---|---|
+| Simulated group event-record failure in production attention | PASS scoped: callback has already run and at least one real CUDA event was recorded before the injected exception; session allocations are quarantined/retained, reset and forward reuse are rejected, and a device pointer remains live after destruction (`failure.log`). This is simulated, not an actual hardware failure. The test does not enumerate all lease IDs, event references or waits. |
+| Allocation registration, acquisition, stale generation, event creation, wait insertion, partial waits, submission, publication | Complete production-path matrix NOT TESTED in this phase. Previous component tests and earlier phase evidence do not establish every production failure point. |
+| Cancellation during preparation or commit, two cancellations, disconnect, cancellation vs destruction, new request race | NOT TESTED / BLOCKED. |
+| Reset vs quarantine/acquisition, destruction vs completion, quarantine vs event completion, stale-generation release, shared-weights session races | NOT TESTED / BLOCKED. |
+| Repeated lifecycle stress and new session following quarantine | NOT TESTED / BLOCKED. |
+
+The failure test command is `nvcc -std=c++17 --fmad=false -DNEURX_TEST_FAILURE_INJECTION tests/inference_server/phase51445_attention_failure_reset.cu backend/platform/cuda/hybrid_attention_cuda.cu -o /tmp/phase51445-failure && timeout 25 /tmp/phase51445-failure`.
+
+## Sanitizers and remaining risks
+
+Host ASan and TSan each passed the existing 1,000-iteration ledger acquire-versus-release test (`asan.log`, `asan.exit`, `tsan.log`, `tsan.exit`). TSan command: `g++ -std=c++17 -g -pthread -fsanitize=thread -no-pie tests/inference_server/phase510_lease_race_test.cpp -o /tmp/phase51445-tsan && setarch $(uname -m) -R /tmp/phase51445-tsan`. ASan command substitutes `-fsanitize=address -fno-omit-frame-pointer` and runs directly. Neither is a GPU lifecycle proof. Compute Sanitizer remains BLOCKED from Phase 5.14.4.4: it exited before its first instrumented API, including with ASLR disabled; no instrumented PASS is claimed.
+
+A complete implementation must propagate cancellation safely to attention/transaction boundaries without treating acknowledgment as completion, define reset/acquisition and destruction/completion synchronization, cover all specified failure points, and verify event references and retained allocations across partial preparation and recovery. Ledger event history retention, raw-pointer callback trust, destructor-time `cudaFree` blocking, and unregistered allocation retention on registration failure also remain open. Acceptance criteria depending on these issues remain BLOCKED or NOT TESTED.
