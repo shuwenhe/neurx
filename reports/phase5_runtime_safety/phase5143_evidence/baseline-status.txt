@@ -1,0 +1,14 @@
+## main...origin/main
+ M backend/platform/cuda/cuda_resource_use.cuh
+ M backend/platform/cuda/hybrid_attention_cuda.cu
+?? reports/phase5_runtime_safety/PHASE5_14_1_PERSISTENT_ATTENTION_KV_LEDGER_REPORT.md
+?? reports/phase5_runtime_safety/PHASE5_14_2_KERNEL_CONSUMER_LIFECYCLE_REPORT.md
+?? reports/phase5_runtime_safety/PHASE5_14_ATTENTION_KV_LIFECYCLE_REPORT.md
+?? reports/phase5_runtime_safety/phase5141_evidence/
+?? reports/phase5_runtime_safety/phase5142_evidence/
+?? reports/phase5_runtime_safety/phase5143_evidence/
+?? reports/phase5_runtime_safety/phase514_evidence/
+?? tests/inference_server/phase5141_attention_ledger.cu
+?? tests/inference_server/phase5142_attention_numerics.cu
+?? tests/inference_server/phase5142_record_boundary.cu
+?? tests/inference_server/phase514_attention_host_constructor_failure.cu

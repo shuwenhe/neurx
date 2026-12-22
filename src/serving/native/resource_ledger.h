@@ -6,6 +6,7 @@
 #include <optional>
 #include <string>
 #include <utility>
+#include <vector>
 
 class ResourceLedger {
  public:
@@ -226,6 +227,32 @@ class CudaAllocationLedger {
     auto dep=it->second.leases.find(lease);
     if (dep==it->second.leases.end() || dep->second.completed || dep->second.event) return false;
     std::forward<Submit>(submit)();
+    return true;
+  }
+  struct GroupClaim { Id id; uintptr_t owner; LeaseId lease; uintptr_t stream; };
+  template<class Submit> bool submit_group(const std::vector<GroupClaim>& claims, Submit&& submit) {
+    std::lock_guard<std::mutex> lock(mutex_);
+    if (claims.empty()) return false;
+    for (const auto& claim:claims) {
+      auto it=entries_.find(claim.id);
+      if (it==entries_.end() || !it->second.enforced || it->second.owner!=claim.owner || it->second.state!=State::IN_USE) return false;
+      auto dep=it->second.leases.find(claim.lease);
+      if (dep==it->second.leases.end() || dep->second.stream!=claim.stream || dep->second.completed || dep->second.event) return false;
+    }
+    try {
+      std::forward<Submit>(submit)();
+    } catch (...) {
+      // Quarantine all operands before releasing the ledger mutex, so a
+      // concurrent completion/release cannot race a partial submission.
+      for (const auto& claim:claims) {
+        auto it=entries_.find(claim.id);
+        if (it!=entries_.end() && it->second.owner==claim.owner && it->second.state!=State::RELEASED) {
+          it->second.state=State::QUARANTINED;
+          try { it->second.reason="CUDA group submission failed"; } catch (...) {}
+        }
+      }
+      throw;
+    }
     return true;
   }
   bool attach_lease_event(Id id, uintptr_t owner, LeaseId lease, uintptr_t stream, uintptr_t event) {

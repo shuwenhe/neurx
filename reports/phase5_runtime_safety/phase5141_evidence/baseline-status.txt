@@ -1,0 +1,6 @@
+## main...origin/main
+ M backend/platform/cuda/hybrid_attention_cuda.cu
+?? reports/phase5_runtime_safety/PHASE5_14_ATTENTION_KV_LIFECYCLE_REPORT.md
+?? reports/phase5_runtime_safety/phase5141_evidence/
+?? reports/phase5_runtime_safety/phase514_evidence/
+?? tests/inference_server/phase514_attention_host_constructor_failure.cu
