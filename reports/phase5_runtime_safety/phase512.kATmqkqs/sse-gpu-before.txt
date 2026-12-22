@@ -1,0 +1,1 @@
+2823, /usr/libexec/gnome-remote-desktop-daemon, 122 MiB

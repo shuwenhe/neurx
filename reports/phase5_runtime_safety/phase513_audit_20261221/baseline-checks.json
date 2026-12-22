@@ -1,0 +1,28 @@
+{
+  "legacy-api-guard": {
+    "argv": [
+      "bash",
+      "tests/inference_server/next_mission_legacy_guard.sh"
+    ],
+    "exit_code": 0
+  },
+  "host-race-build": {
+    "argv": [
+      "g++",
+      "-std=c++17",
+      "-g",
+      "-pthread",
+      "tests/inference_server/phase510_lease_race_test.cpp",
+      "-o",
+      "/app/shuwen/neurx/reports/phase5_runtime_safety/phase513_audit_20261221/baseline-host-race"
+    ],
+    "exit_code": 0
+  },
+  "host-race": {
+    "argv": [
+      "/app/shuwen/neurx/reports/phase5_runtime_safety/phase513_audit_20261221/baseline-host-race"
+    ],
+    "exit_code": 0
+  },
+  "baseline_hashed_files_unchanged": true
+}

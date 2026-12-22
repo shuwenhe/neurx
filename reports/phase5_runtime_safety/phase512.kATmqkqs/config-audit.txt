@@ -1,0 +1,24 @@
+makefile:2865:	@$(CUDA_NVCC) -O2 -std=c++17 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0 --fmad=false -DNEURX_PRODUCTION_LEDGER_ENFORCEMENT \
+src/serving/native/resource_ledger.h:48:#if defined(NEURX_TEST_LEGACY_LEDGER_APIS) && defined(NEURX_PRODUCTION_LEDGER_ENFORCEMENT)
+src/serving/native/resource_ledger.h:74:#ifndef NEURX_TEST_LEGACY_LEDGER_APIS
+src/serving/native/resource_ledger.h:92:#ifdef NEURX_TEST_LEGACY_LEDGER_APIS
+src/serving/native/openai_gateway.cpp:6:#ifdef NEURX_TEST_FAILURE_INJECTION
+src/serving/native/openai_gateway.cpp:693:#ifdef NEURX_TEST_FAILURE_INJECTION
+src/serving/native/openai_gateway.cpp:699:#ifdef NEURX_TEST_FAILURE_INJECTION
+src/serving/native/openai_gateway.cpp:756:#ifdef NEURX_TEST_FAILURE_INJECTION
+src/serving/native/openai_gateway.cpp:760:#ifdef NEURX_TEST_FAILURE_INJECTION
+src/serving/native/openai_gateway.cpp:782:#ifdef NEURX_TEST_FAILURE_INJECTION
+backend/platform/cuda/qwen35_model_session.cu:14:#ifdef NEURX_TEST_FAILURE_INJECTION
+backend/platform/cuda/qwen35_model_session.cu:288:#ifdef NEURX_TEST_FAILURE_INJECTION
+backend/platform/cuda/hybrid_moe_bf16.cu:488:#ifdef NEURX_TEST_FAILURE_INJECTION
+backend/platform/cuda/hybrid_attention_cuda.cu:16:#ifdef NEURX_TEST_FAILURE_INJECTION
+backend/platform/cuda/hybrid_attention_cuda.cu:20:#ifdef NEURX_TEST_FAILURE_INJECTION
+backend/platform/cuda/hybrid_attention_cuda.cu:113:#ifdef NEURX_TEST_FAILURE_INJECTION
+backend/platform/cuda/hybrid_attention_cuda.cu:153:#ifdef NEURX_TEST_FAILURE_INJECTION
+backend/platform/cuda/hybrid_attention_cuda.cu:164:#ifdef NEURX_TEST_FAILURE_INJECTION
+backend/platform/cuda/hybrid_deltanet_bf16.cu:6:#ifdef NEURX_TEST_FAILURE_INJECTION
+backend/platform/cuda/hybrid_deltanet_bf16.cu:20:#ifdef NEURX_TEST_FAILURE_INJECTION
+backend/platform/cuda/cuda_resource_use.cuh:6:#ifdef NEURX_TEST_FAILURE_INJECTION
+backend/platform/cuda/cuda_resource_use.cuh:44:#ifdef NEURX_TEST_FAILURE_INJECTION
+backend/platform/cuda/cuda_resource_use.cuh:54:#ifdef NEURX_TEST_LEGACY_LEDGER_APIS
+backend/platform/cuda/cuda_resource_use.cuh:78:#ifdef NEURX_TEST_FAILURE_INJECTION

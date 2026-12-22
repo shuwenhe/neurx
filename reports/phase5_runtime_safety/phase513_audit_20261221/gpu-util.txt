@@ -1,0 +1,2 @@
+name, uuid, memory.used [MiB], memory.free [MiB], utilization.gpu [%], driver_version
+NVIDIA GeForce RTX 4060 Ti, GPU-08bdb9d9-7a10-86d7-0551-25f7047115cf, 1380 MiB, 14566 MiB, 23 %, 580.196.07

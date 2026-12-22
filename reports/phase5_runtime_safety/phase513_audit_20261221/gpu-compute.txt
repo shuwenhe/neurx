@@ -1,0 +1,2 @@
+pid, process_name, used_gpu_memory [MiB]
+2823, /usr/libexec/gnome-remote-desktop-daemon, 122 MiB

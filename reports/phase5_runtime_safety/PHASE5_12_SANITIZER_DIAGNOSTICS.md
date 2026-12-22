@@ -1,0 +1,7 @@
+# Phase 5.12 Compute Sanitizer diagnostics
+
+**BLOCKED:** no instrumented device run completed. Evidence: `phase512.kATmqkqs/sanitizer-probe/`.
+
+`/usr/bin/compute-sanitizer` reports version 2022.4.1; `/usr/bin/nvcc --version` reports CUDA 12.0.140; driver 580.196.07 reports CUDA 13.0 compatibility. The collection library exists at `/usr/lib/nvidia-cuda-toolkit/compute-sanitizer/libsanitizer-collection.so`, and `ldd` reports its dependencies resolved. Default search produced `Unable to find injection library` (prior mission log `next_mission_evidence/compute-sanitizer.log`, exit 13). The sanitizer executable has no RPATH/RUNPATH; the captured `LD_LIBRARY_PATH` contains the existing environment. These facts do not establish the underlying startup failure.
+
+An isolated probe was compiled with CUDA 12.0 and run using `timeout 60 compute-sanitizer --injection-path /usr/lib/nvidia-cuda-toolkit/compute-sanitizer --tool memcheck --error-exitcode 99 /tmp/neurx-512-sanitizer.CqWax8XK/probe`. The explicit path removed the library-not-found message, but sanitizer exited 255 with `Target application terminated before first instrumented API call` and could not determine the target exit code. Source, binary and logs are preserved in the evidence directory. No system libraries or CUDA installations were modified. No sanitizer PASS is claimed. Investigate process injection compatibility in a controlled environment before relying on device instrumentation.

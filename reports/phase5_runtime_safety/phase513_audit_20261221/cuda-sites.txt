@@ -1,0 +1,160 @@
+backend/platform/cuda/cuda_resource_use.cuh:17:    auto status=cudaMemcpyAsync(static_cast<unsigned char*>(pointer_)+offset,source,bytes,cudaMemcpyHostToDevice,stream_);
+backend/platform/cuda/cuda_resource_use.cuh:25:  CudaScopedAccess(void* pointer,size_t bytes,cudaStream_t stream):pointer_(pointer),bytes_(bytes),stream_(stream){}
+backend/platform/cuda/cuda_resource_use.cuh:28:  cudaStream_t stream_;
+backend/platform/cuda/cuda_resource_use.cuh:36:                  uintptr_t owner, void* pointer, int device, cudaStream_t stream)
+backend/platform/cuda/cuda_resource_use.cuh:47:      check(cudaEventCreateWithFlags(&event_,cudaEventDisableTiming));
+backend/platform/cuda/cuda_resource_use.cuh:48:    } catch (...) { quarantine(); throw; }
+backend/platform/cuda/cuda_resource_use.cuh:52:  ~CudaResourceUse() { if (!completed_) quarantine(); }
+backend/platform/cuda/cuda_resource_use.cuh:62:    } catch (...) { failed_=true; quarantine(); throw; }
+backend/platform/cuda/cuda_resource_use.cuh:73:    } catch (...) { failed_=true; quarantine(); throw; }
+backend/platform/cuda/cuda_resource_use.cuh:81:    check(cudaEventRecord(event_,stream_));
+backend/platform/cuda/cuda_resource_use.cuh:86:    check(cudaEventSynchronize(event_));
+backend/platform/cuda/cuda_resource_use.cuh:87:    check(cudaEventDestroy(event_));
+backend/platform/cuda/cuda_resource_use.cuh:92:    } catch (...) { failed_=true; quarantine(); throw; }
+backend/platform/cuda/cuda_resource_use.cuh:99:    try { ledger_.quarantine(id_,owner_,"abandoned or failed CUDA resource lease"); } catch (...) {}
+backend/platform/cuda/cuda_resource_use.cuh:108:  cudaStream_t stream_;
+backend/platform/cuda/cuda_resource_use.cuh:109:  cudaEvent_t event_=nullptr;
+backend/platform/cuda/qwen35_vision_merger.cu:24: float* dev=nullptr;check(cudaMalloc(&dev,middle.size()*sizeof(float)));
+backend/platform/cuda/qwen35_vision_merger.cu:25: try{check(cudaMemcpy(dev,middle.data(),middle.size()*sizeof(float),cudaMemcpyHostToDevice));gelu_exact<<<(middle.size()+255)/256,256>>>(dev,int(middle.size()));check(cudaGetLastError());check(cudaMemcpy(middle.data(),dev,middle.size()*sizeof(float),cudaMemcpyDeviceToHost));check(cudaFree(dev));dev=nullptr;}catch(...){if(dev)cudaFree(dev);throw;}
+src/serving/native/resource_ledger.h:177:    } catch (...) { it->second.state = State::QUARANTINED; throw; }
+backend/platform/cuda/qwen35_model_session.cu:67:  ~Impl() {
+backend/platform/cuda/qwen35_model_session.cu:75:      if (ptr) cudaFree(ptr);
+backend/platform/cuda/qwen35_model_session.cu:87:    check(cudaMalloc(&ptr, bytes));
+backend/platform/cuda/qwen35_model_session.cu:150:    check(cudaMemcpy(scale, norm.data(), norm.size() * sizeof(float), cudaMemcpyHostToDevice));
+backend/platform/cuda/qwen35_model_session.cu:158:      check(cudaMemcpy(head + size_t(first) * hidden, staging.data(), slice.size(), cudaMemcpyHostToDevice));
+backend/platform/cuda/qwen35_model_session.cu:260:    check(cudaMemcpy(input, state.output.data() + state.output.size() - hidden,
+backend/platform/cuda/qwen35_model_session.cu:261:                     size_t(hidden) * sizeof(float), cudaMemcpyHostToDevice));
+backend/platform/cuda/qwen35_model_session.cu:262:    layer_ops::rms_norm<<<1, 1>>>(input, scale, normalized, 1, hidden, checkpoint.config().rms_epsilon);
+backend/platform/cuda/qwen35_model_session.cu:264:    if(capture_image){std::vector<float> values(hidden);check(cudaMemcpy(values.data(),normalized,size_t(hidden)*sizeof(float),cudaMemcpyDeviceToHost));capture.write("final_rms_norm",values,{size_t(hidden)});}
+backend/platform/cuda/qwen35_model_session.cu:265:    cast_hidden<<<layer_ops::blocks(hidden), 256>>>(normalized, activation, hidden);
+backend/platform/cuda/qwen35_model_session.cu:270:    check(cudaMemcpy(result.data(), logits, result.size() * sizeof(float), cudaMemcpyDeviceToHost));
+backend/platform/cuda/qwen35_model_session.cu:287:Qwen35ModelSession::~Qwen35ModelSession() {
+backend/platform/cuda/qwen35_vision_mlp.cu:24:  float* dev=nullptr;check(cudaMalloc(&dev,result.size()*sizeof(float)));
+backend/platform/cuda/qwen35_vision_mlp.cu:26:    check(cudaMemcpy(dev,result.data(),result.size()*sizeof(float),cudaMemcpyHostToDevice));
+backend/platform/cuda/qwen35_vision_mlp.cu:27:    gelu<<<(result.size()+255)/256,256>>>(dev,int(result.size()));check(cudaGetLastError());
+backend/platform/cuda/qwen35_vision_mlp.cu:28:    check(cudaMemcpy(result.data(),dev,result.size()*sizeof(float),cudaMemcpyDeviceToHost));
+backend/platform/cuda/qwen35_vision_mlp.cu:29:    check(cudaFree(dev));dev=nullptr;
+backend/platform/cuda/qwen35_vision_mlp.cu:30:  } catch (...) {if(dev)cudaFree(dev);throw;}
+backend/platform/cuda/hybrid_moe_bf16.h:12:                        int tokens, int hidden, int experts, cudaStream_t stream);
+backend/platform/cuda/hybrid_moe_bf16.h:58:  ~MoESession();
+backend/platform/cuda/hybrid_moe_layer.h:29:  ~MoEDecoderLayer();
+src/serving/native/openai_gateway.cpp:93:  } catch (...) {
+src/serving/native/openai_gateway.cpp:131:    } catch (...) { throw std::invalid_argument("invalid NEURX_API_KEYS configuration"); }
+src/serving/native/openai_gateway.cpp:204:        try { content_length = std::stoul(line.substr(colon + 1)); } catch (...) { content_length = 0; }
+src/serving/native/openai_gateway.cpp:284:  ~Runtime() {
+src/serving/native/openai_gateway.cpp:343:    } catch (const std::exception& error) {
+src/serving/native/openai_gateway.cpp:361:    } catch (...) { return {}; }
+src/serving/native/openai_gateway.cpp:485:            } catch (...) {
+src/serving/native/openai_gateway.cpp:540:    try { send_all(fd, response); } catch (...) {}
+src/serving/native/openai_gateway.cpp:555:  } catch (const std::invalid_argument&) { /* duplicate authorization */ }
+src/serving/native/openai_gateway.cpp:559:                                    "WWW-Authenticate: Bearer\r\n")); } catch (...) {}
+src/serving/native/openai_gateway.cpp:608:    } catch (const std::invalid_argument& error) {
+src/serving/native/openai_gateway.cpp:618:    struct Unregister { Runtime& runtime; std::shared_ptr<RequestContext> context; ~Unregister() { runtime.unregister_request(context); } } unregister{runtime,context};
+src/serving/native/openai_gateway.cpp:655:          try { send_all(fd, http_response(409, "Conflict", "application/json", openai_error("request cancelled", "request_cancelled", 409))); } catch (...) {}
+src/serving/native/openai_gateway.cpp:674:    struct Release { RequestScheduler& scheduler; ~Release() { scheduler.release(); } } release{runtime.scheduler};
+src/serving/native/openai_gateway.cpp:685:      ~ClearActive() { std::lock_guard<std::mutex> lock(metrics.mutex); metrics.active_requests = 0; }
+src/serving/native/openai_gateway.cpp:709:      ~ReleaseModelReference() { if (acquired) release(); }
+src/serving/native/openai_gateway.cpp:731:      ~LeaseCleanup() { release(true); }
+src/serving/native/openai_gateway.cpp:772:          } catch (const std::exception& error) {
+src/serving/native/openai_gateway.cpp:776:          } catch (...) {
+src/serving/native/openai_gateway.cpp:801:        } catch (...) {}
+src/serving/native/openai_gateway.cpp:853:        } catch (...) {
+src/serving/native/openai_gateway.cpp:956:    } catch (const RequestCancelled&) {
+src/serving/native/openai_gateway.cpp:958:    } catch (const json::exception& error) {
+src/serving/native/openai_gateway.cpp:967:    } catch (const std::invalid_argument& error) {
+src/serving/native/openai_gateway.cpp:976:    } catch (const std::exception& error) {
+src/serving/native/openai_gateway.cpp:985:        } catch (...) {}
+src/serving/native/openai_gateway.cpp:1024:        catch (...) { neurx_net_close(fd); }
+src/serving/native/openai_gateway.cpp:1034:  } catch (const std::exception& error) {
+backend/platform/cuda/hybrid_moe_bf16.cu:108:                        int tokens,int hidden,int experts,cudaStream_t stream) {
+backend/platform/cuda/hybrid_moe_bf16.cu:109:  linear_router<<<blocks(tokens*experts),256,0,stream>>>(static_cast<const B*>(input),
+backend/platform/cuda/hybrid_moe_bf16.cu:140:  ~Impl(){
+backend/platform/cuda/hybrid_moe_bf16.cu:151:    for(void* p:allocations)cudaFree(p);
+backend/platform/cuda/hybrid_moe_bf16.cu:167:    const auto status = cudaMalloc(&p,bytes);
+backend/platform/cuda/hybrid_moe_bf16.cu:173:    try { allocations.push_back(p); } catch (...) { cudaFree(p); throw; }
+backend/platform/cuda/hybrid_moe_bf16.cu:182:    ck(cudaMemcpy(out,host.data(),expected*sizeof(B),cudaMemcpyHostToDevice));
+backend/platform/cuda/hybrid_moe_bf16.cu:190:    ck(cudaMemcpy(target,host.data(),expected*sizeof(B),cudaMemcpyHostToDevice));
+backend/platform/cuda/hybrid_moe_bf16.cu:198:      ck(cudaMemcpy(gate_up,weights.gate_up_bits.data(),gate_count*sizeof(B),cudaMemcpyHostToDevice));
+backend/platform/cuda/hybrid_moe_bf16.cu:199:      ck(cudaMemcpy(down,weights.down_bits.data(),down_count*sizeof(B),cudaMemcpyHostToDevice));
+backend/platform/cuda/hybrid_moe_bf16.cu:237:    out.resize(size_t(n));ck(cudaMemcpy(out.data(),ptr,size_t(n)*sizeof(float),cudaMemcpyDeviceToHost));
+backend/platform/cuda/hybrid_moe_bf16.cu:241:    out.resize(size_t(n));ck(cudaMemcpy(out.data(),ptr,size_t(n)*sizeof(int32_t),cudaMemcpyDeviceToHost));
+backend/platform/cuda/hybrid_moe_bf16.cu:281:MoESession::~MoESession(){
+backend/platform/cuda/hybrid_moe_bf16.cu:335:      ck(cudaFree(item.first));
+backend/platform/cuda/hybrid_moe_bf16.cu:359:  ck(cudaMemcpy(s.x_bf16,xh.data(),xh.size()*sizeof(B),cudaMemcpyHostToDevice));
+backend/platform/cuda/hybrid_moe_bf16.cu:360:  clear<<<blocks(tokens*c.hidden),256>>>(s.routed_output,tokens*c.hidden);
+backend/platform/cuda/hybrid_moe_bf16.cu:361:  clear<<<blocks(tokens*c.hidden),256>>>(s.shared_output,tokens*c.hidden);
+backend/platform/cuda/hybrid_moe_bf16.cu:362:  clear<<<blocks(tokens*c.hidden),256>>>(s.final_output,tokens*c.hidden);
+backend/platform/cuda/hybrid_moe_bf16.cu:363:  linear_router<<<blocks(tokens*c.experts),256>>>(s.x_bf16,s.router,s.router_logits,tokens,c.hidden,c.experts);
+backend/platform/cuda/hybrid_moe_bf16.cu:365:    bf16_round_inplace<<<blocks(tokens*c.experts),256>>>(s.router_logits,tokens*c.experts);
+backend/platform/cuda/hybrid_moe_bf16.cu:369:  ck(cudaMemcpy(host_logits.data(),s.router_logits,host_logits.size()*sizeof(float),cudaMemcpyDeviceToHost));
+backend/platform/cuda/hybrid_moe_bf16.cu:396:  ck(cudaMemcpy(top_indices,host_indices.data(),host_indices.size()*sizeof(int32_t),cudaMemcpyHostToDevice));
+backend/platform/cuda/hybrid_moe_bf16.cu:397:  ck(cudaMemcpy(top_weights,host_weights.data(),host_weights.size()*sizeof(float),cudaMemcpyHostToDevice));
+backend/platform/cuda/hybrid_moe_bf16.cu:410:    shared_gate_up<<<blocks(c.shared_intermediate),256>>>(x_token,s.shared_gate_proj,s.shared_up_proj,s.tmp_gate,s.tmp_up,c.hidden,c.shared_intermediate,c.round_intermediates);
+backend/platform/cuda/hybrid_moe_bf16.cu:411:    shared_down<<<blocks(c.hidden),256>>>(s.tmp_gate,s.tmp_up,s.shared_down_proj,shared,c.hidden,c.shared_intermediate,c.round_intermediates);
+backend/platform/cuda/hybrid_moe_bf16.cu:412:    shared_gate_scalar<<<1,1>>>(x_token,s.shared_gate_w,s.tmp_scale,c.hidden,c.round_intermediates);
+backend/platform/cuda/hybrid_moe_bf16.cu:419:    scale_vec<<<blocks(c.hidden),256>>>(shared,s.tmp_scale,c.hidden,c.round_intermediates);
+backend/platform/cuda/hybrid_moe_bf16.cu:464:    expert_gate_up<<<blocks(c.intermediate),256>>>(x_token,gate_up,s.tmp_gate,s.tmp_up,c.hidden,c.intermediate,c.round_intermediates);
+backend/platform/cuda/hybrid_moe_bf16.cu:466:      clear<<<blocks(c.hidden),256>>>(first_down,c.hidden);
+backend/platform/cuda/hybrid_moe_bf16.cu:467:      expert_down_accum<<<blocks(c.hidden),256>>>(s.tmp_gate,s.tmp_up,down,1.f,first_down,c.hidden,c.intermediate,c.round_intermediates);
+backend/platform/cuda/hybrid_moe_bf16.cu:474:    expert_down_accum<<<blocks(c.hidden),256>>>(s.tmp_gate,s.tmp_up,down,route.weight,routed,c.hidden,c.intermediate,c.round_intermediates);
+backend/platform/cuda/hybrid_moe_bf16.cu:479:    add<<<blocks(c.hidden),256>>>(s.final_output+size_t(t)*c.hidden,routed,c.hidden);
+backend/platform/cuda/hybrid_moe_bf16.cu:480:    add<<<blocks(c.hidden),256>>>(s.final_output+size_t(t)*c.hidden,shared,c.hidden);
+backend/platform/cuda/hybrid_moe_bf16.cu:481:    bf16_round_inplace<<<blocks(c.experts),256>>>(s.router_logits+size_t(t)*c.experts,c.experts);
+backend/platform/cuda/hybrid_moe_bf16.cu:482:    bf16_round_inplace<<<blocks(c.top_k),256>>>(top_weights+size_t(t)*c.top_k,c.top_k);
+backend/platform/cuda/hybrid_moe_bf16.cu:483:    bf16_round_inplace<<<blocks(c.hidden),256>>>(routed,c.hidden);
+backend/platform/cuda/hybrid_moe_bf16.cu:484:    bf16_round_inplace<<<blocks(c.hidden),256>>>(shared,c.hidden);
+backend/platform/cuda/hybrid_moe_bf16.cu:485:    bf16_round_inplace<<<blocks(c.hidden),256>>>(s.final_output+size_t(t)*c.hidden,c.hidden);
+backend/platform/cuda/hybrid_moe_bf16.cu:502:  }catch(...){
+backend/platform/cuda/qwen35_vision_attention.cu:14:struct Buffer {float* p=nullptr;explicit Buffer(size_t n){check(cudaMalloc(&p,n*sizeof(float)));}~Buffer(){if(p)cudaFree(p);}Buffer(const Buffer&)=delete;Buffer& operator=(const Buffer&)=delete;};
+backend/platform/cuda/qwen35_vision_attention.cu:47: check(cudaMemcpy(dq.p,qkv.data(),qkv.size()*sizeof(float),cudaMemcpyHostToDevice));
+backend/platform/cuda/qwen35_vision_attention.cu:48: int work=n*heads*2*(dim/2);rotate<<<(work+255)/256,256>>>(dq.p,n,hidden,heads,dim,gh,gw,merge);check(cudaGetLastError());
+backend/platform/cuda/qwen35_vision_attention.cu:49: observe_vision_device("rope_output",dq.p,n,3*hidden);
+backend/platform/cuda/qwen35_vision_attention.cu:50: attention<<<(n*heads+127)/128,128>>>(dq.p,ds.p,out.p,n,hidden,heads,dim);check(cudaGetLastError());
+backend/platform/cuda/qwen35_vision_attention.cu:51: observe_vision_device("av_output",out.p,n,hidden);
+backend/platform/cuda/qwen35_vision_attention.cu:52: std::vector<float> attended(out_size);check(cudaMemcpy(attended.data(),out.p,out_size*sizeof(float),cudaMemcpyDeviceToHost));
+backend/platform/cuda/qwen35_vision_patch.cu:3:#include <cublas_v2.h>
+backend/platform/cuda/qwen35_vision_patch.cu:16:void check_blas(cublasStatus_t s) { if(s!=CUBLAS_STATUS_SUCCESS)throw std::runtime_error("vision projection cuBLAS failure: "+std::to_string(int(s))); }
+backend/platform/cuda/qwen35_vision_patch.cu:19:  explicit Buffer(size_t n) {check(cudaMalloc(&ptr,n*sizeof(float)));}
+backend/platform/cuda/qwen35_vision_patch.cu:20:  ~Buffer() {if(ptr)cudaFree(ptr);}
+backend/platform/cuda/qwen35_vision_patch.cu:24:  cublasHandle_t handle=nullptr;
+backend/platform/cuda/qwen35_vision_patch.cu:25:  Blas(){check_blas(cublasCreate(&handle));try{check_blas(cublasSetMathMode(handle,CUBLAS_PEDANTIC_MATH));}catch(...){cublasDestroy(handle);throw;}}
+backend/platform/cuda/qwen35_vision_patch.cu:26:  ~Blas(){if(handle)cublasDestroy(handle);}
+backend/platform/cuda/qwen35_vision_patch.cu:49:  check(cudaMemcpy(dp.ptr,pixels.data(),pixels.size()*sizeof(float),cudaMemcpyHostToDevice));
+backend/platform/cuda/qwen35_vision_patch.cu:50:  check(cudaMemcpy(dw.ptr,weights.data(),weights.size()*sizeof(float),cudaMemcpyHostToDevice));
+backend/platform/cuda/qwen35_vision_patch.cu:51:  check(cudaMemcpy(db.ptr,bias.data(),bias.size()*sizeof(float),cudaMemcpyHostToDevice));
+backend/platform/cuda/qwen35_vision_patch.cu:52:  round_bf16<<<(pixels.size()+255)/256,256>>>(dp.ptr,int(pixels.size()));
+backend/platform/cuda/qwen35_vision_patch.cu:53:  round_bf16<<<(weights.size()+255)/256,256>>>(dw.ptr,int(weights.size()));check(cudaGetLastError());
+backend/platform/cuda/qwen35_vision_patch.cu:54:  observe_vision_device("input",dp.ptr,rows,width);observe_vision_device("weight",dw.ptr,hidden,width);observe_vision_device("bias",db.ptr,1,hidden);
+backend/platform/cuda/qwen35_vision_patch.cu:56:  check_blas(cublasSgemm(blas.handle,CUBLAS_OP_T,CUBLAS_OP_N,hidden,int(rows),width,&alpha,dw.ptr,width,dp.ptr,width,&beta,dout.ptr,hidden));
+backend/platform/cuda/qwen35_vision_patch.cu:57:  observe_vision_device("gemm_pre_bias",dout.ptr,rows,hidden);
+backend/platform/cuda/qwen35_vision_patch.cu:58:  add_bias<<<(output_size+255)/256,256>>>(dout.ptr,db.ptr,int(output_size),hidden);check(cudaGetLastError());
+backend/platform/cuda/qwen35_vision_patch.cu:59:  observe_vision_device("output",dout.ptr,rows,hidden);
+backend/platform/cuda/qwen35_vision_patch.cu:61:  check(cudaMemcpy(result.data(),dout.ptr,output_size*sizeof(float),cudaMemcpyDeviceToHost));
+backend/platform/cuda/hybrid_moe_layer.cu:53:      check(cudaMemcpy(weight, layernorm.data(), hidden * sizeof(float), cudaMemcpyHostToDevice));
+backend/platform/cuda/hybrid_moe_layer.cu:54:    } catch (...) {
+backend/platform/cuda/hybrid_moe_layer.cu:55:      for (float* pointer : {weight, x, normed, out}) cudaFree(pointer);
+backend/platform/cuda/hybrid_moe_layer.cu:59:  ~Impl() {
+backend/platform/cuda/hybrid_moe_layer.cu:63:    for (float* pointer : {weight, x, normed, out}) cudaFree(pointer);
+backend/platform/cuda/hybrid_moe_layer.cu:68:    check(cudaMalloc(&pointer, count * sizeof(float)));
+backend/platform/cuda/hybrid_moe_layer.cu:84:MoEDecoderLayer::~MoEDecoderLayer() = default;
+backend/platform/cuda/hybrid_moe_layer.cu:107:  check(cudaMemcpy(s.x, input.data(), input.size() * sizeof(float), cudaMemcpyHostToDevice));
+backend/platform/cuda/hybrid_moe_layer.cu:108:  layer_ops::rms_norm<<<layer_ops::blocks(rows), 256>>>(s.x, s.weight, s.normed, rows, s.hidden,
+backend/platform/cuda/hybrid_moe_layer.cu:114:  check(cudaMemcpy(normed.data(), s.normed, input.size() * sizeof(float), cudaMemcpyDeviceToHost));
+backend/platform/cuda/hybrid_moe_layer.cu:121:  check(cudaMemcpy(s.out, moe.output.data(), input.size() * sizeof(float), cudaMemcpyHostToDevice));
+backend/platform/cuda/hybrid_moe_layer.cu:122:  layer_ops::add_in_place<<<layer_ops::blocks(rows * s.hidden), 256>>>(s.out, s.x, rows * s.hidden);
+backend/platform/cuda/hybrid_moe_layer.cu:128:  check(cudaMemcpy(result.output.data(), s.out, input.size() * sizeof(float),
+backend/platform/cuda/hybrid_moe_layer.cu:129:                   cudaMemcpyDeviceToHost));
+backend/platform/cuda/qwen35_vision_chat.cpp:78:   }catch(const std::exception& error){std::cerr<<"image_load_error: "<<error.what()<<'\n';continue;}
+backend/platform/cuda/qwen35_vision_chat.cpp:96: }catch(const std::exception& e){std::cerr<<"NeurX image inference: "<<e.what()<<'\n';return 1;}}
+backend/platform/cuda/qwen35_vision_norm.cu:16:  explicit Buffer(size_t count) {check(cudaMalloc(&data,count*sizeof(float)));}
+backend/platform/cuda/qwen35_vision_norm.cu:17:  ~Buffer(){if(data)cudaFree(data);}
+backend/platform/cuda/qwen35_vision_norm.cu:45:  check(cudaMemcpy(in.data,input.data(),input.size()*sizeof(float),cudaMemcpyHostToDevice));
+backend/platform/cuda/qwen35_vision_norm.cu:46:  check(cudaMemcpy(w.data,weight.data(),weight.size()*sizeof(float),cudaMemcpyHostToDevice));
+backend/platform/cuda/qwen35_vision_norm.cu:47:  check(cudaMemcpy(b.data,bias.data(),bias.size()*sizeof(float),cudaMemcpyHostToDevice));
+backend/platform/cuda/qwen35_vision_norm.cu:48:  observe_vision_device("input",in.data,rows,hidden);observe_vision_device("weight",w.data,1,hidden);observe_vision_device("bias",b.data,1,hidden);
+backend/platform/cuda/qwen35_vision_norm.cu:49:  layer_norm<<<(rows+127)/128,128>>>(in.data,w.data,b.data,out.data,int(rows),hidden,epsilon);
+backend/platform/cuda/qwen35_vision_norm.cu:50:  check(cudaGetLastError());observe_vision_device("output",out.data,rows,hidden);std::vector<float> result(input.size());
+backend/platform/cuda/qwen35_vision_norm.cu:51:  check(cudaMemcpy(result.data(),out.data,result.size()*sizeof(float),cudaMemcpyDeviceToHost));
+backend/platform/cuda/qwen35_vision_observer.h:17:struct VisionObserverGuard { VisionObserver* old; explicit VisionObserverGuard(VisionObserver* p):old(vision_observer){vision_observer=p;} ~VisionObserverGuard(){vision_observer=old;} VisionObserverGuard(const VisionObserverGuard&)=delete; };
+backend/platform/cuda/qwen35_vision_observer.h:18:struct VisionObserverScope { size_t layer;const char* op;VisionObserverScope(size_t l,const char* o):layer(vision_observer_layer),op(vision_observer_operator){vision_observer_layer=l;vision_observer_operator=o;}~VisionObserverScope(){vision_observer_layer=layer;vision_observer_operator=op;} VisionObserverScope(const VisionObserverScope&)=delete;VisionObserverScope& operator=(const VisionObserverScope&)=delete; };
+backend/platform/cuda/qwen35_vision_observer.h:19:inline void observe_vision_device(const char* stage,const float* ptr,size_t rows,size_t cols){auto* o=vision_observer;if(!o||!o->select||!o->capture)return;if(!ptr||!rows||!cols||rows>std::numeric_limits<size_t>::max()/cols||rows*cols>std::numeric_limits<size_t>::max()/sizeof(float))throw std::invalid_argument("invalid observer device tensor shape");size_t count=rows*cols;if(!o->select(vision_observer_layer,vision_observer_operator,stage,count))return;std::vector<float> data(count);auto e=cudaMemcpy(data.data(),ptr,count*sizeof(float),cudaMemcpyDeviceToHost);if(e!=cudaSuccess)throw std::runtime_error(cudaGetErrorString(e));o->capture(vision_observer_layer,vision_observer_operator,stage,data,rows,cols);}

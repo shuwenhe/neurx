@@ -1,0 +1,62 @@
+diff --git a/backend/platform/cuda/hybrid_attention_cuda.cu b/backend/platform/cuda/hybrid_attention_cuda.cu
+index 7e103854..7f82c2fe 100644
+--- a/backend/platform/cuda/hybrid_attention_cuda.cu
++++ b/backend/platform/cuda/hybrid_attention_cuda.cu
+@@ -2,6 +2,7 @@
+ #include "gated_attention_kernels.cuh"
+ #include "qwen35_mrope.cuh"
+ #include "cuda_resource_use.cuh"
++#include "retain_on_cuda_failure.h"
+ #include "../../../src/serving/native/resource_ledger.h"
+ #include <cuda_runtime.h>
+ #include <cmath>
+@@ -19,7 +20,9 @@
+ namespace neurx::cuda::hybrid {
+ #ifdef NEURX_TEST_FAILURE_INJECTION
+ static void* phase57_last_positions = nullptr;
++static void* phase512_last_constructor_allocation = nullptr;
+ void* neurx_test_last_attention_positions() { return phase57_last_positions; }
++void* neurx_test_last_attention_constructor_allocation() { return phase512_last_constructor_allocation; }
+ #endif
+ namespace {
+ struct CudaFailure : std::runtime_error { using std::runtime_error::runtime_error; };
+@@ -43,7 +46,17 @@ struct FullAttentionSession::Impl {
+     try{allocations.push_back(p);}catch(...){cudaFree(p);throw;}
+     used+=bytes;return p;
+   }
+-  float* weight(const std::vector<float>& v,uint64_t n){if(v.size()!=n)throw std::invalid_argument("weight shape mismatch");finite(v);auto p=alloc(n);check(cudaMemcpy(p,v.data(),n*sizeof(float),cudaMemcpyHostToDevice));return p;}
++  float* weight(const std::vector<float>& v,uint64_t n){
++    if(v.size()!=n)throw std::invalid_argument("weight shape mismatch");finite(v);auto p=alloc(n);
++    check(cudaMemcpy(p,v.data(),n*sizeof(float),cudaMemcpyHostToDevice));
++#ifdef NEURX_TEST_FAILURE_INJECTION
++    if (std::getenv("NEURX_TEST_ATTENTION_CONSTRUCTOR_CUDA_FAILURE")) {
++      phase512_last_constructor_allocation = p;
++      throw CudaFailure("injected CUDA failure after weight upload");
++    }
++#endif
++    return p;
++  }
+   std::vector<float> read(float* p,int n){std::vector<float> v(n);check(cudaMemcpy(v.data(),p,n*sizeof(float),cudaMemcpyDeviceToHost));finite(v);return v;}
+   void same_device(){int current=0;check(cudaGetDevice(&current));if(current!=device)throw std::runtime_error("session device mismatch");}
+ };
+@@ -59,12 +72,14 @@ FullAttentionSession::FullAttentionSession(const AttentionConfig& c,const Attent
+   for(uint64_t n:{mul(c.max_chunk,mul(2,qw)),mul(c.context,kw),mul(c.hidden,mul(2,qw)),mul(c.hidden,kw),mul(c.max_chunk,c.hidden)})
+     if(n>INT_MAX-256)throw std::invalid_argument("attention span exceeds int kernel limit");
+   impl_=std::make_unique<Impl>(c,budget,headroom);auto& s=*impl_;
+-  s.wq=s.weight(w.qg,mul(c.hidden,2*qw));s.wk=s.weight(w.k,mul(c.hidden,kw));s.wv=s.weight(w.v,mul(c.hidden,kw));s.wo=s.weight(w.o,mul(c.hidden,qw));
+-  s.qn=s.weight(w.qnorm,c.head_dim);s.kn=s.weight(w.knorm,c.head_dim);
+-  s.keys=s.alloc(mul(c.context,kw));s.values=s.alloc(mul(c.context,kw));
+-  s.x=s.alloc(mul(c.max_chunk,c.hidden));s.qg=s.alloc(mul(c.max_chunk,2*qw));
+-  s.q=s.alloc(mul(c.max_chunk,qw));s.gate=s.alloc(mul(c.max_chunk,qw));s.k=s.alloc(mul(c.max_chunk,kw));s.v=s.alloc(mul(c.max_chunk,kw));
+-  s.att=s.alloc(mul(c.max_chunk,qw));s.out=s.alloc(mul(c.max_chunk,c.hidden));
++  retain_on_cuda_failure<CudaFailure>(impl_, [&] {
++    s.wq=s.weight(w.qg,mul(c.hidden,2*qw));s.wk=s.weight(w.k,mul(c.hidden,kw));s.wv=s.weight(w.v,mul(c.hidden,kw));s.wo=s.weight(w.o,mul(c.hidden,qw));
++    s.qn=s.weight(w.qnorm,c.head_dim);s.kn=s.weight(w.knorm,c.head_dim);
++    s.keys=s.alloc(mul(c.context,kw));s.values=s.alloc(mul(c.context,kw));
++    s.x=s.alloc(mul(c.max_chunk,c.hidden));s.qg=s.alloc(mul(c.max_chunk,2*qw));
++    s.q=s.alloc(mul(c.max_chunk,qw));s.gate=s.alloc(mul(c.max_chunk,qw));s.k=s.alloc(mul(c.max_chunk,kw));s.v=s.alloc(mul(c.max_chunk,kw));
++    s.att=s.alloc(mul(c.max_chunk,qw));s.out=s.alloc(mul(c.max_chunk,c.hidden));
++  });
+ }
+ FullAttentionSession::~FullAttentionSession(){
+   if (impl_ && impl_->state == Impl::State::QUARANTINED) {

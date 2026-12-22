@@ -1,0 +1,195 @@
+0000000000000000 r .LC0
+0000000000000000 r .LC1
+0000000000000030 r .LC11
+0000000000000000 r .LC12
+000000000000000e r .LC13
+0000000000000000 r .LC15
+000000000000001f r .LC16
+0000000000000037 r .LC17
+0000000000000038 r .LC19
+0000000000000088 r .LC20
+00000000000000c8 r .LC21
+0000000000000100 r .LC22
+0000000000000138 r .LC23
+0000000000000178 r .LC24
+0000000000000000 r .LC25
+0000000000000000 r .LC26
+0000000000000000 r .LC27
+0000000000000040 r .LC28
+0000000000000008 r .LC29
+0000000000000010 r .LC3
+0000000000000055 r .LC32
+00000000000001b0 r .LC33
+000000000000006e r .LC34
+0000000000000000 r .LC37
+00000000000001d8 r .LC38
+0000000000000084 r .LC39
+0000000000000020 r .LC4
+00000000000001f8 r .LC40
+0000000000000218 r .LC41
+0000000000000099 r .LC42
+0000000000000248 r .LC43
+00000000000000b6 r .LC44
+00000000000000d3 r .LC45
+0000000000000270 r .LC46
+00000000000000e7 r .LC47
+0000000000000010 r .LC48
+0000000000000298 r .LC49
+0000000000000000 r .LC5
+0000000000000104 r .LC50
+00000000000002d0 r .LC51
+0000000000000120 r .LC52
+0000000000000137 r .LC53
+0000000000000000 r .LC6
+000000000000001e r .LC7
+0000000000000000 r .LC9
+0000000000000000 V DW.ref._ZTIN5neurx4cuda6hybrid57_GLOBAL__N__53cfdbcb_24_hybrid_attention_cuda_cu_c04e068f11CudaFailureE
+0000000000000000 V DW.ref.__gxx_personality_v0
+                 U _GLOBAL_OFFSET_TABLE_
+                 U _Unwind_Resume
+0000000000000000 W cuda_allocation_ledger()
+0000000000000e50 T __device_stub__ZN5neurx4cuda6hybrid7kernels6linearEPKfS4_Pfiiib(float const*, float const*, float*, int, int, int, bool)
+0000000000001110 T __device_stub__ZN5neurx4cuda6hybrid7kernels11normalize_kEPfPKfiifb(float*, float const*, int, int, float, bool)
+0000000000001250 T __device_stub__ZN5neurx4cuda6hybrid7kernels12partial_ropeEPfiiiiifb(float*, int, int, int, int, int, float, bool)
+0000000000000fa0 T __device_stub__ZN5neurx4cuda6hybrid7kernels12normalize_qgEPKfS4_PfS5_iiifb(float const*, float const*, float*, float*, int, int, int, float, bool)
+00000000000013b0 T __device_stub__ZN5neurx4cuda6hybrid7kernels9gated_gqaEPKfS4_S4_S4_Pfiiiiib(float const*, float const*, float const*, float const*, float*, int, int, int, int, int, bool)
+0000000000001540 T __device_stub__ZN5neurx4cuda6hybrid7kernels23multimodal_partial_ropeEPfiiiiPKiS5_S5_iifb(float*, int, int, int, int, int const*, int const*, int const*, int, int, float, bool)
+0000000000000000 u guard variable for cuda_allocation_ledger()::ledger
+0000000000000000 d __fatDeviceText
+0000000000000000 b __cudaFatCubinHandle
+0000000000000000 t __sti____cudaRegisterAll()
+0000000000000000 t __cudaUnregisterBinaryUtil()
+0000000000000000 W CudaResourceUse::quarantine()
+0000000000000000 W CudaResourceUse::complete()
+0000000000000000 W CudaResourceUse::CudaResourceUse(CudaAllocationLedger&, unsigned long, unsigned long, void*, int, CUstream_st*)
+0000000000000000 W CudaResourceUse::CudaResourceUse(CudaAllocationLedger&, unsigned long, unsigned long, void*, int, CUstream_st*)
+0000000000000000 n CudaResourceUse::CudaResourceUse(CudaAllocationLedger&, unsigned long, unsigned long, void*, int, CUstream_st*)
+0000000000000000 t CudaAllocationLedger::quarantine(unsigned long, unsigned long, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) [clone .isra.0]
+0000000000000000 W CudaAllocationLedger::Entry::~Entry()
+0000000000000000 W CudaAllocationLedger::Entry::~Entry()
+0000000000000000 n CudaAllocationLedger::Entry::~Entry()
+0000000000000000 W neurx::cuda::hybrid::AttentionTrace::~AttentionTrace()
+0000000000000000 W neurx::cuda::hybrid::AttentionTrace::~AttentionTrace()
+0000000000000000 n neurx::cuda::hybrid::AttentionTrace::~AttentionTrace()
+0000000000000000 W neurx::cuda::hybrid::FullAttentionSession::Impl::alloc(unsigned long)
+0000000000000da0 T neurx::cuda::hybrid::FullAttentionSession::reset()
+0000000000000170 t neurx::cuda::hybrid::FullAttentionSession::reset() [clone .cold]
+0000000000001e40 T neurx::cuda::hybrid::FullAttentionSession::forward(std::vector<float, std::allocator<float> > const&, int, bool, neurx::cuda::hybrid::Qwen35MropePositions const*)
+00000000000004e6 t neurx::cuda::hybrid::FullAttentionSession::forward(std::vector<float, std::allocator<float> > const&, int, bool, neurx::cuda::hybrid::Qwen35MropePositions const*) [clone .cold]
+0000000000001700 T neurx::cuda::hybrid::FullAttentionSession::FullAttentionSession(neurx::cuda::hybrid::AttentionConfig const&, neurx::cuda::hybrid::AttentionWeights const&, unsigned long, unsigned long)
+0000000000001700 T neurx::cuda::hybrid::FullAttentionSession::FullAttentionSession(neurx::cuda::hybrid::AttentionConfig const&, neurx::cuda::hybrid::AttentionWeights const&, unsigned long, unsigned long)
+0000000000000202 t neurx::cuda::hybrid::FullAttentionSession::FullAttentionSession(neurx::cuda::hybrid::AttentionConfig const&, neurx::cuda::hybrid::AttentionWeights const&, unsigned long, unsigned long) [clone .cold]
+0000000000000c50 T neurx::cuda::hybrid::FullAttentionSession::~FullAttentionSession()
+0000000000000c50 T neurx::cuda::hybrid::FullAttentionSession::~FullAttentionSession()
+0000000000000000 W neurx::cuda::hybrid::(anonymous namespace)::CudaFailure::~CudaFailure()
+0000000000000000 W neurx::cuda::hybrid::(anonymous namespace)::CudaFailure::~CudaFailure()
+0000000000000000 W neurx::cuda::hybrid::(anonymous namespace)::CudaFailure::~CudaFailure()
+0000000000000000 n neurx::cuda::hybrid::(anonymous namespace)::CudaFailure::~CudaFailure()
+0000000000000b90 T neurx::cuda::hybrid::(anonymous namespace)::mul(unsigned long, unsigned long)
+00000000000000fe t neurx::cuda::hybrid::(anonymous namespace)::mul(unsigned long, unsigned long) [clone .cold]
+0000000000000b80 T neurx::cuda::hybrid::(anonymous namespace)::check(cudaError)
+00000000000000a2 t neurx::cuda::hybrid::(anonymous namespace)::check(cudaError) [clone .cold]
+0000000000000c30 T neurx::cuda::hybrid::(anonymous namespace)::blocks(int)
+0000000000000be0 T neurx::cuda::hybrid::(anonymous namespace)::finite(std::vector<float, std::allocator<float> > const&)
+0000000000000124 t neurx::cuda::hybrid::(anonymous namespace)::finite(std::vector<float, std::allocator<float> > const&) [clone .cold]
+0000000000001240 T neurx::cuda::hybrid::kernels::normalize_k(float*, float const*, int, int, float, bool)
+0000000000000570 T neurx::cuda::hybrid::kernels::normalize_qg(float const*, float const*, float*, float*, int, int, int, float, bool)
+00000000000008c0 T neurx::cuda::hybrid::kernels::partial_rope(float*, int, int, int, int, int, float, bool)
+0000000000000b60 T neurx::cuda::hybrid::kernels::attention_score(float const*, float const*, int, float, bool)
+00000000000006f0 T neurx::cuda::hybrid::kernels::multimodal_partial_rope(float*, int, int, int, int, int const*, int const*, int const*, int, int, float, bool)
+0000000000000a20 T neurx::cuda::hybrid::kernels::linear(float const*, float const*, float*, int, int, int, bool)
+00000000000003b0 T neurx::cuda::hybrid::kernels::gated_gqa(float const*, float const*, float const*, float const*, float*, int, int, int, int, int, bool)
+0000000000000d90 T neurx::cuda::hybrid::FullAttentionSession::allocated_bytes() const
+0000000000000d50 T neurx::cuda::hybrid::FullAttentionSession::length() const
+                 U std::runtime_error::what() const
+0000000000000000 W std::unique_ptr<CudaResourceUse, std::default_delete<CudaResourceUse> >::~unique_ptr()
+0000000000000000 W std::unique_ptr<CudaResourceUse, std::default_delete<CudaResourceUse> >::~unique_ptr()
+0000000000000000 n std::unique_ptr<CudaResourceUse, std::default_delete<CudaResourceUse> >::~unique_ptr()
+                 U std::logic_error::logic_error(char const*)
+                 U std::logic_error::~logic_error()
+0000000000000000 W std::_Vector_base<float, std::allocator<float> >::~_Vector_base()
+0000000000000000 W std::_Vector_base<float, std::allocator<float> >::~_Vector_base()
+0000000000000000 n std::_Vector_base<float, std::allocator<float> >::~_Vector_base()
+                 U std::out_of_range::out_of_range(char const*)
+                 U std::out_of_range::~out_of_range()
+                 U std::runtime_error::runtime_error(char const*)
+                 U std::runtime_error::runtime_error(char const*)
+                 U std::runtime_error::~runtime_error()
+                 U std::runtime_error::~runtime_error()
+                 U std::invalid_argument::invalid_argument(char const*)
+                 U std::invalid_argument::~invalid_argument()
+0000000000000000 W void std::vector<float*, std::allocator<float*> >::_M_realloc_insert<float* const&>(__gnu_cxx::__normal_iterator<float**, std::vector<float*, std::allocator<float*> > >, float* const&)
+                 U std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_dispose()
+                 U std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_assign(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+                 U std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_create(unsigned long&, unsigned long)
+0000000000000000 W std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string<std::allocator<char> >(char const*, std::allocator<char> const&)
+0000000000000000 W std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string<std::allocator<char> >(char const*, std::allocator<char> const&)
+0000000000000000 n std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string<std::allocator<char> >(char const*, std::allocator<char> const&)
+00000000000001e0 t std::_Rb_tree<unsigned long, std::pair<unsigned long const, CudaAllocationLedger::Dependency>, std::_Select1st<std::pair<unsigned long const, CudaAllocationLedger::Dependency> >, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, CudaAllocationLedger::Dependency> > >::_M_erase(std::_Rb_tree_node<std::pair<unsigned long const, CudaAllocationLedger::Dependency> >*) [clone .isra.0]
+0000000000000000 W std::_Rb_tree_iterator<std::pair<unsigned long const, CudaAllocationLedger::LeaseDependency> > std::_Rb_tree<unsigned long, std::pair<unsigned long const, CudaAllocationLedger::LeaseDependency>, std::_Select1st<std::pair<unsigned long const, CudaAllocationLedger::LeaseDependency> >, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, CudaAllocationLedger::LeaseDependency> > >::_M_emplace_hint_unique<unsigned long const&, CudaAllocationLedger::LeaseDependency>(std::_Rb_tree_const_iterator<std::pair<unsigned long const, CudaAllocationLedger::LeaseDependency> >, unsigned long const&, CudaAllocationLedger::LeaseDependency&&)
+0000000000000000 W std::_Rb_tree<unsigned long, std::pair<unsigned long const, CudaAllocationLedger::LeaseDependency>, std::_Select1st<std::pair<unsigned long const, CudaAllocationLedger::LeaseDependency> >, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, CudaAllocationLedger::LeaseDependency> > >::_M_get_insert_unique_pos(unsigned long const&)
+0000000000000000 W std::_Rb_tree<unsigned long, std::pair<unsigned long const, CudaAllocationLedger::LeaseDependency>, std::_Select1st<std::pair<unsigned long const, CudaAllocationLedger::LeaseDependency> >, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, CudaAllocationLedger::LeaseDependency> > >::_M_get_insert_hint_unique_pos(std::_Rb_tree_const_iterator<std::pair<unsigned long const, CudaAllocationLedger::LeaseDependency> >, unsigned long const&)
+0000000000000010 t std::_Rb_tree<unsigned long, std::pair<unsigned long const, CudaAllocationLedger::LeaseDependency>, std::_Select1st<std::pair<unsigned long const, CudaAllocationLedger::LeaseDependency> >, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, CudaAllocationLedger::LeaseDependency> > >::_M_erase(std::_Rb_tree_node<std::pair<unsigned long const, CudaAllocationLedger::LeaseDependency> >*) [clone .isra.0]
+0000000000000000 W std::_Rb_tree_iterator<std::pair<unsigned long const, CudaAllocationLedger::Entry> > std::_Rb_tree<unsigned long, std::pair<unsigned long const, CudaAllocationLedger::Entry>, std::_Select1st<std::pair<unsigned long const, CudaAllocationLedger::Entry> >, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, CudaAllocationLedger::Entry> > >::_M_emplace_hint_unique<unsigned long const&, CudaAllocationLedger::Entry>(std::_Rb_tree_const_iterator<std::pair<unsigned long const, CudaAllocationLedger::Entry> >, unsigned long const&, CudaAllocationLedger::Entry&&)
+0000000000000000 W std::_Rb_tree<unsigned long, std::pair<unsigned long const, CudaAllocationLedger::Entry>, std::_Select1st<std::pair<unsigned long const, CudaAllocationLedger::Entry> >, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, CudaAllocationLedger::Entry> > >::_M_get_insert_unique_pos(unsigned long const&)
+0000000000000000 W std::_Rb_tree<unsigned long, std::pair<unsigned long const, CudaAllocationLedger::Entry>, std::_Select1st<std::pair<unsigned long const, CudaAllocationLedger::Entry> >, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, CudaAllocationLedger::Entry> > >::_M_get_insert_hint_unique_pos(std::_Rb_tree_const_iterator<std::pair<unsigned long const, CudaAllocationLedger::Entry> >, unsigned long const&)
+                 U std::_Rb_tree_decrement(std::_Rb_tree_node_base*)
+                 U std::_Rb_tree_increment(std::_Rb_tree_node_base*)
+                 U std::__throw_logic_error(char const*)
+                 U std::__throw_length_error(char const*)
+                 U std::__throw_system_error(int)
+                 U std::_Rb_tree_insert_and_rebalance(bool, std::_Rb_tree_node_base*, std::_Rb_tree_node_base*, std::_Rb_tree_node_base&)
+0000000000000000 V typeinfo for neurx::cuda::hybrid::(anonymous namespace)::CudaFailure
+                 U typeinfo for std::logic_error
+                 U typeinfo for std::out_of_range
+                 U typeinfo for std::runtime_error
+                 U typeinfo for std::invalid_argument
+0000000000000000 V typeinfo name for neurx::cuda::hybrid::(anonymous namespace)::CudaFailure
+                 U vtable for __cxxabiv1::__si_class_type_info
+0000000000000000 V vtable for neurx::cuda::hybrid::(anonymous namespace)::CudaFailure
+0000000000000000 u cuda_allocation_ledger()::ledger
+                 U operator delete(void*, unsigned long)
+                 U operator new(unsigned long)
+                 U __cudaPopCallConfiguration
+                 U __cudaPushCallConfiguration
+                 U __cudaRegisterFatBinary
+                 U __cudaRegisterFatBinaryEnd
+                 U __cudaRegisterFunction
+                 U __cudaUnregisterFatBinary
+                 U __cxa_allocate_exception
+                 U __cxa_begin_catch
+                 U __cxa_end_catch
+                 U __cxa_free_exception
+                 U __cxa_guard_abort
+                 U __cxa_guard_acquire
+                 U __cxa_guard_release
+                 U __cxa_rethrow
+                 U __cxa_throw
+                 U __gxx_personality_v0
+                 U __stack_chk_fail
+                 U atexit
+                 U cudaDeviceSynchronize
+                 U cudaEventCreateWithFlags
+                 U cudaEventDestroy
+                 U cudaEventRecord
+                 U cudaEventSynchronize
+                 U cudaFree
+                 U cudaGetDevice
+                 U cudaGetErrorString
+                 U cudaGetLastError
+                 U cudaLaunchKernel
+                 U cudaMalloc
+                 U cudaMemGetInfo
+                 U cudaMemcpy
+                 U cudaMemcpyAsync
+                 U cudaSetDevice
+                 U exit
+0000000000000000 r fatbinData
+                 U fwrite
+                 U memcpy
+                 U memmove
+                 U memset
+                 U pthread_mutex_lock
+                 U pthread_mutex_unlock
+                 U stderr
+                 U strlen

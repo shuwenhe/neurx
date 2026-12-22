@@ -1,0 +1,131 @@
+{
+  "captured_at": "2026-12-21T11:12:10.254045+08:00",
+  "commands": {
+    "head": {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0
+    },
+    "branch": {
+      "argv": [
+        "git",
+        "branch",
+        "--show-current"
+      ],
+      "exit_code": 0
+    },
+    "status": {
+      "argv": [
+        "git",
+        "status",
+        "--short"
+      ],
+      "exit_code": 0
+    },
+    "diff": {
+      "argv": [
+        "git",
+        "diff",
+        "--binary"
+      ],
+      "exit_code": 0
+    },
+    "worktree": {
+      "argv": [
+        "git",
+        "rev-parse",
+        "--git-dir",
+        "--git-common-dir",
+        "--show-superproject-working-tree"
+      ],
+      "exit_code": 0
+    },
+    "gpu": {
+      "argv": [
+        "nvidia-smi"
+      ],
+      "exit_code": 0
+    },
+    "gpu-compute": {
+      "argv": [
+        "nvidia-smi",
+        "--query-compute-apps=pid,process_name,used_memory",
+        "--format=csv"
+      ],
+      "exit_code": 0
+    },
+    "gpu-util": {
+      "argv": [
+        "nvidia-smi",
+        "--query-gpu=name,uuid,memory.used,memory.free,utilization.gpu,driver_version",
+        "--format=csv"
+      ],
+      "exit_code": 0
+    },
+    "nvcc": {
+      "argv": [
+        "nvcc",
+        "--version"
+      ],
+      "exit_code": 0
+    },
+    "sanitizer-version": {
+      "argv": [
+        "compute-sanitizer",
+        "--version"
+      ],
+      "exit_code": 0
+    },
+    "processes": {
+      "argv": [
+        "ps",
+        "-eo",
+        "pid,ppid,uid,stat,comm"
+      ],
+      "exit_code": 0
+    },
+    "production-build-dry-run": {
+      "argv": [
+        "make",
+        "-n",
+        "build-openai-gateway"
+      ],
+      "exit_code": 0
+    }
+  },
+  "sha256": {
+    "artifact/build/serving_native/neurx_serve": "b2d4ce05385aba7779c38516657456b36fa77f687ffbb6b5f3602844eb499385",
+    "src/serving/native/resource_ledger.h": "0eed27d03aa6f35ce1e87ed35170606f66cf330861589620ccf7f8dbc2c1617e",
+    "src/serving/native/openai_gateway.cpp": "f9d0c6932bed4a2192189b8d4c2bb11247775ed26e1dfa938c9c7c760804f3a1",
+    "makefile": "8c372dfd776403135389d9dcbfe40b04fda8589bb13850c4bbb5bcc83e5f8cdb",
+    "backend/platform/cuda/hybrid_moe_bf16.cu": "3f7eb7dc45d61ef80bbb32e9acab70d685f99fe6b9f1f4b1b27cc7fc24de1f69",
+    "backend/platform/cuda/hybrid_moe_bf16.h": "0f08c62c1af546bbfc6b63215a961a0ef3d84c40e2951d8e07266cc948456bc2",
+    "backend/platform/cuda/hybrid_moe_layer.cu": "47a24c0738dcb35f9baabf592b97616722f5e2ec8a2963f0dfc9eb16507bd307",
+    "backend/platform/cuda/hybrid_moe_layer.h": "168cc96751ae230914648b604a3b6005a6eecc05f2efc90186029f47c29b5892",
+    "backend/platform/cuda/qwen35_vision_attention.cu": "1849365d0c5baa2fac7a2c418c13776360af5d16f28e12f61535a79533cffa9e",
+    "backend/platform/cuda/qwen35_vision_attention.h": "d134a8889b116588c90d089531533361d6e6211fb5edd28290454a6750a6fa99",
+    "backend/platform/cuda/qwen35_vision_block.cu": "39a8834d95557f6354679693ce1467aa93d682f52728d1a666efe5bfcd7133b6",
+    "backend/platform/cuda/qwen35_vision_block.h": "507399f04313e00c6a4112a3a0581327ad5aac744b52b20b7293d960c1d3969c",
+    "backend/platform/cuda/qwen35_vision_chat.cpp": "1f61a33dacfe3fa227d8964f74e2d561c27eb59a84c6ecc7fedf358425421592",
+    "backend/platform/cuda/qwen35_vision_encoder.cu": "1f9649d8e8c99bdb755a9b2ee4d9f31cc17b73ad8ab3e332b246ff488ee26428",
+    "backend/platform/cuda/qwen35_vision_encoder.h": "1fd47cc4c6f723a8a44b2287929a8c42b789c22f748634054b749fc4c3a3b910",
+    "backend/platform/cuda/qwen35_vision_merger.cu": "73c334757093f6d24dabcedb57dcfc242c44f08d749373511e1543e936cbd9a3",
+    "backend/platform/cuda/qwen35_vision_merger.h": "5748dbe1f2cd28f1cb642efb1c07bafdd81031d598e24d43ab5f7a8afd177a36",
+    "backend/platform/cuda/qwen35_vision_mlp.cu": "b764b03c144e392215f911162d6f9d6b922ca095caffc722f7b28bc65e905956",
+    "backend/platform/cuda/qwen35_vision_mlp.h": "d01c9bff06613f5cf6a316d379cdb67b1b658244ce532b3786b069514bff2fe8",
+    "backend/platform/cuda/qwen35_vision_norm.cu": "b32050e5ccbe3dbe44819d3da597823e6331bfda37f57afee0db2083c7e236c7",
+    "backend/platform/cuda/qwen35_vision_norm.h": "4489de51942340914ca9e332b8a53f477bae021cec962ba3b59b6d3ed7da45cd",
+    "backend/platform/cuda/qwen35_vision_observer.h": "7d25a0e642aff3c09f868f518ffcd2010e78ee0e2247317b21261fe23de01eb9",
+    "backend/platform/cuda/qwen35_vision_patch.cu": "a7bf29c95078ece7a09936f72ac59d43f6c89f4793d5ddf384c265206789f3ad",
+    "backend/platform/cuda/qwen35_vision_patch.h": "d6244115e63110a1cd54960340fd522e7a2a381bc274ba6b4ea345e6d2b837e9",
+    "backend/platform/cuda/qwen35_vision_position.cpp": "aaf578fe539e539505bf57ca74465acc90698f53521f011824f614bac67779fe",
+    "backend/platform/cuda/qwen35_vision_position.h": "2fd8e8cd82379fe401175f96991c4840321b461c5589e63ce717446845fe5b0e",
+    "backend/platform/cuda/cuda_resource_use.cuh": "68c1b4de4331a9052ae5493be9c33739ea808b2bf08171d67fcf755e055c4478",
+    "backend/platform/cuda/hybrid_layer_ops.cuh": "b1504b72589046f6d554827b5e6e278d9812ec42f63c1793b7bed27c41d0fbbf",
+    "backend/platform/cuda/qwen35_model_session.cu": "f87e645a51c6e2e7973ea3304ba7ceb12c9af924b392ec61661e420078e4dc93",
+    "backend/platform/cuda/qwen35_real_layer.cu": "5b21b397a0cf5f4f7005b33508930c46111edda1da805690e087cf21a76de0d5"
+  }
+}

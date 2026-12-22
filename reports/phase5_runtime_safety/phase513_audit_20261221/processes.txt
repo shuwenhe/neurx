@@ -1,0 +1,447 @@
+    PID    PPID   UID STAT COMMAND
+      1       0     0 Ss   systemd
+      2       0     0 S    kthreadd
+      3       2     0 S    pool_workqueue_release
+      4       2     0 I<   kworker/R-rcu_gp
+      5       2     0 I<   kworker/R-sync_wq
+      6       2     0 I<   kworker/R-kvfree_rcu_reclaim
+      7       2     0 I<   kworker/R-slub_flushwq
+      8       2     0 I<   kworker/R-netns
+     10       2     0 I<   kworker/0:0H-kblockd
+     13       2     0 I<   kworker/R-mm_percpu_wq
+     14       2     0 S    ksoftirqd/0
+     15       2     0 I    rcu_preempt
+     16       2     0 S    rcu_exp_par_gp_kthread_worker/0
+     17       2     0 S    rcu_exp_gp_kthread_worker
+     18       2     0 S    migration/0
+     19       2     0 S    kprobe-optimizer
+     20       2     0 S    idle_inject/0
+     21       2     0 S    cpuhp/0
+     22       2     0 S    cpuhp/2
+     23       2     0 S    idle_inject/2
+     24       2     0 S    migration/2
+     25       2     0 S    ksoftirqd/2
+     27       2     0 I<   kworker/2:0H-kblockd
+     28       2     0 S    cpuhp/4
+     29       2     0 S    idle_inject/4
+     30       2     0 S    migration/4
+     31       2     0 S    ksoftirqd/4
+     33       2     0 I<   kworker/4:0H-kblockd
+     34       2     0 S    cpuhp/6
+     35       2     0 S    idle_inject/6
+     36       2     0 S    migration/6
+     37       2     0 S    ksoftirqd/6
+     39       2     0 I<   kworker/6:0H-kblockd
+     40       2     0 S    cpuhp/8
+     41       2     0 S    idle_inject/8
+     42       2     0 S    migration/8
+     43       2     0 S    ksoftirqd/8
+     45       2     0 I<   kworker/8:0H-kblockd
+     46       2     0 S    cpuhp/10
+     47       2     0 S    idle_inject/10
+     48       2     0 S    migration/10
+     49       2     0 S    ksoftirqd/10
+     51       2     0 I<   kworker/10:0H-kblockd
+     52       2     0 S    cpuhp/1
+     53       2     0 S    idle_inject/1
+     54       2     0 S    migration/1
+     55       2     0 S    ksoftirqd/1
+     57       2     0 I<   kworker/1:0H-kblockd
+     58       2     0 S    cpuhp/3
+     59       2     0 S    idle_inject/3
+     60       2     0 S    migration/3
+     61       2     0 S    ksoftirqd/3
+     63       2     0 I<   kworker/3:0H-kblockd
+     64       2     0 S    cpuhp/5
+     65       2     0 S    idle_inject/5
+     66       2     0 S    migration/5
+     67       2     0 S    ksoftirqd/5
+     69       2     0 I<   kworker/5:0H-kblockd
+     70       2     0 S    cpuhp/7
+     71       2     0 S    idle_inject/7
+     72       2     0 S    migration/7
+     73       2     0 S    ksoftirqd/7
+     75       2     0 I<   kworker/7:0H-kblockd
+     76       2     0 S    cpuhp/9
+     77       2     0 S    idle_inject/9
+     78       2     0 S    migration/9
+     79       2     0 S    ksoftirqd/9
+     81       2     0 I<   kworker/9:0H-kblockd
+     82       2     0 S    cpuhp/11
+     83       2     0 S    idle_inject/11
+     84       2     0 S    migration/11
+     85       2     0 S    ksoftirqd/11
+     87       2     0 I<   kworker/11:0H-kblockd
+     88       2     0 S    kdevtmpfs
+     89       2     0 I<   kworker/R-inet_frag_wq
+     90       2     0 I    rcu_tasks_kthread
+     91       2     0 I    rcu_tasks_rude_kthread
+     92       2     0 S    kauditd
+     93       2     0 S    khungtaskd
+     95       2     0 S    oom_reaper
+     97       2     0 I<   kworker/R-writeback
+     99       2     0 S    kcompactd0
+    100       2     0 SN   ksmd
+    101       2     0 SN   khugepaged
+    102       2     0 I<   kworker/R-kblockd
+    103       2     0 I<   kworker/R-blkcg_punt_bio
+    104       2     0 I<   kworker/R-kintegrityd
+    105       2     0 S    irq/9-acpi
+    108       2     0 I<   kworker/R-tpm_dev_wq
+    109       2     0 I<   kworker/R-ata_sff
+    110       2     0 I<   kworker/R-md_bitmap
+    111       2     0 I<   kworker/R-md_llbitmap_io
+    112       2     0 I<   kworker/R-md_llbitmap_unplug
+    113       2     0 I<   kworker/R-edac-poller
+    114       2     0 I<   kworker/R-devfreq_wq
+    115       2     0 S    watchdogd
+    116       2     0 I<   kworker/R-quota_events_unbound
+    117       2     0 S    kswapd0
+    118       2     0 S    ecryptfs-kthread
+    119       2     0 I<   kworker/R-kthrotld
+    120       2     0 S    irq/121-aerdrv
+    121       2     0 S    irq/122-aerdrv
+    122       2     0 I<   kworker/R-acpi_thermal_pm
+    126       2     0 S    hwrng
+    128       2     0 I<   kworker/R-hfi-updates
+    129       2     0 I<   kworker/R-mld
+    130       2     0 I<   kworker/R-ipv6_addrconf
+    131       2     0 I<   kworker/R-kstrp
+    148       2     0 I<   kworker/R-charger_manager
+    254       2     0 S    spi0
+    256       2     0 S    irq/151-aerdrv
+    257       2     0 I<   kworker/R-nvme-wq
+    258       2     0 I<   kworker/R-nvme-reset-wq
+    259       2     0 I<   kworker/R-nvme-delete-wq
+    260       2     0 I<   kworker/R-nvme-auth-wq
+    261       2     0 S    scsi_eh_0
+    262       2     0 I<   kworker/R-scsi_tmf_0
+    263       2     0 S    scsi_eh_1
+    264       2     0 I<   kworker/R-scsi_tmf_1
+    265       2     0 S    scsi_eh_2
+    266       2     0 I<   kworker/R-scsi_tmf_2
+    267       2     0 S    scsi_eh_3
+    268       2     0 I<   kworker/R-scsi_tmf_3
+    269       2     0 S    scsi_eh_4
+    270       2     0 I<   kworker/R-scsi_tmf_4
+    271       2     0 S    scsi_eh_5
+    272       2     0 I<   kworker/R-scsi_tmf_5
+    273       2     0 S    scsi_eh_6
+    274       2     0 I<   kworker/R-scsi_tmf_6
+    275       2     0 S    scsi_eh_7
+    276       2     0 I<   kworker/R-scsi_tmf_7
+    327       2     0 I<   kworker/6:1H-kblockd
+    329       2     0 S    jbd2/nvme0n1p2-8
+    330       2     0 I<   kworker/R-ext4-rsv-conversion
+    348       2     0 I<   kworker/2:1H-kblockd
+    383       1     0 S<s  systemd-journal
+    416       2     0 I<   kworker/5:1H-kblockd
+    417       2     0 I<   kworker/3:1H-kblockd
+    429       2     0 I<   kworker/4:1H-kblockd
+    431       2     0 I<   kworker/9:1H-kblockd
+    432       2     0 I<   kworker/10:1H-kblockd
+    434       2     0 I<   kworker/1:1H-kblockd
+    436       2     0 I<   kworker/8:1H-kblockd
+    437       2     0 I<   kworker/0:1H-kblockd
+    452       2     0 I<   kworker/7:1H-kblockd
+    455       2     0 I<   kworker/11:1H-kblockd
+    471       1     0 Ss   systemd-udevd
+    537       2     0 S    psimon
+    590       2     0 S    irq/162-mei_me
+    600       2     0 I<   kworker/R-cfg80211
+    663       2     0 S    irq/163-iwlwifi:default_queue
+    664       2     0 S    irq/164-iwlwifi:queue_1
+    665       2     0 S    irq/165-iwlwifi:queue_2
+    666       2     0 S    irq/166-iwlwifi:queue_3
+    667       2     0 S    irq/167-iwlwifi:queue_4
+    668       2     0 S    irq/168-iwlwifi:queue_5
+    669       2     0 S    irq/169-iwlwifi:queue_6
+    670       2     0 S    irq/170-iwlwifi:queue_7
+    671       2     0 S    irq/171-iwlwifi:queue_8
+    672       2     0 S    irq/172-iwlwifi:queue_9
+    673       2     0 S    irq/173-iwlwifi:queue_10
+    674       2     0 S    irq/174-iwlwifi:queue_11
+    675       2     0 S    irq/175-iwlwifi:queue_12
+    676       2     0 S    irq/176-iwlwifi:exception
+    710       2     0 S    nv_queue
+    711       2     0 S    nv_queue
+    712       2     0 S    nv_open_q
+    718       2     0 S    nvidia-modeset/kthread_q
+    719       2     0 S    nvidia-modeset/deferred_close_kthread_q
+    723       2     0 S    irq/178-nvidia
+    724       2     0 S    nvidia
+    725       2     0 S    nv_queue
+    900       1   990 Ss   systemd-oomd
+    901       1   991 Ss   systemd-resolve
+    902       1   996 Ssl  systemd-timesyn
+    966       1   108 Ss   avahi-daemon
+    967       1     0 Ss   bluetoothd
+    968       1   101 Ss   dbus-daemon
+    971       1   988 Ssl  gnome-remote-de
+    975       1     0 Ssl  lttng-sessiond
+    988       1   987 Ssl  polkitd
+    996       1     0 Ssl  power-profiles-
+   1000       1     0 Ssl  oray_rundaemon
+   1005       1     0 Ssl  snapd
+   1016       1     0 Ssl  accounts-daemon
+   1017       1     0 Ss   cron
+   1018       1     0 Ssl  switcheroo-cont
+   1020       1     0 Ss   systemd-logind
+   1021       1     0 Ssl  thermald
+   1022       1     0 Ssl  udisksd
+   1028     966   108 S    avahi-daemon
+   1062       1   102 Ssl  rsyslogd
+   1191     975     0 S    lttng-runas
+   1343       2     0 S    UVM global queue
+   1344       2     0 S    UVM deferred release queue
+   1345       2     0 S    UVM Tools Event Queue
+   1363       1   122 Ss   nvidia-persiste
+   1379       1     0 Ssl  NetworkManager
+   1382       1     0 Ss   wpa_supplicant
+   1388       1  1000 S    bash
+   1438       1     0 Ssl  ModemManager
+   1559       1     0 Ssl  unattended-upgr
+   1569       1     0 Ss   EasyMonitor
+   1578       1     0 Sl   ECAgent
+   1580       1     0 Ss   sshd
+   1583       1     0 Ssl  gdm3
+   1589       1   118 Ssl  colord
+   1657       1   117 SNsl rtkit-daemon
+   1707       2     0 S<   krfcommd
+   1816       1   126 Ssl  java
+   1817       1   997 Ssl  ollama
+   1818       1  1000 Ss   ssh
+   1820       1   106 Ss   kerneloops
+   1823       1   106 Ss   kerneloops
+   1872       1     0 Ssl  upowerd
+   2254    1816   126 Sl   java
+   2326    1583     0 Sl   gdm-session-wor
+   2355       1  1000 Ss   systemd
+   2359    2355  1000 S    (sd-pam)
+   2371    2355  1000 Ss   sh
+   2372    2355  1000 Ss   bash
+   2374    2355  1000 Ss   bash
+   2376    2355  1000 Ssl  python
+   2383    2355  1000 Ss   bash
+   2384    2355  1000 Ss   bash
+   2390    2355  1000 S<sl pipewire
+   2399    2355  1000 Ssl  pipewire
+   2413    2355  1000 S<sl wireplumber
+   2419    2355  1000 S<sl pipewire-pulse
+   2422    2355  1000 SLsl gnome-keyring-d
+   2436    2355  1000 Ss   dbus-daemon
+   2511    2355  1000 Ssl  xdg-document-po
+   2518    2355  1000 Ssl  xdg-permission-
+   2525    2511     0 Ss   fusermount3
+   2547    2355  1000 Ssl  next-server (v1
+   2548    2355  1000 Ss   bash
+   2583    2326  1000 Ssl+ gdm-x-session
+   2587    2583  1000 Sl+  Xorg
+   2653       2     0 S    nvidia-drm/timeline-9
+   2688    2583  1000 Sl+  gnome-session-b
+   2711       1  1000 Sl   fcitx
+   2730       1  1000 Ss   dbus-daemon
+   2742       1  1000 SN   fcitx-dbus-watc
+   2805    2355  1000 Ssl  at-spi-bus-laun
+   2812    2805  1000 S    dbus-daemon
+   2822    2355  1000 Ssl  gcr-ssh-agent
+   2823    2355  1000 SLsl gnome-remote-de
+   2824    2355  1000 Ssl  gnome-session-c
+   2838    2355  1000 Ssl  gvfsd
+   2853    2355  1000 Sl   gvfsd-fuse
+   2856    2355  1000 Ssl  gnome-session-b
+   2901    2355  1000 Ssl  gnome-shell
+   2926       2     0 S    nvidia-drm/timeline-b
+   2931    2901  1000 Sl   mutter-x11-fram
+   2934    2355  1000 Sl   at-spi2-registr
+   2944       2     0 S    nvidia-drm/timeline-c
+   2946       2     0 S    vidmem lazy free
+   2947       2     0 S    UVM GPU1 BH
+   2948       2     0 S    UVM GPU1 KC
+   2969    2355  1000 Sl   gnome-shell-cal
+   2981    2355  1000 Sl   gjs
+   3002    2355  1000 Ssl  gsd-a11y-settin
+   3003    2355  1000 Ssl  gsd-color
+   3006    2355  1000 Ssl  gsd-datetime
+   3008    2355  1000 Ssl  gsd-housekeepin
+   3010    2355  1000 Ssl  gsd-keyboard
+   3022    2355  1000 Ssl  gsd-media-keys
+   3023    2355  1000 Ssl  gsd-power
+   3027    2355  1000 Ssl  gsd-print-notif
+   3031    2355  1000 Ssl  gsd-rfkill
+   3034    2355  1000 Ssl  gsd-screensaver
+   3037    2355  1000 Ssl  gsd-sharing
+   3038    2355  1000 Ssl  gsd-smartcard
+   3039    2355  1000 Ssl  gsd-sound
+   3041    2355  1000 Ssl  gsd-wacom
+   3043    2856  1000 Sl   gsd-disk-utilit
+   3045    2355  1000 Ssl  gsd-xsettings
+   3052    2856  1000 Sl   evolution-alarm
+   3072    2355  1000 Ssl  evolution-sourc
+   3114    2355  1000 Ssl  gvfs-udisks2-vo
+   3184    2355  1000 Ssl  gvfs-afc-volume
+   3200    2355  1000 Ssl  gvfs-gphoto2-vo
+   3204    2355  1000 Sl   gsd-printer
+   3217    2355  1000 Ssl  gvfs-mtp-volume
+   3225    2355  1000 Ssl  gvfs-goa-volume
+   3231    2355  1000 Sl   goa-daemon
+   3242    2355  1000 Sl   goa-identity-se
+   3260    2355  1000 Sl   gjs
+   3281    2355  1000 SNsl tracker-miner-f
+   3317    2355  1000 Ssl  dconf-service
+   3323    2355  1000 Ssl  evolution-calen
+   3342    2355  1000 Ssl  evolution-addre
+   3379    2355  1000 Ssl  xdg-desktop-por
+   3382    2838  1000 Sl   gvfsd-trash
+   3420    2355  1000 Ssl  xdg-desktop-por
+   3455    2355  1000 Ssl  xdg-desktop-por
+   3594    2355  1000 Ssl  gvfsd-metadata
+   3810    2355  1000 Ssl  user-session-he
+   3870    3281  1000 SNl  tracker-extract
+   3879    3810  1000 Sl   snapd-desktop-i
+   4968       1  1000 Sl   sogoupinyin-wat
+   4976       1  1000 Sl   sogoupinyin-ser
+   6624    2355  1000 SLsl gpg-agent
+   7043    2856  1000 Sl   update-notifier
+  53356    2355  1000 Ssl  dart:firmware-n
+  53438       1     0 Ssl  fwupd
+ 212587    2422  1000 S    ssh-agent
+ 269086    2838  1000 Sl   gvfsd-http
+ 292921       2     0 S    nvidia-drm/timeline-18
+ 292930    2838  1000 Sl   gvfsd-network
+ 292947    2838  1000 Sl   gvfsd-dnssd
+ 301416       2     0 I<   kworker/R-uas
+ 302484    2838  1000 Sl   gvfsd-recent
+ 414092    2901  1000 Sl   FlClash
+ 414114       2     0 S    nvidia-drm/timeline-1a
+ 414136       2     0 S    nvidia-drm/timeline-1b
+ 414137       2     0 S    nvidia-drm/timeline-1c
+ 414145       2     0 S    nvidia-drm/timeline-1d
+ 414162  414092     0 Sl   FlClashCore
+ 476007       1  1000 Ss   ssh
+ 701986       2     0 I<   kworker/R-tls-strp
+2879749       1     0 Ss   cupsd
+2879752       1   115 Ssl  cups-browsed
+2879849 2879749     7 S    dbus
+2879850 2879749     7 S    dbus
+3173308       2     0 S    psimon
+3213758       2     0 I    kworker/3:0-events
+3238724       2     0 I    kworker/6:0-events
+3263844       2     0 I    kworker/10:1-events
+3266739    2384  1000 S    git
+3266740    2384  1000 S    sed
+3266741 3266739  1000 S    ssh
+3269688       2     0 I    kworker/9:2
+3277907       2     0 I    kworker/u48:3-flush-259:0
+3294234       2     0 I    kworker/u48:1-events_unbound
+3309981       2     0 I    kworker/9:1-events
+3310082       2     0 I    kworker/4:0-events
+3314500    2901  1000 Sl   wechat
+3314504    2355  1000 Sl   crashpad_handle
+3314569 3314500  1000 Sl   WeChatAppEx
+3314592    2901  1000 Sl   chrome
+3314596    2355  1000 Ssl  gnome-terminal-
+3314598 3314592  1000 S    cat
+3314599 3314592  1000 S    cat
+3314626 3314596  1000 Ss+  bash
+3314635    2355  1000 Sl   crashpad_handle
+3314654 3314569  1000 S    WeChatAppEx
+3314655 3314569  1000 S    WeChatAppEx
+3314662    2355  1000 Sl   chrome_crashpad
+3314666    2355  1000 Sl   chrome_crashpad
+3314691 3314592  1000 S    chrome
+3314692 3314592  1000 S    chrome
+3314698 3314692  1000 S    chrome
+3314719 3314569  1000 Sl   WeChatAppEx
+3314722 3314654  1000 Sl   WeChatAppEx
+3314791 3314691  1000 Sl   chrome
+3314794 3314592  1000 Sl   chrome
+3314819       2     0 S    nvidia-drm/timeline-1e
+3314830 3314791  1000 S    chrome
+3315084 3314698  1000 Sl   chrome
+3315160 3314698  1000 Sl   chrome
+3315198 3314698  1000 Sl   chrome
+3316357 3314500  1000 Sl   wxocr
+3316374 3314569  1000 SLl  WeChatAppEx
+3316380 3314500  1000 Sl   wxplayer
+3316384 3314500  1000 Sl   wxplayer
+3316388 3314500  1000 Sl   wxutility
+3316448 3314655  1000 Sl   WeChatAppEx
+3316449 3314654  1000 Sl   WeChatAppEx
+3316519 3314654  1000 Sl   WeChatAppEx
+3316706       2     0 I    kworker/1:0-events
+3318186       2     0 I    kworker/7:2
+3318218       2     0 I    kworker/8:2-events
+3318227 3314698  1000 Sl   chrome
+3319860       2     0 I    kworker/11:0-cgroup_free
+3324429    2901  1000 SLl  feishu
+3324436 3324429  1000 S    cat
+3324437 3324429  1000 S    cat
+3324468 3324429  1000 Sl   feishu
+3324500 3324429  1000 Sl   feishu
+3324508 3324429  1000 Sl   feishu
+3324539 3324500  1000 S    feishu
+3324548 3324429  1000 SLl  feishu
+3324591 3324429  1000 Sl   feishu
+3334036       2     0 I    kworker/2:2-events
+3338406       2     0 I    kworker/0:1-events
+3343120       2     0 I    kworker/5:1-events
+3348094       2     0 I    kworker/11:1-events
+3348156       2     0 I    kworker/7:0-events
+3348785    2901  1000 Sl   gjs
+3349036       2     0 I<   kworker/u49:2-rb_allocator
+3349280    2901  1000 SLl  code
+3349298 3324429  1000 Sl   feishu
+3349301 3349280  1000 S    code
+3349302 3349280  1000 S    code
+3349305 3349298  1000 S    feishu
+3349312 3349302  1000 S    code
+3349336    2355  1000 Sl   chrome_crashpad
+3349353 3349301  1000 Sl   code
+3349357 3349280  1000 Sl   code
+3349411       2     0 S    nvidia-drm/timeline-20
+3349414 3349353  1000 S    code
+3349755 3349280  1000 Sl   dconf
+3349778 3349280  1000 Sl   code
+3350187 3349312  1000 Sl   code
+3350217 3349280  1000 Sl   code
+3350294       2     0 I    kworker/u48:5-pm
+3350296       2     0 I    kworker/u48:7-flush-259:0
+3350328       2     0 I    kworker/2:1-events
+3350638 3349280  1000 Sl   code
+3350640 3349280  1000 Sl   code
+3350771 3350638  1000 Sl   codex
+3351111 3350217  1000 Sl   copilot-runtime
+3352166 3349312  1000 Sl   code
+3352725 3349312  1000 Sl   code
+3352865       2     0 I    kworker/1:1-cgroup_free
+3353513       2     0 I    kworker/0:0-rcu_gp
+3353805 3350771  1000 Sl   MainThread
+3353806 3350771  1000 Sl   node_repl
+3353850 3353805  1000 Sl   node_repl
+3354388       2     0 I    kworker/4:1
+3354393       2     0 I    kworker/8:1-events
+3354473 3314698  1000 Sl   chrome
+3354867       2     0 I    kworker/6:2-events
+3355011 3350771  1000 Sl   codex-code-mode
+3355037       2     0 I    kworker/3:1-mm_percpu_wq
+3356460       2     0 I    kworker/5:2-events
+3357242       2     0 I<   kworker/u49:1-rb_allocator
+3357595       2     0 I    kworker/10:0
+3358667       2     0 I    kworker/u48:0-events_power_efficient
+3359066       2     0 I    kworker/7:1-events
+3359429 3314698  1000 Sl   chrome
+3359963       2     0 I    kworker/0:2-events
+3361902       2     0 I    kworker/1:2
+3362141       2     0 I    kworker/5:0-events
+3362249       2     0 I    kworker/8:0-events
+3363108    1388  1000 S    sleep
+3363109    2374  1000 S    sleep
+3363155       2     0 I<   kworker/u49:0-rb_allocator
+3363219    2372  1000 S    sleep
+3363239    2548  1000 S    sleep
+3363242    2371  1000 S    sleep
+3363255    2383  1000 S    sleep
+3363256 3350771  1000 Ss   bash
+3363257 3363256  1000 S    python3
+3363291 3363257  1000 R    ps
