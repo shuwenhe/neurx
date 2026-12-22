@@ -1,0 +1,18 @@
+## main...origin/main
+ M backend/platform/cuda/hybrid_attention_cuda.cu
+ M reports/phase5_runtime_safety/PHASE5_14_4_5_CANCELLATION_LIFECYCLE_ACCEPTANCE_REPORT.md
+ M src/serving/native/openai_gateway.cpp
+?? backend/platform/cuda/attention_cancellation.h
+?? reports/phase5_runtime_safety/PHASE5_14_4_5_CANCELLATION_FOLLOWUP_REPORT.md
+?? reports/phase5_runtime_safety/phase51445_evidence/final-hashes.txt
+?? reports/phase5_runtime_safety/phase51445_evidence/final-status.txt
+?? reports/phase5_runtime_safety/phase51445_evidence/final.diff
+?? reports/phase5_runtime_safety/phase51445_evidence/gpu-after.txt
+?? reports/phase5_runtime_safety/phase51445_evidence/numerics-errors.txt
+?? reports/phase5_runtime_safety/phase51445_evidence/numerics-stderr.txt
+?? reports/phase5_runtime_safety/phase51445_evidence/numerics.txt
+?? reports/phase5_runtime_safety/phase51445_evidence/nvcc.txt
+?? reports/phase5_runtime_safety/phase51445_followup_evidence/
+?? reports/phase5_runtime_safety/phase51446_evidence/
+?? tests/inference_server/phase51445_attention_cancellation.cu
+?? tests/inference_server/phase51445_cancellation_scope.cpp

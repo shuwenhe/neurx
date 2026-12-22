@@ -10,8 +10,16 @@
 
 #include "hf_decoder_kernels.cuh"  // neurx::cuda::kernels::rms_norm, add_in_place, blocks
 #include "hybrid_mixer_state.h"    // MixerState unified DeltaNet/FullAttention dispatch
+#include "cuda_resource_use.cuh"
+#include "attention_cancellation.h"
 
 namespace neurx::cuda::hybrid {
+#ifdef NEURX_TEST_FAILURE_INJECTION
+static uintptr_t phase51449_decoder_owner = 0;
+static void* phase51449_decoder_allocations[4]{};
+uintptr_t neurx_test_last_decoder_ledger_owner() { return phase51449_decoder_owner; }
+void* neurx_test_last_decoder_allocation(int i) { return i>=0 && i<4 ? phase51449_decoder_allocations[i] : nullptr; }
+#endif
 namespace {
 void check(cudaError_t error) {
   if (error != cudaSuccess) throw std::runtime_error(cudaGetErrorString(error));
@@ -40,6 +48,9 @@ struct HybridDecoderLayer::Impl {
   float* x = nullptr;
   float* normed = nullptr;
   float* out = nullptr;
+  struct Allocation { float* pointer; CudaAllocationLedger::Id id; };
+  std::vector<Allocation> allocations;
+  uintptr_t ledger_owner() const { return reinterpret_cast<uintptr_t>(this); }
 
   Impl(MixerState mixer_state, const std::vector<float>& layernorm, int hidden_size,
        int rows, double eps, uint64_t owner_id, bool round_bf16 = false)
@@ -61,22 +72,55 @@ struct HybridDecoderLayer::Impl {
       x = allocate(uint64_t(max_rows) * hidden);
       normed = allocate(uint64_t(max_rows) * hidden);
       out = allocate(uint64_t(max_rows) * hidden);
-      check(cudaMemcpy(weight, layernorm.data(), hidden * sizeof(float), cudaMemcpyHostToDevice));
+#ifdef NEURX_TEST_FAILURE_INJECTION
+      phase51449_decoder_owner = reinterpret_cast<uintptr_t>(this);
+      phase51449_decoder_allocations[0]=weight; phase51449_decoder_allocations[1]=x;
+      phase51449_decoder_allocations[2]=normed; phase51449_decoder_allocations[3]=out;
+#endif
+      CudaResourceUse upload(cuda_allocation_ledger(), allocation_id(weight), ledger_owner(), weight,
+                             device, nullptr, false, CudaAllocationLedger::AccessMode::WRITE);
+      upload.submit_scoped([&](CudaScopedAccess& access) {
+        access.launch([&](void* pointer,cudaStream_t) {
+          check(cudaMemcpy(pointer, layernorm.data(), hidden * sizeof(float), cudaMemcpyHostToDevice));
+        });
+      });
+      upload.complete();
     } catch (...) {
-      for (float* pointer : {weight, x, normed, out}) cudaFree(pointer);
+      release_all();
       throw;
     }
   }
-  ~Impl() {
+  ~Impl() { release_all(); }
+  void release_all() noexcept {
     int previous = 0;
-    cudaGetDevice(&previous);
-    cudaSetDevice(device);
-    for (float* pointer : {weight, x, normed, out}) cudaFree(pointer);
+    if (cudaGetDevice(&previous)!=cudaSuccess || cudaSetDevice(device)!=cudaSuccess) {
+      for (const auto& a:allocations) try { cuda_allocation_ledger().quarantine(a.id,ledger_owner(),"decoder device selection failed"); } catch (...) {}
+      return;
+    }
+    for (const auto& a:allocations) {
+      bool released=false;
+      try { released=cuda_allocation_ledger().release(a.id,ledger_owner(),[&]{return cudaFree(a.pointer)==cudaSuccess;}); }
+      catch (...) {}
+      if (!released) try { cuda_allocation_ledger().quarantine(a.id,ledger_owner(),"decoder release denied or failed"); } catch (...) {}
+    }
     cudaSetDevice(previous);
+  }
+  CudaAllocationLedger::Id allocation_id(float* pointer) const {
+    for (const auto& a:allocations) if(a.pointer==pointer) return a.id;
+    throw std::logic_error("decoder allocation not enrolled");
   }
   float* allocate(uint64_t count) {
     float* pointer = nullptr;
     check(cudaMalloc(&pointer, count * sizeof(float)));
+    CudaAllocationLedger::Id id=0;
+    try { id=cuda_allocation_ledger().register_allocation(reinterpret_cast<uintptr_t>(pointer),ledger_owner(),device,count*sizeof(float),true); }
+    catch (...) { throw std::runtime_error("decoder registration failed; allocation retained"); }
+    if (!id) throw std::runtime_error("decoder registration denied; allocation retained");
+    try { allocations.push_back({pointer,id}); }
+    catch (...) { try { cuda_allocation_ledger().quarantine(id,ledger_owner(),"decoder bookkeeping failed"); } catch (...) {} throw; }
+    CudaResourceUse initial(cuda_allocation_ledger(),id,ledger_owner(),pointer,device,nullptr,false,CudaAllocationLedger::AccessMode::WRITE);
+    initial.submit_scoped([](CudaScopedAccess&){});
+    initial.complete();
     used += count * sizeof(float);
     return pointer;
   }
@@ -116,6 +160,9 @@ int HybridDecoderLayer::length() const {
 }
 void HybridDecoderLayer::reset() {
   std::lock_guard<std::mutex> lock(impl_->mutex);
+  for (const auto& allocation:impl_->allocations)
+    if (cuda_allocation_ledger().state(allocation.id)==CudaAllocationLedger::State::QUARANTINED)
+      throw std::runtime_error("quarantined decoder cannot reset");
   impl_->mixer.reset(impl_->owner);
 }
 uint64_t HybridDecoderLayer::allocated_bytes() const {
@@ -131,16 +178,35 @@ DecoderLayerTrace HybridDecoderLayer::forward(const std::vector<float>& input, i
   int rows = int(input.size() / s.hidden);
   if (rows > s.max_rows) throw std::invalid_argument("row count exceeds layer capacity");
   finite(input);
+  using Mode=CudaAllocationLedger::AccessMode;
+  using Request=CudaResourceTransaction::Request;
+  const auto request=[&](float* p,Mode mode) -> Request {
+    return {s.allocation_id(p),s.ledger_owner(),p,mode};
+  };
+  const auto run=[&](std::initializer_list<Request> requests,auto&& submit) {
+    check_attention_cancellation();
+    CudaResourceTransaction transaction(cuda_allocation_ledger(),s.device,nullptr,requests);
+    check_attention_cancellation();
+    authorize_attention_submission();
+    transaction.submit([&](CudaScopedGroupAccess& access) {
+      submit(access);
+      check(cudaGetLastError());
+    });
+    transaction.complete();
+  };
 
   // residual path keeps the raw input on device; RMSNorm feeds the mixer.
-  check(cudaMemcpy(s.x, input.data(), input.size() * sizeof(float), cudaMemcpyHostToDevice));
-  neurx::cuda::kernels::rms_norm<<<neurx::cuda::kernels::blocks(rows), 256>>>(
-      s.x, s.weight, s.normed, rows, s.hidden, s.epsilon);
-  check(cudaGetLastError());
-  check(cudaDeviceSynchronize());
+  run({request(s.x,Mode::WRITE),request(s.weight,Mode::READ),request(s.normed,Mode::WRITE)},
+      [&](CudaScopedGroupAccess& access) { access.launch([&](void* const* p,cudaStream_t stream) {
+        check(cudaMemcpy(p[0],input.data(),input.size()*sizeof(float),cudaMemcpyHostToDevice));
+        neurx::cuda::kernels::rms_norm<<<neurx::cuda::kernels::blocks(rows),256,0,stream>>>(
+            static_cast<float*>(p[0]),static_cast<float*>(p[1]),static_cast<float*>(p[2]),rows,s.hidden,s.epsilon);
+      }); });
 
   std::vector<float> normed(input.size());
-  check(cudaMemcpy(normed.data(), s.normed, input.size() * sizeof(float), cudaMemcpyDeviceToHost));
+  run({request(s.normed,Mode::READ)},[&](CudaScopedGroupAccess& access) { access.launch([&](void* const* p,cudaStream_t) {
+    check(cudaMemcpy(normed.data(),p[0],input.size()*sizeof(float),cudaMemcpyDeviceToHost));
+  }); });
   if (s.bf16) for (float& v : normed) v = __bfloat162float(__float2bfloat16_rn(v));
   finite(normed);
 
@@ -149,16 +215,17 @@ DecoderLayerTrace HybridDecoderLayer::forward(const std::vector<float>& input, i
   const std::vector<float>& mixer = mixer_output(mixed);
   if (mixer.size() != input.size()) throw std::runtime_error("mixer output shape mismatch");
 
-  check(cudaMemcpy(s.out, mixer.data(), input.size() * sizeof(float), cudaMemcpyHostToDevice));
-  neurx::cuda::kernels::add_in_place<<<neurx::cuda::kernels::blocks(rows * s.hidden), 256>>>(
-      s.out, s.x, rows * s.hidden);
-  check(cudaGetLastError());
-  check(cudaDeviceSynchronize());
+  run({request(s.out,Mode::WRITE),request(s.x,Mode::READ)},[&](CudaScopedGroupAccess& access) { access.launch([&](void* const* p,cudaStream_t stream) {
+    check(cudaMemcpy(p[0],mixer.data(),input.size()*sizeof(float),cudaMemcpyHostToDevice));
+    neurx::cuda::kernels::add_in_place<<<neurx::cuda::kernels::blocks(rows*s.hidden),256,0,stream>>>(
+        static_cast<float*>(p[0]),static_cast<float*>(p[1]),rows*s.hidden);
+  }); });
 
   DecoderLayerTrace result;
   result.output.resize(input.size());
-  check(cudaMemcpy(result.output.data(), s.out, input.size() * sizeof(float),
-                   cudaMemcpyDeviceToHost));
+  run({request(s.out,Mode::READ)},[&](CudaScopedGroupAccess& access) { access.launch([&](void* const* p,cudaStream_t) {
+    check(cudaMemcpy(result.output.data(),p[0],input.size()*sizeof(float),cudaMemcpyDeviceToHost));
+  }); });
   if (s.bf16) for (float& v : result.output) v = __bfloat162float(__float2bfloat16_rn(v));
   finite(result.output);
   if (trace) {

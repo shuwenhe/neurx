@@ -8,8 +8,16 @@
 #include <stdexcept>
 
 #include "hybrid_layer_ops.cuh"  // internal-linkage rms_norm, add_in_place, blocks
+#include "cuda_resource_use.cuh"
+#include "attention_cancellation.h"
 
 namespace neurx::cuda::hybrid {
+#ifdef NEURX_TEST_FAILURE_INJECTION
+static uintptr_t phase514410_moe_layer_owner = 0;
+static void* phase514410_moe_layer_allocations[4]{};
+uintptr_t neurx_test_last_moe_layer_ledger_owner() { return phase514410_moe_layer_owner; }
+void* neurx_test_last_moe_layer_allocation(int i) { return i>=0 && i<4 ? phase514410_moe_layer_allocations[i] : nullptr; }
+#endif
 namespace {
 void check(cudaError_t error) {
   if (error != cudaSuccess) throw std::runtime_error(cudaGetErrorString(error));
@@ -33,6 +41,9 @@ struct MoEDecoderLayer::Impl {
   float* x = nullptr;
   float* normed = nullptr;
   float* out = nullptr;
+  struct Allocation { float* pointer; CudaAllocationLedger::Id id; };
+  std::vector<Allocation> allocations;
+  uintptr_t ledger_owner() const { return reinterpret_cast<uintptr_t>(this); }
 
   Impl(std::unique_ptr<MoESession> session, const std::vector<float>& layernorm, int hidden_size,
        int rows, double eps, bool round_bf16)
@@ -50,22 +61,55 @@ struct MoEDecoderLayer::Impl {
       x = allocate(uint64_t(max_rows) * hidden);
       normed = allocate(uint64_t(max_rows) * hidden);
       out = allocate(uint64_t(max_rows) * hidden);
-      check(cudaMemcpy(weight, layernorm.data(), hidden * sizeof(float), cudaMemcpyHostToDevice));
+#ifdef NEURX_TEST_FAILURE_INJECTION
+      phase514410_moe_layer_owner = reinterpret_cast<uintptr_t>(this);
+      phase514410_moe_layer_allocations[0]=weight; phase514410_moe_layer_allocations[1]=x;
+      phase514410_moe_layer_allocations[2]=normed; phase514410_moe_layer_allocations[3]=out;
+#endif
+      CudaResourceUse upload(cuda_allocation_ledger(), allocation_id(weight), ledger_owner(), weight,
+                             device, nullptr, false, CudaAllocationLedger::AccessMode::WRITE);
+      upload.submit_scoped([&](CudaScopedAccess& access) {
+        access.launch([&](void* pointer, cudaStream_t) {
+          check(cudaMemcpy(pointer, layernorm.data(), hidden * sizeof(float), cudaMemcpyHostToDevice));
+        });
+      });
+      upload.complete();
     } catch (...) {
-      for (float* pointer : {weight, x, normed, out}) cudaFree(pointer);
+      release_all();
       throw;
     }
   }
-  ~Impl() {
+  ~Impl() { release_all(); }
+  void release_all() noexcept {
     int previous = 0;
-    cudaGetDevice(&previous);
-    cudaSetDevice(device);
-    for (float* pointer : {weight, x, normed, out}) cudaFree(pointer);
+    if (cudaGetDevice(&previous)!=cudaSuccess || cudaSetDevice(device)!=cudaSuccess) {
+      for (const auto& a:allocations) try { cuda_allocation_ledger().quarantine(a.id,ledger_owner(),"MoE layer device selection failed"); } catch (...) {}
+      return;
+    }
+    for (const auto& a:allocations) {
+      bool released=false;
+      try { released=cuda_allocation_ledger().release(a.id,ledger_owner(),[&]{return cudaFree(a.pointer)==cudaSuccess;}); }
+      catch (...) {}
+      if (!released) try { cuda_allocation_ledger().quarantine(a.id,ledger_owner(),"MoE layer release denied or failed"); } catch (...) {}
+    }
     cudaSetDevice(previous);
+  }
+  CudaAllocationLedger::Id allocation_id(float* pointer) const {
+    for (const auto& a:allocations) if(a.pointer==pointer) return a.id;
+    throw std::logic_error("MoE layer allocation not enrolled");
   }
   float* allocate(uint64_t count) {
     float* pointer = nullptr;
     check(cudaMalloc(&pointer, count * sizeof(float)));
+    CudaAllocationLedger::Id id=0;
+    try { id=cuda_allocation_ledger().register_allocation(reinterpret_cast<uintptr_t>(pointer),ledger_owner(),device,count*sizeof(float),true); }
+    catch (...) { throw std::runtime_error("MoE layer registration failed; allocation retained"); }
+    if (!id) throw std::runtime_error("MoE layer registration denied; allocation retained");
+    try { allocations.push_back({pointer,id}); }
+    catch (...) { try { cuda_allocation_ledger().quarantine(id,ledger_owner(),"MoE layer bookkeeping failed"); } catch (...) {} throw; }
+    CudaResourceUse initial(cuda_allocation_ledger(),id,ledger_owner(),pointer,device,nullptr,false,CudaAllocationLedger::AccessMode::WRITE);
+    initial.submit_scoped([](CudaScopedAccess&){});
+    initial.complete();
     used += count * sizeof(float);
     return pointer;
   }

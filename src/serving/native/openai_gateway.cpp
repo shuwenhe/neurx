@@ -7,6 +7,7 @@
 extern "C" void neurx_test_arm_reset_sync_failure();
 #endif
 #include "../../../backend/platform/cuda/qwen35_model_session.h"
+#include "../../../backend/platform/cuda/attention_cancellation.h"
 #include "../../../backend/platform/cuda/qwen35_vision_encoder.h"
 #include "../../../src/runtime/model/bpe_tokenizer.h"
 #include "../../../src/runtime/model/qwen35_native_image.h"
@@ -712,6 +713,10 @@ void handle_client(int fd, Runtime& runtime) {
       if (neurx_net_has_error(fd)) context->lifecycle.cancel(context->owner);
       if (context->lifecycle.cancellation_pending()) throw RequestCancelled();
     };
+    auto authorize_attention = [context] {
+      if (!context->lifecycle.try_authorize_submission()) throw RequestCancelled();
+    };
+    neurx::cuda::hybrid::ScopedAttentionCancellation attention_cancellation(check_cancelled, authorize_attention);
     auto release_session = [&](bool quarantine) {
       if (!model_touched) return true;
       if (quarantine) runtime.health.quarantine();

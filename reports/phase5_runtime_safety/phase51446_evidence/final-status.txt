@@ -1,0 +1,29 @@
+ M backend/platform/cuda/cuda_resource_use.cuh
+ M backend/platform/cuda/hybrid_attention_cuda.cu
+ M reports/phase5_runtime_safety/PHASE5_14_4_5_CANCELLATION_LIFECYCLE_ACCEPTANCE_REPORT.md
+ M src/serving/native/openai_gateway.cpp
+ M src/serving/native/request_lifecycle.h
+ M src/serving/native/resource_ledger.h
+?? backend/platform/cuda/attention_cancellation.h
+?? reports/phase5_runtime_safety/PHASE5_14_4_5_CANCELLATION_FOLLOWUP_REPORT.md
+?? reports/phase5_runtime_safety/PHASE5_14_4_6_ATOMIC_CANCELLATION_COMMIT_REPORT.md
+?? reports/phase5_runtime_safety/phase51445_evidence/final-hashes.txt
+?? reports/phase5_runtime_safety/phase51445_evidence/final-status.txt
+?? reports/phase5_runtime_safety/phase51445_evidence/final.diff
+?? reports/phase5_runtime_safety/phase51445_evidence/gpu-after.txt
+?? reports/phase5_runtime_safety/phase51445_evidence/numerics-errors.txt
+?? reports/phase5_runtime_safety/phase51445_evidence/numerics-stderr.txt
+?? reports/phase5_runtime_safety/phase51445_evidence/numerics.txt
+?? reports/phase5_runtime_safety/phase51445_evidence/nvcc.txt
+?? reports/phase5_runtime_safety/phase51445_followup_evidence/
+?? reports/phase5_runtime_safety/phase51446_evidence/
+?? tests/inference_server/phase51445_attention_cancellation.cu
+?? tests/inference_server/phase51445_cancellation_scope.cpp
+?? tests/inference_server/phase51446_attention_commit.cu
+?? tests/inference_server/phase51446_authorization_hook.cpp
+?? tests/inference_server/phase51446_authorization_race.cpp
+?? tests/inference_server/phase51446_authorization_red.cpp
+?? tests/inference_server/phase51446_cuda_authorization.cu
+?? tests/inference_server/phase51446_sse_disconnect.py
+?? tests/inference_server/phase51446_transaction_ledger_lock.cu
+?? tests/inference_server/phase51446_transaction_quarantine_race.cu

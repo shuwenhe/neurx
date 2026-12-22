@@ -70,7 +70,7 @@ class CudaAllocationLedger {
     OwnedEvent(Id a,LeaseId c,int d,uintptr_t h):allocation(a),consumer(c),device(d),handle(h){}
   };
   struct Dependency { uintptr_t event = 0; bool completed = false; };
-  struct LeaseDependency { uintptr_t stream = 0, event = 0; bool completed = false; AccessMode mode = AccessMode::UNSPECIFIED; std::shared_ptr<OwnedEvent> owned_event; };
+  struct LeaseDependency { uintptr_t stream = 0, event = 0; bool completed = false; AccessMode mode = AccessMode::UNSPECIFIED; std::shared_ptr<OwnedEvent> owned_event; bool transaction_claimed = false; };
   struct Entry {
     uintptr_t address, owner, stream, event;
     int device;
@@ -295,7 +295,7 @@ class CudaAllocationLedger {
       auto it=entries_.find(p.id);
       if(it==entries_.end() || it->second.owner!=p.owner || it->second.state!=State::IN_USE || !p.event || !p.event->handle || p.event->allocation!=p.id || p.event->consumer!=p.lease || p.event->device!=it->second.device) return false;
       auto dep=it->second.leases.find(p.lease);
-      if(dep==it->second.leases.end() || dep->second.stream!=p.stream || dep->second.event || dep->second.completed) return false;
+      if(dep==it->second.leases.end() || dep->second.stream!=p.stream || dep->second.event || dep->second.completed || !dep->second.transaction_claimed) return false;
     }
     for(const auto& p:pubs) { auto& dep=entries_.find(p.id)->second.leases.find(p.lease)->second; dep.event=p.event->handle; dep.owned_event=p.event; }
     return true;
@@ -344,6 +344,37 @@ class CudaAllocationLedger {
         if (it!=entries_.end() && it->second.owner==claim.owner && it->second.state!=State::RELEASED) {
           it->second.state=State::QUARANTINED;
           try { it->second.reason="CUDA group submission failed"; } catch (...) {}
+        }
+      }
+      throw;
+    }
+    return true;
+  }
+  // A reserved transaction holds incomplete leases before this claim. Claim
+  // each once under the ledger mutex, then release the mutex before invoking
+  // CUDA. Quarantine racing a claimed callback retains all allocations; event
+  // publication will fail closed if the allocation is no longer IN_USE.
+  template<class Submit> bool submit_transaction_group(const std::vector<GroupClaim>& claims, Submit&& submit) {
+    {
+      std::lock_guard<std::mutex> lock(mutex_);
+      if (claims.empty()) return false;
+      for (const auto& claim:claims) {
+        auto it=entries_.find(claim.id);
+        if (it==entries_.end() || !it->second.enforced || it->second.owner!=claim.owner || it->second.state!=State::IN_USE) return false;
+        auto dep=it->second.leases.find(claim.lease);
+        if (dep==it->second.leases.end() || dep->second.stream!=claim.stream || dep->second.completed || dep->second.event || dep->second.transaction_claimed) return false;
+      }
+      for (const auto& claim:claims)
+        entries_.find(claim.id)->second.leases.find(claim.lease)->second.transaction_claimed=true;
+    }
+    try { std::forward<Submit>(submit)(); }
+    catch (...) {
+      std::lock_guard<std::mutex> lock(mutex_);
+      for (const auto& claim:claims) {
+        auto it=entries_.find(claim.id);
+        if (it!=entries_.end() && it->second.owner==claim.owner && it->second.state!=State::RELEASED) {
+          it->second.state=State::QUARANTINED;
+          try { it->second.reason="CUDA transaction submission failed"; } catch (...) {}
         }
       }
       throw;

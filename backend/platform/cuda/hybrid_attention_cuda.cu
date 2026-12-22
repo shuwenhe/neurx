@@ -2,6 +2,7 @@
 #include "gated_attention_kernels.cuh"
 #include "qwen35_mrope.cuh"
 #include "cuda_resource_use.cuh"
+#include "attention_cancellation.h"
 #include "retain_on_cuda_failure.h"
 #include "../../../src/serving/native/resource_ledger.h"
 #include <cuda_runtime.h>
@@ -24,6 +25,9 @@ static void* phase57_last_positions = nullptr;
 static void* phase512_last_constructor_allocation = nullptr;
 static uintptr_t phase5141_last_attention_owner = 0;
 static void* phase51444_last_attention_keys = nullptr;
+static std::atomic<unsigned> phase51446_submission_count{0};
+void neurx_test_attention_submission_clear() { phase51446_submission_count.store(0); }
+unsigned neurx_test_attention_submission_count() { return phase51446_submission_count.load(); }
 static std::atomic<bool> phase51445_reset_entered{false};
 static std::atomic<bool> phase51445_destroy_entered{false};
 void neurx_test_attention_destroy_clear() { phase51445_destroy_entered.store(false); }
@@ -158,7 +162,10 @@ AttentionTrace FullAttentionSession::forward(const std::vector<float>& input,int
   if(input.empty()||input.size()%c.hidden)throw std::invalid_argument("input shape mismatch");
   uint64_t rows64=input.size()/c.hidden;
   if(position!=s.past||rows64>uint64_t(c.max_chunk)||rows64>uint64_t(c.context-s.past))throw std::invalid_argument("position/chunk/context mismatch");
-  finite(input);int rows=int(rows64),qw=c.query_heads*c.head_dim,kw=c.kv_heads*c.head_dim;
+  finite(input);
+  // No GPU operation has been submitted by this forward yet.
+  check_attention_cancellation();
+  int rows=int(rows64),qw=c.query_heads*c.head_dim,kw=c.kv_heads*c.head_dim;
   int* positions=nullptr;
   CudaAllocationLedger::Id position_id=0;
   const uintptr_t position_owner=reinterpret_cast<uintptr_t>(&s);
@@ -183,8 +190,18 @@ AttentionTrace FullAttentionSession::forward(const std::vector<float>& input,int
       throw std::logic_error("attention allocation not enrolled");
     };
     const auto run=[&](std::initializer_list<Request> requests,auto&& callback) {
+      check_attention_cancellation();
       auto transaction=std::make_unique<CudaResourceTransaction>(cuda_allocation_ledger(),s.device,nullptr,requests);
+      // A cancellation after preparation abandons the transaction, which
+      // quarantines its reservations and preserves already-enqueued waits.
+      check_attention_cancellation();
+      // Reservation owns every operand before authorization; once this
+      // succeeds, finish publication or quarantine even if canceled.
+      authorize_attention_submission();
       transaction->submit([&](CudaScopedGroupAccess& access) {
+#ifdef NEURX_TEST_FAILURE_INJECTION
+        phase51446_submission_count.fetch_add(1);
+#endif
         callback(access);
         check(cudaGetLastError());
       });

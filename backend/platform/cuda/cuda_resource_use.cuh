@@ -200,9 +200,11 @@ class CudaResourceTransaction {
  public:
   struct Request { CudaAllocationLedger::Id id; uintptr_t owner; void* pointer; CudaAllocationLedger::AccessMode mode; };
   CudaResourceTransaction(CudaAllocationLedger& ledger,int device,cudaStream_t stream,std::initializer_list<Request> requests)
+      : CudaResourceTransaction(ledger,device,stream,std::vector<Request>(requests)) {}
+  CudaResourceTransaction(CudaAllocationLedger& ledger,int device,cudaStream_t stream,const std::vector<Request>& requests)
       : ledger_(ledger),device_(device),stream_(stream) {
     int current=-1;
-    if(cudaGetDevice(&current)!=cudaSuccess || current!=device || requests.size()==0) throw std::runtime_error("CUDA group device denied");
+    if(cudaGetDevice(&current)!=cudaSuccess || current!=device || requests.empty()) throw std::runtime_error("CUDA group device denied");
     requests_.reserve(requests.size()); pointers_.reserve(requests.size()); events_.reserve(requests.size()); pubs_.reserve(requests.size()); claims_.reserve(requests.size());
     for(const auto& r:requests) { requests_.push_back({r.id,r.owner,reinterpret_cast<uintptr_t>(r.pointer),device,r.mode}); pointers_.push_back(r.pointer); }
     if(!ledger_.reserve_group(requests_,reinterpret_cast<uintptr_t>(stream_),reservations_)) throw std::runtime_error("CUDA group reservation denied");
@@ -232,7 +234,7 @@ class CudaResourceTransaction {
   template<class Submit> void submit(Submit&& fn) {
     if(submitted_ || completed_) throw std::logic_error("invalid CUDA group submission");
     try {
-      if(!ledger_.submit_group(claims_,[&]{CudaScopedGroupAccess access(pointers_,stream_);std::forward<Submit>(fn)(access);})) throw std::runtime_error("CUDA group submission denied");
+      if(!ledger_.submit_transaction_group(claims_,[&]{CudaScopedGroupAccess access(pointers_,stream_);std::forward<Submit>(fn)(access);})) throw std::runtime_error("CUDA group submission denied");
       for(const auto& event:events_) {
         check(cudaEventRecord(reinterpret_cast<cudaEvent_t>(event->handle),stream_)); event->status=CudaAllocationLedger::OwnedEvent::Status::PUBLISHED;
 #ifdef NEURX_TEST_FAILURE_INJECTION

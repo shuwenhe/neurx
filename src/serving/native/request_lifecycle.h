@@ -34,6 +34,13 @@ class RequestLifecycle {
   }
   State state() const { std::lock_guard<std::mutex> lock(mutex_); return state_; }
   bool cancellation_pending() const { return state() == State::CANCELLATION_PENDING; }
+  // This decision linearizes against cancel() under the same mutex.
+  // A caller must already own its resources and must complete or quarantine
+  // its authorized submission even if cancellation wins immediately after.
+  bool try_authorize_submission() {
+    std::lock_guard<std::mutex> lock(mutex_);
+    return state_ == State::RUNNING;
+  }
   static bool terminal(State s) { return s == State::COMPLETED || s == State::FAILED || s == State::CANCELLED; }
   static const char* name(State s) {
     switch (s) {

@@ -1,0 +1,16 @@
+build_scope {'not_in_recorded_gateway_command': 270, 'transitive_header_unresolved': 2, 'linked_translation_unit': 124}
+kind {'kernel_launch': 212, 'async_memory': 5, 'sync_memory': 100, 'blas_call': 77, 'stream_ordered_allocation': 2}
+classification {'UNRESOLVED': 396}
+linked translation units
+19 backend/platform/cuda/hybrid_attention_cuda.cu
+7 backend/platform/cuda/hybrid_decoder_layer.cu
+12 backend/platform/cuda/hybrid_deltanet_bf16.cu
+17 backend/platform/cuda/hybrid_deltanet_cuda.cu
+31 backend/platform/cuda/hybrid_moe_bf16.cu
+7 backend/platform/cuda/hybrid_moe_layer.cu
+7 backend/platform/cuda/qwen35_model_session.cu
+4 backend/platform/cuda/qwen35_vision_attention.cu
+2 backend/platform/cuda/qwen35_vision_merger.cu
+3 backend/platform/cuda/qwen35_vision_mlp.cu
+5 backend/platform/cuda/qwen35_vision_norm.cu
+10 backend/platform/cuda/qwen35_vision_patch.cu

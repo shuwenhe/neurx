@@ -4,6 +4,8 @@
 #include "hybrid_complete_stack.h"
 #include "hybrid_layer_ops.cuh"
 #include "qwen35_real_layer.h"
+#include "cuda_resource_use.cuh"
+#include "attention_cancellation.h"
 #include "../../../src/runtime/model/qwen35_image_positions.h"
 #include "../../../src/runtime/model/strict_model_json.h"
 
@@ -20,6 +22,12 @@
 #include <stdexcept>
 
 namespace neurx::cuda::hybrid {
+#ifdef NEURX_TEST_FAILURE_INJECTION
+static uintptr_t phase51449_model_owner = 0;
+static void* phase51449_model_allocations[6]{};
+uintptr_t neurx_test_last_model_ledger_owner() { return phase51449_model_owner; }
+void* neurx_test_last_model_allocation(int i) { return i>=0 && i<6 ? phase51449_model_allocations[i] : nullptr; }
+#endif
 namespace {
 
 void check(cudaError_t status) {
@@ -57,6 +65,13 @@ struct Qwen35ModelSession::Impl {
   std::vector<size_t> cache_slots;
   float *input = nullptr, *normalized = nullptr, *scale = nullptr, *logits = nullptr;
   __nv_bfloat16 *activation = nullptr, *head = nullptr;
+  struct Allocation { void* pointer; CudaAllocationLedger::Id id; };
+  std::vector<Allocation> allocations;
+  uintptr_t ledger_owner() const { return reinterpret_cast<uintptr_t>(this); }
+  CudaAllocationLedger::Id allocation_id(void* pointer) const {
+    for (const auto& a:allocations) if(a.pointer==pointer) return a.id;
+    throw std::logic_error("model allocation not enrolled");
+  }
 
   Impl(const std::string& directory, int capacity, int max_chunk)
       : checkpoint(runtime::model::Qwen35CheckpointBinding::open(directory)),
@@ -66,13 +81,16 @@ struct Qwen35ModelSession::Impl {
 
   ~Impl() {
     int previous = device;
-    cudaGetDevice(&previous);
-    cudaSetDevice(device);
+    if(cudaGetDevice(&previous)!=cudaSuccess || cudaSetDevice(device)!=cudaSuccess) {
+      for(const auto& a:allocations) try { cuda_allocation_ledger().quarantine(a.id,ledger_owner(),"model device selection failed"); } catch (...) {}
+      return;
+    }
     stack.reset();
-    for (void* ptr : {static_cast<void*>(input), static_cast<void*>(normalized),
-                      static_cast<void*>(scale), static_cast<void*>(logits),
-                      static_cast<void*>(activation), static_cast<void*>(head)})
-      if (ptr) cudaFree(ptr);
+    for(const auto& a:allocations) {
+      bool released=false;
+      try { released=cuda_allocation_ledger().release(a.id,ledger_owner(),[&]{return cudaFree(a.pointer)==cudaSuccess;}); } catch (...) {}
+      if(!released) try { cuda_allocation_ledger().quarantine(a.id,ledger_owner(),"model release denied or failed"); } catch (...) {}
+    }
     cudaSetDevice(previous);
   }
 
@@ -84,7 +102,18 @@ struct Qwen35ModelSession::Impl {
     check(cudaMemGetInfo(&available, &total));
     if (headroom > available || bytes > available - headroom)
       throw std::runtime_error("Qwen model GPU memory admission rejected");
-    check(cudaMalloc(&ptr, bytes));
+    T* allocated=nullptr;
+    check(cudaMalloc(&allocated, bytes));
+    CudaAllocationLedger::Id id=0;
+    try { id=cuda_allocation_ledger().register_allocation(reinterpret_cast<uintptr_t>(allocated),ledger_owner(),device,bytes,true); }
+    catch (...) { throw std::runtime_error("model registration failed; allocation retained"); }
+    if(!id) throw std::runtime_error("model registration denied; allocation retained");
+    try { allocations.push_back({allocated,id}); }
+    catch (...) { try { cuda_allocation_ledger().quarantine(id,ledger_owner(),"model bookkeeping failed"); } catch (...) {} throw; }
+    CudaResourceUse initial(cuda_allocation_ledger(),id,ledger_owner(),allocated,device,nullptr,false,CudaAllocationLedger::AccessMode::WRITE);
+    initial.submit_scoped([](CudaScopedAccess&){});
+    initial.complete();
+    ptr=allocated;
     used += bytes;
   }
 
@@ -144,19 +173,37 @@ struct Qwen35ModelSession::Impl {
     allocate(activation, hidden, budget, headroom);
     allocate(logits, vocab, budget, headroom);
     allocate(head, uint64_t(vocab) * hidden, budget, headroom);
+#ifdef NEURX_TEST_FAILURE_INJECTION
+    phase51449_model_owner=reinterpret_cast<uintptr_t>(this);
+    phase51449_model_allocations[0]=input; phase51449_model_allocations[1]=normalized;
+    phase51449_model_allocations[2]=scale; phase51449_model_allocations[3]=activation;
+    phase51449_model_allocations[4]=logits; phase51449_model_allocations[5]=head;
+#endif
 
     auto norm = read_qwen35_bf16(checkpoint.final_norm());
     for (float& value : norm) value += 1.0f;
-    check(cudaMemcpy(scale, norm.data(), norm.size() * sizeof(float), cudaMemcpyHostToDevice));
+    {
+      CudaResourceTransaction upload(cuda_allocation_ledger(),device,nullptr,{{allocation_id(scale),ledger_owner(),scale,CudaAllocationLedger::AccessMode::WRITE}});
+      upload.submit([&](CudaScopedGroupAccess& access) { access.launch([&](void* const* p,cudaStream_t) {
+        check(cudaMemcpy(p[0],norm.data(),norm.size()*sizeof(float),cudaMemcpyHostToDevice));
+      }); });
+      upload.complete();
+    }
 
     constexpr int tile_rows = 1024;
     std::vector<uint16_t> staging(size_t(std::min(vocab, tile_rows)) * hidden);
-    for (int first = 0; first < vocab;) {
-      const int rows = std::min(tile_rows, vocab - first);
-      const auto slice = checkpoint.lm_head_rows(first, rows);
-      slice.copy(0, staging.data(), slice.size());
-      check(cudaMemcpy(head + size_t(first) * hidden, staging.data(), slice.size(), cudaMemcpyHostToDevice));
-      first += rows;
+    {
+      CudaResourceTransaction upload(cuda_allocation_ledger(),device,nullptr,{{allocation_id(head),ledger_owner(),head,CudaAllocationLedger::AccessMode::WRITE}});
+      upload.submit([&](CudaScopedGroupAccess& access) { access.launch([&](void* const* p,cudaStream_t) {
+        for (int first=0;first<vocab;) {
+          const int rows=std::min(tile_rows,vocab-first);
+          const auto slice=checkpoint.lm_head_rows(first,rows);
+          slice.copy(0,staging.data(),slice.size());
+          check(cudaMemcpy(static_cast<__nv_bfloat16*>(p[0])+size_t(first)*hidden,staging.data(),slice.size(),cudaMemcpyHostToDevice));
+          first+=rows;
+        }
+      }); });
+      upload.complete();
     }
     // Reserve optional cache storage only after the mandatory layers and
     // output head have passed admission.
@@ -257,17 +304,29 @@ struct Qwen35ModelSession::Impl {
         capture.write("language_layer_"+std::to_string(i)+"_chunk_"+std::to_string(first),state.layer_outputs[i],{rows,size_t(hidden)});
       first += rows;
     }
-    check(cudaMemcpy(input, state.output.data() + state.output.size() - hidden,
-                     size_t(hidden) * sizeof(float), cudaMemcpyHostToDevice));
-    layer_ops::rms_norm<<<1, 1>>>(input, scale, normalized, 1, hidden, checkpoint.config().rms_epsilon);
-    check(cudaGetLastError());
-    if(capture_image){std::vector<float> values(hidden);check(cudaMemcpy(values.data(),normalized,size_t(hidden)*sizeof(float),cudaMemcpyDeviceToHost));capture.write("final_rms_norm",values,{size_t(hidden)});}
-    cast_hidden<<<layer_ops::blocks(hidden), 256>>>(normalized, activation, hidden);
-    check(cudaGetLastError());
-    launch_router_bf16(activation, head, logits, 1, hidden, vocab, nullptr);
-
     std::vector<float> result(vocab);
-    check(cudaMemcpy(result.data(), logits, result.size() * sizeof(float), cudaMemcpyDeviceToHost));
+    using Mode=CudaAllocationLedger::AccessMode;
+    check_attention_cancellation();
+    CudaResourceTransaction output_work(cuda_allocation_ledger(),device,nullptr,{
+      {allocation_id(input),ledger_owner(),input,Mode::WRITE},
+      {allocation_id(normalized),ledger_owner(),normalized,Mode::WRITE},
+      {allocation_id(scale),ledger_owner(),scale,Mode::READ},
+      {allocation_id(activation),ledger_owner(),activation,Mode::WRITE},
+      {allocation_id(logits),ledger_owner(),logits,Mode::WRITE},
+      {allocation_id(head),ledger_owner(),head,Mode::READ}});
+    check_attention_cancellation();
+    authorize_attention_submission();
+    output_work.submit([&](CudaScopedGroupAccess& access) { access.launch([&](void* const* p,cudaStream_t stream) {
+      check(cudaMemcpy(p[0],state.output.data()+state.output.size()-hidden,size_t(hidden)*sizeof(float),cudaMemcpyHostToDevice));
+      layer_ops::rms_norm<<<1,1,0,stream>>>(static_cast<float*>(p[0]),static_cast<float*>(p[2]),static_cast<float*>(p[1]),1,hidden,checkpoint.config().rms_epsilon);
+      check(cudaGetLastError());
+      if(capture_image){std::vector<float> values(hidden);check(cudaMemcpy(values.data(),p[1],size_t(hidden)*sizeof(float),cudaMemcpyDeviceToHost));capture.write("final_rms_norm",values,{size_t(hidden)});}
+      cast_hidden<<<layer_ops::blocks(hidden),256,0,stream>>>(static_cast<float*>(p[1]),static_cast<__nv_bfloat16*>(p[3]),hidden);
+      check(cudaGetLastError());
+      launch_router_bf16(p[3],p[5],static_cast<float*>(p[4]),1,hidden,vocab,stream);
+      check(cudaMemcpy(result.data(),p[4],result.size()*sizeof(float),cudaMemcpyDeviceToHost));
+    }); });
+    output_work.complete();
     for (float& value : result) value = __bfloat162float(__float2bfloat16_rn(value));
     if (!std::all_of(result.begin(), result.end(), [](float value) { return std::isfinite(value); }))
       throw std::runtime_error("nonfinite Qwen logits");
@@ -336,6 +395,9 @@ std::vector<float> Qwen35ModelSession::decode(int32_t token) {
 void Qwen35ModelSession::reset() {
   std::lock_guard<std::mutex> lock(impl_->mutex);
   impl_->check_device();
+  for(const auto& allocation:impl_->allocations)
+    if(cuda_allocation_ledger().state(allocation.id)==CudaAllocationLedger::State::QUARANTINED)
+      throw std::runtime_error("quarantined model session cannot reset");
   impl_->usable = false;
   impl_->stack->reset();
   impl_->multimodal_positioning = false;
