@@ -1,6 +1,8 @@
 #include "hybrid_deltanet_bf16.h"
 #include <cuda_bf16.h>
 #include <cuda_runtime.h>
+#include "cuda_resource_use.cuh"
+#include "attention_cancellation.h"
 #include <cmath>
 #include <string>
 #ifdef NEURX_TEST_FAILURE_INJECTION
@@ -63,18 +65,52 @@ int blocks(int n){return (n+255)/256;}
 }
 struct DeltaNetBF16Session::Impl {
  DeltaConfig c;int device=0,past=0,kw=0,vw=0,raw=0,sc=0,hc=0;bool valid=false;
- uint64_t budget,headroom,used=0;std::mutex mutex;std::vector<void*> allocations;
+ uint64_t budget,headroom,used=0;std::mutex mutex;
+ struct Allocation { void* pointer; CudaAllocationLedger::Id id; };
+ std::vector<Allocation> alloc_list;
  B *wq,*wz,*wa,*wb,*wc,*alog,*dt,*norm,*wo,*x,*qkv,*z,*a,*bb,*history,*pre,*act,*q,*k,*beta,*core,*gated,*out;
  float *state,*decay;
+ uintptr_t ledger_owner()const{return reinterpret_cast<uintptr_t>(this);}
+ CudaAllocationLedger::Id alloc_id(void* p)const{
+  for(const auto& a:alloc_list)if(a.pointer==p)return a.id;
+  throw std::logic_error("bf16 deltanet allocation not enrolled");
+ }
  Impl(const DeltaConfig& config,uint64_t budget_,uint64_t headroom_):c(config),budget(budget_),headroom(headroom_){ck(cudaGetDevice(&device));}
- ~Impl(){int old=0;cudaGetDevice(&old);cudaSetDevice(device);for(void* p:allocations)cudaFree(p);cudaSetDevice(old);}
+ ~Impl(){release_all();}
+ void release_all()noexcept{
+  int previous=0;
+  if(cudaGetDevice(&previous)!=cudaSuccess||cudaSetDevice(device)!=cudaSuccess){
+   for(const auto& a:alloc_list)try{cuda_allocation_ledger().quarantine(a.id,ledger_owner(),"bf16 deltanet device selection failed");}catch(...){}
+   return;
+  }
+  for(const auto& a:alloc_list){
+   bool released=false;
+   try{released=cuda_allocation_ledger().release(a.id,ledger_owner(),[&]{ return cudaFree(a.pointer)==cudaSuccess; });}catch(...){}
+   if(!released)try{cuda_allocation_ledger().quarantine(a.id,ledger_owner(),"bf16 deltanet release denied or failed");}catch(...){}
+  }
+  cudaSetDevice(previous);
+ }
  void same(){int d;ck(cudaGetDevice(&d));if(d!=device)throw std::runtime_error("session device mismatch");}
  template<class T>T* alloc(uint64_t n){
   if(n>UINT64_MAX/sizeof(T))throw std::invalid_argument("allocation overflow");
   uint64_t bytes=n*sizeof(T);size_t free,total;ck(cudaMemGetInfo(&free,&total));
-  if(used>budget || bytes>budget-used || headroom>free || bytes>free-headroom)throw std::runtime_error("GPU memory admission rejected");
+  if(used>budget||bytes>budget-used||headroom>free||bytes>free-headroom)throw std::runtime_error("GPU memory admission rejected");
   T* p=nullptr;ck(cudaMalloc(&p,bytes));
-  try{ck(cudaMemGetInfo(&free,&total));if(free<headroom)throw std::runtime_error("GPU headroom admission rejected");allocations.push_back(p);}catch(...){cudaFree(p);throw;}
+  CudaAllocationLedger::Id id=0;
+  try{id=cuda_allocation_ledger().register_allocation(reinterpret_cast<uintptr_t>(p),ledger_owner(),device,bytes,true);}
+  catch(...){throw std::runtime_error("bf16 deltanet registration failed; allocation retained");}
+  if(!id)throw std::runtime_error("bf16 deltanet registration denied; allocation retained");
+  try{alloc_list.push_back({p,id});}
+  catch(...){try{cuda_allocation_ledger().quarantine(id,ledger_owner(),"bf16 deltanet bookkeeping failed");}catch(...){}throw;}
+  ck(cudaMemGetInfo(&free,&total));
+  if(free<headroom){
+   try{cuda_allocation_ledger().quarantine(id,ledger_owner(),"GPU headroom admission rejected after alloc");}catch(...){}
+   alloc_list.pop_back();
+   throw std::runtime_error("GPU headroom admission rejected");
+  }
+  CudaResourceUse initial(cuda_allocation_ledger(),id,ledger_owner(),p,device,nullptr,false,CudaAllocationLedger::AccessMode::WRITE);
+  initial.submit_scoped([](CudaScopedAccess&){});
+  initial.complete();
   used+=bytes;return p;
  }
  void upload(B* target,const std::vector<float>& values){
@@ -83,7 +119,14 @@ struct DeltaNetBF16Session::Impl {
    B y=__float2bfloat16_rn(x);if(!std::isfinite(__bfloat162float(y)))throw std::invalid_argument("BF16 overflow");raw.push_back(y);
   }ck(cudaMemcpy(target,raw.data(),raw.size()*sizeof(B),cudaMemcpyHostToDevice));
  }
- B* weight(const std::vector<float>& v,uint64_t n){if(v.size()!=n)throw std::invalid_argument("weight shape mismatch");auto p=alloc<B>(n);upload(p,v);return p;}
+ B* weight(const std::vector<float>& v,uint64_t n){
+  if(v.size()!=n)throw std::invalid_argument("weight shape mismatch");
+  auto p=alloc<B>(n);
+  CudaResourceUse upload_lease(cuda_allocation_ledger(),alloc_id(p),ledger_owner(),p,device,nullptr,false,CudaAllocationLedger::AccessMode::WRITE);
+  upload_lease.submit_scoped([&](CudaScopedAccess& access){access.launch([&](void* pointer,cudaStream_t){upload(static_cast<B*>(pointer),v);});});
+  upload_lease.complete();
+  return p;
+ }
  template<class T>void snapshot(Trace& t,const char* name,const T* source,int n){
   std::vector<T> host(n);ck(cudaMemcpy(host.data(),source,n*sizeof(T),cudaMemcpyDeviceToHost));
   auto& dest=t[name];for(auto x:host){float v;if constexpr(sizeof(T)==2)v=__bfloat162float(x);else v=x;if(!std::isfinite(v))throw std::runtime_error("nonfinite execution result");dest.push_back(v);}
@@ -91,7 +134,6 @@ struct DeltaNetBF16Session::Impl {
 };
 DeltaNetBF16Session::DeltaNetBF16Session(const DeltaConfig& c,const DeltaWeights& w,uint64_t budget,uint64_t headroom){
  if(c.hidden<=0||c.key_heads<=0||c.value_heads<=0||c.key_dim<=0||c.value_dim<=0||c.conv_kernel<=0||c.context<=0||c.max_chunk<=0||c.max_chunk>c.context||c.value_heads%c.key_heads||!std::isfinite(c.epsilon)||!std::isfinite(float(c.epsilon))||float(c.epsilon)<=0)throw std::invalid_argument("invalid BF16 config");
- // Bound each dimension before products, then all kernel spans before narrowing.
  for(int n:{c.hidden,c.key_heads,c.value_heads,c.key_dim,c.value_dim,c.conv_kernel})if(n>65536)throw std::invalid_argument("BF16 dimension limit");
  uint64_t kw=uint64_t(c.key_heads)*c.key_dim,vw=uint64_t(c.value_heads)*c.value_dim,raw=2*kw+vw,sc=vw*c.key_dim,hc=raw*c.conv_kernel;
  for(uint64_t n:{kw,vw,raw,sc,hc,raw*c.hidden,vw*c.hidden,uint64_t(c.value_heads)*c.hidden})if(n>INT_MAX-256)throw std::invalid_argument("BF16 span limit");
@@ -106,10 +148,24 @@ uint64_t DeltaNetBF16Session::allocated_bytes() const { return impl_->used; }
 void DeltaNetBF16Session::reset(const std::vector<float>& state,const std::vector<float>& history){
  auto& s=*impl_;std::lock_guard<std::mutex> lock(s.mutex);s.same();
  if((!state.empty()&&state.size()!=size_t(s.sc))||(!history.empty()&&history.size()!=size_t(s.hc)))throw std::invalid_argument("state/history shape mismatch");
+ for(const auto& a:s.alloc_list)
+  if(cuda_allocation_ledger().state(a.id)==CudaAllocationLedger::State::QUARANTINED)
+   throw std::runtime_error("quarantined bf16 deltanet session cannot reset");
  for(float x:state)if(!std::isfinite(x))throw std::invalid_argument("nonfinite state");
- s.valid=false;if(state.empty())ck(cudaMemset(s.state,0,s.sc*sizeof(float)));else ck(cudaMemcpy(s.state,state.data(),s.sc*sizeof(float),cudaMemcpyHostToDevice));
- if(history.empty())ck(cudaMemset(s.history,0,s.hc*sizeof(B)));else s.upload(s.history,history);
- reset_sync();s.past=0;s.valid=true;
+ s.valid=false;
+ using Mode=CudaAllocationLedger::AccessMode;
+ using Request=CudaResourceTransaction::Request;
+ std::vector<Request> req;
+ req.push_back({s.alloc_id(s.state),s.ledger_owner(),s.state,Mode::WRITE});
+ req.push_back({s.alloc_id(s.history),s.ledger_owner(),s.history,Mode::WRITE});
+ CudaResourceTransaction tx(cuda_allocation_ledger(),s.device,nullptr,req);
+ tx.submit([&](CudaScopedGroupAccess& access){access.launch([&](void* const* p,cudaStream_t){
+  if(state.empty())ck(cudaMemset(p[0],0,s.sc*sizeof(float)));else ck(cudaMemcpy(p[0],state.data(),s.sc*sizeof(float),cudaMemcpyHostToDevice));
+  if(history.empty())ck(cudaMemset(p[1],0,s.hc*sizeof(B)));else s.upload(static_cast<B*>(p[1]),history);
+  reset_sync();
+ });});
+ tx.complete();
+ s.past=0;s.valid=true;
 }
 DeltaNetBF16Session::Trace DeltaNetBF16Session::forward(const std::vector<float>& input,int position,bool collect_trace){
  auto& s=*impl_;std::lock_guard<std::mutex> lock(s.mutex);s.same();auto& c=s.c;
@@ -122,25 +178,38 @@ DeltaNetBF16Session::Trace DeltaNetBF16Session::forward(const std::vector<float>
  for(float x:input)if(!std::isfinite(x))throw std::invalid_argument("nonfinite input");
  Trace trace;
  try{
- for(size_t t=0;t<rows;++t){
-  s.upload(s.x,std::vector<float>(input.begin()+t*c.hidden,input.begin()+(t+1)*c.hidden));
-  project<<<blocks(s.raw),256>>>(s.x,s.wq,s.qkv,c.hidden,s.raw);project<<<blocks(s.vw),256>>>(s.x,s.wz,s.z,c.hidden,s.vw);
-  project<<<blocks(c.value_heads),256>>>(s.x,s.wa,s.a,c.hidden,c.value_heads);project<<<blocks(c.value_heads),256>>>(s.x,s.wb,s.bb,c.hidden,c.value_heads);
-  conv_step<<<blocks(s.raw),256>>>(s.qkv,s.wc,s.history,s.pre,s.act,s.raw,c.conv_kernel);
-  l2<<<blocks(c.key_heads),256>>>(s.act,s.q,s.k,c.key_heads,c.key_dim);
-  gates<<<blocks(c.value_heads),256>>>(s.a,s.bb,s.alog,s.dt,s.beta,s.decay,c.value_heads);
-  recurrent<<<blocks(s.vw),256>>>(s.q,s.k,s.act,s.beta,s.decay,s.state,s.core,c.key_heads,c.value_heads,c.key_dim,c.value_dim);
-  norm_gate<<<blocks(c.value_heads),256>>>(s.core,s.z,s.norm,s.gated,c.value_heads,c.value_dim,float(c.epsilon));
-  project<<<blocks(c.hidden),256>>>(s.gated,s.wo,s.out,s.vw,c.hidden);ck(cudaGetLastError());
-  if (collect_trace) {
-    s.snapshot(trace,"qkv",s.qkv,s.raw);s.snapshot(trace,"z",s.z,s.vw);s.snapshot(trace,"a",s.a,c.value_heads);s.snapshot(trace,"b",s.bb,c.value_heads);
-    s.snapshot(trace,"conv",s.pre,s.raw);s.snapshot(trace,"activated",s.act,s.raw);s.snapshot(trace,"q",s.q,s.kw);s.snapshot(trace,"k",s.k,s.kw);
-    s.snapshot(trace,"beta",s.beta,c.value_heads);s.snapshot(trace,"decay",s.decay,c.value_heads);s.snapshot(trace,"core",s.core,s.vw);s.snapshot(trace,"gated",s.gated,s.vw);
-    s.snapshot(trace,"state",s.state,s.sc);s.snapshot(trace,"history",s.history,s.hc);
-  }
-  s.snapshot(trace,"output",s.out,c.hidden);
- }
- ck(cudaDeviceSynchronize());s.past+=rows;return trace;
+  check_attention_cancellation();
+  using Mode=CudaAllocationLedger::AccessMode;
+  using Request=CudaResourceTransaction::Request;
+  std::vector<Request> req;
+  req.reserve(s.alloc_list.size());
+  for(const auto& a:s.alloc_list)req.push_back({a.id,s.ledger_owner(),a.pointer,Mode::WRITE});
+  CudaResourceTransaction transaction(cuda_allocation_ledger(),s.device,nullptr,req);
+  check_attention_cancellation();
+  authorize_attention_submission();
+  transaction.submit([&](CudaScopedGroupAccess& access){access.launch([&](void* const*,cudaStream_t){
+   for(size_t t=0;t<rows;++t){
+    s.upload(s.x,std::vector<float>(input.begin()+t*c.hidden,input.begin()+(t+1)*c.hidden));
+    project<<<blocks(s.raw),256>>>(s.x,s.wq,s.qkv,c.hidden,s.raw);project<<<blocks(s.vw),256>>>(s.x,s.wz,s.z,c.hidden,s.vw);
+    project<<<blocks(c.value_heads),256>>>(s.x,s.wa,s.a,c.hidden,c.value_heads);project<<<blocks(c.value_heads),256>>>(s.x,s.wb,s.bb,c.hidden,c.value_heads);
+    conv_step<<<blocks(s.raw),256>>>(s.qkv,s.wc,s.history,s.pre,s.act,s.raw,c.conv_kernel);
+    l2<<<blocks(c.key_heads),256>>>(s.act,s.q,s.k,c.key_heads,c.key_dim);
+    gates<<<blocks(c.value_heads),256>>>(s.a,s.bb,s.alog,s.dt,s.beta,s.decay,c.value_heads);
+    recurrent<<<blocks(s.vw),256>>>(s.q,s.k,s.act,s.beta,s.decay,s.state,s.core,c.key_heads,c.value_heads,c.key_dim,c.value_dim);
+    norm_gate<<<blocks(c.value_heads),256>>>(s.core,s.z,s.norm,s.gated,c.value_heads,c.value_dim,float(c.epsilon));
+    project<<<blocks(c.hidden),256>>>(s.gated,s.wo,s.out,s.vw,c.hidden);ck(cudaGetLastError());
+    if(collect_trace){
+     s.snapshot(trace,"qkv",s.qkv,s.raw);s.snapshot(trace,"z",s.z,s.vw);s.snapshot(trace,"a",s.a,c.value_heads);s.snapshot(trace,"b",s.bb,c.value_heads);
+     s.snapshot(trace,"conv",s.pre,s.raw);s.snapshot(trace,"activated",s.act,s.raw);s.snapshot(trace,"q",s.q,s.kw);s.snapshot(trace,"k",s.k,s.kw);
+     s.snapshot(trace,"beta",s.beta,c.value_heads);s.snapshot(trace,"decay",s.decay,c.value_heads);s.snapshot(trace,"core",s.core,s.vw);s.snapshot(trace,"gated",s.gated,s.vw);
+     s.snapshot(trace,"state",s.state,s.sc);s.snapshot(trace,"history",s.history,s.hc);
+    }
+    s.snapshot(trace,"output",s.out,c.hidden);
+   }
+   ck(cudaDeviceSynchronize());
+  });});
+  transaction.complete();
+  s.past+=rows;return trace;
  }catch(...){s.valid=false;throw;}
 }
 }

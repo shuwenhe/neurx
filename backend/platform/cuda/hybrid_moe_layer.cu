@@ -146,31 +146,52 @@ MoELayerTrace MoEDecoderLayer::forward(const std::vector<float>& input,
   int rows = int(input.size() / s.hidden);
   if (rows > s.max_rows) throw std::invalid_argument("row count exceeds MoE layer capacity");
   finite(input);
+  using Mode=CudaAllocationLedger::AccessMode;
+  using Request=CudaResourceTransaction::Request;
+  const auto request=[&](float* p,Mode mode) -> Request {
+    return {s.allocation_id(p),s.ledger_owner(),p,mode};
+  };
+  const auto run=[&](std::initializer_list<Request> requests,auto&& submit) {
+    check_attention_cancellation();
+    CudaResourceTransaction transaction(cuda_allocation_ledger(),s.device,nullptr,requests);
+    check_attention_cancellation();
+    authorize_attention_submission();
+    transaction.submit([&](CudaScopedGroupAccess& access) {
+      submit(access);
+      check(cudaGetLastError());
+    });
+    transaction.complete();
+  };
 
   // residual path keeps the raw input on device; RMSNorm feeds the MoE block.
-  check(cudaMemcpy(s.x, input.data(), input.size() * sizeof(float), cudaMemcpyHostToDevice));
-  layer_ops::rms_norm<<<layer_ops::blocks(rows), 256>>>(s.x, s.weight, s.normed, rows, s.hidden,
-                                                        s.epsilon);
-  check(cudaGetLastError());
-  check(cudaDeviceSynchronize());
+  run({request(s.x,Mode::WRITE),request(s.weight,Mode::READ),request(s.normed,Mode::WRITE)},
+      [&](CudaScopedGroupAccess& access) { access.launch([&](void* const* p,cudaStream_t stream) {
+        check(cudaMemcpy(p[0],input.data(),input.size()*sizeof(float),cudaMemcpyHostToDevice));
+        layer_ops::rms_norm<<<layer_ops::blocks(rows),256,0,stream>>>(
+            static_cast<float*>(p[0]),static_cast<float*>(p[1]),static_cast<float*>(p[2]),rows,s.hidden,s.epsilon);
+      }); });
 
   std::vector<float> normed(input.size());
-  check(cudaMemcpy(normed.data(), s.normed, input.size() * sizeof(float), cudaMemcpyDeviceToHost));
+  run({request(s.normed,Mode::READ)},[&](CudaScopedGroupAccess& access) { access.launch([&](void* const* p,cudaStream_t) {
+    check(cudaMemcpy(normed.data(),p[0],input.size()*sizeof(float),cudaMemcpyDeviceToHost));
+  }); });
   if (s.bf16) for (float& v : normed) v = __bfloat162float(__float2bfloat16_rn(v));
   finite(normed);
 
   MoETrace moe = s.moe->forward(normed, expert_loader, trace);
   if (moe.output.size() != input.size()) throw std::runtime_error("MoE output shape mismatch");
 
-  check(cudaMemcpy(s.out, moe.output.data(), input.size() * sizeof(float), cudaMemcpyHostToDevice));
-  layer_ops::add_in_place<<<layer_ops::blocks(rows * s.hidden), 256>>>(s.out, s.x, rows * s.hidden);
-  check(cudaGetLastError());
-  check(cudaDeviceSynchronize());
+  run({request(s.out,Mode::WRITE),request(s.x,Mode::READ)},[&](CudaScopedGroupAccess& access) { access.launch([&](void* const* p,cudaStream_t stream) {
+    check(cudaMemcpy(p[0],moe.output.data(),input.size()*sizeof(float),cudaMemcpyHostToDevice));
+    layer_ops::add_in_place<<<layer_ops::blocks(rows*s.hidden),256,0,stream>>>(
+        static_cast<float*>(p[0]),static_cast<float*>(p[1]),rows*s.hidden);
+  }); });
 
   MoELayerTrace result;
   result.output.resize(input.size());
-  check(cudaMemcpy(result.output.data(), s.out, input.size() * sizeof(float),
-                   cudaMemcpyDeviceToHost));
+  run({request(s.out,Mode::READ)},[&](CudaScopedGroupAccess& access) { access.launch([&](void* const* p,cudaStream_t) {
+    check(cudaMemcpy(result.output.data(),p[0],input.size()*sizeof(float),cudaMemcpyDeviceToHost));
+  }); });
   if (s.bf16) for (float& v : result.output) v = __bfloat162float(__float2bfloat16_rn(v));
   finite(result.output);
   if (trace) {

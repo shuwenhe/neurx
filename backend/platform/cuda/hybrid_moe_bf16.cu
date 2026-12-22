@@ -1,6 +1,8 @@
 #include "hybrid_moe_bf16.h"
 #include <cuda_bf16.h>
 #include <cuda_runtime.h>
+#include "cuda_resource_use.cuh"
+#include "attention_cancellation.h"
 #include <algorithm>
 #include <chrono>
 #include <cmath>
@@ -13,6 +15,15 @@
 #include <string>
 
 namespace neurx::cuda::hybrid {
+#ifdef NEURX_TEST_FAILURE_INJECTION
+static uintptr_t phase514411_moe_owner = 0;
+static std::vector<void*> phase514411_moe_allocs;
+uintptr_t neurx_test_last_moe_session_ledger_owner() { return phase514411_moe_owner; }
+void* neurx_test_last_moe_session_allocation(int i) {
+  return i>=0 && i<int(phase514411_moe_allocs.size()) ? phase514411_moe_allocs[i] : nullptr;
+}
+int neurx_test_moe_session_allocation_count() { return int(phase514411_moe_allocs.size()); }
+#endif
 namespace {
 using B=__nv_bfloat16;
 void ck(cudaError_t e){if(e!=cudaSuccess)throw std::runtime_error(cudaGetErrorString(e));}
@@ -118,7 +129,8 @@ struct MoESession::Impl {
   uint64_t budget=0,headroom=0,used=0;
   int device=0;
   std::mutex mutex;
-  std::vector<void*> allocations;
+  struct Allocation { void* pointer; CudaAllocationLedger::Id id; };
+  std::vector<Allocation> alloc_list;
   B *router=nullptr,*shared_gate_w=nullptr,*shared_gate_proj=nullptr,*shared_up_proj=nullptr,*shared_down_proj=nullptr;
   B *x_bf16=nullptr,*expert_gate_up_bf16=nullptr,*expert_down_bf16=nullptr;
   float *router_logits=nullptr,*routed_output=nullptr,*shared_output=nullptr,*final_output=nullptr;
@@ -136,19 +148,34 @@ struct MoESession::Impl {
   int32_t* top_indices=nullptr;
   float *top_weights=nullptr,*first_down=nullptr;
 
+  uintptr_t ledger_owner() const { return reinterpret_cast<uintptr_t>(this); }
+  CudaAllocationLedger::Id alloc_id(void* p) const {
+    for(const auto& a:alloc_list) if(a.pointer==p) return a.id;
+    throw std::logic_error("MoE session allocation not enrolled");
+  }
+
   Impl(const MoEConfig& config,uint64_t b,uint64_t h):c(config),budget(b),headroom(h){ck(cudaGetDevice(&device));}
-  ~Impl(){
-    int previous=0;cudaGetDevice(&previous);cudaSetDevice(device);
-    if (report_cache && !decode_cache.empty()) {
+  ~Impl(){ release_all(); }
+  void release_all() noexcept {
+    int previous=0;
+    if(cudaGetDevice(&previous)!=cudaSuccess || cudaSetDevice(device)!=cudaSuccess) {
+      for(const auto& a:alloc_list) try{cuda_allocation_ledger().quarantine(a.id,ledger_owner(),"MoE device selection failed");}catch(...){}
+      return;
+    }
+    if(report_cache && !decode_cache.empty()) {
       const auto occupied=std::count_if(decode_cache.begin(),decode_cache.end(),
                                         [](const auto& entry){return entry.id>=0;});
       std::fprintf(stderr,"cache_stats slots=%zu occupied=%zu requests=%llu hits=%llu misses=%llu evictions=%llu h2d_bytes=%llu load_ns=%llu\n",
-                   decode_cache.size(),size_t(occupied), (unsigned long long)cache_requests,
+                   decode_cache.size(),size_t(occupied),(unsigned long long)cache_requests,
                    (unsigned long long)cache_hits,(unsigned long long)cache_misses,
                    (unsigned long long)cache_evictions,(unsigned long long)cache_transfer_bytes,
                    (unsigned long long)cache_load_ns);
     }
-    for(void* p:allocations)cudaFree(p);
+    for(const auto& a:alloc_list) {
+      bool released=false;
+      try{released=cuda_allocation_ledger().release(a.id,ledger_owner(),[&]{return cudaFree(a.pointer)==cudaSuccess;});}catch(...){}
+      if(!released) try{cuda_allocation_ledger().quarantine(a.id,ledger_owner(),"MoE release denied or failed");}catch(...){}
+    }
     cudaSetDevice(previous);
   }
   void same(){
@@ -165,12 +192,27 @@ struct MoESession::Impl {
     }
     T* p=nullptr;
     const auto status = cudaMalloc(&p,bytes);
-    if (optional && status == cudaErrorMemoryAllocation) {
-      cudaGetLastError();
-      return nullptr;
-    }
+    if (optional && status == cudaErrorMemoryAllocation) { cudaGetLastError(); return nullptr; }
     ck(status);
-    try { allocations.push_back(p); } catch (...) { cudaFree(p); throw; }
+    CudaAllocationLedger::Id id=0;
+    try { id=cuda_allocation_ledger().register_allocation(reinterpret_cast<uintptr_t>(p),ledger_owner(),device,bytes,true); }
+    catch (...) {
+      if(optional){cudaFree(p);return nullptr;}
+      throw std::runtime_error("MoE registration failed; allocation retained");
+    }
+    if(!id) {
+      if(optional){cudaFree(p);return nullptr;}
+      throw std::runtime_error("MoE registration denied; allocation retained");
+    }
+    try { alloc_list.push_back({p,id}); }
+    catch (...) {
+      try{cuda_allocation_ledger().quarantine(id,ledger_owner(),"MoE bookkeeping failed");}catch(...){}
+      if(optional){return nullptr;}
+      throw;
+    }
+    CudaResourceUse initial(cuda_allocation_ledger(),id,ledger_owner(),p,device,nullptr,false,CudaAllocationLedger::AccessMode::WRITE);
+    initial.submit_scoped([](CudaScopedAccess&){});
+    initial.complete();
     used+=bytes;return p;
   }
   B* upload_bf16(const std::vector<float>& values,uint64_t expected,const char* what){
@@ -179,7 +221,11 @@ struct MoESession::Impl {
     auto* out=alloc<B>(expected);
     std::vector<B> host(expected);
     for(uint64_t i=0;i<expected;++i)host[i]=hb(values[i]);
-    ck(cudaMemcpy(out,host.data(),expected*sizeof(B),cudaMemcpyHostToDevice));
+    CudaResourceUse upload(cuda_allocation_ledger(),alloc_id(out),ledger_owner(),out,device,nullptr,false,CudaAllocationLedger::AccessMode::WRITE);
+    upload.submit_scoped([&](CudaScopedAccess& access){access.launch([&](void* pointer,cudaStream_t){
+      ck(cudaMemcpy(pointer,host.data(),expected*sizeof(B),cudaMemcpyHostToDevice));
+    });});
+    upload.complete();
     return out;
   }
   void upload_into(B* target,const std::vector<float>& values,uint64_t expected,const char* what){
@@ -277,13 +323,15 @@ MoESession::MoESession(const MoEConfig& config,const MoEWeights& weights,uint64_
   }
   if (config.decode_cache_entries && !try_enable_decode_cache(config.decode_cache_entries))
     throw std::runtime_error("decode expert cache failed GPU memory admission");
+#ifdef NEURX_TEST_FAILURE_INJECTION
+  phase514411_moe_owner=reinterpret_cast<uintptr_t>(&s);
+  phase514411_moe_allocs.clear();
+  for(const auto& a:s.alloc_list)phase514411_moe_allocs.push_back(a.pointer);
+#endif
 }
-MoESession::~MoESession(){
-  if (impl_ && impl_->state == Impl::State::QUARANTINED) {
-    std::fputs("moe_session_retained_for_process_teardown\n", stderr);
-    (void)impl_.release();
-  }
-}
+// ~MoESession: release_all() now correctly handles quarantined sessions without
+// leaking the Impl; raw cudaFree is never called on QUARANTINED allocations.
+MoESession::~MoESession() = default;
 uint64_t MoESession::allocated_bytes() const {
   std::lock_guard<std::mutex> lock(impl_->mutex);
   return impl_->used;
@@ -314,7 +362,9 @@ bool MoESession::try_enable_decode_cache(int entries) {
 
 MoETrace MoESession::forward(const std::vector<float>& input,const std::function<ExpertWeights(int32_t)>& expert_loader,bool collect_trace){
   auto& s=*impl_;std::lock_guard<std::mutex> lock(s.mutex);
-  if (s.state != Impl::State::READY) throw std::runtime_error("quarantined MoE session");
+  for(const auto& a:s.alloc_list)
+    if(cuda_allocation_ledger().state(a.id)==CudaAllocationLedger::State::QUARANTINED)
+      throw std::runtime_error("quarantined MoE session");
   s.same();
   const auto& c=s.c;
   if(input.empty() || input.size()%size_t(c.hidden))throw std::invalid_argument("input shape mismatch");
@@ -325,21 +375,27 @@ MoETrace MoESession::forward(const std::vector<float>& input,const std::function
   int tokens=static_cast<int>(rows);
   finite(input,"input");
   std::vector<std::pair<void*, size_t>> tmp;
-  auto dalloc=[&](size_t bytes){
+  auto dalloc=[&](size_t bytes)->void* {
     void* p=s.alloc<unsigned char>(bytes);
     tmp.emplace_back(p, bytes);
     return p;
   };
   auto cleanup=[&](){
     for (const auto& item:tmp) {
-      ck(cudaFree(item.first));
-      auto it=std::find(s.allocations.begin(),s.allocations.end(),item.first);
-      if (it==s.allocations.end()) throw std::logic_error("missing MoE temporary allocation");
-      s.allocations.erase(it);
+      for(auto it=s.alloc_list.begin();it!=s.alloc_list.end();++it) {
+        if(it->pointer==item.first) {
+          bool released=false;
+          try{released=cuda_allocation_ledger().release(it->id,s.ledger_owner(),[&]{return cudaFree(it->pointer)==cudaSuccess;});}catch(...){}
+          if(!released) try{cuda_allocation_ledger().quarantine(it->id,s.ledger_owner(),"MoE transient cleanup failed");}catch(...){}
+          s.alloc_list.erase(it);
+          break;
+        }
+      }
       s.used-=item.second;
     }
     tmp.clear();
   };
+  MoETrace trace;
   try{
   auto* top_indices=s.top_indices;
   auto* top_weights=s.top_weights;
@@ -354,6 +410,16 @@ MoETrace MoESession::forward(const std::vector<float>& input,const std::function
     s.shared_output=static_cast<float*>(dalloc(size_t(tokens)*c.hidden*sizeof(float)));
     s.final_output=static_cast<float*>(dalloc(size_t(tokens)*c.hidden*sizeof(float)));
   }
+  check_attention_cancellation();
+  using Mode=CudaAllocationLedger::AccessMode;
+  using Request=CudaResourceTransaction::Request;
+  std::vector<Request> req;
+  req.reserve(s.alloc_list.size());
+  for(const auto& a:s.alloc_list)req.push_back({a.id,s.ledger_owner(),a.pointer,Mode::WRITE});
+  CudaResourceTransaction tx(cuda_allocation_ledger(),s.device,nullptr,req);
+  check_attention_cancellation();
+  authorize_attention_submission();
+  tx.submit([&](CudaScopedGroupAccess& access){access.launch([&](void* const*,cudaStream_t){
   std::vector<B> xh(input.size());
   for(size_t i=0;i<input.size();++i)xh[i]=hb(input[i]);
   ck(cudaMemcpy(s.x_bf16,xh.data(),xh.size()*sizeof(B),cudaMemcpyHostToDevice));
@@ -403,7 +469,6 @@ MoETrace MoESession::forward(const std::vector<float>& input,const std::function
   };
   std::vector<Route> routes;
   routes.reserve(host_indices.size());
-  MoETrace trace;
   for(int t=0;t<tokens;++t){
     const B* x_token=s.x_bf16+size_t(t)*c.hidden;
     float* shared=s.shared_output+size_t(t)*c.hidden;
@@ -497,11 +562,11 @@ MoETrace MoESession::forward(const std::vector<float>& input,const std::function
     s.read(s.shared_output,trace.shared_output,tokens*c.hidden);
   }
   s.read(s.final_output,trace.output,tokens*c.hidden);
+  }); }); // end tx.submit lambda
+  tx.complete();
   cleanup();
   return trace;
   }catch(...){
-    // Work may still reference any session or temporary allocation. Keep the
-    // owner and every remaining allocation intact until process teardown.
     s.state=Impl::State::QUARANTINED;
     throw;
   }
