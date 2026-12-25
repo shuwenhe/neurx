@@ -22,6 +22,8 @@ class GgufReader {
   double float_value(const std::string& key) const;
   bool bool_value(const std::string& key) const;
   uint64_t array_size(const std::string& key) const;
+  std::vector<std::string> array_strings(const std::string& key) const;
+  std::vector<int64_t> array_ints(const std::string& key) const;
   int64_t array_int(const std::string& key, uint64_t index) const;
   uint64_t array_uint(const std::string& key, uint64_t index) const;
   std::string array_string(const std::string& key, uint64_t index) const;

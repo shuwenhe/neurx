@@ -1,0 +1,13 @@
+second layer=0 max_abs=3.20250038e-07 relative_l2=1.75063749e-06
+second layer=1 max_abs=8.63709831e-08 relative_l2=1.25555654e-06
+second layer=23 max_abs=4.98749354e-07 relative_l2=4.59051303e-07
+second layer=46 max_abs=8.17185403e-06 relative_l2=6.33578165e-07
+second hidden max_abs=2.58709475e-06
+second logit=0 abs_error=7.72706028e-05
+second logit=1 abs_error=7.07488321e-05
+second logit=19 abs_error=2.2205089e-05
+second logit=100 abs_error=3.12987968e-05
+second logit=1024 abs_error=3.36520465e-05
+second logit=154879 abs_error=6.70344613e-05
+second logit=47775 abs_error=2.31226344e-05
+PASS second-position selected layers and logits against expanded causal reference

@@ -85,6 +85,12 @@ uint64_t GgufReader::array_size(const std::string& k) const { const auto& m=meta
 uint64_t GgufReader::array_uint(const std::string& k,uint64_t index) const {
  const auto& m=meta(k); if(m.type!=9) fail("expected array metadata " + k); Cursor c{map_+m.value_offset,m.value_bytes}; auto t=c.number(4), count=c.number(8); unsigned n=t==0?1:t==2?2:t==4?4:t==10?8:0; if(!n || index>=count) fail("invalid unsigned array access"); c.take(mul(index,n)); return c.number(n);
 }
+std::vector<std::string> GgufReader::array_strings(const std::string& k) const {
+ const auto& m=meta(k); if(m.type!=9) fail("expected array metadata " + k); Cursor c{map_+m.value_offset,m.value_bytes}; auto t=c.number(4),count=c.number(8);if(t!=8 || count>(m.value_bytes-12)/8 || count>SIZE_MAX/sizeof(std::string))fail("invalid string array");std::vector<std::string> out;out.reserve(static_cast<size_t>(count));for(uint64_t i=0;i<count;i++)out.push_back(c.str());return out;
+}
+std::vector<int64_t> GgufReader::array_ints(const std::string& k) const {
+ const auto& m=meta(k);if(m.type!=9)fail("expected array metadata " + k);Cursor c{map_+m.value_offset,m.value_bytes};auto t=c.number(4),count=c.number(8);unsigned n=t==1?1:t==3?2:t==5?4:t==11?8:0;if(!n || count>(m.value_bytes-12)/n || count>SIZE_MAX/sizeof(int64_t))fail("invalid signed array");std::vector<int64_t> out;out.reserve(static_cast<size_t>(count));for(uint64_t i=0;i<count;i++){uint64_t u=c.number(n);if(n<8 && (u & (uint64_t(1)<<(n*8-1))))u|=UINT64_MAX<<(n*8);int64_t v;std::memcpy(&v,&u,8);out.push_back(v);}return out;
+}
 int64_t GgufReader::array_int(const std::string& k,uint64_t index) const {
  const auto& m=meta(k); if(m.type!=9) fail("expected array metadata " + k); Cursor c{map_+m.value_offset,m.value_bytes}; auto t=c.number(4), count=c.number(8); unsigned n=t==1?1:t==3?2:t==5?4:t==11?8:0; if(!n || index>=count) fail("invalid signed array access"); c.take(mul(index,n)); uint64_t u=c.number(n); if(n<8 && (u & (uint64_t(1)<<(n*8-1)))) u|=UINT64_MAX<<(n*8); int64_t result; std::memcpy(&result,&u,8); return result;
 }

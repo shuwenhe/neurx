@@ -1,0 +1,5 @@
+# Performance baseline — PARTIAL
+
+One trace-enabled first-token CPU run on the local checkpoint, `/usr/bin/time` command in ALL_LAYER_EXECUTION.md, exit 0: model mmap/manifest/session initialization 14.6918 ms, full forward 5903.27 ms, final logits projection 848.102 ms, wall 5.99 s, peak RSS 2298312 KiB; KV payload for context capacity 2 was 216576 bytes. Layer timings are recorded individually in P04_FORWARD_TIMING.txt (layer 0 323.317 ms, remaining layers recorded there). Initialization excludes touching most mapped weight pages and is not a full load-to-residency measurement.
+
+A non-tracing three-forward session reported first 5429.6 ms, second 5588.11 ms, total 16.09 s and peak RSS 3207916 KiB. Two-position trace run was 10.07 s and 3207144 KiB peak. These are single observations subject to page cache and system load, not throughput targets or peak-WSS stability proof. Attention versus MoE subcomponent timing was not separately instrumented and is NOT TESTED; memory-map behavior over long sessions, steady-state RSS and long-context budget are NOT TESTED. CPU workspaces allocate dynamically per layer, and KV budgeting does not bound full process memory.

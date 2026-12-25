@@ -1,0 +1,13 @@
+layer=0 max_abs=1.14622665e-07 relative_l2=1.42868505e-06
+layer=1 max_abs=1.6059622e-07 relative_l2=1.32778944e-06
+layer=23 max_abs=8.75884168e-06 relative_l2=9.92672843e-08
+layer=46 max_abs=0.000259763141 relative_l2=5.20298895e-07
+final_hidden max_abs=1.80246121e-06 relative_l2=4.88759839e-08
+logit=0 native=90.6547165 reference=90.6546974 abs_error=1.90954071e-05
+logit=1 native=92.4428329 reference=92.4428896 abs_error=5.66540869e-05
+logit=19 native=86.6352997 reference=86.6351992 abs_error=0.000100549342
+logit=100 native=88.5295792 reference=88.529554 abs_error=2.5239429e-05
+logit=1024 native=92.671257 reference=92.6712201 abs_error=3.6859158e-05
+logit=154879 native=85.8867645 reference=85.8866881 abs_error=7.64036674e-05
+logit=3422 native=99.2674713 reference=99.2675354 abs_error=6.4090837e-05
+PASS full trace selected layers, final norm, sampled logits
