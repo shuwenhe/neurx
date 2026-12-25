@@ -35,10 +35,15 @@ void quant_matvec(uint32_t type,const uint8_t* w,size_t bytes,size_t rows,size_t
  size_t block, stride; switch(type) { case 0:block=1;stride=4;break; case 6:block=32;stride=22;break; case 12:block=256;stride=144;break; case 14:block=256;stride=210;break; default:throw std::invalid_argument("unsupported tensor type"); }
  if(cols%block || cols/block>SIZE_MAX/stride) throw std::invalid_argument("invalid row width");
  size_t rowbytes=cols/block*stride; if(rows>SIZE_MAX/rowbytes || rows*rowbytes>bytes) throw std::invalid_argument("truncated matrix");
+ if(type==12) {
+  for(size_t r=0;r<rows;r++)
+   y[r]=q4_k_dot(w+r*rowbytes,x,cols);
+  return;
+ }
  float tmp[256]; for(size_t r=0;r<rows;r++) { float sum=0; for(size_t k=0;k<cols;k+=block) {
   const uint8_t* p=w+r*rowbytes+(k/block)*stride;
   if(type==0) { uint32_t u=uint32_t(p[0])|(uint32_t(p[1])<<8)|(uint32_t(p[2])<<16)|(uint32_t(p[3])<<24); std::memcpy(tmp,&u,4); }
-  else if(type==6) decode_q5_0(p,tmp); else if(type==12) decode_q4_k(p,tmp); else decode_q6_k(p,tmp);
+  else if(type==6) decode_q5_0(p,tmp); else decode_q6_k(p,tmp);
   for(size_t i=0;i<block;i++) sum+=tmp[i]*x[k+i];
  } y[r]=sum; }
 }

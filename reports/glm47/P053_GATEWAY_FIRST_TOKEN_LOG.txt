@@ -1,0 +1,29 @@
+session timestamp_ms=7961264 state=INITIALIZING
+NeurX OpenAI-compatible server listening on http://127.0.0.1:19348
+model=glm47 native_path=/app/shuwen/model/GLM-4.7-Flash-GGUF/GLM-4.7-Flash-Q4_K_M.gguf
+lifecycle timestamp_ms=7961320 request_id=p053-running owner=default state=CREATED
+lifecycle timestamp_ms=7961320 request_id=p053-running owner=default state=AUTHENTICATED
+lifecycle timestamp_ms=7961320 request_id=p053-running owner=default state=QUEUED
+lifecycle timestamp_ms=7961320 request_id=p053-running owner=default state=RUNNING
+request=1 queue_enter_ms=7961320 queue_start_ms=7961320
+session timestamp_ms=7961504 state=READY
+lifecycle timestamp_ms=7963320 request_id=p053-queued owner=default state=CREATED
+lifecycle timestamp_ms=7963320 request_id=p053-queued owner=default state=AUTHENTICATED
+lifecycle timestamp_ms=7963320 request_id=p053-queued owner=default state=QUEUED
+lifecycle timestamp_ms=7964320 request_id=p053-queued owner=default state=CANCELLATION_PENDING
+lifecycle timestamp_ms=7964321 request_id=p053-queued owner=default state=CANCELLED
+request=2 request_id=p053-queued cancelled reason=explicit phase=queued cancel_requested_ms=7964320 cancel_completed_ms=7964321
+request=1 sample_token=103974 time_ms=8069060
+lifecycle timestamp_ms=8069060 request_id=p053-running owner=default state=COMPLETED
+request=1 finish_ms=8069060
+lifecycle timestamp_ms=8069061 request_id=auto-1 owner=default state=CREATED
+lifecycle timestamp_ms=8069061 request_id=auto-1 owner=default state=AUTHENTICATED
+lifecycle timestamp_ms=8069061 request_id=auto-1 owner=default state=QUEUED
+lifecycle timestamp_ms=8069061 request_id=auto-1 owner=default state=RUNNING
+request=3 queue_enter_ms=8069061 queue_start_ms=8069061
+request=3 sample_token=103974 time_ms=8176067
+lifecycle timestamp_ms=8176068 request_id=auto-1 owner=default state=COMPLETED
+request=3 finish_ms=8176068
+shutdown_scheduler_stopped
+shutdown_workers_joined
+session timestamp_ms=8176318 state=SHUTTING_DOWN

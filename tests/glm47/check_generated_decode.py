@@ -1,0 +1,3 @@
+import sys
+from tokenizers import Tokenizer
+path,reference=sys.argv[1:];text=open(path,encoding='utf8').read();header=text.split('\noutput=',1)[0];fields=dict(line.split('=',1) for line in header.splitlines() if '=' in line);ids=list(map(int,fields['generated_ids'].split(','))) if fields['generated_ids'] else [];actual=text.split('\noutput=',1)[1].split('\ntokenizer_ms=',1)[0];expected=Tokenizer.from_file(reference).decode(ids,skip_special_tokens=True);assert actual==expected,(repr(actual),repr(expected));print(f'PASS decoded {len(ids)} generated IDs match publisher tokenizer (skip special tokens)')

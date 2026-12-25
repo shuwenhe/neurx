@@ -1,0 +1,29 @@
+{
+  "nonstream": {
+    "choices": [
+      {
+        "finish_reason": "length",
+        "index": 0,
+        "message": {
+          "content": "这是一个",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1798168125,
+    "id": "chatcmpl-neurx-1",
+    "model": "glm47",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 1,
+      "prompt_tokens": 21,
+      "total_tokens": 22
+    }
+  },
+  "nonstream_elapsed_s": 107.74146244500025,
+  "stream_content": "这是一个",
+  "stream_ttft_s": 107.00663527600045,
+  "stream_elapsed_s": 107.0066580749999,
+  "queued_cancel_http": 409,
+  "peak_rss": "VmHWM:\t 9291140 kB"
+}

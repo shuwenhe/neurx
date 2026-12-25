@@ -6,11 +6,18 @@
 #ifdef NEURX_TEST_FAILURE_INJECTION
 extern "C" void neurx_test_arm_reset_sync_failure();
 #endif
+#ifdef NEURX_GLM47_CPU
+#include "../../../src/runtime/model/glm47/generation.h"
+#include "glm47_stream_utf8.h"
+#include <openssl/sha.h>
+#include <iomanip>
+#else
 #include "../../../backend/platform/cuda/qwen35_model_session.h"
 #include "../../../backend/platform/cuda/attention_cancellation.h"
 #include "../../../backend/platform/cuda/qwen35_vision_encoder.h"
 #include "../../../src/runtime/model/bpe_tokenizer.h"
 #include "../../../src/runtime/model/qwen35_native_image.h"
+#endif
 #include <nlohmann/json.hpp>
 #include <openssl/crypto.h>
 
@@ -39,8 +46,10 @@ extern "C" void neurx_test_arm_reset_sync_failure();
 #include <unistd.h>
 
 using json = nlohmann::json;
+#ifndef NEURX_GLM47_CPU
 using neurx::cuda::hybrid::Qwen35ModelSession;
 using neurx::runtime::model::bpe_tokenizer;
+#endif
 
 namespace {
 std::atomic<bool> g_running{true};
@@ -272,8 +281,14 @@ struct Runtime {
   std::mutex model_mutex;
   std::mutex requests_mutex;
   std::map<std::pair<std::string, std::string>, std::shared_ptr<RequestContext>> requests;
+#ifdef NEURX_GLM47_CPU
+  std::unique_ptr<neurx::glm47::GgufReader> glm_reader;
+  std::unique_ptr<neurx::glm47::GlmTokenizer> glm_tokenizer;
+  std::unique_ptr<neurx::glm47::GlmCpuModel> glm_model;
+#else
   std::unique_ptr<bpe_tokenizer> tokenizer;
   std::unique_ptr<Qwen35ModelSession> model;
+#endif
   std::string model_error;
   RequestScheduler scheduler;
   SessionHealth health{[](SessionHealth::State state) {
@@ -286,6 +301,7 @@ struct Runtime {
     // A failed or interrupted session has no proof that device work drained.
     // Keep the single serving session alive until process teardown instead of
     // invoking its CUDA-owning destructors on an uncertain device state.
+#ifndef NEURX_GLM47_CPU
     const auto state = health.state();
     if (model && state != SessionHealth::State::READY) {
       static Qwen35ModelSession* retained_for_process_lifetime = nullptr;
@@ -293,6 +309,7 @@ struct Runtime {
       (void)retained_for_process_lifetime;
       request_log("quarantined_model_retained_for_process_teardown state=", SessionHealth::name(state));
     }
+#endif
     health.shutdown();
   }
 
@@ -331,9 +348,22 @@ struct Runtime {
     if (health.state() == SessionHealth::State::READY) return true;
     if (health.state() != SessionHealth::State::INITIALIZING) return false;
     try {
+#ifdef NEURX_GLM47_CPU
+      glm_reader = std::make_unique<neurx::glm47::GgufReader>(config.model);
+      auto templ = glm_reader->string_value("tokenizer.chat_template");
+      unsigned char digest[SHA256_DIGEST_LENGTH];
+      SHA256(reinterpret_cast<const unsigned char*>(templ.data()), templ.size(), digest);
+      std::ostringstream hex;
+      for (auto byte : digest) hex << std::hex << std::setw(2) << std::setfill('0') << unsigned(byte);
+      if (hex.str() != "d63ad536c3c81880043e22ec7fd08db42b4d8fb7c89c7138bc562bfa25281375")
+        throw std::runtime_error("unsupported GLM chat template");
+      glm_tokenizer = std::make_unique<neurx::glm47::GlmTokenizer>(*glm_reader);
+      glm_model = std::make_unique<neurx::glm47::GlmCpuModel>(config.model);
+#else
       tokenizer = std::make_unique<bpe_tokenizer>(bpe_tokenizer::from_directory(config.model));
       model = std::make_unique<Qwen35ModelSession>(
           config.model, 2048, 64, 12ULL << 30, 512ULL << 20);
+#endif
       model_error.clear();
       if (!health.initialized()) throw std::logic_error("invalid session initialization transition");
       {
@@ -342,8 +372,12 @@ struct Runtime {
       }
       return true;
     } catch (const std::exception& error) {
+#ifdef NEURX_GLM47_CPU
+      glm_model.reset(); glm_tokenizer.reset(); glm_reader.reset();
+#else
       model.reset();
       tokenizer.reset();
+#endif
       model_error = error.what();
       request_log("model_initialization_failed=", model_error);
       health.initialization_failed();
@@ -351,6 +385,7 @@ struct Runtime {
     }
   }
 
+#ifndef NEURX_GLM47_CPU
   std::vector<int32_t> eos_tokens() const {
     std::ifstream file(config.model + "/generation_config.json");
     if (!file) return {};
@@ -515,6 +550,7 @@ struct Runtime {
   std::string decode_one(int32_t token) const {
     return tokenizer->decode({token}, true);
   }
+#endif
 };
 
 struct RequestCancelled : std::exception {
@@ -711,12 +747,17 @@ void handle_client(int fd, Runtime& runtime) {
     } model_reference{context};
     auto check_cancelled = [fd, context] {
       if (neurx_net_has_error(fd)) context->lifecycle.cancel(context->owner);
+#ifdef NEURX_GLM47_CPU
+      if (!g_running) context->lifecycle.cancel(context->owner);
+#endif
       if (context->lifecycle.cancellation_pending()) throw RequestCancelled();
     };
+#ifndef NEURX_GLM47_CPU
     auto authorize_attention = [context] {
       if (!context->lifecycle.try_authorize_submission()) throw RequestCancelled();
     };
     neurx::cuda::hybrid::ScopedAttentionCancellation attention_cancellation(check_cancelled, authorize_attention);
+#endif
     auto release_session = [&](bool quarantine) {
       if (!model_touched) return true;
       if (quarantine) runtime.health.quarantine();
@@ -772,7 +813,9 @@ void handle_client(int fd, Runtime& runtime) {
               request_log("test_cleanup_barrier_released");
             }
 #endif
+#ifndef NEURX_GLM47_CPU
             runtime.model->reset();
+#endif
             if (!runtime.health.reset_succeeded()) throw std::logic_error("invalid reset completion");
           } catch (const std::exception& error) {
             cleanup_ok = false;
@@ -821,12 +864,14 @@ void handle_client(int fd, Runtime& runtime) {
       std::string model = request.value("model", runtime.config.served_model);
       if (model != runtime.config.served_model)
         throw std::invalid_argument("model not found");
+#ifndef NEURX_GLM47_CPU
       if (request.value("temperature", 0.0) != 0.0)
         throw std::invalid_argument("unsupported parameter: temperature (only 0 is supported)");
       if (request.contains("top_p") && request["top_p"].get<double>() != 1.0)
         throw std::invalid_argument("unsupported parameter: top_p (only 1 is supported)");
       if (request.contains("top_k"))
         throw std::invalid_argument("unsupported parameter: top_k");
+#endif
       int max_tokens = request.value("max_tokens", request.value("max_completion_tokens", 32));
       if (max_tokens < 1 || max_tokens > runtime.config.max_tokens_limit)
         throw std::invalid_argument("max_tokens must be between 1 and " + std::to_string(runtime.config.max_tokens_limit));
@@ -843,6 +888,70 @@ void handle_client(int fd, Runtime& runtime) {
         send_all(fd, http_response(503, "Service Unavailable", "application/json",
                                     openai_error(detail, quarantined ? "session_quarantined" : "model_not_ready", 503)));
       } else {
+#ifdef NEURX_GLM47_CPU
+        std::lock_guard<std::mutex> model_lock(runtime.model_mutex);
+        std::vector<neurx::glm47::ChatMessage> messages;
+        for (const auto& item : request.at("messages")) {
+          if (!item.is_object() || !item.contains("role") || !item["role"].is_string() ||
+              !item.contains("content") || !item["content"].is_string())
+            throw std::invalid_argument("messages require string role and content");
+          auto role = item.at("role").get<std::string>();
+          if (role != "system" && role != "user" && role != "assistant")
+            throw std::invalid_argument("unsupported message role");
+          messages.push_back({role, item.at("content").get<std::string>()});
+        }
+        if (request.contains("stop")) throw std::invalid_argument("stop is not supported by GLM CPU");
+        neurx::glm47::GenerationOptions options;
+        options.max_tokens = static_cast<size_t>(max_tokens);
+        options.sampling.temperature = request.value("temperature", 0.0f);
+        options.sampling.top_p = request.value("top_p", 1.0f);
+        neurx::glm47::validate_sampling_config(options.sampling);
+        bool stream = request.value("stream", false);
+        int64_t created = std::chrono::duration_cast<std::chrono::seconds>(std::chrono::system_clock::now().time_since_epoch()).count();
+        std::string id = "chatcmpl-neurx-" + std::to_string(request_number);
+        neurx::serving::Utf8Chunks utf8;
+        if (stream) {
+          send_all(fd, "HTTP/1.1 200 OK\r\nContent-Type: text/event-stream\r\nCache-Control: no-cache\r\nConnection: close\r\nX-Accel-Buffering: no\r\n\r\n");
+          stream_started = true;
+          json role_chunk{{"id",id},{"object","chat.completion.chunk"},{"created",created},{"model",model},
+            {"choices",json::array({{{"index",0},{"delta",{{"role","assistant"}}},{"finish_reason",nullptr}}})}};
+          send_all(fd, "data: " + role_chunk.dump() + "\n\n");
+        }
+        check_cancelled();
+        auto result = neurx::glm47::generate(*runtime.glm_model, *runtime.glm_tokenizer, messages, options,
+          [&](const char* phase, size_t, int32_t token, double) {
+            check_cancelled();
+            if (std::strcmp(phase, "sample") == 0)
+              request_log("request=", request_number, " sample_token=", token, " time_ms=", neurx_net_monotonic_ms());
+            if (stream && std::strcmp(phase, "sample") == 0) {
+              auto piece = utf8.append(runtime.glm_tokenizer->decode({token}, true));
+              if (!piece.empty()) {
+                json chunk{{"id",id},{"object","chat.completion.chunk"},{"created",created},{"model",model},
+                  {"choices",json::array({{{"index",0},{"delta",{{"content",piece}}},{"finish_reason",nullptr}}})}};
+                send_all(fd, "data: " + chunk.dump() + "\n\n");
+              }
+            }
+          });
+        if (stream) utf8.finish();
+        check_cancelled();
+        std::string finish = result.stop_reason == "eos" ? "stop" : "length";
+        if (stream) {
+          complete();
+          json chunk{{"id",id},{"object","chat.completion.chunk"},{"created",created},{"model",model},
+            {"choices",json::array({{{"index",0},{"delta",json::object()},{"finish_reason",finish}}})}};
+          send_all(fd, "data: " + chunk.dump() + "\n\ndata: [DONE]\n\n");
+        } else {
+          json response{{"id",id},{"object","chat.completion"},{"created",created},{"model",model},
+            {"choices",json::array({{{"index",0},{"message",{{"role","assistant"},{"content",result.text}}},{"finish_reason",finish}}})},
+            {"usage",{{"prompt_tokens",result.prompt_ids.size()},{"completion_tokens",result.generated_ids.size()},
+              {"total_tokens",result.prompt_ids.size()+result.generated_ids.size()}}}};
+          const auto payload = response.dump();
+          complete();
+          send_all(fd, http_response(200, "OK", "application/json", payload));
+        }
+        { std::lock_guard<std::mutex> lock(runtime.metrics.mutex);
+          runtime.metrics.prompt_tokens += result.prompt_ids.size(); runtime.metrics.generated_tokens += result.generated_ids.size(); }
+#else
         check_cancelled();
         std::lock_guard<std::mutex> model_lock(runtime.model_mutex);
         if (!runtime.health.acquire()) throw std::runtime_error("model session unavailable");
@@ -957,6 +1066,7 @@ void handle_client(int fd, Runtime& runtime) {
           runtime.metrics.prompt_tokens += prompt.size();
           runtime.metrics.generated_tokens += generated.size();
         }
+#endif
       }
     } catch (const RequestCancelled&) {
       finish_cancel();
@@ -968,6 +1078,9 @@ void handle_client(int fd, Runtime& runtime) {
         increment(runtime.metrics, runtime.metrics.requests_failed);
         if (!stream_started) send_all(fd, http_response(400, "Bad Request", "application/json",
                                     openai_error(error.what(), "invalid_request_error", 400)));
+#ifdef NEURX_GLM47_CPU
+        else send_all(fd, "data: " + openai_error(error.what(), "invalid_request_error", 400) + "\n\ndata: [DONE]\n\n");
+#endif
       }
     } catch (const std::invalid_argument& error) {
       if (!fail_request()) {
@@ -977,6 +1090,9 @@ void handle_client(int fd, Runtime& runtime) {
         increment(runtime.metrics, runtime.metrics.requests_failed);
         if (!stream_started) send_all(fd, http_response(400, "Bad Request", "application/json",
                                     openai_error(error.what(), "invalid_request_error", 400)));
+#ifdef NEURX_GLM47_CPU
+        else send_all(fd, "data: " + openai_error(error.what(), "invalid_request_error", 400) + "\n\ndata: [DONE]\n\n");
+#endif
       }
     } catch (const std::exception& error) {
       if (!fail_request()) {
@@ -987,6 +1103,9 @@ void handle_client(int fd, Runtime& runtime) {
         try {
           if (!stream_started) send_all(fd, http_response(500, "Internal Server Error", "application/json",
                                      openai_error(error.what(), "inference_error", 500)));
+#ifdef NEURX_GLM47_CPU
+          else send_all(fd, "data: " + openai_error(error.what(), "inference_error", 500) + "\n\ndata: [DONE]\n\n");
+#endif
         } catch (...) {}
       }
     }
