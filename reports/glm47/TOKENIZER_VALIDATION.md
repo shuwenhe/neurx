@@ -1,0 +1,3 @@
+# Tokenizer validation — PARTIAL
+
+The actual file's typed metadata reports pretokenizer `glm4`, vocabulary and token-type arrays of 154880 elements, 321649 merges, BOS 154822 and EOS 154820. `metadata_real.cpp` checks these values (command in CPU_EXECUTION_RESULTS.md). This validates metadata access and counts only. Native vocabulary indexing, GLM pretokenization and BPE, special-token matching, chat template rendering, encode/decode round trips and the alternate end IDs are NOT TESTED and not implemented. The existing `bpe_tokenizer` has not been demonstrated compatible with this GGUF representation. No tokenizer parity claim is made.

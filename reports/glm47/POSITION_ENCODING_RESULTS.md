@@ -1,0 +1,5 @@
+# Position encoding — PARTIAL
+
+The CPU routine rotates adjacent pairs using angle `position * theta^(-2*i/d)`, caller-supplied position, even rotary dimension and positive base. Position 0, 1 (four-dimensional known arithmetic), and 202751 (two-dimensional) pass `tests/glm47/mla_cpu_test.cpp` (build and command in MLA_MULTI_TOKEN_RESULTS.md, exit 0). Two actual model positions are compared against independent float64 rotation and expanded attention in `mla_reference.py`, exit 0.
+
+Actual checkpoint metadata explicitly records 64 rotary dimensions and base 1,000,000; publisher config states `rope_scaling: null`. No alternative scaling modes, arbitrary starting positions after cache reset, all long-position numerical error, full tokenizer/model parity, or cross-implementation checkpoint conversion equivalence were established. The code only supports the unscaled interleaved convention supplied by its caller. Metadata/version normalization ambiguity is recorded in MLA_MULTI_TOKEN_RESULTS.md.

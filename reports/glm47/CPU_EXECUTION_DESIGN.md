@@ -1,0 +1,7 @@
+# CPU execution design — PARTIAL
+
+Use the existing GGUF mmap reader, validate a model-specific manifest and decode individual blocks directly into bounded stack buffers for scalar matvec/matmul. Keep embeddings, normalization, attention, router, expert execution and output projection as independently testable operations before binding them into model layers. The current reader borrows raw pointers tied to its own lifetime and assumes immutable source files. Full metadata budgets, safe concurrent file mutation behavior, model-level memory budgeting and shard loading remain open.
+
+`cpu_backend` implements F32/Q5_0/Q4_K/Q6_K matvec, batched matvec-based matmul, Q5_0/Q6_K decode, RMSNorm, softmax, a generic one-head causal-prefix attention primitive, and a one-group sigmoid top-k router. They are scalar reference-style routines, not a complete GLM layer. Attention lacks MLA projection, position encoding and KV cache; the router lacks generalized grouped selection. There is no tokenizer, full model loader, logits pipeline, server integration, or end-to-end generation. Tensor-to-publisher weight transformations remain unverified.
+
+The demonstrated real chain deliberately combines embedding row 0 and final norm weights as an isolated numerical composition; it is not claimed to correspond to a complete GLM execution. GPU runtime-safety remediation and acceptance remain separate and BLOCKED; no GPU operations were added.

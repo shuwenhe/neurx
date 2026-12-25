@@ -1,0 +1,3 @@
+#include "../../src/runtime/model/glm47/gguf_reader.h"
+#include <iostream>
+int main(int argc,char** argv){ try {if(argc!=2)return 2; neurx::glm47::GgufReader r(argv[1]); if(r.uint_value("deepseek2.block_count")!=47 || r.uint_value("deepseek2.expert_count")!=64 || r.uint_value("tokenizer.ggml.bos_token_id")!=154822 || r.uint_value("tokenizer.ggml.eos_token_id")!=154820 || r.array_size("tokenizer.ggml.tokens")!=154880 || r.array_size("tokenizer.ggml.token_type")!=154880 || r.array_size("tokenizer.ggml.merges")!=321649 || r.string_value("tokenizer.ggml.pre")!="glm4") return 1; std::cout<<"PASS actual metadata: 47 layers, 64 experts, tokenizer sizes and BOS/EOS\n"; } catch(const std::exception& e){std::cerr<<e.what()<<'\n';return 1;} }

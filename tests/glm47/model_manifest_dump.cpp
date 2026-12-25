@@ -1,0 +1,3 @@
+#include "../../src/runtime/model/glm47/model_cpu.h"
+#include <iostream>
+int main(int argc,char**argv){try{if(argc!=2)return 2;neurx::glm47::GlmCpuModel model(argv[1]);std::cout<<"{\"architecture\":\"glm4_moe_lite/deepseek2\",\"layers\":47,\"tensors\":[\n";bool first=true;for(const auto&e:model.manifest()){if(!first)std::cout<<",\n";first=false;std::cout<<"{\"name\":\""<<e.name<<"\",\"role\":\""<<e.role<<"\",\"type\":"<<e.type<<",\"dims\":[";for(size_t i=0;i<e.dims.size();i++)std::cout<<(i?",":"")<<e.dims[i];std::cout<<"]}";}std::cout<<"\n]}\n";}catch(const std::exception&e){std::cerr<<e.what()<<'\n';return 1;}}
