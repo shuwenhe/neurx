@@ -1,0 +1,7 @@
+# GPU forward benchmark
+
+**PARTIAL:** the ordinary 47-layer validation run recorded 3,190.46 ms of host wall time including CPU reference, GPU computation, staging, and device-to-device validation snapshots. Summing per-layer `gpu_staging_wall_ms` gives approximately 1,267.44 ms; those measurements include host work, host-to-device transfers, GPU computation and synchronization, but exclude CPU reference and snapshot copies. They are not CUDA kernel times or an isolated end-to-end forward benchmark. Per-layer measurements are in `LAYER_BY_LAYER_VALIDATION.md`.
+
+First-pass expert cache counters are 0 hits, 184 misses and 176 evictions with eight slots. The earlier phase 0.5 repeated two-layer test separately validates cache hits. The full-path run reads four router IDs for each of 46 MoE layers (736 bytes); validation later reads intermediate results, so total D2H including instrumentation was not measured. Total H2D volume including nonexpert weights, expert miss latency, GPU utilization, model-loading time and comparable CPU forward latency are **NOT TESTED**. No GPU speedup is claimed.
+
+The observed 4-, 8-, 16- and 47-layer wall times including CPU reference were respectively 566.532, 628.131, 1,097.11 and 3,190.46 ms across separate runs; these are diagnostic observations, not comparable standalone GPU inference measurements. See logs for allocation samples and complete outputs.

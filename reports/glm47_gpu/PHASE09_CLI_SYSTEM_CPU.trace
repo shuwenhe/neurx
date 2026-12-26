@@ -1,0 +1,15 @@
+initialization_ms=74.0952
+prefill index=0 token=154822 ms=3268.98
+prefill index=1 token=154824 ms=3244.77
+prefill index=2 token=154826 ms=3237.01
+prefill index=3 token=16127 ms=3197.74
+prefill index=4 token=304 ms=3220.86
+prefill index=5 token=6364 ms=3216.73
+prefill index=6 token=13 ms=3218.72
+prefill index=7 token=154827 ms=3246.01
+prefill index=8 token=13041 ms=3218.46
+prefill index=9 token=154828 ms=3213.08
+prefill index=10 token=154842 ms=3231.42
+sample index=0 token=9703 ms=0
+decode index=0 token=9703 ms=3242.71
+sample index=1 token=0 ms=0

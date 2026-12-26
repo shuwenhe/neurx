@@ -202,6 +202,15 @@ class CudaAllocationLedger {
       if (it->second.address == address) return it->first;
     return 0;
   }
+  // Read-only extent check; a subsequent lease/transaction remains required.
+  bool allocation_covers(Id id, uintptr_t owner, uintptr_t address, int device, size_t bytes) const {
+    std::lock_guard<std::mutex> lock(mutex_);
+    auto it = entries_.find(id);
+    return bytes && it != entries_.end() && it->second.owner == owner &&
+           it->second.address == address && it->second.device == device &&
+           it->second.bytes >= bytes && it->second.state != State::RELEASED &&
+           it->second.state != State::QUARANTINED;
+  }
   size_t outstanding(uintptr_t owner) const {
     std::lock_guard<std::mutex> lock(mutex_);
     size_t n = 0;

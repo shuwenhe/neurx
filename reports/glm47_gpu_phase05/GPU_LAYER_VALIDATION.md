@@ -1,0 +1,9 @@
+# GPU layer validation
+
+**PASS, scoped to a synchronous test harness:** the checkpoint's layers 1 and 2 execute consecutively in one process. The first output stays in a ledger-owned device allocation and is the direct input to the second layer. Code inspection of the test path shows no activation files or intermediate activation D2H transfers; no CUDA API tracing was used. Both reference computations are independent CPU evaluations; they are never inputs to GPU computation. The input is actual token embedding row 154822. Layer 0 and incremental decoding are not covered.
+
+The two-layer test compares normalization, query, latent, rotary key, scores, probabilities, attention output, residual, router logits and weights, MoE output, and final layer output. Comparisons use absolute-plus-relative tolerances of 2e-4 to 8e-4, as in the existing phase 0.4 tests. Maximum absolute output errors are 2.68221e-7 and 3.57628e-7; selected experts are respectively 41,35,22,42 and 52,59,7,37, matching CPU. Intermediate results are copied for validation only after the two GPU layers complete. Two routing-ID reads return 32 bytes total; expert weights are streamed from the mapped checkpoint.
+
+**PARTIAL:** `cache_layer_real_test.cu` uses the real expert cache for routed MoE computation, with eight first-pass misses and eight second-pass hits, and matches the same CPU intermediate results. Shared expert weights are still streamed separately. This is a synchronous test harness, not a production decoder session. No four-layer or full-model path exists.
+
+Reproduce with `tests/glm47_gpu_phase05/run_tests.sh /app/shuwen/model/GLM-4.7-Flash-GGUF/GLM-4.7-Flash-Q4_K_M.gguf`. The initial baseline and cache tests also ran under `NEURX_COMPUTE_SANITIZER=1` and each reported `ERROR SUMMARY: 0 errors`; see `SANITIZER_LOG.txt`. Relevant phase 0.2 and 0.4 suites were rerun. Full outputs and SHA-256 hashes are in accompanying logs.

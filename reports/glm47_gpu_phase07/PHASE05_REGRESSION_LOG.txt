@@ -1,0 +1,15 @@
+cb905fbccfbde479398c3cb72b8efea4d54fe630b8e8b444343eb778b7d0d01d  /tmp/tmp.fXbZcoDbSK/two_layer
+9959014df2b643ff21f5aec608d42e95d95dc092ab9afc27ae6630175a7c0740  /tmp/tmp.fXbZcoDbSK/cache_layer
+5023a891569297de8774b22d44246d33f29a1a6aa51ddfff909be4f4a59ff291  /tmp/tmp.fXbZcoDbSK/cache_failure
+0be3f97ccabffa9a1ed21021d4006d4e5b820e9db777dfc7b4b120a4985667e5  /tmp/tmp.fXbZcoDbSK/cache_concurrent
+layer1 attn_input=0 query=1.07288e-05 latent=6.33299e-08 key=8.9407e-07 scores=1.01328e-06 probs=0 attn_output=1.24797e-07 residual=1.24797e-07 ffn_norm=6.4075e-07 router_logits=2.14577e-06 router_weights=1.78814e-07 ffn_output=1.93715e-07 layer_output=2.68221e-07  experts=41,35,22,42,
+layer2 attn_input=2.08616e-07 query=1.16825e-05 latent=4.65661e-08 key=1.43051e-06 scores=8.34465e-07 probs=0 attn_output=7.45058e-08 residual=3.42727e-07 ffn_norm=3.8743e-07 router_logits=2.26498e-06 router_weights=5.96046e-08 ffn_output=4.17233e-07 layer_output=3.57628e-07  experts=52,59,7,37,
+activation_d2h_between_layers=0 router_d2h_bytes=32 gpu_free_before=15087697920 gpu_free_after=15066398720 total=16722296832
+PASS two consecutive GPU-resident layers
+cache_hits=8 misses=8 evictions=0 H2D_bytes=48955392
+layer1 attn_input=0 query=1.07288e-05 latent=6.33299e-08 key=8.9407e-07 scores=1.01328e-06 probs=0 attn_output=1.24797e-07 residual=1.24797e-07 ffn_norm=6.4075e-07 router_logits=2.14577e-06 router_weights=1.78814e-07 ffn_output=1.93715e-07 layer_output=2.68221e-07  experts=41,35,22,42,
+layer2 attn_input=2.08616e-07 query=1.16825e-05 latent=4.65661e-08 key=1.43051e-06 scores=8.34465e-07 probs=0 attn_output=7.45058e-08 residual=3.42727e-07 ffn_norm=3.8743e-07 router_logits=2.26498e-06 router_weights=5.96046e-08 ffn_output=4.17233e-07 layer_output=3.57628e-07  experts=52,59,7,37,
+activation_d2h_between_layers=0 router_d2h_bytes=64 gpu_free_before=15070593024 gpu_free_after=14973861888 total=16722296832
+PASS two consecutive GPU-resident layers
+PASS post-submission failure quarantines expert and workspace; release and reuse denied
+PASS concurrent expert requests serialize safely, correct slices, misses=2 evictions=1

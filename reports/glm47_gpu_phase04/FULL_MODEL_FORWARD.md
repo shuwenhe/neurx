@@ -1,0 +1,3 @@
+# Full model forward
+
+**BLOCKED.** Scoped component tests execute checkpoint layer 1 followed by layer 2, with a host-file transfer of the intermediate activation. They do not execute layer 0, the remaining 44 layers, full-model final normalization, output projection or GPU token sampling. The host-staged expert cache is separately tested but is not connected to the layer prototype. A bounded production session, layer scheduling, GPU-resident activation handoff, all-layer metadata validation, memory admission and cancellation/shutdown safety are missing. No complete 47-layer GPU forward or CPU fallback was invoked.

@@ -1,0 +1,11 @@
+Evidence directory: /tmp/neurx-phase510.mAtLwwW8
+PASS 1000 ledger acquire-versus-release races
+PASS 1000 ledger acquire-versus-release races
+PASS abandoned submitted lease quarantines and retains
+PASS stale generation rejected after same-address registration
+attention_session_retained_for_process_teardown
+attention_session_retained_for_process_teardown
+PASS simulated NEURX_TEST_MROPE_EVENT_CREATE_FAILURE quarantines and retains
+PASS simulated NEURX_TEST_MROPE_EVENT_RECORD_FAILURE quarantines and retains
+a3e328343c925ddc025f8a7012776cd4f75ad05b9966fc1cccfc50fa48eddda5  /tmp/neurx-phase510.mAtLwwW8/lease
+8fd165d6a2a084a5d38c7fa1aadd2ed8cdcc3a77ff3802d5fc20f8fab311084a  /tmp/neurx-phase510.mAtLwwW8/attention

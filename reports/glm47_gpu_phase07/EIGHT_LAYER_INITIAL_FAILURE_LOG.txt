@@ -1,0 +1,8 @@
+36d1854c66c218d20199a61b9df845004c6fd2b9c6da8532a7f044b6ba8351f3  /tmp/tmp.VQrdeScyjH/contract
+1d49ae7bcd53cc1775d24f8613a383c4c19d3bd9a368f86eb297f5ddc6a6ad18  /tmp/tmp.VQrdeScyjH/decoder
+layer=0 wall_ms_including_cpu=123.501 cache_hits=0 cache_misses=0 cache_evictions=0 gpu_free=15347220480
+layer=1 wall_ms_including_cpu=97.3074 cache_hits=0 cache_misses=4 cache_evictions=0 gpu_free=15347220480
+layer=2 wall_ms_including_cpu=96.6241 cache_hits=0 cache_misses=4 cache_evictions=0 gpu_free=15347220480
+layer=3 wall_ms_including_cpu=93.3171 cache_hits=0 cache_misses=4 cache_evictions=4 gpu_free=15347220480
+layer=4 wall_ms_including_cpu=130.517 cache_hits=0 cache_misses=4 cache_evictions=4 gpu_free=15347220480
+FAIL invalid tensor ffn_down_exps.weight

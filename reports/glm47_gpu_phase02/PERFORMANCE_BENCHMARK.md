@@ -1,0 +1,9 @@
+# GPU performance — PARTIAL
+
+Hardware: RTX 4060 Ti 16 GiB, driver 580.196.07, nvcc 12.0.140. Available memory and PCIe link state vary with the desktop workload. At the inventory snapshot, `nvidia-smi` reported 14,714 MiB free of 16,380 MiB and current Gen 2 ×8; after GPU activity, it reported Gen 4 ×8.
+
+`nvcc -std=c++17 -O2 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0 -arch=sm_89 tests/glm47_gpu_phase02/pcie_bandwidth.cu -o /tmp/neurx_glm47_pcie_bandwidth && /tmp/neurx_glm47_pcie_bandwidth` — exit 0: pinned H2D, eight 64 MiB copies, 536,870,912 bytes total, CUDA-event duration 43.2826 ms, 12.4038 GB/s decimal, host wall 43.3647 ms. Same device buffer was reused sequentially; this does not measure reading mmap pages, expert selection, asynchronous overlap or a model token. Modeled, unmeasured per-token transfer volumes and hypothetical rate quotients are in MEMORY_ARCHITECTURE.md.
+
+The unsanitized per-kernel measurements for actual matrices and shapes are in QUANTIZED_KERNEL_RESULTS.md. The isolated real chain's process wall and peak RSS are in GPU_EXECUTION_RESULTS.md. Its explicit GPU buffers total about 0.87 MiB excluding CUDA context, allocator rounding and runtime; process peak VRAM and GPU utilization were not measured. The 64 MiB transfer benchmark has an explicit 64 MiB device allocation, excluding CUDA context. A 2-layer, 3-position FP32 cache allocated 13,824 bytes; 47 × 512 positions would require 55,443,456 bytes of payload. Actual per-token transfer volume, complete-model prefill, TTFT, decode tokens/s, peak VRAM, peak RSS under GPU generation, and GPU/CPU utilization during GPU generation are NOT TESTED because no full GPU forward exists.
+
+Prior optimized CPU generation measured 0.3069 decode tokens/s in `reports/phase_p06/FINAL_ACCEPTANCE_REPORT.md`. There is no comparable GPU generation measurement, so no improvement is claimed.

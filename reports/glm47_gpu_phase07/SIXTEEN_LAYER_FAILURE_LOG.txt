@@ -1,0 +1,18 @@
+7bfa3e6e12c50561cb31182962e5b2cf506c01cb59584fb3f7247be1c20d2416  /tmp/tmp.9ADRYJyU5h/contract
+f6b525fbff4837485ba82ee54b107fd56d7efc5463d2ae1a3709502b5d72a98f  /tmp/tmp.9ADRYJyU5h/decoder
+layer=0 wall_ms_including_cpu=115.672 gpu_staging_wall_ms=41.0232 cache_hits=0 cache_misses=0 cache_evictions=0 gpu_free=14781906944
+layer=1 wall_ms_including_cpu=90.8858 gpu_staging_wall_ms=33.5538 cache_hits=0 cache_misses=4 cache_evictions=0 gpu_free=14781906944
+layer=2 wall_ms_including_cpu=89.7669 gpu_staging_wall_ms=32.9781 cache_hits=0 cache_misses=4 cache_evictions=0 gpu_free=14784856064
+layer=3 wall_ms_including_cpu=89.2227 gpu_staging_wall_ms=29.8953 cache_hits=0 cache_misses=4 cache_evictions=4 gpu_free=14784856064
+layer=4 wall_ms_including_cpu=88.3121 gpu_staging_wall_ms=30.3092 cache_hits=0 cache_misses=4 cache_evictions=4 gpu_free=14784856064
+layer=5 wall_ms_including_cpu=48.8709 gpu_staging_wall_ms=30.0338 cache_hits=0 cache_misses=4 cache_evictions=4 gpu_free=14784856064
+layer=6 wall_ms_including_cpu=48.5713 gpu_staging_wall_ms=29.5092 cache_hits=0 cache_misses=4 cache_evictions=4 gpu_free=14785183744
+layer=7 wall_ms_including_cpu=86.2944 gpu_staging_wall_ms=29.6705 cache_hits=0 cache_misses=4 cache_evictions=4 gpu_free=14783086592
+layer=8 wall_ms_including_cpu=48.031 gpu_staging_wall_ms=30.1641 cache_hits=0 cache_misses=4 cache_evictions=4 gpu_free=14780465152
+layer=9 wall_ms_including_cpu=48.1349 gpu_staging_wall_ms=29.8844 cache_hits=0 cache_misses=4 cache_evictions=4 gpu_free=14780465152
+layer=10 wall_ms_including_cpu=87.797 gpu_staging_wall_ms=28.9873 cache_hits=0 cache_misses=4 cache_evictions=4 gpu_free=14780465152
+layer=11 wall_ms_including_cpu=48.1125 gpu_staging_wall_ms=29.3738 cache_hits=0 cache_misses=4 cache_evictions=4 gpu_free=14780465152
+layer=12 wall_ms_including_cpu=48.0237 gpu_staging_wall_ms=29.264 cache_hits=0 cache_misses=4 cache_evictions=4 gpu_free=14780465152
+layer=13 wall_ms_including_cpu=86.8872 gpu_staging_wall_ms=29.3099 cache_hits=0 cache_misses=4 cache_evictions=4 gpu_free=14780465152
+layer=14 wall_ms_including_cpu=46.1226 gpu_staging_wall_ms=27.7072 cache_hits=0 cache_misses=4 cache_evictions=4 gpu_free=14780465152
+PASS layer 15 post-submission failure quarantines workspace and cache

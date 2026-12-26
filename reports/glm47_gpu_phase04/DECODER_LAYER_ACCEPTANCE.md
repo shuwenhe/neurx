@@ -1,0 +1,9 @@
+# Decoder layer acceptance
+
+**PASS, scoped.** `tests/glm47_gpu_phase04/layer_gpu_real_test.cu` runs checkpoint layer 1 on GPU using the embedding of acceptance-prompt token 154822 as input; its layer input is the token embedding rather than a real layer-0 output. GPU computes embedding, attention normalization, full MLA, residual, FFN normalization, routing, four selected experts, shared expert, aggregation and final residual. CPU runs separately as reference. The selected GPU and CPU experts matched `[41,35,22,42]`.
+
+Maximum absolute errors: attention input 0; query 1.07288e-5; latent 6.33299e-8; key 8.9407e-7; scores 1.01328e-6; probabilities 0; attention output 1.24797e-7; residual 1.24797e-7; FFN norm 6.4075e-7; router logits 2.14577e-6; router weights 1.78814e-7; FFN output 1.93715e-7; final layer output 2.68221e-7. Two separate runs produced bit-identical 2048-float outputs (`cmp` exit 0). Compute Sanitizer memcheck exited 0, zero errors.
+
+`layer2_gpu_real_test.cu` then runs checkpoint layer 2 using the prior layer's GPU result, while the independent CPU reference receives the prior CPU result. The intermediate GPU activation makes a host-file round trip between the two test processes. Layer-2 experts matched `[52,59,7,37]`; final maximum absolute error versus the two-layer CPU reference was 3.57628e-7. Its memcheck also exited 0, zero errors. This demonstrates two consecutive layers on one token; it is not a 47-layer model forward and does not keep inter-layer activations GPU-resident.
+
+A single unsanitized layer test reported 0.32 s wall and 194,676 KiB RSS including separate CPU reference and transfer work. The observed `cudaMemGetInfo` free-memory drop at a pre-execution snapshot was 50,331,648 bytes; this shared-device delta is not a measured process peak VRAM. Full output, commands and binary hashes are in GPU_COMPONENT_TEST_LOG_FINAL.txt.

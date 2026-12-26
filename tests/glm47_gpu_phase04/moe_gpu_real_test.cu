@@ -1,0 +1,30 @@
+#include "../../src/runtime/model/glm47/moe_cuda_component.h"
+#include "../../src/runtime/model/glm47/gguf_reader.h"
+#include "../../src/runtime/model/glm47/moe_cpu.h"
+#include "../../backend/platform/cuda/cuda_resource_use.cuh"
+#include <cuda_runtime.h>
+#include <algorithm>
+#include <cmath>
+#include <cstring>
+#include <iostream>
+#include <stdexcept>
+#include <string>
+#include <vector>
+using namespace neurx::glm47;
+static void check(cudaError_t e){if(e!=cudaSuccess)throw std::runtime_error(cudaGetErrorString(e));}
+struct Buffer{void*p=nullptr;size_t bytes;uint64_t id;uintptr_t owner;explicit Buffer(size_t n):bytes(n),owner(reinterpret_cast<uintptr_t>(this)){check(cudaMalloc(&p,n));id=cuda_allocation_ledger().register_allocation(reinterpret_cast<uintptr_t>(p),owner,0,n,true);if(!id){cudaFree(p);throw std::runtime_error("register");}CudaResourceUse u(cuda_allocation_ledger(),id,owner,p,0,nullptr,false,CudaAllocationLedger::AccessMode::WRITE);u.submit_scoped([&](CudaScopedAccess&a){a.launch([&](void*q,cudaStream_t s){check(cudaMemsetAsync(q,0,n,s));});});u.complete();}~Buffer(){try{if(!cuda_allocation_ledger().release(id,owner,[&]{return cudaFree(p)==cudaSuccess;}))cuda_allocation_ledger().quarantine(id,owner,"MoE component cleanup");}catch(...){}}void upload(const void*src){CudaResourceUse u(cuda_allocation_ledger(),id,owner,p,0,nullptr,false,CudaAllocationLedger::AccessMode::WRITE);u.submit_scoped([&](CudaScopedAccess&a){a.copy_from_host(0,src,bytes);});u.complete();}void read(void*dst){CudaResourceUse u(cuda_allocation_ledger(),id,owner,p,0,nullptr,false,CudaAllocationLedger::AccessMode::READ);u.submit_scoped([&](CudaScopedAccess&a){a.launch([&](void*q,cudaStream_t s){check(cudaMemcpyAsync(dst,q,bytes,cudaMemcpyDeviceToHost,s));});});u.complete();}};
+int main(int argc,char**argv){try{
+ if(argc!=2)return 2;check(cudaSetDevice(0));GgufReader r(argv[1]);auto get=[&](std::string name)->const Tensor&{for(const auto&t:r.tensors())if(t.name==name)return t;throw std::runtime_error("missing "+name);};std::string p="blk.1.";
+ auto mat=[&](const char*n,size_t rows,size_t cols,size_t experts,uint32_t type){const auto&t=get(p+n);std::vector<uint64_t>d{cols,rows};if(experts>1)d.push_back(experts);if(t.type!=type||t.dims!=d)throw std::runtime_error("invalid expert metadata");return MatrixView{r.data(t),size_t(t.bytes),t.type,rows,cols,experts};};
+ const auto&bt=get(p+"exp_probs_b.bias");if(bt.type||bt.dims!=std::vector<uint64_t>{64})throw std::runtime_error("invalid bias");float bias[64];std::memcpy(bias,r.data(bt),sizeof bias);
+ MoeWeights w{mat("ffn_gate_inp.weight",64,2048,1,0),bias,64,mat("ffn_gate_exps.weight",1536,2048,64,12),mat("ffn_up_exps.weight",1536,2048,64,12),mat("ffn_down_exps.weight",2048,1536,64,14),mat("ffn_gate_shexp.weight",1536,2048,1,12),mat("ffn_up_shexp.weight",1536,2048,1,12),mat("ffn_down_shexp.weight",2048,1536,1,14)};
+ constexpr size_t gs=1769472,us=1769472,ds=2580480;std::vector<int> first,second;for(int run=0;run<3;run++){int variant=run==1?1:0;std::vector<float> input(2048),out(2048),data(moe_workspace_bytes()/sizeof(float));for(size_t i=0;i<input.size();i++)input[i]=float(int((i*17+variant*37)%101)-50)/101.f;MoeTrace ref;moe_forward(w,input.data(),2048,4,1.8f,out.data(),&ref);
+ std::vector<uint8_t> router(w.router.bytes+sizeof bias);std::memcpy(router.data(),w.router.data,w.router.bytes);std::memcpy(router.data()+w.router.bytes,bias,sizeof bias);Buffer rw(router.size()),work(moe_workspace_bytes());rw.upload(router.data());using M=CudaAllocationLedger::AccessMode;
+ {CudaResourceTransaction tx(cuda_allocation_ledger(),0,nullptr,{{rw.id,rw.owner,rw.p,M::READ},{work.id,work.owner,work.p,M::WRITE}});tx.submit([&](CudaScopedGroupAccess&a){a.launch([&](void*const*b,cudaStream_t s){check(cudaMemcpyAsync((float*)b[1]+moe_input_offset(),input.data(),input.size()*sizeof(float),cudaMemcpyHostToDevice,s));launch_moe_router_component((const uint8_t*)b[0],rw.bytes,(float*)b[1],work.bytes,s);});});tx.complete();}work.read(data.data());
+ std::vector<int> ids;for(size_t i=0;i<4;i++){int id=int(data[moe_ids_offset()+i]);if(id<0||id>=64||id!=int(ref.selected[i]))throw std::runtime_error("router selection mismatch");ids.push_back(id);}
+ if(run==0)first=ids;else if(run==1)second=ids;else if(ids!=first)throw std::runtime_error("repeated routing mismatch");
+ std::vector<uint8_t> packed(5*(gs+us+ds));for(size_t i=0;i<5;i++){const auto&g=i<4?w.expert_gate:w.shared_gate;const auto&u=i<4?w.expert_up:w.shared_up;const auto&d=i<4?w.expert_down:w.shared_down;size_t id=i<4?size_t(ids[i]):0,base=i*(gs+us+ds);std::memcpy(packed.data()+base,g.data+id*gs,gs);std::memcpy(packed.data()+base+gs,u.data+id*us,us);std::memcpy(packed.data()+base+gs+us,d.data+id*ds,ds);}
+ Buffer ew(packed.size());ew.upload(packed.data());{CudaResourceTransaction tx(cuda_allocation_ledger(),0,nullptr,{{ew.id,ew.owner,ew.p,M::READ},{work.id,work.owner,work.p,M::WRITE}});tx.submit([&](CudaScopedGroupAccess&a){a.launch([&](void*const*b,cudaStream_t s){launch_moe_experts_component((const uint8_t*)b[0],ew.bytes,(float*)b[1],work.bytes,s);});});tx.complete();}work.read(data.data());
+ auto cmp=[&](const char*n,const float* a,const float*b,size_t count,float tol){float max=0;for(size_t i=0;i<count;i++){float e=std::fabs(a[i]-b[i]);if(!std::isfinite(b[i])||e>tol+tol*std::fabs(a[i]))throw std::runtime_error(std::string(n)+" mismatch");max=std::max(max,e);}std::cout<<n<<"="<<max<<" ";};cmp("router",ref.logits.data(),data.data()+moe_logits_offset(),64,2e-4f);cmp("weights",ref.weights.data(),data.data()+moe_weights_offset(),4,2e-4f);cmp("output",out.data(),data.data()+moe_output_offset(),2048,5e-4f);std::cout<<"experts="<<ids[0]<<","<<ids[1]<<","<<ids[2]<<","<<ids[3]<<" transferred_expert_bytes="<<4*(gs+us+ds)<<"\n";
+ }if(first==second)throw std::runtime_error("routing inputs chose same experts");std::cout<<"PASS three real-checkpoint GPU routes with different and repeated expert sets\n";
+ }catch(const std::exception&e){std::cerr<<"FAIL "<<e.what()<<"\n";return 1;}}

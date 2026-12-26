@@ -1,0 +1,24 @@
+08e3c96f2454818996369fcdaeacfeae361de9bc3032b1143dacea966618d067  /tmp/tmp.DzxnBkYNll/two_layer
+a62ae6a2375c413fb3889204e26fdbbe0fa6d62e5511e8997e20672ac24b0f23  /tmp/tmp.DzxnBkYNll/cache_layer
+layer1 attn_input=0 query=1.07288e-05 latent=6.33299e-08 key=8.9407e-07 scores=1.01328e-06 probs=0 attn_output=1.24797e-07 residual=1.24797e-07 ffn_norm=6.4075e-07 router_logits=2.14577e-06 router_weights=1.78814e-07 ffn_output=1.93715e-07 layer_output=2.68221e-07  experts=41,35,22,42,
+layer2 attn_input=2.08616e-07 query=1.16825e-05 latent=4.65661e-08 key=1.43051e-06 scores=8.34465e-07 probs=0 attn_output=7.45058e-08 residual=3.42727e-07 ffn_norm=3.8743e-07 router_logits=2.26498e-06 router_weights=5.96046e-08 ffn_output=4.17233e-07 layer_output=3.57628e-07  experts=52,59,7,37,
+activation_d2h_between_layers=0 router_d2h_bytes=32 gpu_free_before=14991491072 gpu_free_after=14987296768 total=16722296832
+PASS two consecutive GPU-resident layers
+cache_hits=8 misses=8 evictions=0 H2D_bytes=48955392
+layer1 attn_input=0 query=1.07288e-05 latent=6.33299e-08 key=8.9407e-07 scores=1.01328e-06 probs=0 attn_output=1.24797e-07 residual=1.24797e-07 ffn_norm=6.4075e-07 router_logits=2.14577e-06 router_weights=1.78814e-07 ffn_output=1.93715e-07 layer_output=2.68221e-07  experts=41,35,22,42,
+layer2 attn_input=2.08616e-07 query=1.16825e-05 latent=4.65661e-08 key=1.43051e-06 scores=8.34465e-07 probs=0 attn_output=7.45058e-08 residual=3.42727e-07 ffn_norm=3.8743e-07 router_logits=2.26498e-06 router_weights=5.96046e-08 ffn_output=4.17233e-07 layer_output=3.57628e-07  experts=52,59,7,37,
+activation_d2h_between_layers=0 router_d2h_bytes=64 gpu_free_before=14991491072 gpu_free_after=14936965120 total=16722296832
+PASS two consecutive GPU-resident layers
+========= COMPUTE-SANITIZER
+layer1 attn_input=0 query=1.07288e-05 latent=6.33299e-08 key=8.9407e-07 scores=1.01328e-06 probs=0 attn_output=1.24797e-07 residual=1.24797e-07 ffn_norm=6.4075e-07 router_logits=2.14577e-06 router_weights=1.78814e-07 ffn_output=1.93715e-07 layer_output=2.68221e-07  experts=41,35,22,42,
+layer2 attn_input=2.08616e-07 query=1.16825e-05 latent=4.65661e-08 key=1.43051e-06 scores=8.34465e-07 probs=0 attn_output=7.45058e-08 residual=3.42727e-07 ffn_norm=3.8743e-07 router_logits=2.26498e-06 router_weights=5.96046e-08 ffn_output=4.17233e-07 layer_output=3.57628e-07  experts=52,59,7,37,
+activation_d2h_between_layers=0 router_d2h_bytes=32 gpu_free_before=14957936640 gpu_free_after=14942142464 total=16722296832
+PASS two consecutive GPU-resident layers
+========= ERROR SUMMARY: 0 errors
+========= COMPUTE-SANITIZER
+cache_hits=8 misses=8 evictions=0 H2D_bytes=48955392
+layer1 attn_input=0 query=1.07288e-05 latent=6.33299e-08 key=8.9407e-07 scores=1.01328e-06 probs=0 attn_output=1.24797e-07 residual=1.24797e-07 ffn_norm=6.4075e-07 router_logits=2.14577e-06 router_weights=1.78814e-07 ffn_output=1.93715e-07 layer_output=2.68221e-07  experts=41,35,22,42,
+layer2 attn_input=2.08616e-07 query=1.16825e-05 latent=4.65661e-08 key=1.43051e-06 scores=8.34465e-07 probs=0 attn_output=7.45058e-08 residual=3.42727e-07 ffn_norm=3.8743e-07 router_logits=2.26498e-06 router_weights=5.96046e-08 ffn_output=4.17233e-07 layer_output=3.57628e-07  experts=52,59,7,37,
+activation_d2h_between_layers=0 router_d2h_bytes=64 gpu_free_before=14959378432 gpu_free_after=14889779200 total=16722296832
+PASS two consecutive GPU-resident layers
+========= ERROR SUMMARY: 0 errors

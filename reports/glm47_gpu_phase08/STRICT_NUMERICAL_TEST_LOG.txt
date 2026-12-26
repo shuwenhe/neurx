@@ -1,0 +1,10 @@
+d1cd9b27c2ac181bded2c44ce77741bae08cd199fe0965561118047b8fd9a891  /tmp/tmp.T2MeZ8ZWeu/output
+69b22c5ead998cb96cd71f8655fdded81a281c8b9305b0b324ad0148c799418d  /tmp/tmp.T2MeZ8ZWeu/cached
+793a4a14b52ad573dc79a490ee5dc2898b2cdccaa3a39679116b3184685c20cc  /tmp/tmp.T2MeZ8ZWeu/failure
+PASS real decoder -> GPU final norm -> Q6_K logits -> masked GPU greedy vocab=154880 token=1208 max_abs=0.000228882 mean_abs=0.000114681 rel_l2=1.41073e-06
+PASS empty allowed mask returns explicit sentinel
+position=0 input=154822 selected=1208 hidden_max=0.000366211 logits_max=0.000228882 logits_mean=0.000114681 logits_rel_l2=1.41073e-06 kv_bytes=324864
+position=1 input=1208 selected=1208 hidden_max=0.00292969 logits_max=0.000770569 logits_mean=0.000402001 logits_rel_l2=3.36182e-06 kv_bytes=324864
+position=2 input=1208 selected=198 hidden_max=2.39983e-05 logits_max=0.000274658 logits_mean=5.18186e-05 logits_rel_l2=6.15799e-07 kv_bytes=324864
+PASS cached three-position decode, GPU/CPU logits and greedy, CPU/GPU prefix replay, capacity, reset and independent session
+PASS cached decoder submission failure quarantines input, does not advance position, and prevents reset

@@ -1,0 +1,10 @@
+#include "../../src/runtime/model/glm47/generation_gpu.h"
+#include <chrono>
+#include <iostream>
+#include <stdexcept>
+#include <vector>
+using namespace neurx::glm47;
+int main(int argc,char**argv){try{
+ if(argc<2||argc>3)return 2;std::vector<ChatMessage> messages{{"system","请用中文在80字以内回答。"},{"user","请用中文解释什么是大语言模型，以及 Transformer 的基本工作原理。"}};GenerationOptions options;options.max_tokens=argc==3?std::stoul(argv[2]):64;if(options.max_tokens!=32&&options.max_tokens!=64)throw std::invalid_argument("only 32 or 64 tokens supported in acceptance test");std::vector<int32_t> expected_prompt{154822,154824,154826,98964,98340,102169,98319,99695,98845,108706,99770,1773,154827,98964,98340,102169,100774,104689,98324,100132,100484,3837,99073,61939,100694,99277,98538,102142,1773,154828,154842};std::vector<int32_t> expected{98324,100132,100484,117220,122688,103231,100597,98314,15457,3837,98342,113390,103703,100368,100132,1773,98413,100310,105263,46078,98823,2073,98356,107281,100194,854,110834,106559,102370,103609,3837,100226,102800,99343,102090,98400,98870,1773,154827};
+ if(options.max_tokens==32)expected.resize(32);auto start=std::chrono::steady_clock::now();auto result=generate_gpu(argv[1],messages,options,[&](const char* phase,size_t index,int32_t token,double ms){std::cout<<phase<<" index="<<index<<" token="<<token<<" ms="<<ms<<" elapsed_ms="<<std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-start).count()<<std::endl;});if(result.prompt_ids!=expected_prompt)throw std::runtime_error("CPU reference prompt IDs differ");if(result.generated_ids!=expected)throw std::runtime_error("CPU reference generated IDs differ");if(result.stop_reason!=(options.max_tokens==32?"max_tokens":"eos"))throw std::runtime_error("unexpected stop reason");std::cout<<"PASS Chinese prompt, 31 prefill tokens and GPU-generated token IDs match recorded native CPU greedy IDs\ntext="<<result.text<<"\nkv_bytes="<<result.kv_bytes<<" wall_ms="<<std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-start).count()<<std::endl;
+ }catch(const std::exception&e){std::cerr<<"FAIL "<<e.what()<<'\n';return 1;}}

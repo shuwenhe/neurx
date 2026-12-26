@@ -1,0 +1,20 @@
+91f0ebcf38b44e3b131aa517600b0d2630f943fd9d7c961f6fcf425817108cc7  /tmp/tmp.NBaEH5EvxW/output
+c281361c10d6994586c03fa6845919f3c3336c171afac9004c20f9f54685ac6a  /tmp/tmp.NBaEH5EvxW/cached
+e9f8ae32e5eddf1bca6f0f6f02548bef0f8936b29fe4c70de1abf2d69194e13f  /tmp/tmp.NBaEH5EvxW/failure
+PASS real decoder -> GPU final norm -> Q6_K logits -> masked GPU greedy vocab=154880 token=1208 max_abs=0.000228882 mean_abs=0.000114681 rel_l2=1.41073e-06
+PASS empty allowed mask returns explicit sentinel
+position=0 input=154822 selected=1208 hidden_max=0.000366211 logits_max=0.000228882 logits_mean=0.000114681 logits_rel_l2=1.41073e-06 kv_bytes=324864
+position=1 input=1208 selected=1208 hidden_max=0.00292969 logits_max=0.000770569 logits_mean=0.000402001 logits_rel_l2=3.36182e-06 kv_bytes=324864
+position=2 input=1208 selected=198 hidden_max=2.39983e-05 logits_max=0.000274658 logits_mean=5.18186e-05 logits_rel_l2=6.15799e-07 kv_bytes=324864
+PASS cached three-position decode, GPU/CPU logits and greedy, CPU/GPU prefix replay, capacity, reset and independent session
+PASS cached decoder submission failure quarantines input, does not advance position, and prevents reset
+========= COMPUTE-SANITIZER
+PASS real decoder -> GPU final norm -> Q6_K logits -> masked GPU greedy vocab=154880 token=1208 max_abs=0.000228882 mean_abs=0.000114681 rel_l2=1.41073e-06
+PASS empty allowed mask returns explicit sentinel
+========= ERROR SUMMARY: 0 errors
+========= COMPUTE-SANITIZER
+position=0 input=154822 selected=1208 hidden_max=0.000366211 logits_max=0.000228882 logits_mean=0.000114681 logits_rel_l2=1.41073e-06 kv_bytes=324864
+position=1 input=1208 selected=1208 hidden_max=0.00292969 logits_max=0.000770569 logits_mean=0.000402001 logits_rel_l2=3.36182e-06 kv_bytes=324864
+position=2 input=1208 selected=198 hidden_max=2.39983e-05 logits_max=0.000274658 logits_mean=5.18186e-05 logits_rel_l2=6.15799e-07 kv_bytes=324864
+PASS cached three-position decode, GPU/CPU logits and greedy, CPU/GPU prefix replay, capacity, reset and independent session
+========= ERROR SUMMARY: 0 errors

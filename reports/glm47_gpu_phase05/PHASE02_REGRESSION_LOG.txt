@@ -1,0 +1,7 @@
+PASS blk.0.attn_q_a.weight type=12 rows=768 cols=2048 batch=3 max_dequant_error=0 max_matmul_error=2.5034e-06 dequant_ms=0.162816 matmul_ms=0.994496
+PASS blk.1.ffn_down_exps.weight type=14 rows=2048 cols=1536 batch=3 max_dequant_error=0 max_matmul_error=0 dequant_ms=0.039936 matmul_ms=0.35328
+PASS blk.0.attn_k_b.weight type=6 rows=512 cols=192 batch=3 max_dequant_error=0 max_matmul_error=0 dequant_ms=0.02224 matmul_ms=0.024576
+PASS acceptance prompt token 154822 -> GPU embedding decode -> FP32 RMSNorm -> Q4_K query projection; max_errors=0,0,2.90573e-07
+PASS 2 layers, 3 incremental positions, CPU RoPE comparison, capacity/index rejection, bytes=13824 max_error=0
+PASS copy-to-compute dependency and event lifetime across two CUDA streams
+PASS injected partial event-record failure quarantines input and cache; release and reuse denied

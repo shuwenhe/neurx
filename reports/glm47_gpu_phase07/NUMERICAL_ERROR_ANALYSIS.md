@@ -1,0 +1,7 @@
+# Numerical error analysis
+
+**PASS, single-position fixture:** all 47 layer outputs, all checked MLA/attention/MoE/residual intermediates and all MoE routing IDs match the CPU reference under the same absolute-plus-relative tolerances used in phase 0.5. The standalone decoder API also matched the final CPU output, with bit-identical repeated output. No tolerance was relaxed. The final layer has maximum absolute error 0.000366211, mean absolute error 0.0000247302 and relative L2 error 0.00000116767. Layer 0 output max absolute error was 3.72529e-7 in the initial four-layer run. See `LAYER_BY_LAYER_VALIDATION.md` and `FULL_DECODER_MEMCHECK_LOG.txt` for every layer.
+
+The 8-layer test initially stopped at layer 5: its expert down weights are Q4_K, whereas the old cache and MoE launcher assumed Q6_K. Inventory shows 24 Q4_K and 22 Q6_K expert-down layers. Cache staging and MoE dispatch now select the actual checkpoint type and both types pass full-depth validation. The failure and subsequent passing run are preserved in the logs.
+
+The max absolute error grows with layer depth; the final relative L2 value is approximately 1.17e-6. This fixture alone cannot establish broader numerical stability. Different token inputs, multiple positions, long context, batches, and full autoregressive decoding are **NOT TESTED**. CPU execution is a comparison path, not a fallback for GPU decoder computation.

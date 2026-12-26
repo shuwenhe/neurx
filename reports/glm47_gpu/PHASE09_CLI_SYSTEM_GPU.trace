@@ -1,0 +1,15 @@
+phase=prefill index=0 token=154822 ms=1346.13 elapsed_ms=1553.21
+phase=prefill index=1 token=154824 ms=1307.07 elapsed_ms=2860.33
+phase=prefill index=2 token=154826 ms=1318.31 elapsed_ms=4178.66
+phase=prefill index=3 token=16127 ms=1315.79 elapsed_ms=5494.46
+phase=prefill index=4 token=304 ms=1339.91 elapsed_ms=6834.4
+phase=prefill index=5 token=6364 ms=1361.19 elapsed_ms=8195.62
+phase=prefill index=6 token=13 ms=1351.01 elapsed_ms=9546.65
+phase=prefill index=7 token=154827 ms=1341.47 elapsed_ms=10888.2
+phase=prefill index=8 token=13041 ms=1345.61 elapsed_ms=12233.8
+phase=prefill index=9 token=154828 ms=1362.48 elapsed_ms=13596.3
+phase=prefill index=10 token=154842 ms=1469.16 elapsed_ms=15065.5
+phase=sample index=0 token=9703 ms=0 elapsed_ms=15113.4
+phase=decode index=0 token=9703 ms=1416.17 elapsed_ms=16529.6
+phase=sample index=1 token=0 ms=0 elapsed_ms=16572.8
+stop=max_tokens prompt_tokens=11 generated_tokens=2 kv_bytes=1407744 template_load_ms=3.78623 setup_before_prefill_ms=207.074 tokenize_ms=1.34133 prefill_ms=14858.1 ttft_ms=15113.4 decode_ms=1416.17 total_ms=16667.9

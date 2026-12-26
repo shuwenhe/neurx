@@ -1,0 +1,10 @@
+model=/app/shuwen/model/GLM-4.7-Flash-GGUF/GLM-4.7-Flash-Q4_K_M.gguf
+prompt=Hi
+system=Answer in English.
+serialized_prompt=[gMASK]<sop><|system|>Answer in English.<|user|>Hi<|assistant|></think>
+prompt_ids=154822,154824,154826,16127,304,6364,13,154827,13041,154828,154842
+generated_ids=9703,0
+stop=max_tokens
+output=Hello!
+tokenizer_ms=1.03353
+kv_bytes=1407744

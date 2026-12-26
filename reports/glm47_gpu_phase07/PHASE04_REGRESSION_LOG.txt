@@ -1,0 +1,24 @@
+e59123d71134ce24a37cbf306452a830ebc29b17a160abe25a2782318b028b89  /tmp/tmp.CXK8q4lCuE/mla
+3bc01cd95e193ef57065f9d4ac1b1310968d6c7ad44f88a30e28f404877758ec  /tmp/tmp.CXK8q4lCuE/moe
+c530d715e9b1d2a2c605f5392e74ed476524070fe4ca5a4f8bddd2d1e980b3dd  /tmp/tmp.CXK8q4lCuE/layer
+863258ade48618c2ceeaa83c1b3b722df44b0b7a7fa906e22985c7e1acb14c66  /tmp/tmp.CXK8q4lCuE/layer2
+311cb000c7aae5b169e44f6957f2e61f37ec895522d8a781d80f746815086fd2  /tmp/tmp.CXK8q4lCuE/cache
+496aab2a04964642aea6f6fb754273673be82180846cc9d713c7024213d923d3  /tmp/tmp.CXK8q4lCuE/cache_failure
+position=0 q_a=8.9407e-07 q_norm=3.8147e-06 kv_a=2.86102e-06 absorbed=2.19345e-05 weighted=8.56817e-08 values=3.35276e-08 residual=1.63913e-07 query=1.14441e-05 latent=8.56817e-08 key=2.86102e-06 scores=1.43051e-06 probabilities=0 output=1.63913e-07
+position=1 q_a=1.49012e-06 q_norm=5.00679e-06 kv_a=2.14577e-06 absorbed=1.63615e-05 weighted=7.07805e-08 values=2.6077e-08 residual=1.49012e-07 query=1.23978e-05 latent=7.82311e-08 key=2.14577e-06 scores=2.08616e-06 probabilities=3.27826e-07 output=1.45286e-07
+PASS complete real checkpoint MLA component, two cached positions
+router=0 weights=2.98023e-08 output=2.08616e-07 experts=46,14,30,24 transferred_expert_bytes=24477696
+router=0 weights=2.98023e-08 output=2.34693e-07 experts=29,51,33,7 transferred_expert_bytes=24477696
+router=0 weights=2.98023e-08 output=2.08616e-07 experts=46,14,30,24 transferred_expert_bytes=24477696
+PASS three real-checkpoint GPU routes with different and repeated expert sets
+attn_input=0 query=1.07288e-05 latent=6.33299e-08 key=8.9407e-07 scores=1.01328e-06 probs=0 attn_output=1.24797e-07 residual=1.24797e-07 ffn_norm=6.4075e-07 router_logits=2.14577e-06 router_weights=1.78814e-07 ffn_output=1.93715e-07 layer_output=2.68221e-07 
+experts=41,35,22,42 gpu_free_before=15022424064 gpu_free_allocated=14972092416 total=16722296832
+PASS one real checkpoint layer GPU computation
+attn_input=0 query=1.07288e-05 latent=6.33299e-08 key=8.9407e-07 scores=1.01328e-06 probs=0 attn_output=1.24797e-07 residual=1.24797e-07 ffn_norm=6.4075e-07 router_logits=2.14577e-06 router_weights=1.78814e-07 ffn_output=1.93715e-07 layer_output=2.68221e-07 
+experts=41,35,22,42 gpu_free_before=15014494208 gpu_free_allocated=14955118592 total=16722296832
+PASS one real checkpoint layer GPU computation
+attn_input=2.08616e-07 query=1.16825e-05 latent=4.65661e-08 key=1.43051e-06 scores=8.34465e-07 probs=0 attn_output=7.45058e-08 residual=3.42727e-07 ffn_norm=3.8743e-07 router_logits=2.26498e-06 router_weights=5.96046e-08 ffn_output=4.17233e-07 layer_output=3.57628e-07 
+experts=52,59,7,37 gpu_free_before=15005450240 gpu_free_allocated=14955118592 total=16722296832
+PASS second consecutive real checkpoint layer GPU computation
+PASS GPU expert LRU slots=2 hits=1 misses=3 evictions=1 H2D_bytes=18358272
+PASS consumer exception quarantines cache and denies reuse

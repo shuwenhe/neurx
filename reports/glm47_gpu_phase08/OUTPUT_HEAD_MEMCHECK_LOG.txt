@@ -1,0 +1,7 @@
+f0f7729ece1f65bc0fbecc59d0294cc23e345407828303f825d98533f3a63a1f  /tmp/tmp.B152bqKbSR/output
+PASS real decoder -> GPU final norm -> Q6_K logits -> masked GPU greedy vocab=154880 token=1208 max_abs=0.000228882 mean_abs=0.000114681 rel_l2=1.41073e-06
+PASS empty allowed mask returns explicit sentinel
+========= COMPUTE-SANITIZER
+PASS real decoder -> GPU final norm -> Q6_K logits -> masked GPU greedy vocab=154880 token=1208 max_abs=0.000228882 mean_abs=0.000114681 rel_l2=1.41073e-06
+PASS empty allowed mask returns explicit sentinel
+========= ERROR SUMMARY: 0 errors

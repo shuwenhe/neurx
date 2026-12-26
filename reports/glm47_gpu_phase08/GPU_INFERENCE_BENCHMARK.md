@@ -1,0 +1,7 @@
+# GPU inference observations
+
+**PARTIAL:** the actual Chinese acceptance run completed in 108.62 s wall time, including initialization, 31 prefill positions, 38 cached decoding forwards and sampling 39 tokens. Prefill step times sum to 43,584.51 ms. First sample was recorded at 43,968.3 ms from the test's start (includes initialization). The mean of 38 decode forward timings was 1,653.81 ms, excluding output-head selection. From first to last sample, 38 intervals took 64,456.7 ms, or 0.5895 tokens/s including output-head work. Peak process RSS reported by `/usr/bin/time` was 12,352,736 KiB. KV payload reserved for 95 positions was 10,287,360 bytes; per-layer workspace overhead is additional.
+
+`nvidia-smi` was sampled at one-second intervals for 121 samples spanning compilation/startup and the run. System-wide mean sampled utilization was 64.18% and the maximum sampled system-wide used VRAM was 1,951 MiB. These are not isolated process-level or exact peak measurements. The output projection alone occupies 260,198,400 bytes on GPU; the remaining checkpoint weights are streamed from host RAM. Exact total H2D volume, cache hit rate, kernel-only time, GPU per-layer time and CPU utilization are **NOT TESTED**.
+
+For context, the earlier native CPU report recorded the same system-conditioned prompt and 39 IDs with 159,753.9 ms prefill and approximately 0.1936 decode forwards/s. Those historical observations were collected separately under different machine conditions; they are not a controlled side-by-side speedup measurement.
